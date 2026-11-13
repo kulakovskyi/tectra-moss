@@ -13,13 +13,39 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
   },
   {
     key: 'insights',
-    items: [{ key: 'reports', icon: 'chart-line', route: '/reports' }],
+    items: [
+      {
+        key: 'reports',
+        icon: 'chart-line',
+        children: [
+          { key: 'reportsRevenue', icon: 'dollar', route: '/reports/revenue' },
+          { key: 'reportsPipeline', icon: 'filter', route: '/reports/pipeline' },
+          { key: 'reportsActivity', icon: 'chart-bar', route: '/reports/activity' },
+        ],
+      },
+    ],
   },
   {
     key: 'team',
     items: [
       { key: 'users', icon: 'users', route: '/users' },
-      { key: 'settings', icon: 'cog', route: '/settings' },
+      {
+        key: 'settings',
+        icon: 'cog',
+        children: [
+          { key: 'settingsWorkspace', icon: 'sliders-h', route: '/settings/workspace' },
+          { key: 'settingsNotifications', icon: 'bell', route: '/settings/notifications' },
+          { key: 'settingsIntegrations', icon: 'link', route: '/settings/integrations' },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'system',
+    items: [
+      { key: 'errorPage', icon: 'exclamation-triangle', route: '/error' },
+      { key: 'notFoundPage', icon: 'compass', route: '/not-found' },
+      { key: 'maintenancePage', icon: 'wrench', route: '/maintenance' },
     ],
   },
 ];

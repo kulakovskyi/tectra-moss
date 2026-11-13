@@ -1,13 +1,23 @@
 @reference "#moss-tailwind";
 
 .auth-top-bar {
-  @apply flex items-center gap-2;
+  @apply flex items-center gap-2 md:gap-3;
 }
 
-.auth-top-bar__user {
-  @apply gap-2;
+.auth-top-bar__divider {
+  @apply mx-1 block h-6 w-px shrink-0;
+
+  background-color: color-mix(in srgb, var(--tx-text-muted) 35%, transparent);
 }
 
-.auth-top-bar__name {
-  @apply hidden text-sm font-medium md:inline;
+.auth-top-bar__account {
+  @apply block shrink-0 cursor-pointer overflow-hidden border-0 bg-transparent p-0 ring-1 ring-overlay-border transition-transform duration-200 outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-95;
+
+  border-radius: var(--tx-avatar-square-border-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-top-bar__account {
+    @apply transition-none;
+  }
 }

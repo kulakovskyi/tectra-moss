@@ -42,9 +42,11 @@
       </form>
     </div>
 
-    <p mossAuthFooter class="sign-in-form__footer">
-      {{ t('noAccount') }}
-      <a txButton link routerLink="/sign-up">{{ t('createAccount') }}</a>
-    </p>
+    @if (features().signUp) {
+      <p mossAuthFooter class="sign-in-form__footer">
+        {{ t('noAccount') }}
+        <a txButton link routerLink="/sign-up">{{ t('createAccount') }}</a>
+      </p>
+    }
   </moss-auth-frame>
 </ng-container>

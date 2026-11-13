@@ -4,7 +4,7 @@
     <h1 class="landing-hero__title">{{ t('hero.title') }}</h1>
     <p class="landing-hero__lead">{{ t('hero.text') }}</p>
     <div class="landing-hero__actions">
-      <a txButton size="large" routerLink="/sign-up" icon="arrow-right" iconPos="right">{{
+      <a txButton size="large" [routerLink]="startRoute()" icon="arrow-right" iconPos="right">{{
         t('hero.start')
       }}</a>
       <a txButton size="large" severity="secondary" outlined routerLink="/sign-in">{{

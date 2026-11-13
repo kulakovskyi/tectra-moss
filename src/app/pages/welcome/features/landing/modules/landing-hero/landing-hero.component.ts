@@ -8,6 +8,7 @@ import { TxStatTiles, TxStatTile } from '@tectra-ng/ui/stat-tiles';
 import { TxTag } from '@tectra-ng/ui/tag';
 import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { LANDING_STATS } from '../../data/landing.data';
+import { MossFeaturesService } from '@moss-pages/shared/config';
 
 @Component({
   selector: 'moss-landing-hero',
@@ -27,6 +28,9 @@ import { LANDING_STATS } from '../../data/landing.data';
 })
 export class LandingHeroComponent {
   private txLocaleService = inject(TxLocaleService);
+  private mossFeaturesService = inject(MossFeaturesService);
+
+  protected readonly startRoute = this.mossFeaturesService.startRoute;
 
   protected readonly stats = computed(() => {
     this.txLocaleService.locale();

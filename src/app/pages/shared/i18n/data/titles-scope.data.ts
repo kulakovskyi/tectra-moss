@@ -6,3 +6,5 @@ export const TITLES_SCOPE: ProviderScope = {
   scope: MossTranslationScope.Titles,
   loader: scopeLoader((language, root) => import(`../${root}/${language}.json`)),
 };
+
+export const TITLES_PROBE_KEY = 'home';

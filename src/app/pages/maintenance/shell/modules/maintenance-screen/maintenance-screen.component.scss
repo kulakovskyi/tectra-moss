@@ -1,0 +1,82 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.maintenance-screen {
+  @apply flex min-h-dvh items-center justify-center bg-ground px-4 py-12;
+}
+
+.maintenance-screen__layout {
+  @apply grid w-full max-w-5xl grid-cols-1 items-center gap-10 lg:gap-16;
+
+  animation: maintenance-enter 600ms --theme(--ease-rise) both;
+}
+
+.maintenance-screen__copy {
+  @apply flex flex-col items-start gap-5;
+}
+
+.maintenance-screen__brand {
+  @apply flex items-center gap-3;
+}
+
+.maintenance-screen__app {
+  @apply text-base font-semibold;
+}
+
+.maintenance-screen__title {
+  @apply m-0 text-4xl leading-tight font-semibold tracking-tight lg:text-5xl;
+}
+
+.maintenance-screen__text {
+  @apply m-0 max-w-xl text-base leading-relaxed text-muted;
+}
+
+.maintenance-screen__facts {
+  @apply flex flex-col gap-3;
+}
+
+.maintenance-screen__fact {
+  @apply flex items-center gap-3 text-base;
+}
+
+.maintenance-screen__fact-icon {
+  @apply flex size-8 shrink-0 items-center justify-center rounded-md bg-card text-sm text-primary ring-1 ring-border;
+}
+
+.maintenance-screen__fact-icon--done {
+  @apply bg-primary text-primary-contrast ring-primary;
+}
+
+.maintenance-screen__actions {
+  @apply mt-2 flex flex-wrap items-center gap-x-4 gap-y-2;
+}
+
+.maintenance-screen__hint {
+  @apply text-sm text-muted;
+}
+
+.maintenance-screen__grid {
+  @apply block w-full max-w-md justify-self-center lg:justify-self-end;
+}
+
+@media (width >= 64rem) {
+  .maintenance-screen__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+@keyframes maintenance-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-screen__layout {
+    animation: none;
+  }
+}

@@ -12,5 +12,20 @@
   "tasks": "Tasks",
   "reports": "Reports",
   "users": "Users and roles",
-  "settings": "Settings"
+  "settings": "Settings",
+  "profile": "Profile",
+  "profileEmail": "Email",
+  "profilePassword": "Password",
+  "reportsRevenue": "Revenue",
+  "reportsPipeline": "Pipeline",
+  "reportsActivity": "Team activity",
+  "settingsWorkspace": "Workspace",
+  "settingsNotifications": "Notifications",
+  "settingsIntegrations": "Integrations",
+  "newContact": "New contact",
+  "contact": "Contact",
+  "editContact": "Edit contact",
+  "error": "Something went wrong",
+  "notFound": "Page not found",
+  "maintenance": "Maintenance"
 }

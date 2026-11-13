@@ -1,0 +1,12 @@
+<section class="profile-section">
+  <div class="profile-section__intro">
+    <h2 class="profile-section__title">{{ heading() }}</h2>
+    @if (description(); as description) {
+      <p class="profile-section__description">{{ description }}</p>
+    }
+    <ng-content select="[mossProfileSectionIntro]" />
+  </div>
+  <div class="profile-section__body">
+    <ng-content />
+  </div>
+</section>

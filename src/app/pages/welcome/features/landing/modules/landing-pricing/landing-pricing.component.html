@@ -33,7 +33,7 @@
           <a
             txButton
             fluid
-            routerLink="/sign-up"
+            [routerLink]="startRoute()"
             [severity]="plan.featured ? 'primary' : 'secondary'"
             [outlined]="!plan.featured"
             >{{ t('pricing.choose', { plan: t('pricing.' + plan.key + '.name') }) }}</a

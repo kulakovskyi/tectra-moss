@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { Observable, of, switchMap, throwError, timer } from 'rxjs';
+import { apiError } from '../functions/api-error.functions';
 import { MOCK_BACKEND_OPTIONS } from '../tokens/mock-backend-options.token';
 
 @Injectable({ providedIn: 'root' })
@@ -14,6 +15,9 @@ export class MockBackendService {
     return timer(latency).pipe(
       switchMap(() => {
         try {
+          if (this.isBrowser && Math.random() < this.options.failureRate) {
+            throw apiError(503);
+          }
           return of(structuredClone(answer()));
         } catch (error: unknown) {
           return throwError(() => error);

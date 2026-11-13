@@ -1,0 +1,5 @@
+export const PASSWORD_LONG_LENGTH = 12;
+
+export const PASSWORD_STRENGTH_SEGMENTS = [1, 2, 3, 4];
+
+export const PASSWORD_CONFETTI_DELAY_MS = 260;

@@ -1,0 +1,349 @@
+# tectra fixes found in Moss
+
+Kit issues found while building Moss, to be fixed in the tectra repository. Moss runs on `@tectra-ng/*` 0.4.1. Each item lists where it shows, the cause, the proposed fix and what Moss drops once the fix is released.
+
+How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style from the Moss preset, light and dark theme.
+
+---
+
+## 1. The expanded `tx-app-layout` sidebar goes under the page content
+
+**Priority:** bug, fix first.
+
+**Where:** fold the sidebar ("Let the menu fold"), hover it — it expands, and the page cards and the sticky profile navigation (`/profile`) are drawn over it.
+
+**Cause:** `packages/blocks/app-layout/src/app-layout.component.scss`
+
+```scss
+.tx-app-layout__slot {
+  position: sticky;
+  flex-shrink: 0;
+}
+```
+
+`position: sticky` creates its own stacking context, so `z-index: var(--tx-app-layout-sidebar-z-index)` on `.tx-app-layout__sidebar` only works inside the slot, while the slot itself sits on level 0. Any positioned or transformed content that comes after the slot in the DOM (`position: relative | sticky`, an element with a running or filled `transform` animation) is painted over the expanded sidebar.
+
+**Fix:**
+
+```scss
+.tx-app-layout__slot {
+  position: sticky;
+  flex-shrink: 0;
+  z-index: var(--tx-app-layout-sidebar-z-index);
+}
+```
+
+On narrow screens the `narrow` mixin sets the slot to `position: static`, where `z-index` has no effect. Check that the mask (`z-index` 998) and the mobile drawer behave as before.
+
+**Second symptom — the sidebar jerks while it opens:** once the expanding sidebar slides under positioned content, the pointer is over that content, the sidebar gets `mouseleave` and folds, the content is uncovered, the sidebar gets `mouseenter` again — open / fold flicker. Measured in Moss on `/profile`: without the fix the width drops 101 → 74px while the pointer stays at x=150; with the fix it stays at 224px.
+
+**Check:** a page with a `position: sticky` block and a block under a `transform` animation next to the folded sidebar; on hover the expanded sidebar is on top and opens without flicker.
+
+**Moss drops after the release:** the `.tx-app-layout__slot { z-index: … }` rule in `src/styles.scss`.
+
+---
+
+## 2. The `tx-popover` arrow sits on the rounded corner
+
+**Where:** the account popover in the Moss top bar (`placement="bottom-end"`, the trigger is a 37px avatar). The arrow hangs apart from the panel, with a gap and a cut shadow at the corner.
+
+**Cause:** `packages/ui/popover`, the arrow position:
+
+```css
+inset-inline-start: clamp(
+  var(--tx-popover-arrow-size),
+  var(--tx-popover-arrow-offset),
+  100% - var(--tx-popover-arrow-size)
+);
+```
+
+`--tx-popover-arrow-offset` is the trigger centre; with `*-end` and a small trigger that is ~18px from the panel edge. The `clamp` bounds only count the arrow size, not the corner radius: in the `soft` style the popover has `borderRadius: 18px` (`packages/themes/src/styles/soft/overlays.tokens.ts`), so the arrow lands on the curve.
+
+**Fix:** include the radius in both bounds:
+`clamp(calc(var(--tx-popover-border-radius) + var(--tx-popover-arrow-size)), var(--tx-popover-arrow-offset), calc(100% - var(--tx-popover-border-radius) - var(--tx-popover-arrow-size)))`.
+The same for the `left` / `right` sides (`top: clamp(…)`). If the arrow then leaves the trigger centre, shift the panel a little for `*-start` / `*-end` rather than draw the arrow on the curve.
+
+**Same in `tx-table-actions`:** the overflow popover of row actions (`…`, `placement="bottom-end"`, a small round trigger) shows the same detached arrow on its rounded corner.
+
+**Moss drops after the release:** `ACCOUNT_POPOVER_DT` in `src/app/pages/auth/shell/data/account-menu.data.ts` and `[dt]="popoverDt"` in `auth-top-bar.component.html` (the radius is lowered to `radius-md` there for now).
+
+---
+
+## 3. The `tx-tooltip` arrow does not meet the panel
+
+**Where:** the "Let the menu fold" tooltip on the sidebar pin button (`side=right`, one line of text). A gap shows where the arrow joins the tooltip body.
+
+**Cause (from the code):** `packages/ui/tooltip/src/tooltip-panel.component.scss`
+
+- the arrow is a square rotated by 45° (`--tx-tooltip-arrow-size: 5px`), half outside the edge (`left: calc(var(--tx-tooltip-arrow-size) / -2)`), `background: inherit`;
+- in the `soft` style the tooltip has `borderRadius: radius-xl` (`overlays.tokens.ts`), so a one-line tooltip is a pill and its side is an arc, not a straight line; the square meets the arc, the body edge recedes above and below the centre, and a gap appears;
+- `box-shadow` sits on the host and the arrow, its child, has no shadow, so the joint also shows a shadow step.
+
+**Fix (direction, verify at 2x zoom):**
+
+- draw the arrow as a `clip-path` triangle instead of a rotated square and tuck its base 1–2px into the body so the joint overlaps;
+- for the `left` / `right` sides account for the radius: cap the tooltip radius (`min(var(--tx-tooltip-border-radius), …)`) or move the arrow inwards by the curve depth;
+- use the same `clamp` with the radius as the popover (item 2).
+
+**Check:** all four sides, one-line and multi-line text, the `soft` and the base style, light and dark theme.
+
+---
+
+## 4. A static `title` on `tx-app-layout` gives a native tooltip over the whole app
+
+**Where:** Moss had `<tx-app-layout title="Moss">` — a native "Moss" tooltip followed the cursor everywhere in the app.
+
+**Cause:** the component input is named `title`. Written statically, Angular passes the value to the input, but the `title` attribute stays on the host element, and the browser shows it as a native tooltip for every descendant.
+
+**Fix (pick one):**
+
+- drop the attribute from the host: `host: { '[attr.title]': 'null' }`;
+- or rename the input (`brand` / `name`) with a transition period and a note in `UPGRADING.md`.
+
+Check the other components with a `title` input (`tx-card`, `tx-page-header`, `tx-empty-state`, …) — they share the trap.
+
+**Moss after the release:** may go back to a static `title="Moss"` instead of `[title]="brandName"` in `auth-layout` (optional).
+
+---
+
+## 5. `tx-avatar` always gives a native tooltip with the name
+
+**Where:** avatars in the account popover, the profile navigation and the photo block show a native tooltip with the name on hover, while the name is written next to them.
+
+**Cause:** `tx-avatar` has `"[attr.title]": "showsTooltip() ? null : (name() ?? null)"` — the only choice is the kit tooltip or a native `title`; there is no way to have none.
+
+**Fix:** a mode without any hint — `tooltip: boolean | 'none'` or a separate flag; keep the current default.
+
+**Moss after the release:** turn the hint off on avatars that sit next to the written name (`auth-account-menu`, `profile-aside`, `profile-photo`).
+
+---
+
+## 6. A blinking text caret in a read-only field
+
+**Where:** `/profile`, the "Email" field (`<input txInput readonly>`). The field looks disabled, but a click puts a blinking caret in it, as if it could be edited.
+
+**Cause:** `packages/ui/styles/_form-field.scss`
+
+```scss
+@mixin readonly {
+  background-color: var(--tx-form-field-readonly-background);
+  cursor: default;
+}
+```
+
+The field already changes its background and mouse cursor, but a native `readonly` input still shows the caret on focus, so the field looks disabled and editable at once.
+
+**Fix:** add `caret-color: transparent;` to the `readonly` mixin. Selecting and copying the text, focus and screen reader reading stay. Check `txInput`, `tx-password`, `tx-textarea`, `tx-input-number`, `tx-datepicker` — every control that uses the mixin or styles `[readonly]` itself.
+
+**In Moss (possible now, without a release):** make the "Email" field in `profile-general` `disabled` with a `lock` icon — no caret right away, but the field leaves the tab order.
+
+---
+
+## 7. The sidebar brand name sits higher than the logo
+
+**Where:** the `tx-app-layout` sidebar header — "Moss" next to the logo reads about 1.5 device pixels too high on a retina screen.
+
+**Cause:** `.tx-app-layout__brand` centres the logo and the name with `align-items: center`, but the name box includes the font's ascent and descent. With Onest (and most UI fonts) the descent space is larger than the space above the capitals, so the glyphs sit above the box centre. Line height does not change this: the half-leading is symmetric. Measured at 4x: the glyph centre is 6.5 device pixels (1.6 CSS px) above the logo centre.
+
+**Fix:** trim the name box to the glyphs so centring works on the letters:
+
+```scss
+.tx-app-layout__name {
+  text-box: trim-both cap alphabetic;
+}
+```
+
+Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo artwork. Apply the same to `tx-public-header` and any other brand block that pairs a logo with a name. Browsers without `text-box` keep the current look.
+
+**Moss drops after the release:** the `.tx-app-layout__name` rule in `src/styles.scss`.
+
+---
+
+## 8. The folded sidebar jumps down and back up while it opens
+
+**Where:** fold the `tx-app-layout` sidebar, switch Moss to `ua`, hover the sidebar — while it widens, the whole menu below the first section title drops by ~17px and comes back up. In `us` it does not show, because "Workspace" fits on one line.
+
+**Cause:** `packages/ui/panel-menu/src/panel-menu.component.scss` sets `white-space: nowrap` on `.tx-panel-menu__section` only in the collapsed state (`:host(... .tx-panel-menu--collapsed)`). On hover the collapsed class goes away at once, while the sidebar width is still animating from the rail width (74px) to the full one (224px). The section title loses `nowrap` and wraps in the narrow column: measured per frame, "Робоча область" grows from 39 to 56px for a few frames and pushes every item below down, then unwraps. Item labels do not jump, because `.tx-panel-menu__label` has `white-space: nowrap` in every state.
+
+**Fix:** give the sidebar section title the same treatment as the item label, in every state:
+
+```scss
+:host([data-styled][data-variant='sidebar']) .tx-panel-menu__section {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+```
+
+**Check:** long section titles in every bundled locale, hover open and close of the folded sidebar, per-frame positions stay the same.
+
+**Moss drops after the release:** the `.tx-app-layout__sidebar .tx-panel-menu__section` rule in `src/styles.scss`.
+
+---
+
+## 9. The `tx-filters-panel` buttons stay square in the `soft` style
+
+**Where:** `/contacts`, the filters panel — the layout button (sliders icon) is a rounded square next to the round reset `txButton`, and every other button in Moss is a pill.
+
+**Cause:** the `soft` style rounds `button.root.borderRadius` to `22px` (`packages/themes/src/styles/soft/controls.tokens.ts`), but `filtersPanel.button.borderRadius` keeps the base `radius-md`; the panel draws its own buttons (`.tx-filters-panel__menu-button`, the folded "Filters" toggle) from that token.
+
+**Fix:** in the `soft` style set `filtersPanel.button.borderRadius` to the same value as the button (`'22px'`, or a reference to the button token so they cannot drift). Check every component that draws its own button-like control (`tx-filters-panel`, `tx-table-settings`, paginator links, `tx-command-palette` trigger) against `txButton` in each bundled style.
+
+**Moss drops after the release:** the `definePreset` override of `filtersPanel.button.borderRadius` in `src/app/pages/shared/theme/data/moss-preset.data.ts`.
+
+---
+
+## 10. Paging, sorting and filtering scroll the page to the top
+
+**Where:** `/contacts` — scroll down, click page 2 (or sort, or change a filter): the page jumps to the top.
+
+**Cause:** `txFilterState({ url: true })` writes the filters into the URL through a router navigation, and an app with `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' | 'top' })` scrolls to the top on every new navigation, including one that only changes the query string. Every template that keeps list state in the URL hits this.
+
+**Fix (pick one or both):**
+
+- ship a router helper with the kit, for example `provideTxScrolling()` / `withTxScrolling()`: restore the saved position on back / forward, scroll to the top only when the path changes, leave anchors to the router, do nothing on query-only navigations;
+- document in `txFilterState` that `url: true` needs it, and show it in the list examples.
+
+**Moss today:** `scrollPositionRestoration: 'disabled'` in `src/app/app.config.ts` plus `provideMossScrolling()` (`src/app/pages/shared/scrolling`) doing exactly that. **Moss drops after the release:** the `scrolling` library, replaced by the kit helper.
+
+---
+
+## 11. `tx-table` `lazyLoad` and `txFilterState.patch` reload a list forever
+
+**Where:** a lazy `tx-table` whose list comes from `rxResource({ params: () => filters.value(), … })` — the list never leaves the loading state.
+
+**Cause, two parts that meet:**
+
+- `txFilterState.patch()` always stores a new object, even when every patched value equals the current one, so `filters.value()` changes by reference and every consumer re-runs;
+- `tx-table` emits `lazyLoad` on init (`lazyLoadOnInit`, default `true`) with the state it was given. When the page shows a skeleton while the resource has no value (a new `params` value resets `rxResource.value`), the table is destroyed and created again on every load, emits `lazyLoad` again, the patch makes a new object, the resource reloads — a loop. Measured in Moss: five `listContacts` calls in 1.5s, each cancelling the previous one.
+
+**Fix:**
+
+- `txFilterState.patch()` / `set()` keep the current object when nothing changed (`isSameValue`), and `value` uses value equality;
+- `tx-table` skips `lazyLoad` when the new event equals the last emitted state;
+- the kit candidate "CRUD resource helper" (ROADMAP) keeps the last page while the next one loads, so pages never fall back to the skeleton on paging.
+
+**Moss today:** `ContactsService` compares the query with `isSameValue` in a `computed`, keeps the last page in a `linkedSignal`, and the table has `[lazyLoadOnInit]="false"`. **Moss drops after the release:** nothing has to go, but the `computed` with `isSameValue` becomes unnecessary.
+
+---
+
+## 12. `TxTitle.setPage()` cannot take a ready text
+
+**Where:** `/contacts/:id` — the tab should read "Ava Varga · Moss", and it read "mossTitles.Ava Varga · Moss" with a missing-translation warning in the console.
+
+**Cause:** `packages/utils/title` sends every page value through `TX_TITLE_CONFIG.translate` — both the route `title` keys from `TxTitleStrategy` and whatever a page passes to `setPage()`. A detail page that shows a record name (a contact, a deal, an invoice) has no way to say "this is already text, do not translate it", so an app that translates titles gets its record names looked up as keys.
+
+**Fix:** let the caller say what it passes, for example `setPage(text, { translate: false })` or a separate `setPageText(text)`, and keep translating route keys as now. The docs example for a detail page should use it.
+
+**Moss today:** `provideMossTitle()` (`src/app/pages/shared/i18n/providers/moss-title.provider.ts`) translates a value only when the key exists in the `mossTitles` scope and passes anything else through unchanged. **Moss drops after the release:** that existence check; `contact-detail` calls the new API instead.
+
+---
+
+## 13. An open popover stays above a modal's backdrop
+
+**Where:** `/contacts` — open the row actions `…` popover, click "Delete": the confirm dialog opens, but the popover with the delete button stays open and is drawn above the dark backdrop, next to the dialog.
+
+**Cause, two parts:**
+
+- `TxDialogService` (`packages/ui/dialog/src/dialog.service.ts`) creates its overlay with `usePopover: false` and stacks it with `z-index: var(--tx-layer-modal)` (1300). `TxOverlay` (`packages/core/overlay/src/overlay.service.ts`), which `tx-popover`, menus, selects and tooltips use, does not set `usePopover`, so the CDK puts those overlays into the browser top layer (popover API). The top layer is painted above any `z-index`, so every open popover, menu or tooltip ends up above a modal backdrop, whatever the layer tokens say (`popover` 1100 < `modal` 1300).
+- `tx-table-actions` (`packages/ui/table/src/table-actions.component.ts`) does not close its overflow popover when one of the actions inside it is clicked.
+
+**Fix:**
+
+- put both on the same stacking model: either `usePopover: false` in `TxOverlay` (the layer tokens then work as designed), or open dialogs in the top layer too, so later-opened layers stack in order;
+- close transient overlays (popovers, menus) when a modal dialog opens;
+- in `tx-table-actions`, hide the overflow popover after an action inside it is activated.
+
+**Check:** a row action in the `…` popover that opens `TxConfirmService.dialog()`; a `tx-select` open when a dialog opens from a keyboard shortcut; a tooltip shown when a dialog opens.
+
+---
+
+## 14. `tx-pinned-tabs` has no default pins and no way to pin from code
+
+**Where:** `/contacts` — the saved views row. On a first visit it shows only the "Customize" button, no tabs at all; a view the user just saved does not appear as a tab until they open "Customize" and pin it by hand.
+
+**Cause:** `packages/blocks/pinned-tabs/src/pinned-tabs.component.ts` keeps `pinned` in a `linkedSignal` read from `localStorage[stateKey]`, defaulting to `[]`; it is written only from the settings dialog. There is no input for the initial pins and no public way to pin or unpin from the host.
+
+**Fix:**
+
+- a `defaultPinned` input used while the storage has no entry for `stateKey`;
+- make `pinned` a `model()` (or add `pin(value)` / `unpin(value)` methods that also write the storage), so a host can pin what it just created;
+- read the storage in an SSR-safe way (it reads `document.defaultView.localStorage` during render, so a server render always shows no tabs and the client then differs).
+
+**Moss:** tried for saved contact views and dropped from the page; nothing to remove after the release.
+
+---
+
+## 15. Selected `tx-table` rows colour all their text with the accent
+
+**Where:** `/contacts` — select rows: every cell's text turns primary green on a light green background, so dates and names lose contrast and look like links.
+
+**Cause:** `packages/themes/src/components/table.tokens.ts` sets `row.selectedColor` to `highlight-color` (the primary soft text). Marking a selected row with a background and the checkbox is enough; recolouring all text lowers contrast and mixes with real links in cells.
+
+**Fix:** default `row.selectedColor` to `text-primary` and keep `selectedBackground` for the state; or apply the highlight colour only in styles that ask for it.
+
+**Moss today:** the Moss preset sets `table.row.selectedColor` to `var(--tx-text-primary)`. **Moss drops after the release:** that override.
+
+---
+
+## 16. `tx-multiselect` chips wrap into a tall stack
+
+**Where:** `/contacts`, the Status filter with `display="chip"` — pick three statuses: the chips wrap one under another and the field grows to three lines, pushing the filters row around.
+
+**Cause:** `packages/ui/select/src/_select-field.scss` (`@mixin chips`) gives `.tx-select__chips` `flex-wrap: wrap` with no height limit, and the summary ("3 selected") only replaces the chips above `maxSelectedLabels` (default `3`). In a filter-width field (about 13rem) even two chips wrap. In the `soft` style the chip background is close to the filled field background, so the stacked chips read as plain lines of text.
+
+**Fix:**
+
+- keep chips on one line (`flex-wrap: nowrap; overflow: hidden`) and show a `+N` chip for the ones that do not fit, measured from the field width;
+- or document `display="comma"` / a lower `maxSelectedLabels` for narrow fields and use it in the filters-panel examples;
+- give the chip a background with contrast against the filled field in the `soft` style.
+
+**Moss today:** the Status filter uses `display="comma"` with `maxSelectedLabels` 2 and its own `selectedItemsLabel`. **Moss drops after the release:** nothing has to go; chips can come back once they stay on one line.
+
+---
+
+## 17. `tx-message` drops its projected actions when `text` is set
+
+**Where:** `/contacts` with a failing request — the "Try again" button inside the error message was never shown; the same on the contact detail page and on reset password ("Send a new link" after an expired link).
+
+**Cause:** `packages/ui/message/src/message.component.html` renders `@if (text()) { {{ text() }} } @else { <ng-content /> }`, so `[text]` and projected content exclude each other, and there is no separate slot for actions. The natural markup `<tx-message [text]="…"><button …>Retry</button></tx-message>` silently loses the button.
+
+**Fix:** render the text and the projected content together, or add an actions slot (`[txMessageActions]`) placed at the end of the message; warn in dev mode when both are given and the content is dropped.
+
+**Moss today:** the three messages put the text and the button inside the content (`<span>` + action in a BEM wrapper). **Moss drops after the release:** nothing has to go; `[text]` + actions slot reads better once it exists.
+
+---
+
+## 18. `txDate` does not follow the active locale
+
+**Where:** dates in Moss lists and cards — `txDate` printed `12.11.2026` in both English and Ukrainian, while `tx-amount` and `txRelativeTime` switch with the language.
+
+**Cause:** `packages/utils/date` (`TxDatePipe`) takes `locale` and the default `format` from the static `TX_DATE_FORMAT_CONFIG` (default `en-US`) instead of `TxLocaleService.locale()`, and Angular's `formatDate` also needs locale data registered for each language.
+
+**Fix:** let `txDate` read the active locale (impure, like `txRelativeTime`) and format with `Intl.DateTimeFormat` styles (`date`, `dateTime`, `time`) when no explicit pattern is given; offer a matching number pipe so templates do not need their own.
+
+**Moss today:** `mossDate` and `mossNumber` pipes in `@moss-pages/shared/i18n` format with `Intl` on `TxLocaleService.locale().intl`. **Moss drops after the release:** both pipes, replaced by the kit ones.
+
+---
+
+## 19. The previous active link flashes on fast clicks in `tx-panel-menu` and `tx-paginator`
+
+**Where:** the sidebar menu and the table paginator on `/contacts` — clicking several links quickly keeps the old item green for a moment or shows two highlighted items at once, so the previous active link seems to blink.
+
+**Cause:** two things add up.
+
+- `packages/ui/panel-menu`: the active item comes from `url = toSignal(router.events.pipe(filter(NavigationEnd), …))`, so the old item stays active until the next navigation ends. That covers the lazy chunk, guards and resolvers. A fast second click cancels the first navigation with `NavigationCancel`, and the old item stays green until the last one finishes; then the highlight jumps.
+- Both components fade the background both ways: `.tx-panel-menu__item` has `transition: background-color var(--_duration)` and `.tx-paginator__nav` has `transition: background var(--tx-paginator-transition-duration)`. When the active or selected class leaves an item, its fill fades out over 150 ms while the new item is already filled. Frames recorded in Moss show page 1 half filled next to a fully filled page 2, and the same in the menu. Clicking several items in a row leaves a trail of fading items.
+
+**Fix:**
+
+- Panel menu: mark the clicked router item active optimistically. Keep a `pendingKey` set in `onItemClick`, used by `activeKeys` until `NavigationEnd`, and cleared on `NavigationCancel` / `NavigationError` so the real url wins. Or read the target from `router.currentNavigation()` on `NavigationStart`.
+- Both components: let only the newly active item fade in. Drop `background` from the transition list of the non-active state (`.tx-panel-menu__item:not(.tx-panel-menu__item--active)`, `.tx-paginator__page:not(.tx-paginator__page--selected)`), or give the active and selected state a zero-duration exit, so an item that loses the state clears at once.
+
+**Moss today:** nothing. The menu state comes from the router inside the kit, and overriding the transition lists from outside would mean repeating the kit's durations (the menu's list also carries the 0.3 s `padding-inline-start` of the collapse animation). **Moss drops after the release:** nothing.
+
+---
+
+## Add new items below
+
+<!-- new item: where, cause, fix, what Moss drops after the release -->

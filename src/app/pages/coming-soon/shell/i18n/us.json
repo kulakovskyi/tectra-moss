@@ -26,22 +26,46 @@
     "text": "Your tasks for today, due dates, reminders and a calendar view.",
     "stage": "5"
   },
-  "reports": {
-    "title": "Reports",
-    "subtitle": "Revenue, pipeline and win rate",
-    "text": "Charts for revenue by month, pipeline by stage and the win rate of the team.",
-    "stage": "5"
-  },
   "users": {
     "title": "Users and roles",
     "subtitle": "Who works in the workspace",
     "text": "Invite people, give them roles and decide what each role can do.",
     "stage": "6"
   },
-  "settings": {
-    "title": "Settings",
-    "subtitle": "Workspace, profile and preferences",
-    "text": "Your profile, password, two-step sign-in, language, theme and notifications.",
+  "reportsRevenue": {
+    "title": "Revenue",
+    "subtitle": "Money won by month and by owner",
+    "text": "Revenue by month, the forecast from open deals and the split by owner and source.",
+    "stage": "5"
+  },
+  "reportsPipeline": {
+    "title": "Pipeline",
+    "subtitle": "Deals by stage and how fast they move",
+    "text": "The value in each stage, conversion between stages and deals that got stuck.",
+    "stage": "5"
+  },
+  "reportsActivity": {
+    "title": "Team activity",
+    "subtitle": "Calls, meetings and tasks done",
+    "text": "What each teammate did this week: calls, meetings, emails and closed tasks.",
+    "stage": "5"
+  },
+  "settingsWorkspace": {
+    "title": "Workspace",
+    "subtitle": "Name, currency and working hours",
+    "text": "The workspace name and logo, the main currency, the time zone and working hours.",
+    "stage": "6"
+  },
+  "settingsNotifications": {
+    "title": "Notifications",
+    "subtitle": "What reaches you and where",
+    "text": "Choose which events reach you by email and in the app, and set quiet hours.",
+    "stage": "6"
+  },
+  "settingsIntegrations": {
+    "title": "Integrations",
+    "subtitle": "Mail, calendar and other tools",
+    "text": "Connect mail and calendar, import contacts and send events to other tools.",
     "stage": "6"
   }
 }

@@ -1,0 +1,53 @@
+{
+  "createTitle": "New contact",
+  "createSubtitle": "Add a person you sell to or work with.",
+  "editTitle": "Edit {{ name }}",
+  "editSubtitle": "Changes are visible to everyone in the workspace.",
+  "sections": {
+    "person": "Person",
+    "personText": "How to reach them.",
+    "work": "Work",
+    "workText": "Where they work, how far along they are and who looks after them."
+  },
+  "fields": {
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "jobTitle": "Job title",
+    "status": "Status",
+    "owner": "Owner"
+  },
+  "placeholders": {
+    "name": "Anna Kowal",
+    "email": "anna@company.com",
+    "phone": "+1 555 0142",
+    "company": "Fernway Studio",
+    "jobTitle": "Head of Sales",
+    "status": "Pick a status",
+    "owner": "Pick an owner"
+  },
+  "status": {
+    "lead": "Lead",
+    "prospect": "Prospect",
+    "customer": "Customer",
+    "churned": "Churned"
+  },
+  "errors": {
+    "phone": "Use digits, spaces, brackets and dashes, for example +1 555 0142."
+  },
+  "serverErrors": {
+    "taken": "Another contact already uses this email.",
+    "unknown": "Pick an owner from the list."
+  },
+  "notFound": {
+    "title": "Contact not found",
+    "text": "It may have been deleted, or the link is wrong."
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "create": "Create contact",
+    "save": "Save changes",
+    "backToList": "Back to contacts"
+  }
+}

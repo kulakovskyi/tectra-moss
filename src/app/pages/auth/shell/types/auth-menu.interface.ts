@@ -8,5 +8,6 @@ export interface AuthMenuSection {
 export interface AuthMenuItem {
   key: string;
   icon: TxIconName;
-  route: string;
+  route?: string;
+  children?: readonly AuthMenuItem[];
 }

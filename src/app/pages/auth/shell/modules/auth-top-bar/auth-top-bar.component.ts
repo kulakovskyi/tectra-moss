@@ -8,15 +8,17 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { TxCommandPalette, menuPaletteItems } from '@tectra-ng/blocks/command-palette';
 import { TxTopbarPreferences } from '@tectra-ng/blocks/topbar-preferences';
 import { TxAvatar } from '@tectra-ng/ui/avatar';
-import { TxButton } from '@tectra-ng/ui/button';
-import { TxMenu, TxMenuItem, TxMenuTrigger } from '@tectra-ng/ui/menu';
 import { TxPanelMenuItem } from '@tectra-ng/ui/panel-menu';
+import { TxPopover, TxPopoverTrigger } from '@tectra-ng/ui/popover';
+import { TxBreakpoints } from '@tectra-ng/utils/breakpoint';
 import { MOSS_SIGN_IN_ROUTE, MossSessionService } from '@moss-pages/shared/auth';
-import { AUTH_SCOPE } from '../../data/auth-scope.data';
+import { ACCOUNT_POPOVER_DT } from '../../data/account-menu.data';
+import { AuthAccountMenuComponent } from '../auth-account-menu/auth-account-menu.component';
+import { MossFeaturesService } from '@moss-pages/shared/config';
 
 @Component({
   selector: 'moss-auth-top-bar',
@@ -25,9 +27,9 @@ import { AUTH_SCOPE } from '../../data/auth-scope.data';
     TxCommandPalette,
     TxTopbarPreferences,
     TxAvatar,
-    TxButton,
-    TxMenu,
-    TxMenuTrigger,
+    TxPopover,
+    TxPopoverTrigger,
+    AuthAccountMenuComponent,
   ],
   templateUrl: './auth-top-bar.component.html',
   styleUrl: './auth-top-bar.component.scss',
@@ -35,23 +37,18 @@ import { AUTH_SCOPE } from '../../data/auth-scope.data';
 })
 export class AuthTopBarComponent {
   private mossSessionService = inject(MossSessionService);
+  private txBreakpoints = inject(TxBreakpoints);
+  private mossFeaturesService = inject(MossFeaturesService);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
-  private topBarTexts = translateObjectSignal('topBar', {}, AUTH_SCOPE);
 
   readonly menu = input.required<TxPanelMenuItem[]>();
 
+  protected readonly popoverDt = ACCOUNT_POPOVER_DT;
+  protected readonly features = this.mossFeaturesService.features;
   protected readonly user = this.mossSessionService.user;
+  protected readonly isCompact = this.txBreakpoints.isTablet;
   protected readonly paletteItems = computed(() => menuPaletteItems(this.menu()));
-  protected readonly userMenu = computed<TxMenuItem[]>(() => {
-    const texts = this.topBarTexts();
-    return [
-      { label: this.user()?.email ?? '', disabled: true },
-      { separator: true },
-      { label: texts?.['settings'] ?? '', icon: 'cog', routerLink: '/settings' },
-      { label: texts?.['signOut'] ?? '', icon: 'sign-out', command: () => this.signOut() },
-    ];
-  });
 
   signOut(): void {
     this.mossSessionService

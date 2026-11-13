@@ -1,0 +1,62 @@
+<div *transloco="let t; prefix: 'mossProfileEmail.code'" class="email-code-step">
+  <div class="email-code-step__sent">
+    <span class="email-code-step__sent-icon"><tx-icon name="inbox" /></span>
+    <span class="email-code-step__sent-text">
+      <span class="email-code-step__sent-label">{{ t('sentTo') }}</span>
+      <span class="email-code-step__sent-email">{{ pending().email }}</span>
+    </span>
+    <button
+      txButton
+      text
+      size="small"
+      [disabled]="isConfirmingCode()"
+      (click)="editRequested.emit()"
+    >
+      {{ t('changeEmail') }}
+    </button>
+  </div>
+
+  @if (pending().previewCode; as previewCode) {
+    <tx-message severity="info" icon="info-circle" [text]="t('demoHint', { code: previewCode })" />
+  }
+
+  <tx-input-otp
+    class="email-code-step__otp"
+    [formControl]="code()"
+    [length]="codeLength"
+    [integerOnly]="true"
+    [invalid]="false"
+    autoFocus
+    [ariaLabel]="t('label')"
+    (completed)="confirmed.emit()"
+  />
+
+  <div class="email-code-step__meta">
+    @if (isExpired()) {
+      <tx-pill tone="danger" size="small" icon="clock" [value]="t('expired')" />
+    } @else {
+      <tx-pill
+        size="small"
+        icon="clock"
+        [tone]="isEndingSoon() ? 'warn' : 'neutral'"
+        [value]="t('expiresIn', { time: expiresIn() })"
+      />
+    }
+    <button
+      txButton
+      text
+      size="small"
+      icon="refresh"
+      [loading]="isSendingCode()"
+      [disabled]="!canResend() || isConfirmingCode()"
+      (click)="resent.emit()"
+    >
+      {{ canResend() ? t('resend') : t('resendIn', { time: resendIn() }) }}
+    </button>
+  </div>
+
+  <p class="email-code-step__hint">
+    <tx-icon name="info-circle" />
+    <span>{{ t('hint') }}</span>
+  </p>
+</div>

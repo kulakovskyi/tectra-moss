@@ -4,7 +4,8 @@
     "sections": {
       "workspace": "Робоча область",
       "insights": "Аналітика",
-      "team": "Команда"
+      "team": "Команда",
+      "system": "Системні сторінки"
     },
     "items": {
       "dashboard": "Огляд",
@@ -14,15 +15,38 @@
       "tasks": "Задачі",
       "reports": "Звіти",
       "users": "Користувачі й ролі",
-      "settings": "Налаштування"
+      "settings": "Налаштування",
+      "reportsRevenue": "Виручка",
+      "reportsPipeline": "Воронка",
+      "reportsActivity": "Активність команди",
+      "settingsWorkspace": "Робоча область",
+      "settingsNotifications": "Сповіщення",
+      "settingsIntegrations": "Інтеграції",
+      "errorPage": "Сторінка помилки",
+      "notFoundPage": "Сторінка 404",
+      "maintenancePage": "Технічні роботи"
     }
   },
   "topBar": {
     "search": "Пошук",
     "searchPlaceholder": "Пошук сторінок",
     "pages": "Сторінки",
-    "account": "Меню акаунта",
-    "settings": "Налаштування",
-    "signOut": "Вийти"
+    "account": "Меню акаунта"
+  },
+  "accountMenu": {
+    "label": "Акаунт",
+    "links": {
+      "profile": "Профіль",
+      "email": "Пошта",
+      "password": "Пароль",
+      "settings": "Налаштування"
+    },
+    "signOut": "Вийти",
+    "roles": {
+      "admin": "Адміністратор",
+      "manager": "Менеджер",
+      "agent": "Агент",
+      "viewer": "Глядач"
+    }
   }
 }

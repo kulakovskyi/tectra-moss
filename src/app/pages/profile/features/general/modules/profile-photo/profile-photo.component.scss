@@ -1,0 +1,55 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.profile-photo {
+  @apply flex items-center gap-5;
+}
+
+.profile-photo__frame {
+  @apply relative shrink-0 rounded-full ring-1 ring-border;
+}
+
+.profile-photo__loader {
+  @apply absolute inset-0 flex items-center justify-center rounded-full text-lg text-muted;
+
+  background-color: color-mix(in srgb, var(--tx-surface-card) 70%, transparent);
+}
+
+.profile-photo__spinner {
+  animation: profile-photo-spin 0.9s linear infinite;
+}
+
+.profile-photo__body {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.profile-photo__title {
+  @apply text-sm font-semibold;
+}
+
+.profile-photo__hint {
+  @apply text-xs text-muted;
+}
+
+.profile-photo__actions {
+  @apply mt-2 flex flex-wrap items-center gap-1;
+}
+
+.profile-photo__input {
+  @apply hidden;
+}
+
+@keyframes profile-photo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-photo__spinner {
+    animation: none;
+  }
+}

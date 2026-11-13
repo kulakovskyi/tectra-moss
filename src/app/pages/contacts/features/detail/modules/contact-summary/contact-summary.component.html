@@ -1,0 +1,16 @@
+<section *transloco="let t; prefix: 'mossContactDetail'" class="contact-summary">
+  <tx-avatar size="xlarge" [name]="contact().name" />
+  <div class="contact-summary__identity">
+    <h2 class="contact-summary__name">{{ contact().name }}</h2>
+    <span class="contact-summary__role">{{ contact().jobTitle }} · {{ contact().company }}</span>
+  </div>
+  <moss-contact-status-pill [status]="contact().status" />
+  <div class="contact-summary__actions">
+    <a txButton severity="info" size="small" icon="envelope" [href]="'mailto:' + contact().email">
+      {{ t('actions.email') }}
+    </a>
+    <a txButton severity="secondary" size="small" icon="phone" [href]="'tel:' + contact().phone">
+      {{ t('actions.call') }}
+    </a>
+  </div>
+</section>

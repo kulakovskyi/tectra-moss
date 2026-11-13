@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply @container block motion-safe:animate-rise;
+}
+
+.profile-section {
+  @apply grid grid-cols-1 gap-5 rounded-xl border border-border bg-card p-6;
+}
+
+.profile-section__intro {
+  @apply flex flex-col gap-1;
+}
+
+.profile-section__title {
+  @apply m-0 text-base font-semibold tracking-tight;
+}
+
+.profile-section__description {
+  @apply m-0 text-sm text-muted;
+}
+
+.profile-section__body {
+  @apply flex min-w-0 flex-col gap-5;
+}
+
+@container (width >= 68rem) {
+  .profile-section {
+    @apply gap-10;
+
+    grid-template-columns: --spacing(56) minmax(0, 1fr);
+  }
+}

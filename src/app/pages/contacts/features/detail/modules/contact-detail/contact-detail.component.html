@@ -1,0 +1,58 @@
+<section *transloco="let t; prefix: 'mossContactDetail'" class="contact-detail">
+  @if (contact.isLoading() && !contact.hasValue()) {
+    <moss-contact-detail-skeleton />
+  } @else if (isNotFound()) {
+    <div class="contact-detail__missing">
+      <tx-empty-state icon="address-book" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/contacts">
+          {{ t('actions.backToList') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (contact.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle">
+      <div class="contact-detail__message">
+        <span>{{ error | mossErrorMessage }}</span>
+        <button txButton text icon="refresh" (click)="reloadContact()">
+          {{ t('actions.retry') }}
+        </button>
+      </div>
+    </tx-message>
+  } @else if (contact.value(); as contact) {
+    <tx-page-header [title]="contact.name" [subtitle]="contact.jobTitle + ' · ' + contact.company">
+      <div class="contact-detail__header-actions">
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/contacts">
+          {{ t('actions.back') }}
+        </button>
+        <a txButton severity="warn" icon="pencil" [routerLink]="['/contacts', contact.id, 'edit']">
+          {{ t('actions.edit') }}
+        </a>
+        <button
+          txButton
+          severity="danger"
+          icon="trash"
+          [loading]="deletingId() === contact.id"
+          (click)="confirmDelete()"
+        >
+          {{ t('actions.delete') }}
+        </button>
+      </div>
+    </tx-page-header>
+
+    <div class="contact-detail__grid">
+      <moss-contact-summary class="contact-detail__summary" [contact]="contact" />
+      <div class="contact-detail__main">
+        <moss-contact-facts [contact]="contact" />
+        <section class="contact-detail__activity">
+          <h2 class="contact-detail__section-title">{{ t('activity.title') }}</h2>
+          <tx-empty-state
+            icon="history"
+            size="compact"
+            [title]="t('activity.empty')"
+            [text]="t('activity.text')"
+          />
+        </section>
+      </div>
+    </div>
+  }
+</section>

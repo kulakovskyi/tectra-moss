@@ -22,14 +22,14 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 ## Stage 1 — core
 
 - [x] Runtime config: `/config.json` loaded before start (`api.mode`, `api.baseUrl`, `api.mockLatencyMs`), typed `MossConfig`
-- [ ] Feature flags in the runtime config
+- [x] Feature flags in the runtime config
 - [x] HTTP: base URL, token and error interceptors; every failure becomes one `ApiError` shape in both modes
-- [ ] Error toasts through `ApiErrors` and retry for idempotent reads
+- [x] Error toasts through `ApiErrors` and retry for idempotent reads
 - [x] `MockBackend`: latency in the browser only, ids, errors shaped like the HTTP layer
-- [ ] Mock list helper: in-memory tables with paging, sorting and filtering, random failures on demand
-- [ ] Dates, numbers and money in the current language (tectra formats on the active locale)
+- [x] Mock list helper: in-memory tables with paging, sorting and filtering, random failures on demand
+- [x] Dates, numbers and money in the current language (tectra formats on the active locale)
 - [x] Page titles from route keys, in the current language
-- [ ] Global error page
+- [x] Global error page
 
 ## Stage 2 — shell
 
@@ -55,10 +55,10 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 
 ## Stage 4 — the CRUD pattern (Contacts)
 
-- [ ] Contacts API: models, contract, HTTP and mock implementations with fixtures
+- [x] Contacts API: models, contract, HTTP and mock implementations with fixtures
 - [ ] List: `tx-table` with sorting, paging, filters kept in the URL, saved views, bulk actions, export
 - [ ] Detail page: summary, activity timeline, related deals
-- [ ] Form: create and edit with validation, unsaved-changes guard, delete with `tx-confirm`
+- [x] Form: create and edit with validation, unsaved-changes guard, delete with `tx-confirm`
 - [ ] Empty, loading and error states on every page
 
 ## Stage 5 — CRM

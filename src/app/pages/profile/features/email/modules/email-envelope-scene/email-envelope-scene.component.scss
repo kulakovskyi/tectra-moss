@@ -1,0 +1,162 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block h-full;
+}
+
+.email-envelope-scene {
+  @apply relative flex h-full w-full items-center justify-center overflow-hidden;
+}
+
+.email-envelope-scene__envelope {
+  @apply relative mt-24 h-48 w-76;
+
+  animation:
+    email-envelope-scene-pop 640ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    email-envelope-scene-hover 5s ease-in-out 900ms infinite;
+}
+
+.email-envelope-scene__back {
+  @apply absolute inset-0 rounded-3xl border border-border;
+
+  background-color: color-mix(in srgb, var(--tx-primary-base) 14%, var(--tx-surface-card));
+}
+
+.email-envelope-scene__letter {
+  @apply absolute inset-x-4 bottom-3 z-10 flex h-44 flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-overlay transition-transform duration-700 ease-rise;
+}
+
+.email-envelope-scene__from {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.email-envelope-scene__logo {
+  @apply size-6 shrink-0 rounded-md;
+}
+
+.email-envelope-scene__brand {
+  @apply text-sm font-semibold;
+}
+
+.email-envelope-scene__tag {
+  @apply ml-auto rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary-soft-text;
+}
+
+.email-envelope-scene__to {
+  @apply truncate text-xs text-muted;
+}
+
+.email-envelope-scene__slots {
+  @apply grid grid-cols-6 gap-1.5;
+}
+
+.email-envelope-scene__slot {
+  @apply flex h-10 items-center justify-center rounded-md border border-border bg-ground text-lg font-bold tabular-nums transition-colors duration-300;
+}
+
+.email-envelope-scene__slot--filled {
+  @apply border-primary;
+
+  background-color: color-mix(in srgb, var(--tx-primary-base) 10%, var(--tx-surface-card));
+  animation: email-envelope-scene-digit 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.email-envelope-scene__line {
+  @apply block h-2 rounded-full bg-ground;
+}
+
+.email-envelope-scene__line--short {
+  @apply w-2/3;
+}
+
+.email-envelope-scene__pocket {
+  @apply absolute inset-0 z-20 rounded-3xl border border-border bg-card;
+
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.email-envelope-scene__flap {
+  @apply absolute inset-x-0 top-0 z-30 h-3/5 origin-top rounded-t-3xl transition-all duration-500 ease-in-out;
+
+  background-color: color-mix(in srgb, var(--tx-primary-base) 22%, var(--tx-surface-card));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.email-envelope-scene__stamp {
+  @apply absolute -right-5 -bottom-5 z-40 flex size-14 scale-50 items-center justify-center rounded-2xl text-xl text-primary-contrast opacity-0 ring-4 ring-card transition-all duration-500;
+
+  background-color: var(--tx-success-base);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.email-envelope-scene__done {
+  @apply absolute inset-x-0 bottom-8 mx-auto w-fit rounded-full px-3 py-1 text-sm font-semibold;
+
+  color: var(--tx-success-base);
+  background-color: color-mix(in srgb, var(--tx-success-base) 14%, transparent);
+  animation: email-envelope-scene-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.email-envelope-scene--open {
+  .email-envelope-scene__flap {
+    @apply z-0 scale-y-0 opacity-0;
+  }
+
+  .email-envelope-scene__letter {
+    transform: translateY(-58%);
+  }
+}
+
+.email-envelope-scene--confirmed {
+  .email-envelope-scene__slot {
+    border-color: var(--tx-success-base);
+    color: var(--tx-success-base);
+    background-color: color-mix(in srgb, var(--tx-success-base) 14%, var(--tx-surface-card));
+    animation: email-envelope-scene-digit 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .email-envelope-scene__stamp {
+    @apply scale-100 -rotate-12 opacity-100;
+  }
+}
+
+@keyframes email-envelope-scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes email-envelope-scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes email-envelope-scene-hover {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes email-envelope-scene-digit {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-envelope-scene__envelope,
+  .email-envelope-scene__slot,
+  .email-envelope-scene__done {
+    animation: none;
+  }
+
+  .email-envelope-scene__letter,
+  .email-envelope-scene__flap,
+  .email-envelope-scene__stamp,
+  .email-envelope-scene__slot {
+    @apply transition-none;
+  }
+}

@@ -44,19 +44,52 @@ Open http://localhost:4400. Node 22.12 or newer (24 recommended, see [.nvmrc](.n
 
 Out of the box Moss runs on the mock API (`"mode": "mock"` in [`public/config.json`](public/config.json)): sign-up, sign-in, two-step codes and password reset all work in the browser, and the sign-in form opens with a demo admin account already filled in; the mock also has a manager (with a two-step code), an agent and a viewer, listed in [`auth-fixtures.data.ts`](src/app/api/auth/data/auth-fixtures.data.ts). New accounts and changed passwords are kept in the browser's local storage.
 
+The rest of `public/config.json` is read at start too, with no rebuild:
+
+| Key                   | What it does                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `api.mockLatencyMs`   | Delay of every mock answer, so loading states and skeletons can be seen                                      |
+| `api.mockFailureRate` | Share of mock requests that fail with `503`, from `0` to `1`, to try error messages and "Try again"          |
+| `features.*`          | Turn parts off: `signUp`, `commandPalette`, `contactsExport`, `contactsBulkActions` (a missing key stays on) |
+
+The error, not-found and maintenance pages open at `/error`, `/not-found` and `/maintenance` (the "System pages" menu section links to them); an unknown address of a signed-in user shows the not-found page.
+
 To use your backend, set `"mode": "http"` and `"baseUrl"` in `public/config.json` (no rebuild needed) and serve these endpoints. The token comes back as `Authorization: Bearer <token>` on every later request.
 
-| Method and path            | Body                                 | Answer                                                                                                                                     |
-| -------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `POST auth/sign-in`        | `{ email, password }`                | `{ kind: 'session', session: { token, user } }` or `{ kind: 'twoFactor', challenge: { challengeId, email } }`; `401` for wrong credentials |
-| `POST auth/two-factor`     | `{ challengeId, code }`              | `{ token, user }`; `422` with `fieldErrors: { code: 'invalidCode' \| 'expired' }`                                                          |
-| `POST auth/sign-up`        | `{ name, company, email, password }` | `{ token, user }`; `422` with `fieldErrors: { email: 'taken' }`                                                                            |
-| `POST auth/password-reset` | `{ email }`                          | `{ previewUrl: null }` — always the same answer, whether the account exists or not                                                         |
-| `PUT auth/password-reset`  | `{ token, password }`                | `204`; `422` with `fieldErrors: { token: 'expired' }`                                                                                      |
-| `GET auth/me`              | —                                    | `user`                                                                                                                                     |
-| `POST auth/sign-out`       | —                                    | `204`                                                                                                                                      |
+| Method and path            | Body                                 | Answer                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST auth/sign-in`        | `{ email, password }`                | `{ kind: 'session', session: { token, user } }` or `{ kind: 'twoFactor', challenge: { challengeId, email } }`; `401` for wrong credentials                                              |
+| `POST auth/two-factor`     | `{ challengeId, code }`              | `{ token, user }`; `422` with `fieldErrors: { code: 'invalidCode' \| 'expired' }`                                                                                                       |
+| `POST auth/sign-up`        | `{ name, company, email, password }` | `{ token, user }`; `422` with `fieldErrors: { email: 'taken' }`                                                                                                                         |
+| `POST auth/password-reset` | `{ email }`                          | `{ previewUrl: null }` — always the same answer, whether the account exists or not                                                                                                      |
+| `PUT auth/password-reset`  | `{ token, password }`                | `204`; `422` with `fieldErrors: { token: 'expired' }`                                                                                                                                   |
+| `GET auth/me`              | —                                    | `user`                                                                                                                                                                                  |
+| `PATCH auth/me`            | `{ name, company }`                  | `user`; `422` with `fieldErrors: { name: 'required' }`                                                                                                                                  |
+| `PUT auth/me/avatar`       | `{ image }` (data URL or `null`)     | `user`                                                                                                                                                                                  |
+| `PUT auth/me/password`     | `{ currentPassword, newPassword }`   | `{ changedAt, sessionsEnded, notificationEmail }`; `422` with `fieldErrors: { currentPassword: 'invalid' }` or `{ newPassword: 'sameAsCurrent' }`; `429` after too many wrong passwords |
+| `POST auth/me/email`       | `{ email }`                          | `{ email, expiresAt, resendAt, previewCode }` (`previewCode` is `null` on a real backend); `422` with `fieldErrors: { email: 'same' \| 'taken' }`; `429` before `resendAt`              |
+| `PUT auth/me/email`        | `{ code }`                           | `user`; `422` with `fieldErrors: { code: 'invalid' \| 'expired' }`                                                                                                                      |
+| `POST auth/sign-out`       | —                                    | `204`                                                                                                                                                                                   |
 
-`user` is `{ id, name, email, company, role }` with `role` one of `admin`, `manager`, `agent`, `viewer`. Field errors are codes, not sentences: Moss shows them in the user's language.
+`user` is `{ id, name, email, company, role, avatar, twoFactorEnabled, passwordChangedAt, emailVerifiedAt }` with `role` one of `admin`, `manager`, `agent`, `viewer`; dates are ISO strings or `null`. Field errors are codes, not sentences: Moss shows them in the user's language.
+
+### Contacts
+
+Lists take one query shape and answer `{ items, total }`: `page` (1-based), `limit` (10 by default), `sortField`, `sortOrder` (`asc` / `desc`, absent when unsorted), `search`, plus the route's own filters; array filters repeat the key (`status=lead&status=customer`).
+
+| Method and path             | Query or body                                                                       | Answer                                                                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `GET contacts`              | `page`, `limit`, `sortField`, `sortOrder`, `search`, `status` (repeated), `ownerId` | `{ items: contact[], total }`; `search` matches name, email and company                                     |
+| `GET contacts/owners`       | —                                                                                   | `[{ id, name }]`                                                                                            |
+| `GET contacts/:id`          | —                                                                                   | `contact`; `404` for an unknown id                                                                          |
+| `POST contacts`             | `{ name, email, phone, company, jobTitle, status, ownerId }`                        | `contact`; `422` with `fieldErrors: { email: 'taken' }`                                                     |
+| `PUT contacts/:id`          | the same body                                                                       | `contact`; `404`, `422` as above                                                                            |
+| `DELETE contacts/:id`       | —                                                                                   | `204`; `404` for an unknown id                                                                              |
+| `GET contacts/export`       | the list query without `page` and `limit`                                           | `contact[]` — every contact that matches, for CSV / Excel / PDF export                                      |
+| `PATCH contacts/bulk`       | `{ ids, status?, ownerId? }`                                                        | `contact[]` (the changed ones); `404` if an id is unknown, `422` with `fieldErrors: { ownerId: 'unknown' }` |
+| `POST contacts/bulk-delete` | `{ ids }`                                                                           | `204`; `404` if an id is unknown                                                                            |
+
+`contact` is `{ id, name, email, phone, company, jobTitle, status, owner: { id, name }, lastActivityAt, createdAt }` with `status` one of `lead`, `prospect`, `customer`, `churned`. The mock serves 72 contacts from [`contacts-fixtures.data.ts`](src/app/api/contacts/data/contacts-fixtures.data.ts), kept in memory until the page reloads.
 
 ## Project structure
 

@@ -6,3 +6,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+.tx-app-layout__slot {
+  z-index: var(--tx-app-layout-sidebar-z-index);
+}
+
+.tx-app-layout__name {
+  text-box: trim-both cap alphabetic;
+}
+
+.tx-app-layout__sidebar .tx-panel-menu__section {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

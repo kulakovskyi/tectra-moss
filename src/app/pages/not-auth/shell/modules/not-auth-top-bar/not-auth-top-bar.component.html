@@ -17,6 +17,6 @@
   </nav>
   <div txPublicHeaderActions>
     <a txButton severity="secondary" text routerLink="/sign-in">{{ t('actions.signIn') }}</a>
-    <a txButton routerLink="/sign-up">{{ t('actions.getStarted') }}</a>
+    <a txButton [routerLink]="startRoute()">{{ t('actions.getStarted') }}</a>
   </div>
 </tx-public-header>

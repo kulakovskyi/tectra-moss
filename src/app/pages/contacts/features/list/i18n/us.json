@@ -1,0 +1,97 @@
+{
+  "title": "Contacts",
+  "subtitle": {
+    "one": "{{ count }} person you sell to and work with",
+    "few": "{{ count }} people you sell to and work with",
+    "many": "{{ count }} people you sell to and work with"
+  },
+  "columns": {
+    "name": "Name",
+    "company": "Company",
+    "status": "Status",
+    "owner": "Owner",
+    "lastActivityAt": "Last activity",
+    "createdAt": "Added",
+    "actions": "Actions"
+  },
+  "status": {
+    "lead": "Lead",
+    "prospect": "Prospect",
+    "customer": "Customer",
+    "churned": "Churned"
+  },
+  "filters": {
+    "label": "Contact filters",
+    "search": "Search",
+    "status": "Status",
+    "owner": "Owner",
+    "reset": "Clear filters",
+    "statusCount": "{count} statuses"
+  },
+  "placeholders": {
+    "search": "Name, email or company",
+    "status": "Any status",
+    "owner": "Anyone"
+  },
+  "noActivity": "No activity yet",
+  "actions": {
+    "email": "Write an email",
+    "delete": "Delete",
+    "retry": "Try again",
+    "call": "Call",
+    "copyEmail": "Copy email",
+    "assignToMe": "Assign to me",
+    "create": "New contact",
+    "edit": "Edit"
+  },
+  "empty": {
+    "title": "No contacts yet",
+    "text": "People you add or import show up here."
+  },
+  "filtered": {
+    "title": "Nothing matches the filters",
+    "text": "Change the search or clear the filters to see everyone."
+  },
+  "confirmDelete": {
+    "title": "Delete {{ name }}?",
+    "message": "The contact and its history will be removed. This cannot be undone.",
+    "accept": "Delete contact",
+    "reject": "Cancel"
+  },
+  "copied": "Email copied.",
+  "bulk": {
+    "label": "Actions for the selected contacts",
+    "selected": {
+      "one": "{{ count }} contact selected",
+      "few": "{{ count }} contacts selected",
+      "many": "{{ count }} contacts selected"
+    },
+    "changeStatus": "Change status",
+    "assignToMe": "Assign to me",
+    "export": "Export",
+    "exportTitle": "Selected contacts",
+    "delete": "Delete",
+    "clear": "Clear selection",
+    "confirmDelete": {
+      "title": "Delete {{ count }} contacts?",
+      "message": "The contacts and their history will be removed. This cannot be undone.",
+      "accept": "Delete contacts",
+      "reject": "Cancel"
+    }
+  },
+  "export": {
+    "label": "Export",
+    "title": "Contacts"
+  },
+  "exportFields": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "jobTitle": "Job title",
+    "status": "Status",
+    "lastActivityAt": "Last activity",
+    "createdAt": "Added",
+    "owner": "Owner"
+  }
+}

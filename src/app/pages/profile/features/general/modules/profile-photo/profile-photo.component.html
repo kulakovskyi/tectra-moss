@@ -1,0 +1,45 @@
+<div *transloco="let t; prefix: 'mossProfileGeneral.photo'" class="profile-photo">
+  <div class="profile-photo__frame">
+    <tx-avatar [size]="avatarSize" [name]="user().name" [image]="user().avatar" />
+    @if (isLoading()) {
+      <span class="profile-photo__loader"
+        ><tx-icon class="profile-photo__spinner" name="spinner"
+      /></span>
+    }
+  </div>
+  <div class="profile-photo__body">
+    <span class="profile-photo__title">{{ t('title') }}</span>
+    <span class="profile-photo__hint">{{ t('hint') }}</span>
+    <div class="profile-photo__actions">
+      <input
+        #fileInput
+        class="profile-photo__input"
+        type="file"
+        accept="image/png, image/jpeg, image/webp"
+        [attr.aria-label]="t('change')"
+        (change)="selectPhoto($event)"
+      />
+      <button
+        txButton
+        outlined
+        severity="secondary"
+        icon="camera"
+        [disabled]="isLoading()"
+        (click)="fileInput.click()"
+      >
+        {{ t('change') }}
+      </button>
+      @if (user().avatar) {
+        <button
+          txButton
+          text
+          severity="danger"
+          [disabled]="isLoading()"
+          (click)="photoRemoved.emit()"
+        >
+          {{ t('remove') }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

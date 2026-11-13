@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.email-code-step {
+  @apply flex flex-col gap-5;
+}
+
+.email-code-step__sent {
+  @apply flex items-center gap-3 rounded-lg bg-ground p-3;
+}
+
+.email-code-step__sent-icon {
+  @apply flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary;
+}
+
+.email-code-step__sent-text {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.email-code-step__sent-label {
+  @apply text-xs text-muted;
+}
+
+.email-code-step__sent-email {
+  @apply text-sm font-semibold break-all;
+}
+
+.email-code-step__meta {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.email-code-step__otp {
+  @apply self-start;
+}
+
+.email-code-step__hint {
+  @apply m-0 flex items-start gap-2 text-xs leading-relaxed text-muted;
+}

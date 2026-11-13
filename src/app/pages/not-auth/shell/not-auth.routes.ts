@@ -1,8 +1,24 @@
 import { Routes } from '@angular/router';
-import { signInRedirectGuard, twoFactorGuard } from '@moss-pages/shared/guards';
+import { signInRedirectGuard, twoFactorGuard, featureGuard } from '@moss-pages/shared/guards';
+import { ERROR_ROUTES } from '@moss-pages/error/shell';
 import { NotAuthLayoutComponent } from './modules/not-auth-layout/not-auth-layout.component';
 
 export const NOT_AUTH_ROUTES: Routes = [
+  {
+    path: 'error',
+    title: 'error',
+    children: ERROR_ROUTES,
+  },
+  {
+    path: 'not-found',
+    title: 'notFound',
+    loadChildren: () => import('@moss-pages/not-found/shell').then((m) => m.NOT_FOUND_ROUTES),
+  },
+  {
+    path: 'maintenance',
+    title: 'maintenance',
+    loadChildren: () => import('@moss-pages/maintenance/shell').then((m) => m.MAINTENANCE_ROUTES),
+  },
   {
     path: '',
     component: NotAuthLayoutComponent,
@@ -21,6 +37,7 @@ export const NOT_AUTH_ROUTES: Routes = [
       {
         path: 'sign-up',
         title: 'signUp',
+        canMatch: [featureGuard('signUp')],
         loadChildren: () => import('@moss-pages/sign-up/shell').then((m) => m.SIGN_UP_ROUTES),
       },
       {

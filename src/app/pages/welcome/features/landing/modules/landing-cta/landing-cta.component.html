@@ -4,7 +4,7 @@
       <tx-mascot size="72px" />
       <h2 class="landing-cta__title">{{ t('cta.title') }}</h2>
       <p class="landing-cta__text">{{ t('cta.text') }}</p>
-      <a txButton size="large" routerLink="/sign-up">{{ t('cta.action') }}</a>
+      <a txButton size="large" [routerLink]="startRoute()">{{ t('cta.action') }}</a>
     </div>
   </tx-card>
 </section>

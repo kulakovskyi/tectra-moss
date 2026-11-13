@@ -1,0 +1,49 @@
+<main *transloco="let t; prefix: 'mossStatusPage'" class="status-page">
+  <moss-status-backdrop />
+
+  <section class="status-page__content">
+    @if (code()) {
+      <div class="status-page__code" role="img" [attr.aria-label]="code()">
+        @for (glyph of glyphs(); track $index) {
+          @if (glyph.isMascot) {
+            <tx-mascot
+              class="status-page__glyph status-page__glyph--mascot"
+              size="0.8em"
+              [state]="mascotState()"
+              [playful]="false"
+              [style.--glyph-index]="$index"
+            />
+          } @else {
+            <span class="status-page__glyph" aria-hidden="true" [style.--glyph-index]="$index">{{
+              glyph.char
+            }}</span>
+          }
+        }
+      </div>
+    } @else {
+      <tx-mascot
+        class="status-page__mascot"
+        size="7rem"
+        [state]="mascotState()"
+        [playful]="false"
+      />
+    }
+
+    <div class="status-page__copy">
+      <h1 class="status-page__title">{{ title() }}</h1>
+      @if (text()) {
+        <p class="status-page__text">{{ text() }}</p>
+      }
+      @if (path()) {
+        <code class="status-page__path">{{ path() }}</code>
+      }
+      <div class="status-page__actions">
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/">
+          {{ t('back') }}
+        </button>
+        <ng-content />
+        <a txButton icon="home" routerLink="/">{{ t('home') }}</a>
+      </div>
+    </div>
+  </section>
+</main>

@@ -4,7 +4,8 @@
     "sections": {
       "workspace": "Workspace",
       "insights": "Insights",
-      "team": "Team"
+      "team": "Team",
+      "system": "System pages"
     },
     "items": {
       "dashboard": "Overview",
@@ -14,15 +15,38 @@
       "tasks": "Tasks",
       "reports": "Reports",
       "users": "Users and roles",
-      "settings": "Settings"
+      "settings": "Settings",
+      "reportsRevenue": "Revenue",
+      "reportsPipeline": "Pipeline",
+      "reportsActivity": "Team activity",
+      "settingsWorkspace": "Workspace",
+      "settingsNotifications": "Notifications",
+      "settingsIntegrations": "Integrations",
+      "errorPage": "Error page",
+      "notFoundPage": "Not found page",
+      "maintenancePage": "Maintenance page"
     }
   },
   "topBar": {
     "search": "Search",
     "searchPlaceholder": "Search pages",
     "pages": "Pages",
-    "account": "Account menu",
-    "settings": "Settings",
-    "signOut": "Sign out"
+    "account": "Account menu"
+  },
+  "accountMenu": {
+    "label": "Account",
+    "links": {
+      "profile": "Profile",
+      "email": "Email",
+      "password": "Password",
+      "settings": "Settings"
+    },
+    "signOut": "Sign out",
+    "roles": {
+      "admin": "Administrator",
+      "manager": "Manager",
+      "agent": "Agent",
+      "viewer": "Viewer"
+    }
   }
 }

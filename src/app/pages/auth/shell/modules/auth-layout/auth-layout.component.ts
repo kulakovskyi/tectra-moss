@@ -6,6 +6,7 @@ import { TxAppLayout } from '@tectra-ng/blocks/app-layout';
 import { TxPanelMenuItem } from '@tectra-ng/ui/panel-menu';
 import { AUTH_MENU } from '../../data/auth-menu.data';
 import { AUTH_SCOPE } from '../../data/auth-scope.data';
+import { toPanelMenuItem } from '../../functions/to-panel-menu-item';
 import { AuthTopBarComponent } from '../auth-top-bar/auth-top-bar.component';
 
 @Component({
@@ -16,6 +17,8 @@ import { AuthTopBarComponent } from '../auth-top-bar/auth-top-bar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthLayoutComponent {
+  protected readonly brandName = 'Moss';
+
   private menuTexts = translateObjectSignal('menu', {}, AUTH_SCOPE);
 
   protected readonly menuLabel = computed(() => this.menuTexts()?.['label'] ?? '');
@@ -23,12 +26,7 @@ export class AuthLayoutComponent {
     const texts = this.menuTexts();
     return AUTH_MENU.map((section) => ({
       label: texts?.['sections']?.[section.key] ?? '',
-      items: section.items.map((item) => ({
-        label: texts?.['items']?.[item.key] ?? '',
-        icon: item.icon,
-        routerLink: item.route,
-        routerLinkActiveOptions: { exact: item.route === '/' },
-      })),
+      items: section.items.map((item) => toPanelMenuItem(item, texts?.['items'] ?? {})),
     }));
   });
 }

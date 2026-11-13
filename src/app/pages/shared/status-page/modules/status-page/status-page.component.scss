@@ -1,0 +1,79 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.status-page {
+  @apply relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-ground px-4 py-16;
+}
+
+.status-page__content {
+  @apply relative flex w-full max-w-xl flex-col items-center gap-8 text-center;
+}
+
+.status-page__code {
+  @apply flex items-center justify-center gap-2 text-9xl leading-none font-bold tracking-tighter text-primary tabular-nums select-none;
+}
+
+@media (width >= 40rem) {
+  .status-page__code {
+    font-size: calc(--theme(--text-9xl) * 1.5);
+  }
+}
+
+.status-page__glyph {
+  @apply inline-block;
+
+  animation: status-glyph-in 700ms --theme(--ease-rise) both;
+  animation-delay: calc(var(--glyph-index) * 110ms);
+}
+
+.status-page__mascot {
+  animation: status-glyph-in 700ms --theme(--ease-rise) both;
+}
+
+.status-page__copy {
+  @apply flex flex-col items-center gap-4;
+
+  animation: status-copy-in 500ms ease-out 400ms both;
+}
+
+.status-page__title {
+  @apply m-0 text-3xl font-semibold tracking-tight sm:text-4xl;
+}
+
+.status-page__text {
+  @apply m-0 max-w-md text-base leading-relaxed text-pretty text-muted;
+}
+
+.status-page__path {
+  @apply max-w-full truncate rounded-md bg-card px-3 py-1.5 text-sm text-muted ring-1 ring-border;
+
+  font-family: inherit;
+}
+
+.status-page__actions {
+  @apply mt-2 flex flex-wrap justify-center gap-2;
+}
+
+@keyframes status-glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes status-copy-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-page__glyph,
+  .status-page__mascot,
+  .status-page__copy {
+    animation: none;
+  }
+}

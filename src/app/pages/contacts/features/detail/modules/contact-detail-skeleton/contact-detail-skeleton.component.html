@@ -1,0 +1,43 @@
+<div class="contact-detail-skeleton">
+  <div class="contact-detail-skeleton__header">
+    <div class="contact-detail-skeleton__heading">
+      <tx-skeleton width="12rem" height="1.5rem" />
+      <tx-skeleton width="18rem" height="0.875rem" />
+    </div>
+    <div class="contact-detail-skeleton__buttons">
+      <tx-skeleton width="6rem" height="2.5rem" borderRadius="999px" />
+      <tx-skeleton width="8rem" height="2.5rem" borderRadius="999px" />
+      <tx-skeleton width="7rem" height="2.5rem" borderRadius="999px" />
+    </div>
+  </div>
+  <div class="contact-detail-skeleton__grid">
+    <div class="contact-detail-skeleton__card contact-detail-skeleton__card--summary">
+      <tx-skeleton shape="circle" size="4rem" />
+      <tx-skeleton width="9rem" height="1.25rem" />
+      <tx-skeleton width="12rem" height="0.875rem" />
+      <tx-skeleton width="5rem" height="1.25rem" borderRadius="999px" />
+      <div class="contact-detail-skeleton__buttons contact-detail-skeleton__buttons--center">
+        <tx-skeleton width="8rem" height="2rem" borderRadius="999px" />
+        <tx-skeleton width="5rem" height="2rem" borderRadius="999px" />
+      </div>
+    </div>
+    <div class="contact-detail-skeleton__main">
+      <div class="contact-detail-skeleton__card">
+        <tx-skeleton width="5rem" height="1.25rem" />
+        <div class="contact-detail-skeleton__facts">
+          @for (fact of facts; track fact) {
+            <div class="contact-detail-skeleton__fact">
+              <tx-skeleton size="2rem" borderRadius="0.5rem" />
+              <tx-skeleton width="5rem" height="0.75rem" />
+              <tx-skeleton width="8rem" height="0.875rem" />
+            </div>
+          }
+        </div>
+      </div>
+      <div class="contact-detail-skeleton__card">
+        <tx-skeleton width="6rem" height="1.25rem" />
+        <tx-skeleton height="5rem" borderRadius="0.75rem" />
+      </div>
+    </div>
+  </div>
+</div>

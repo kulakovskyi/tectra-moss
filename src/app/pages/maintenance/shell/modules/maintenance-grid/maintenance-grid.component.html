@@ -1,0 +1,11 @@
+<div class="maintenance-grid" [style.--grid-columns]="columns">
+  @for (tile of tiles; track $index) {
+    <span
+      class="maintenance-grid__tile"
+      [class.maintenance-grid__tile--filled]="tile.isFilled"
+      [style.--tile-column]="tile.column"
+      [style.--tile-row]="tile.row"
+    ></span>
+  }
+  <span class="maintenance-grid__scan"></span>
+</div>

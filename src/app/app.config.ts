@@ -6,10 +6,18 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withNavigationErrorHandler,
+} from '@angular/router';
 import { provideAuthApi } from '@moss-api/auth';
+import { provideContactsApi } from '@moss-api/contacts';
 import { provideMockBackend } from '@moss-api/shared/http';
+import { provideMossScrolling } from '@moss-pages/shared/scrolling';
 import { provideMossAuth } from '@moss-pages/shared/auth';
+import { redirectToErrorPage } from '@moss-pages/shared/errors';
 import { MOSS_HEADER_OFFSET, MossConfig } from '@moss-pages/shared/config';
 import { provideMossI18n, provideMossTitle } from '@moss-pages/shared/i18n';
 import { MOSS_PRESET, MossThemeService } from '@moss-pages/shared/theme';
@@ -29,21 +37,30 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       provideRouter(
         routes,
         withComponentInputBinding(),
-        withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+        withNavigationErrorHandler(redirectToErrorPage),
+        withInMemoryScrolling({
+          anchorScrolling: 'enabled',
+          scrollPositionRestoration: 'disabled',
+        }),
       ),
       provideHttpClient(
         withFetch(),
         withInterceptors([baseUrlInterceptor, tokenInterceptor, apiErrorInterceptor]),
       ),
-      provideTectra({ preset: MOSS_PRESET }),
+      provideTectra({ preset: MOSS_PRESET, ripple: true }),
       provideTxIcons(TX_ICONS),
-      provideMockBackend({ latencyMs: config.api.mockLatencyMs }),
+      provideMockBackend({
+        latencyMs: config.api.mockLatencyMs,
+        failureRate: config.api.mockFailureRate,
+      }),
       provideAuthApi(config.api.mode),
+      provideContactsApi(config.api.mode),
       ...provideMossI18n(),
       provideMossAuth(),
       ...provideMossTitle(),
       provideAppInitializer(() => inject(MossThemeService).restoreMode()),
       provideAppInitializer(() => inject(ViewportScroller).setOffset([0, MOSS_HEADER_OFFSET])),
+      provideMossScrolling(),
     ],
   };
 }

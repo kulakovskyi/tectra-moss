@@ -1,0 +1,28 @@
+<nav
+  *transloco="let t; prefix: 'mossProfile'"
+  class="profile-aside"
+  [attr.aria-label]="t('navLabel')"
+>
+  @if (user(); as user) {
+    <div class="profile-aside__user">
+      <tx-avatar size="large" [name]="user.name" [image]="user.avatar" />
+      <div class="profile-aside__identity">
+        <span class="profile-aside__name">{{ user.name }}</span>
+        <span class="profile-aside__email">{{ user.email }}</span>
+      </div>
+    </div>
+  }
+  <div class="profile-aside__list">
+    @for (link of links; track link.key) {
+      <a
+        class="profile-aside__item"
+        routerLinkActive="profile-aside__item--active"
+        [routerLink]="link.route"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="profile-aside__icon"><tx-icon [name]="link.icon" /></span>
+        <span>{{ t('nav.' + link.key) }}</span>
+      </a>
+    }
+  </div>
+</nav>

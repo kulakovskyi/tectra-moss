@@ -1,0 +1,9 @@
+{
+  "errors": {
+    "forbidden": "You do not have access to this action.",
+    "notFound": "We could not find what you were looking for.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "server": "Something went wrong on our side. Try again in a moment.",
+    "generic": "Something went wrong. Try again in a moment."
+  }
+}

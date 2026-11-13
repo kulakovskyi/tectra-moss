@@ -13,6 +13,7 @@ import { TxScrollToInvalid } from '@tectra-ng/utils/form-validation';
 import { safeReturnUrl, AuthFlowService, AuthFrameComponent } from '@moss-pages/shared/auth-flow';
 import { SignInControls } from '../../types/sign-in.interface';
 import { provideSignInScope } from '../../providers/transloco.provider';
+import { MossFeaturesService } from '@moss-pages/shared/config';
 
 @Component({
   selector: 'moss-sign-in-form',
@@ -38,6 +39,9 @@ export class SignInFormComponent {
   private authFlowService = inject(AuthFlowService);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
+  private mossFeaturesService = inject(MossFeaturesService);
+
+  protected readonly features = this.mossFeaturesService.features;
 
   readonly returnUrl = input<string>();
 

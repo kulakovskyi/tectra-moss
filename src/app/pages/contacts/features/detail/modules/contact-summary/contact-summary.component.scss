@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.contact-summary {
+  @apply flex flex-col items-center gap-3 rounded-lg bg-card p-6 text-center ring-1 ring-border;
+}
+
+.contact-summary__identity {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.contact-summary__name {
+  @apply m-0 text-lg font-semibold;
+}
+
+.contact-summary__role {
+  @apply text-sm text-muted;
+}
+
+.contact-summary__actions {
+  @apply mt-2 flex flex-wrap justify-center gap-2 border-t border-border pt-4;
+}

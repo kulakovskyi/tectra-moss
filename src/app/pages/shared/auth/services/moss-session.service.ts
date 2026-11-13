@@ -40,6 +40,10 @@ export class MossSessionService {
     this.challenge.set(null);
   }
 
+  updateUser(user: SessionUser): void {
+    this.currentUser.set(user);
+  }
+
   holdChallenge(challenge: PendingChallenge): void {
     this.challenge.set(challenge);
   }

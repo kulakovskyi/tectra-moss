@@ -1,0 +1,8 @@
+{
+  "status": {
+    "lead": "Lead",
+    "prospect": "Prospect",
+    "customer": "Customer",
+    "churned": "Churned"
+  }
+}

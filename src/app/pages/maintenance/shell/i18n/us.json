@@ -1,0 +1,12 @@
+{
+  "title": "We're doing maintenance",
+  "text": "We're updating Moss to make it faster and more reliable. Your data is safe, it's only unavailable for a short while.",
+  "facts": {
+    "label": "What is going on",
+    "data": "Your data and settings are saved",
+    "progress": "The update is in progress right now",
+    "locked": "Signing in and saving changes are paused until it ends"
+  },
+  "reload": "Reload page",
+  "hint": "Try again in a few minutes"
+}

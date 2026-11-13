@@ -1,0 +1,71 @@
+<div
+  *transloco="let t; prefix: 'mossContactsList.bulk'"
+  class="contacts-bulk-bar"
+  role="toolbar"
+  [attr.aria-label]="t('label')"
+>
+  <span class="contacts-bulk-bar__count">
+    {{ t('selected.' + (count() | txPluralForm), { count: count() }) }}
+  </span>
+  <div class="contacts-bulk-bar__actions">
+    <button
+      txButton
+      outlined
+      severity="secondary"
+      size="small"
+      icon="tag"
+      iconPos="left"
+      [disabled]="isBusy()"
+      [txMenuTrigger]="statusMenu"
+    >
+      {{ t('changeStatus') }}
+    </button>
+    <tx-menu #statusMenu popup [ariaLabel]="t('changeStatus')" [model]="statusItems()" />
+    <button
+      txButton
+      outlined
+      severity="secondary"
+      size="small"
+      icon="user-plus"
+      [disabled]="isBusy()"
+      (click)="assigned.emit()"
+    >
+      {{ t('assignToMe') }}
+    </button>
+    @if (canExport()) {
+      <tx-export
+        size="small"
+        severity="secondary"
+        variant="outlined"
+        filename="contacts-selected"
+        [label]="t('export')"
+        [title]="t('exportTitle')"
+        [formats]="exportFormats()"
+        [fields]="exportFields()"
+        [data]="selection()"
+      />
+    }
+    <button
+      txButton
+      outlined
+      severity="danger"
+      size="small"
+      icon="trash"
+      [loading]="isBusy()"
+      (click)="deleted.emit()"
+    >
+      {{ t('delete') }}
+    </button>
+    <button
+      txButton
+      text
+      severity="secondary"
+      size="small"
+      icon="times"
+      [attr.aria-label]="t('clear')"
+      (click)="cleared.emit()"
+    >
+      {{ t('clear') }}
+    </button>
+  </div>
+</div>

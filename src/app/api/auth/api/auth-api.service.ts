@@ -1,9 +1,15 @@
 import { Observable } from 'rxjs';
 import {
   AuthSession,
+  AvatarDraft,
   DemoAccount,
+  EmailChangeConfirmation,
+  EmailChangeRequested,
+  PasswordChangeDraft,
+  PasswordChanged,
   PasswordResetDraft,
   PasswordResetRequested,
+  ProfileDraft,
   SessionUser,
   SignInCredentials,
   SignInResult,
@@ -18,6 +24,11 @@ export abstract class AuthApiService {
   abstract requestPasswordReset(email: string): Observable<PasswordResetRequested>;
   abstract resetPassword(draft: PasswordResetDraft): Observable<void>;
   abstract getCurrentUser(): Observable<SessionUser>;
+  abstract updateProfile(draft: ProfileDraft): Observable<SessionUser>;
+  abstract updateAvatar(draft: AvatarDraft): Observable<SessionUser>;
+  abstract changePassword(draft: PasswordChangeDraft): Observable<PasswordChanged>;
+  abstract requestEmailChange(email: string): Observable<EmailChangeRequested>;
+  abstract confirmEmailChange(confirmation: EmailChangeConfirmation): Observable<SessionUser>;
   abstract signOut(): Observable<void>;
   abstract demoAccounts(): DemoAccount[];
 }

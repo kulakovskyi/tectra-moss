@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.profile-layout {
+  @apply flex flex-col gap-6 pb-8 lg:flex-row lg:items-start;
+}
+
+.profile-layout__aside {
+  @apply shrink-0 lg:sticky lg:top-6 lg:w-64;
+}
+
+.profile-layout__content {
+  @apply min-w-0 flex-1;
+}

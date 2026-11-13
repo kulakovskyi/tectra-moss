@@ -1,0 +1,10 @@
+{
+  "toasts": {
+    "deleted": "Contact deleted.",
+    "assigned": "Contact assigned to you.",
+    "created": "Contact created.",
+    "saved": "Contact saved.",
+    "bulkUpdated": "Contacts updated.",
+    "bulkDeleted": "Contacts deleted."
+  }
+}

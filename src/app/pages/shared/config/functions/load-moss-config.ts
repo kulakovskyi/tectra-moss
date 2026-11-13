@@ -12,6 +12,7 @@ export async function loadMossConfig(): Promise<MossConfig> {
       ...MOSS_DEFAULT_CONFIG,
       ...loaded,
       api: { ...MOSS_DEFAULT_CONFIG.api, ...loaded.api },
+      features: { ...MOSS_DEFAULT_CONFIG.features, ...loaded.features },
     };
   } catch {
     return MOSS_DEFAULT_CONFIG;
