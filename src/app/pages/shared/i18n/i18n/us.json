@@ -5,5 +5,12 @@
   "forgotPassword": "Forgot password",
   "resetPassword": "New password",
   "twoFactor": "Verification code",
-  "dashboard": "Dashboard"
+  "dashboard": "Overview",
+  "contacts": "Contacts",
+  "companies": "Companies",
+  "deals": "Deals",
+  "tasks": "Tasks",
+  "reports": "Reports",
+  "users": "Users and roles",
+  "settings": "Settings"
 }

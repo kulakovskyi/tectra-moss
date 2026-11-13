@@ -1,6 +1,8 @@
 export enum MossTranslationScope {
   Titles = 'mossTitles',
   NotAuth = 'mossNotAuth',
+  Auth = 'mossAuth',
+  ComingSoon = 'mossComingSoon',
   Landing = 'mossLanding',
   AuthFlow = 'mossAuthFlow',
   SignIn = 'mossSignIn',

@@ -18,6 +18,7 @@
       "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],
+      "@moss-pages/coming-soon/shell": ["./src/app/pages/coming-soon/shell/index.ts"],
       "@moss-pages/dashboard/shell": ["./src/app/pages/dashboard/shell/index.ts"],
       "@moss-pages/forgot-password/shell": ["./src/app/pages/forgot-password/shell/index.ts"],
       "@moss-pages/not-auth/shell": ["./src/app/pages/not-auth/shell/index.ts"],

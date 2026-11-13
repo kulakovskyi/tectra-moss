@@ -1,0 +1,28 @@
+{
+  "menu": {
+    "label": "Головне меню",
+    "sections": {
+      "workspace": "Робоча область",
+      "insights": "Аналітика",
+      "team": "Команда"
+    },
+    "items": {
+      "dashboard": "Огляд",
+      "contacts": "Контакти",
+      "companies": "Компанії",
+      "deals": "Угоди",
+      "tasks": "Задачі",
+      "reports": "Звіти",
+      "users": "Користувачі й ролі",
+      "settings": "Налаштування"
+    }
+  },
+  "topBar": {
+    "search": "Пошук",
+    "searchPlaceholder": "Пошук сторінок",
+    "pages": "Сторінки",
+    "account": "Меню акаунта",
+    "settings": "Налаштування",
+    "signOut": "Вийти"
+  }
+}

@@ -1,16 +1,17 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { TxActionTile } from '@tectra-ng/blocks/action-tile';
 import { TxMascot } from '@tectra-ng/blocks/mascot';
-import { TxButton } from '@tectra-ng/ui/button';
+import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxCard } from '@tectra-ng/ui/card';
-import { MOSS_SIGN_IN_ROUTE, MossSessionService } from '@moss-pages/shared/auth';
+import { MossSessionService } from '@moss-pages/shared/auth';
+import { DASHBOARD_SHORTCUTS } from '../../data/dashboard.data';
 import { provideDashboardScope } from '../../providers/transloco.provider';
 
 @Component({
   selector: 'moss-dashboard-page',
-  imports: [TranslocoDirective, TxMascot, TxButton, TxCard],
+  imports: [TranslocoDirective, TxActionTile, TxMascot, TxPageHeader, TxCard],
   providers: [provideDashboardScope()],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.scss',
@@ -19,14 +20,11 @@ import { provideDashboardScope } from '../../providers/transloco.provider';
 export class DashboardPageComponent {
   private mossSessionService = inject(MossSessionService);
   private router = inject(Router);
-  private destroyRef = inject(DestroyRef);
 
   protected readonly user = this.mossSessionService.user;
+  protected readonly shortcuts = DASHBOARD_SHORTCUTS;
 
-  signOut(): void {
-    this.mossSessionService
-      .signOut()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => void this.router.navigateByUrl(MOSS_SIGN_IN_ROUTE));
+  openShortcut(route: string): void {
+    void this.router.navigateByUrl(route);
   }
 }

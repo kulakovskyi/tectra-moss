@@ -1,0 +1,28 @@
+{
+  "menu": {
+    "label": "Main menu",
+    "sections": {
+      "workspace": "Workspace",
+      "insights": "Insights",
+      "team": "Team"
+    },
+    "items": {
+      "dashboard": "Overview",
+      "contacts": "Contacts",
+      "companies": "Companies",
+      "deals": "Deals",
+      "tasks": "Tasks",
+      "reports": "Reports",
+      "users": "Users and roles",
+      "settings": "Settings"
+    }
+  },
+  "topBar": {
+    "search": "Search",
+    "searchPlaceholder": "Search pages",
+    "pages": "Pages",
+    "account": "Account menu",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  }
+}

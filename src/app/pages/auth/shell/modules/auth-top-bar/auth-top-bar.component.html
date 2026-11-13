@@ -1,0 +1,26 @@
+<div *transloco="let t; prefix: 'mossAuth.topBar'" class="auth-top-bar">
+  <tx-command-palette
+    localFilter
+    [label]="t('search')"
+    [placeholder]="t('searchPlaceholder')"
+    [items]="paletteItems()"
+    [groupLabels]="{ pages: t('pages') }"
+  />
+  <tx-topbar-preferences raised />
+  @if (user(); as user) {
+    <button
+      txButton
+      text
+      severity="secondary"
+      class="auth-top-bar__user"
+      [attr.aria-label]="t('account')"
+      icon="chevron-down"
+      iconPos="right"
+      [txMenuTrigger]="accountMenu"
+    >
+      <tx-avatar [name]="user.name" size="small" />
+      <span class="auth-top-bar__name">{{ user.name }}</span>
+    </button>
+    <tx-menu #accountMenu popup [ariaLabel]="t('account')" [model]="userMenu()" />
+  }
+</div>

@@ -1,18 +1,31 @@
 <section *transloco="let t; prefix: 'mossDashboard'" class="dashboard-page">
   @if (user(); as user) {
-    <tx-card>
-      <div class="dashboard-page__welcome">
-        <tx-mascot size="72px" state="happy" />
-        <h1 class="dashboard-page__title">{{ t('title', { name: user.name }) }}</h1>
-        <p class="dashboard-page__text">
-          {{ t('text', { company: user.company, role: t('roles.' + user.role) }) }}
-        </p>
-        <div class="dashboard-page__actions">
-          <button txButton type="button" icon="sign-out" (click)="signOut()">
-            {{ t('signOut') }}
-          </button>
+    <tx-page-header
+      [title]="t('title', { name: user.name })"
+      [subtitle]="t('subtitle', { company: user.company, role: t('roles.' + user.role) })"
+    />
+    <div class="dashboard-page__grid">
+      <tx-card>
+        <div class="dashboard-page__welcome-body">
+          <tx-mascot size="72px" state="happy" />
+          <div class="dashboard-page__welcome-text">
+            <h2 class="dashboard-page__welcome-title">{{ t('welcome.title') }}</h2>
+            <p class="dashboard-page__welcome-description">{{ t('welcome.text') }}</p>
+          </div>
         </div>
-      </div>
-    </tx-card>
+      </tx-card>
+      <tx-card [title]="t('shortcuts.title')">
+        <div class="dashboard-page__shortcut-list">
+          @for (shortcut of shortcuts; track shortcut.key) {
+            <tx-action-tile
+              [icon]="shortcut.icon"
+              [title]="t('shortcuts.' + shortcut.key + '.title')"
+              [text]="t('shortcuts.' + shortcut.key + '.text')"
+              (tileClick)="openShortcut(shortcut.route)"
+            />
+          }
+        </div>
+      </tx-card>
+    </div>
   }
 </section>

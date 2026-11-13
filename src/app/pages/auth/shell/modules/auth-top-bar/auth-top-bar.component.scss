@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.auth-top-bar {
+  @apply flex items-center gap-2;
+}
+
+.auth-top-bar__user {
+  @apply gap-2;
+}
+
+.auth-top-bar__name {
+  @apply hidden text-sm font-medium md:inline;
+}

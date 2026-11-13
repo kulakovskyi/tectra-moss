@@ -1,25 +1,29 @@
 @reference "#moss-tailwind";
 
-:host {
-  @apply flex flex-1 flex-col;
-}
-
 .dashboard-page {
-  @apply mx-auto my-auto w-full max-w-2xl px-4 py-16 motion-safe:animate-rise;
+  @apply grid gap-6;
 }
 
-.dashboard-page__welcome {
-  @apply grid justify-items-center gap-4 py-4 text-center;
+.dashboard-page__grid {
+  @apply grid gap-4;
 }
 
-.dashboard-page__title {
-  @apply m-0 text-3xl font-bold;
+.dashboard-page__welcome-body {
+  @apply flex flex-col items-start gap-5 sm:flex-row sm:items-center;
 }
 
-.dashboard-page__text {
-  @apply m-0 max-w-lg text-muted;
+.dashboard-page__welcome-text {
+  @apply grid gap-2;
 }
 
-.dashboard-page__actions {
-  @apply flex flex-wrap justify-center gap-2;
+.dashboard-page__welcome-title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.dashboard-page__welcome-description {
+  @apply m-0 text-muted;
+}
+
+.dashboard-page__shortcut-list {
+  @apply grid gap-3 md:grid-cols-3;
 }

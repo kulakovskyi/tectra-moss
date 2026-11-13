@@ -5,5 +5,12 @@
   "forgotPassword": "Забули пароль",
   "resetPassword": "Новий пароль",
   "twoFactor": "Код підтвердження",
-  "dashboard": "Огляд"
+  "dashboard": "Огляд",
+  "contacts": "Контакти",
+  "companies": "Компанії",
+  "deals": "Угоди",
+  "tasks": "Задачі",
+  "reports": "Звіти",
+  "users": "Користувачі й ролі",
+  "settings": "Налаштування"
 }

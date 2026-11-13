@@ -1,11 +1,29 @@
 {
   "title": "Hello, {{ name }}",
-  "text": "You are signed in to {{ company }} as {{ role }}. The workspace with contacts, deals and tasks arrives in the next stages of Moss.",
-  "signOut": "Sign out",
+  "subtitle": "{{ company }} · {{ role }}",
   "roles": {
-    "admin": "an admin",
-    "manager": "a manager",
-    "agent": "an agent",
-    "viewer": "a viewer"
+    "admin": "Admin",
+    "manager": "Manager",
+    "agent": "Agent",
+    "viewer": "Viewer"
+  },
+  "welcome": {
+    "title": "Your workspace is ready",
+    "text": "Contacts, deals and tasks arrive here stage by stage. The menu on the left already shows where everything will live."
+  },
+  "shortcuts": {
+    "title": "Start here",
+    "contacts": {
+      "title": "Add your first contacts",
+      "text": "People and companies you work with"
+    },
+    "deals": {
+      "title": "Shape the pipeline",
+      "text": "Stages your team already uses"
+    },
+    "tasks": {
+      "title": "Plan the week",
+      "text": "Calls and follow-ups with due dates"
+    }
   }
 }

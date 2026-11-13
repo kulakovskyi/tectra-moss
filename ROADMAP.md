@@ -36,8 +36,10 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Public layout: header with the links, language and theme switches, footer
 - [x] Landing page: hero with a product preview, features, a showcase of animated vignettes (pipeline, revenue, tasks), how it works, pricing, FAQ, call to action; blocks rise in on load and on scroll, sticky header with smooth scrolling to the sections
 - [x] Theme follows the system until the user picks one, then remembers the choice
-- [ ] `tx-app-layout` with the menu built from a `MENU` config (sections, icons, badges, permission per item)
-- [ ] Top bar: command palette search, notifications, theme switch (light, dark, follows the system by default), style switch, language switch, user menu
+- [x] `tx-app-layout` with the menu built from the `AUTH_MENU` config (sections, icons), the Moss logo, the sidebar pinned state remembered
+- [ ] Menu badges and a permission per item
+- [x] Top bar: command palette search over the menu (⌘K), language and theme switch, user menu with sign-out
+- [ ] Top bar: notifications, style switch
 - [ ] Breadcrumbs from route data, `page-header` block on every page
 - [ ] 404, 403, 500 and maintenance pages with the Moss mascot
 
@@ -49,7 +51,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Guards for signed-in and guest routes, token interceptor, redirect back after sign-in, sign-out on `401`
 - [ ] Roles and permissions: route data, menu filtering, `*mossCan` directive
 - [x] Mock auth with demo users per role, documented in the README
-- [ ] Replace the temporary dashboard greeting at `/` with the app shell from stage 2
+- [x] Signed-in pages inside the app shell: overview at `/` with shortcuts, a "coming soon" page for every section that is not built yet
 
 ## Stage 4 — the CRUD pattern (Contacts)
 

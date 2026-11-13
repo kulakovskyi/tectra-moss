@@ -1,0 +1,47 @@
+{
+  "title": "This section is on its way",
+  "stage": "Stage {{ stage }}",
+  "back": "Back to the overview",
+  "contacts": {
+    "title": "Contacts",
+    "subtitle": "People you sell to and work with",
+    "text": "A list with filters, a contact card with its history and a form to add people.",
+    "stage": "4"
+  },
+  "companies": {
+    "title": "Companies",
+    "subtitle": "Accounts and the people in them",
+    "text": "Companies with their contacts, deals and notes in one place.",
+    "stage": "5"
+  },
+  "deals": {
+    "title": "Deals",
+    "subtitle": "Your pipeline by stage",
+    "text": "A pipeline board where deals move between stages with a drag.",
+    "stage": "5"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "subtitle": "Calls, follow-ups and deadlines",
+    "text": "Your tasks for today, due dates, reminders and a calendar view.",
+    "stage": "5"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Revenue, pipeline and win rate",
+    "text": "Charts for revenue by month, pipeline by stage and the win rate of the team.",
+    "stage": "5"
+  },
+  "users": {
+    "title": "Users and roles",
+    "subtitle": "Who works in the workspace",
+    "text": "Invite people, give them roles and decide what each role can do.",
+    "stage": "6"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Workspace, profile and preferences",
+    "text": "Your profile, password, two-step sign-in, language, theme and notifications.",
+    "stage": "6"
+  }
+}

@@ -1,9 +1,5 @@
 @reference "#moss-tailwind";
 
-:host {
-  @apply flex min-h-dvh flex-col;
-}
-
 .auth-layout__main {
-  @apply flex flex-1 flex-col;
+  @apply mx-auto w-full max-w-6xl motion-safe:animate-rise;
 }
