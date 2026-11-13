@@ -1,0 +1,30 @@
+name: Bug
+description: Something in Moss does not work as documented
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Moss version or commit
+      placeholder: '0.1.0'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The page, the steps, and whether it happens on the demo at moss.tectra-ng.com.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, Node version
+      placeholder: Chrome 140, macOS 16, Node 24

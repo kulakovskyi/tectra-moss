@@ -1,0 +1,23 @@
+name: Feature
+description: A page, a flow or a pattern Moss should have
+labels: [enhancement]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      placeholder: 'Deals pipeline'
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The use case first, then what you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: kit
+    attributes:
+      label: Kit or template
+      description: Would every tectra template need it (then it belongs in the tectra kit), or only Moss?

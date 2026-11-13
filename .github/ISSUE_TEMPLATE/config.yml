@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: tectra UI kit
+    url: https://github.com/kulakovskyi/tectra-ng/issues
+    about: A problem in a tectra component itself goes to the kit repository.
+  - name: Questions
+    url: https://github.com/kulakovskyi/tectra-moss/discussions
+    about: Ask how to do something with Moss.
+  - name: Security problem
+    url: https://github.com/kulakovskyi/tectra-moss/security/advisories/new
+    about: Report a vulnerability privately, not in a public issue.
