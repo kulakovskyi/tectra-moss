@@ -4,7 +4,7 @@ export const MOSS_PRESET = definePreset(
   createTectraPreset({
     style: softStyle,
     primary: 'emerald',
-    surface: 'slate',
+    surface: 'ink',
   }),
   {
     components: {
