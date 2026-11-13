@@ -12,7 +12,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 ## Stage 0 — foundation ✅
 
 - [x] Angular 22 app: standalone, zoneless, signals, `moss-` prefix, ESLint, Prettier
-- [x] tectra installed with `ng add tectra-ng`; Moss preset (soft style, emerald primary, olive surface)
+- [x] tectra installed with `ng add tectra-ng`; Moss preset (soft style, emerald primary, ocean surface)
 - [x] Tailwind CSS 4 with its theme mapped onto the tectra tokens (no default palette, `dark:` on the tectra theme)
 - [x] Translations with Transloco: `us` and `ua`, one lazy scope per feature, `MossLanguageService` that also switches the tectra locale and remembers the choice
 - [x] Repository files: README with the templates family, license, security, contributing, support, governance, code of conduct
@@ -21,14 +21,21 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 
 ## Stage 1 — core
 
-- [ ] Runtime config: `/config.json` loaded before start (`api.mode`, `api.baseUrl`, feature flags), typed `AppConfig`
-- [ ] HTTP: base URL interceptor, error interceptor that maps failures to `tx-toast` messages, retry for idempotent requests
-- [ ] Mock backend helpers: latency, random failures on demand, in-memory tables with paging, sorting and filtering
+- [x] Runtime config: `/config.json` loaded before start (`api.mode`, `api.baseUrl`, `api.mockLatencyMs`), typed `MossConfig`
+- [ ] Feature flags in the runtime config
+- [x] HTTP: base URL, token and error interceptors; every failure becomes one `ApiError` shape in both modes
+- [ ] Error toasts through `ApiErrors` and retry for idempotent reads
+- [x] `MockBackend`: latency in the browser only, ids, errors shaped like the HTTP layer
+- [ ] Mock list helper: in-memory tables with paging, sorting and filtering, random failures on demand
 - [ ] Dates, numbers and money in the current language (tectra formats on the active locale)
-- [ ] Page titles and the global error page
+- [x] Page titles from route keys, in the current language
+- [ ] Global error page
 
 ## Stage 2 — shell
 
+- [x] Public layout: header with the links, language and theme switches, footer
+- [x] Landing page: hero with a product preview, features, a showcase of animated vignettes (pipeline, revenue, tasks), how it works, pricing, FAQ, call to action; blocks rise in on load and on scroll, sticky header with smooth scrolling to the sections
+- [x] Theme follows the system until the user picks one, then remembers the choice
 - [ ] `tx-app-layout` with the menu built from a `MENU` config (sections, icons, badges, permission per item)
 - [ ] Top bar: command palette search, notifications, theme switch (light, dark, follows the system by default), style switch, language switch, user menu
 - [ ] Breadcrumbs from route data, `page-header` block on every page
@@ -36,11 +43,13 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 
 ## Stage 3 — auth and access
 
-- [ ] Session service: sign in, sign out, current user, token storage, refresh before expiry
-- [ ] Pages: sign in, sign up, forgot and reset password, two-factor code (`tx-input-otp`)
-- [ ] Guards for signed-in and guest routes, token interceptor, redirect back after sign-in
+- [x] Session service: sign in, sign out, current user restored on start, token in local or session storage ("Keep me signed in")
+- [ ] Token refresh before expiry
+- [x] Pages: sign in, sign up, forgot and reset password, two-factor code (`tx-input-otp`)
+- [x] Guards for signed-in and guest routes, token interceptor, redirect back after sign-in, sign-out on `401`
 - [ ] Roles and permissions: route data, menu filtering, `*mossCan` directive
-- [ ] Mock auth with demo users per role, documented in the README
+- [x] Mock auth with demo users per role, documented in the README
+- [ ] Replace the temporary dashboard greeting at `/` with the app shell from stage 2
 
 ## Stage 4 — the CRUD pattern (Contacts)
 

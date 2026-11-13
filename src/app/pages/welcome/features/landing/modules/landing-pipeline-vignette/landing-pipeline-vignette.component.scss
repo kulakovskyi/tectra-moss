@@ -1,0 +1,78 @@
+@reference "#moss-tailwind";
+
+.landing-pipeline {
+  @apply grid w-full max-w-xl gap-4 rounded-xl border border-border bg-card p-5 shadow-overlay select-none;
+}
+
+.landing-pipeline__title {
+  @apply font-semibold;
+}
+
+.landing-pipeline__stages {
+  @apply grid grid-cols-3 gap-3;
+}
+
+.landing-pipeline__stage {
+  @apply grid content-start gap-2 rounded-lg bg-ground p-2;
+}
+
+.landing-pipeline__stage-name {
+  @apply px-1 text-xs font-medium text-muted;
+}
+
+.landing-pipeline__deal {
+  @apply grid gap-1 rounded-md border border-border bg-card p-2;
+}
+
+.landing-pipeline__company {
+  @apply truncate text-xs font-medium;
+}
+
+.landing-pipeline__amount {
+  @apply text-xs text-muted tabular-nums;
+}
+
+:host {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+:host(:not(.is-active)) .landing-pipeline__deal {
+  opacity: 0;
+}
+
+:host(.is-active) .landing-pipeline__deal {
+  animation: pipeline-deal-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.15s + var(--deal-index) * 0.12s);
+}
+
+:host(.is-active) .landing-pipeline__deal--won {
+  animation:
+    pipeline-deal-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both,
+    pipeline-deal-won 1.2s ease-out 1.1s both;
+}
+
+@keyframes pipeline-deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.96);
+  }
+}
+
+@keyframes pipeline-deal-won {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tx-primary-base) 45%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .landing-pipeline__deal {
+    animation: none !important;
+    opacity: 1;
+  }
+}

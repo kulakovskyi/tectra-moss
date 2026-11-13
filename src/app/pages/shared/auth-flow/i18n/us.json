@@ -1,0 +1,6 @@
+{
+  "toasts": {
+    "accountCreated": "Your workspace is ready",
+    "passwordChanged": "Password changed. Sign in with the new one."
+  }
+}

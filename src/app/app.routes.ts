@@ -1,10 +1,14 @@
 import { Routes } from '@angular/router';
+import { signedInGuard } from '@moss-pages/shared/guards';
 
 export const routes: Routes = [
   {
     path: '',
-    title: 'Moss',
-    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    canMatch: [signedInGuard],
+    loadChildren: () => import('@moss-pages/auth/shell').then((m) => m.AUTH_ROUTES),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '',
+    loadChildren: () => import('@moss-pages/not-auth/shell').then((m) => m.NOT_AUTH_ROUTES),
+  },
 ];

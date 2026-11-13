@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.landing-hero {
+  @apply mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24;
+}
+
+.landing-hero__intro {
+  @apply grid justify-items-start gap-6 motion-safe:animate-rise;
+}
+
+.landing-hero__title {
+  @apply m-0 text-4xl leading-tight font-bold sm:text-5xl;
+}
+
+.landing-hero__lead {
+  @apply m-0 max-w-xl text-lg text-muted;
+}
+
+.landing-hero__actions {
+  @apply flex flex-wrap gap-3;
+}
+
+.landing-hero__note {
+  @apply m-0 text-sm text-muted;
+}
+
+.landing-hero__preview {
+  @apply motion-safe:animate-rise-late;
+}
+
+.landing-hero__preview-body {
+  @apply grid gap-6;
+}
+
+.landing-hero__preview-footer {
+  @apply flex items-center justify-between gap-4;
+}

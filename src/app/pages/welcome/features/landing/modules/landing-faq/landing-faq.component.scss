@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.landing-faq {
+  @apply mx-auto grid max-w-3xl gap-8 px-4 py-16 sm:px-6;
+}
+
+.landing-faq__title {
+  @apply reveal m-0 text-3xl font-bold;
+}
+
+.landing-faq__list {
+  @apply reveal;
+}
+
+.landing-faq__answer {
+  @apply m-0 text-muted;
+}

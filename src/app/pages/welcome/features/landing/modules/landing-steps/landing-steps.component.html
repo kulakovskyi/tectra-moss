@@ -1,0 +1,16 @@
+<section *transloco="let t; prefix: 'mossLanding'" id="how-it-works" class="landing-steps">
+  <h2 class="landing-steps__title" txInView>{{ t('steps.title') }}</h2>
+  <div class="landing-steps__grid">
+    @for (step of steps; track step; let index = $index) {
+      <tx-card class="landing-steps__card" txInView [style.transition-delay.ms]="index * 120">
+        <div class="landing-steps__card-body">
+          <span class="landing-steps__number">
+            {{ index + 1 }}
+          </span>
+          <h3 class="landing-steps__card-title">{{ t('steps.' + step + '.title') }}</h3>
+          <p class="landing-steps__card-text">{{ t('steps.' + step + '.text') }}</p>
+        </div>
+      </tx-card>
+    }
+  </div>
+</section>

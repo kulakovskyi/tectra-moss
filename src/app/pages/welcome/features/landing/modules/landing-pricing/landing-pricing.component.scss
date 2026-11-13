@@ -1,0 +1,69 @@
+@reference "#moss-tailwind";
+
+.landing-pricing {
+  @apply mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6;
+}
+
+.landing-pricing__intro {
+  @apply reveal grid max-w-2xl gap-3;
+}
+
+.landing-pricing__title {
+  @apply m-0 text-3xl font-bold;
+}
+
+.landing-pricing__text {
+  @apply m-0 text-lg text-muted;
+}
+
+.landing-pricing__grid {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.landing-pricing__plan {
+  @apply reveal;
+}
+
+.landing-pricing__plan-body {
+  @apply grid gap-5;
+}
+
+.landing-pricing__plan-head {
+  @apply flex items-center justify-between gap-2;
+}
+
+.landing-pricing__plan-name {
+  @apply m-0 text-xl font-semibold;
+}
+
+.landing-pricing__plan-text {
+  @apply m-0 text-muted;
+}
+
+.landing-pricing__price {
+  @apply flex items-baseline gap-2;
+}
+
+.landing-pricing__price-value {
+  @apply text-4xl font-bold;
+}
+
+.landing-pricing__price-period {
+  @apply text-sm text-muted;
+}
+
+.landing-pricing__perks {
+  @apply grid gap-2;
+}
+
+.landing-pricing__perk {
+  @apply flex items-center gap-2;
+}
+
+.landing-pricing__perk-icon {
+  @apply text-primary;
+}
+
+.landing-pricing__plan-footer {
+  @apply w-full pt-5;
+}

@@ -1,0 +1,13 @@
+<section *transloco="let t; prefix: 'mossLanding'" id="faq" class="landing-faq">
+  <h2 class="landing-faq__title" txInView>{{ t('faq.title') }}</h2>
+  <tx-accordion class="landing-faq__list" txInView [threshold]="0.1">
+    @for (item of faq; track item) {
+      <tx-accordion-panel [value]="item">
+        <tx-accordion-header>{{ t('faq.' + item + '.question') }}</tx-accordion-header>
+        <tx-accordion-content>
+          <p class="landing-faq__answer">{{ t('faq.' + item + '.answer') }}</p>
+        </tx-accordion-content>
+      </tx-accordion-panel>
+    }
+  </tx-accordion>
+</section>

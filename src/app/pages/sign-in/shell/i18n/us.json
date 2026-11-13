@@ -1,0 +1,24 @@
+{
+  "title": "Welcome back",
+  "subtitle": "Sign in to your Moss workspace.",
+  "submit": "Sign in",
+  "forgot": "Forgot password?",
+  "noAccount": "New to Moss?",
+  "createAccount": "Create an account",
+  "fields": {
+    "email": "Work email",
+    "password": "Password",
+    "remember": "Keep me signed in"
+  },
+  "placeholders": {
+    "email": "anna@company.com",
+    "password": "Your password"
+  },
+  "errors": {
+    "invalidCredentials": "The email or the password is wrong.",
+    "checkFields": "Check the highlighted fields.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  }
+}

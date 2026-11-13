@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.not-auth-layout {
+  @apply flex min-h-dvh flex-col;
+}
+
+.not-auth-layout__main {
+  @apply flex flex-1 flex-col;
+}

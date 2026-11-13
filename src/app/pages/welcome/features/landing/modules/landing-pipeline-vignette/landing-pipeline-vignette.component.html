@@ -1,0 +1,20 @@
+<div *transloco="let t; prefix: 'mossLanding.pipeline'" class="landing-pipeline">
+  <span class="landing-pipeline__title">{{ t('title') }}</span>
+  <div class="landing-pipeline__stages">
+    @for (stage of stages(); track stage.key) {
+      <div class="landing-pipeline__stage">
+        <span class="landing-pipeline__stage-name">{{ t(stage.key) }}</span>
+        @for (deal of stage.deals; track deal.company) {
+          <div
+            class="landing-pipeline__deal"
+            [class.landing-pipeline__deal--won]="stage.key === 'won'"
+            [style.--deal-index]="deal.order"
+          >
+            <span class="landing-pipeline__company">{{ deal.company }}</span>
+            <span class="landing-pipeline__amount">{{ deal.formatted }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

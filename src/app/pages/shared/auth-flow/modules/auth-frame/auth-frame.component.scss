@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-1 flex-col justify-center;
+}
+
+.auth-frame {
+  @apply mx-auto grid w-full max-w-md gap-6 px-4 py-12 motion-safe:animate-rise;
+}
+
+.auth-frame__intro {
+  @apply grid justify-items-center gap-3 text-center;
+}
+
+.auth-frame__title {
+  @apply m-0 text-3xl font-bold;
+}
+
+.auth-frame__subtitle {
+  @apply m-0 text-muted;
+}
+
+.auth-frame__footer {
+  @apply grid justify-items-center gap-2 text-center text-sm text-muted;
+}

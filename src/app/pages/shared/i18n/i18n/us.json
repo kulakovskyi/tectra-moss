@@ -1,0 +1,9 @@
+{
+  "home": "Calm CRM for small teams",
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "forgotPassword": "Forgot password",
+  "resetPassword": "New password",
+  "twoFactor": "Verification code",
+  "dashboard": "Dashboard"
+}

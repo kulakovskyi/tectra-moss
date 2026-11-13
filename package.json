@@ -40,5 +40,8 @@
   "license": "MIT",
   "engines": {
     "node": ">=22.12"
+  },
+  "imports": {
+    "#moss-tailwind": "./src/tailwind.css"
   }
 }

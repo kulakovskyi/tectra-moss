@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.landing-steps {
+  @apply mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6;
+}
+
+.landing-steps__title {
+  @apply reveal m-0 text-3xl font-bold;
+}
+
+.landing-steps__grid {
+  @apply grid gap-4 md:grid-cols-3;
+}
+
+.landing-steps__card {
+  @apply reveal;
+}
+
+.landing-steps__card-body {
+  @apply grid gap-3;
+}
+
+.landing-steps__number {
+  @apply grid size-10 place-items-center rounded-full bg-primary font-bold text-primary-contrast;
+}
+
+.landing-steps__card-title {
+  @apply m-0 text-lg font-semibold;
+}
+
+.landing-steps__card-text {
+  @apply m-0 text-muted;
+}

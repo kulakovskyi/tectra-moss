@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-1 flex-col;
+}
+
+.sign-up-form__form {
+  @apply grid gap-4;
+}
+
+.sign-up-form__footer {
+  @apply m-0;
+}

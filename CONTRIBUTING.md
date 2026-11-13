@@ -27,7 +27,7 @@ Nobody pushes to `main`. Every change goes through a pull request:
 
 - **Angular:** the official [Angular style guide](https://angular.dev/style-guide) with signals — standalone components, `input()` / `output()` / `model()`, `inject()`, `OnPush`, no decorators for inputs and outputs, selector prefix `moss-`.
 - **TypeScript:** `strict`, `strictTemplates`, no `any`.
-- **Styles:** Tailwind utilities for layout and spacing, colours only from the token theme in [`src/tailwind.css`](src/tailwind.css); a component's look through its `dt` / `pt` or the Moss preset — see [ARCHITECTURE.md](ARCHITECTURE.md#rules).
+- **Styles:** BEM class names in templates, never Tailwind utilities; each component's SCSS starts with `@reference "#moss-tailwind";` and styles its classes with `@apply`, colours only from the token theme in [`src/tailwind.css`](src/tailwind.css); a kit component's look through its `dt` / `pt` or the Moss preset — see [ARCHITECTURE.md](ARCHITECTURE.md#rules).
 - **Texts:** every user-facing string goes into the feature's `i18n/us.json` and `i18n/ua.json` with the same keys, used through `*transloco` — see [ARCHITECTURE.md](ARCHITECTURE.md#translations).
 - **Formatting:** Prettier ([`.prettierrc`](.prettierrc): single quotes, width 100) and [`.editorconfig`](.editorconfig).
 

@@ -1,0 +1,31 @@
+<section *transloco="let t; prefix: 'mossLanding.showcase'" class="landing-showcase">
+  @for (row of rows; track row.kind) {
+    <article class="landing-showcase__row" [class.landing-showcase__row--flip]="$odd">
+      <div class="landing-showcase__copy" txInView [threshold]="0.2">
+        <h2 class="landing-showcase__title">{{ t(row.kind + '.title') }}</h2>
+        <p class="landing-showcase__text">{{ t(row.kind + '.text') }}</p>
+        <div class="landing-showcase__points">
+          @for (point of row.points; track point) {
+            <div class="landing-showcase__point">
+              <tx-icon name="check" class="landing-showcase__point-icon" />
+              <span>{{ t(row.kind + '.points.' + point) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="landing-showcase__visual" txInView [threshold]="0.35" #visual="txInView">
+        @switch (row.kind) {
+          @case ('pipeline') {
+            <moss-landing-pipeline-vignette [active]="visual.isInView()" />
+          }
+          @case ('revenue') {
+            <moss-landing-revenue-vignette [active]="visual.isInView()" />
+          }
+          @case ('tasks') {
+            <moss-landing-tasks-vignette [active]="visual.isInView()" />
+          }
+        }
+      </div>
+    </article>
+  }
+</section>

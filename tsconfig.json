@@ -12,7 +12,29 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@moss-api/auth": ["./src/app/api/auth/index.ts"],
+      "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
+      "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
+      "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],
+      "@moss-pages/dashboard/shell": ["./src/app/pages/dashboard/shell/index.ts"],
+      "@moss-pages/forgot-password/shell": ["./src/app/pages/forgot-password/shell/index.ts"],
+      "@moss-pages/not-auth/shell": ["./src/app/pages/not-auth/shell/index.ts"],
+      "@moss-pages/reset-password/shell": ["./src/app/pages/reset-password/shell/index.ts"],
+      "@moss-pages/shared/auth": ["./src/app/pages/shared/auth/index.ts"],
+      "@moss-pages/shared/auth-flow": ["./src/app/pages/shared/auth-flow/index.ts"],
+      "@moss-pages/shared/config": ["./src/app/pages/shared/config/index.ts"],
+      "@moss-pages/shared/guards": ["./src/app/pages/shared/guards/index.ts"],
+      "@moss-pages/shared/i18n": ["./src/app/pages/shared/i18n/index.ts"],
+      "@moss-pages/shared/theme": ["./src/app/pages/shared/theme/index.ts"],
+      "@moss-pages/shared/tokens": ["./src/app/pages/shared/tokens/index.ts"],
+      "@moss-pages/sign-in/shell": ["./src/app/pages/sign-in/shell/index.ts"],
+      "@moss-pages/sign-up/shell": ["./src/app/pages/sign-up/shell/index.ts"],
+      "@moss-pages/two-factor/shell": ["./src/app/pages/two-factor/shell/index.ts"],
+      "@moss-pages/welcome/landing": ["./src/app/pages/welcome/features/landing/index.ts"],
+      "@moss-pages/welcome/shell": ["./src/app/pages/welcome/shell/index.ts"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

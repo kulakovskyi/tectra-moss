@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.landing-features {
+  @apply mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6;
+}
+
+.landing-features__intro {
+  @apply reveal grid max-w-2xl gap-3;
+}
+
+.landing-features__title {
+  @apply m-0 text-3xl font-bold;
+}
+
+.landing-features__text {
+  @apply m-0 text-lg text-muted;
+}
+
+.landing-features__grid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.landing-features__card {
+  @apply reveal;
+}
+
+.landing-features__card-body {
+  @apply grid gap-3;
+}
+
+.landing-features__icon {
+  @apply grid size-10 place-items-center rounded-lg bg-primary-soft text-primary-soft-text;
+}
+
+.landing-features__card-title {
+  @apply m-0 text-lg font-semibold;
+}
+
+.landing-features__card-text {
+  @apply m-0 text-muted;
+}

@@ -1,0 +1,18 @@
+<div *transloco="let t; prefix: 'mossLanding.tasks'" class="landing-tasks">
+  <span class="landing-tasks__title">{{ t('title') }}</span>
+  @for (task of tasks; track task.key; let index = $index) {
+    <div
+      class="landing-tasks__row"
+      [class.landing-tasks__row--done]="task.dueToday"
+      [style.--task-index]="index"
+    >
+      <span class="landing-tasks__check">
+        <tx-icon name="check" />
+      </span>
+      <span class="landing-tasks__text">{{ t(task.key) }}</span>
+      @if (task.dueToday) {
+        <tx-tag [value]="t('dueToday')" severity="warn" />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,21 @@
+<section *transloco="let t; prefix: 'mossLanding'" id="features" class="landing-features">
+  <div class="landing-features__intro" txInView>
+    <h2 class="landing-features__title">{{ t('features.title') }}</h2>
+    <p class="landing-features__text">{{ t('features.text') }}</p>
+  </div>
+  <div class="landing-features__grid">
+    @for (feature of features; track feature.key) {
+      <tx-card class="landing-features__card" txInView [style.transition-delay.ms]="$index * 80">
+        <div class="landing-features__card-body">
+          <span class="landing-features__icon">
+            <tx-icon [name]="feature.icon" />
+          </span>
+          <h3 class="landing-features__card-title">
+            {{ t('features.' + feature.key + '.title') }}
+          </h3>
+          <p class="landing-features__card-text">{{ t('features.' + feature.key + '.text') }}</p>
+        </div>
+      </tx-card>
+    }
+  </div>
+</section>

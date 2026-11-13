@@ -9,7 +9,7 @@ Moss is a calm, soft-edged workspace for teams that manage clients, deals and ta
 ## What you get
 
 - **Angular 22**: standalone components, signals, zoneless, `OnPush`, lazy routes.
-- **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (soft style, emerald primary, olive surface) in light and dark.
+- **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (soft style, emerald primary, ocean surface) in light and dark.
 - **Tailwind CSS 4 on the kit's tokens** — page layout and spacing with utility classes; colours, fonts, radii and shadows come from the tectra preset (`bg-card`, `text-muted`, `border-border`), so the theme, the style and dark mode switch them all at once.
 - **Works without a backend.** Every API resource has an HTTP implementation and an in-memory mock with fixtures; the demo runs on the mocks, and one config value switches to your API.
 - **Auth and access** — sign in, sign up, password reset, two-factor code, session with token refresh, roles and permissions for routes, menu items and buttons.
@@ -40,18 +40,40 @@ Open http://localhost:4400. Node 22.12 or newer (24 recommended, see [.nvmrc](.n
 | Lint, no warnings allowed                        | `npm run lint`                            |
 | Format / check formatting                        | `npm run format` / `npm run format:check` |
 
+## Sign-in and the API
+
+Out of the box Moss runs on the mock API (`"mode": "mock"` in [`public/config.json`](public/config.json)): sign-up, sign-in, two-step codes and password reset all work in the browser, and the sign-in form opens with a demo admin account already filled in; the mock also has a manager (with a two-step code), an agent and a viewer, listed in [`auth-fixtures.data.ts`](src/app/api/auth/data/auth-fixtures.data.ts). New accounts and changed passwords are kept in the browser's local storage.
+
+To use your backend, set `"mode": "http"` and `"baseUrl"` in `public/config.json` (no rebuild needed) and serve these endpoints. The token comes back as `Authorization: Bearer <token>` on every later request.
+
+| Method and path            | Body                                 | Answer                                                                                                                                     |
+| -------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST auth/sign-in`        | `{ email, password }`                | `{ kind: 'session', session: { token, user } }` or `{ kind: 'twoFactor', challenge: { challengeId, email } }`; `401` for wrong credentials |
+| `POST auth/two-factor`     | `{ challengeId, code }`              | `{ token, user }`; `422` with `fieldErrors: { code: 'invalidCode' \| 'expired' }`                                                          |
+| `POST auth/sign-up`        | `{ name, company, email, password }` | `{ token, user }`; `422` with `fieldErrors: { email: 'taken' }`                                                                            |
+| `POST auth/password-reset` | `{ email }`                          | `{ previewUrl: null }` — always the same answer, whether the account exists or not                                                         |
+| `PUT auth/password-reset`  | `{ token, password }`                | `204`; `422` with `fieldErrors: { token: 'expired' }`                                                                                      |
+| `GET auth/me`              | —                                    | `user`                                                                                                                                     |
+| `POST auth/sign-out`       | —                                    | `204`                                                                                                                                      |
+
+`user` is `{ id, name, email, company, role }` with `role` one of `admin`, `manager`, `agent`, `viewer`. Field errors are codes, not sentences: Moss shows them in the user's language.
+
 ## Project structure
 
 ```
 src/app/
-  core/            app-wide services: runtime config, auth, HTTP, i18n, permissions
-  layout/          the shell: sidebar menu from config, top bar, breadcrumbs
-  api/<resource>/  models, the API contract, the HTTP and mock implementations
-  pages/<feature>/ lazy routes: list, detail, form, presentational parts, the store
-  shared/          Moss-only helpers
+  app.component.ts, app.config.ts, app.routes.ts
+  interceptors/              base URL, token, API errors
+  api/<route>/               @moss-api/<route>: api/ (contract, HTTP, mock), dto/, data/, providers/
+  api/shared/<capability>/   @moss-api/shared/<capability>: errors, mock backend, session token
+  pages/not-auth/shell/      @moss-pages/not-auth/shell: entry for guests (layout, top bar, footer, public pages)
+  pages/auth/shell/          @moss-pages/auth/shell: entry for signed-in users (layout, app pages)
+  pages/shared/<capability>/ @moss-pages/shared/<capability>: auth, auth-flow, config, guards, i18n, theme
+  pages/<page>/shell/        @moss-pages/<page>/shell: one page (welcome, sign-in, sign-up, forgot-password, reset-password, two-factor, dashboard)
+  pages/<page>/features/     @moss-pages/<page>/<feature>: modules/, services/, data/, types/, providers/, i18n/
 ```
 
-How the layers talk to each other and the rules they follow: [ARCHITECTURE.md](ARCHITECTURE.md).
+Every folder above is a library with one `index.ts` and its own alias. Styles are BEM classes in the templates and `@apply` in each component's SCSS. How they fit together and who may import whom: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## The tectra templates family
 

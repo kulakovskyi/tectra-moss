@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply contents;
+}
+
+.not-auth-top-bar__brand {
+  @apply flex items-center gap-2;
+}
+
+.not-auth-top-bar__brand-name {
+  @apply text-lg font-bold;
+}

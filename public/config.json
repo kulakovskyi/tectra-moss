@@ -1,0 +1,7 @@
+{
+  "api": {
+    "mode": "mock",
+    "baseUrl": "/api",
+    "mockLatencyMs": 400
+  }
+}

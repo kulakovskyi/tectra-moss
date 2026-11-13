@@ -1,0 +1,50 @@
+<ng-container *transloco="let t; prefix: 'mossSignIn'">
+  <moss-auth-frame [heading]="t('title')" [subtitle]="t('subtitle')">
+    <div class="sign-in-form__body">
+      <form
+        [formGroup]="form"
+        txScrollToInvalid
+        (validSubmit)="signIn()"
+        class="sign-in-form__form"
+      >
+        @if (errorKey(); as errorKey) {
+          <tx-message
+            severity="danger"
+            icon="exclamation-circle"
+            [text]="t('errors.' + errorKey)"
+          />
+        }
+        <tx-field [label]="t('fields.email')" required>
+          <input
+            txInput
+            fluid
+            type="email"
+            formControlName="email"
+            [placeholder]="t('placeholders.email')"
+            autocomplete="username"
+          />
+        </tx-field>
+        <tx-field [label]="t('fields.password')" required>
+          <tx-password
+            formControlName="password"
+            [placeholder]="t('placeholders.password')"
+            [toggleMask]="true"
+            fluid
+          />
+        </tx-field>
+        <div class="sign-in-form__options">
+          <tx-checkbox formControlName="remember" [label]="t('fields.remember')" />
+          <a txButton link routerLink="/forgot-password">{{ t('forgot') }}</a>
+        </div>
+        <button txButton type="submit" fluid [loading]="isSubmitting()">
+          {{ t('submit') }}
+        </button>
+      </form>
+    </div>
+
+    <p mossAuthFooter class="sign-in-form__footer">
+      {{ t('noAccount') }}
+      <a txButton link routerLink="/sign-up">{{ t('createAccount') }}</a>
+    </p>
+  </moss-auth-frame>
+</ng-container>

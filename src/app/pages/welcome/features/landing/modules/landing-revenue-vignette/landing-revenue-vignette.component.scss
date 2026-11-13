@@ -1,0 +1,104 @@
+@reference "#moss-tailwind";
+
+.landing-revenue {
+  @apply grid w-full max-w-md gap-5 rounded-xl border border-border bg-card p-6 shadow-overlay select-none;
+}
+
+.landing-revenue__head {
+  @apply flex items-end justify-between gap-4;
+}
+
+.landing-revenue__heading {
+  @apply grid gap-1;
+}
+
+.landing-revenue__title {
+  @apply font-semibold;
+}
+
+.landing-revenue__subtitle {
+  @apply text-xs text-muted;
+}
+
+.landing-revenue__total {
+  @apply text-2xl font-bold tabular-nums;
+}
+
+.landing-revenue__chart {
+  @apply grid h-44 grid-cols-6 items-end gap-3;
+}
+
+.landing-revenue__column {
+  @apply grid h-full items-end gap-2;
+  grid-template-rows: 1fr auto;
+}
+
+.landing-revenue__track {
+  @apply flex h-full items-end overflow-hidden rounded-md bg-ground;
+}
+
+.landing-revenue__bar {
+  @apply block w-full rounded-md;
+}
+
+.landing-revenue__month {
+  @apply text-center text-xs text-muted;
+}
+
+:host {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.landing-revenue__bar {
+  transform-origin: bottom;
+  background: color-mix(in srgb, var(--tx-primary-base) 45%, transparent);
+}
+
+.landing-revenue__bar--last {
+  background: var(--tx-primary-base);
+}
+
+:host(:not(.is-active)) {
+  .landing-revenue__bar {
+    transform: scaleY(0);
+  }
+
+  .landing-revenue__total {
+    opacity: 0;
+  }
+}
+
+:host(.is-active) {
+  .landing-revenue__bar {
+    animation: revenue-bar-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.2s + var(--bar-index) * 0.12s);
+  }
+
+  .landing-revenue__total {
+    animation: revenue-total-in 0.6s ease-out 0.9s both;
+  }
+}
+
+@keyframes revenue-bar-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes revenue-total-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .landing-revenue__bar,
+  :host .landing-revenue__total {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+}

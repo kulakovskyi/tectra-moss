@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "label": "Головне меню",
+    "features": "Можливості",
+    "howItWorks": "Як це працює",
+    "pricing": "Ціни",
+    "faq": "Питання"
+  },
+  "actions": {
+    "signIn": "Увійти",
+    "getStarted": "Почати"
+  },
+  "footer": {
+    "privacy": "Конфіденційність",
+    "terms": "Умови",
+    "tectra": "Зроблено на tectra"
+  }
+}
