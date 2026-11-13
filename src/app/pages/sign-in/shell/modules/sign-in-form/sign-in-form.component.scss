@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-1 flex-col;
+}
+
+.sign-in-form__body {
+  @apply grid gap-6;
+}
+
+.sign-in-form__form {
+  @apply grid gap-4;
+}
+
+.sign-in-form__options {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.sign-in-form__footer {
+  @apply m-0;
+}

@@ -1,0 +1,38 @@
+<div
+  *transloco="let t; prefix: 'mossProfileEmail.scene'"
+  class="email-envelope-scene"
+  [class.email-envelope-scene--open]="isCodeSent() || isConfirmed()"
+  [class.email-envelope-scene--confirmed]="isConfirmed()"
+>
+  <div class="email-envelope-scene__envelope">
+    <span class="email-envelope-scene__back"></span>
+    <div class="email-envelope-scene__letter">
+      <div class="email-envelope-scene__from">
+        <img class="email-envelope-scene__logo" src="/moss-logo.svg" alt="" />
+        <span class="email-envelope-scene__brand">Moss</span>
+        <span class="email-envelope-scene__tag">{{ t('tag') }}</span>
+      </div>
+      <span class="email-envelope-scene__to">{{ email() }}</span>
+      <div class="email-envelope-scene__slots">
+        @for (digit of slots(); track $index) {
+          <span
+            class="email-envelope-scene__slot"
+            [class.email-envelope-scene__slot--filled]="digit !== ''"
+            [style.animation-delay.ms]="isConfirmed() ? $index * 60 : 0"
+            >{{ digit }}</span
+          >
+        }
+      </div>
+      <span class="email-envelope-scene__line"></span>
+      <span class="email-envelope-scene__line email-envelope-scene__line--short"></span>
+    </div>
+    <span class="email-envelope-scene__pocket"></span>
+    <span class="email-envelope-scene__flap"></span>
+    <span class="email-envelope-scene__stamp"><tx-icon name="check" /></span>
+  </div>
+
+  @if (isConfirmed()) {
+    <span class="email-envelope-scene__done">{{ t('confirmed') }}</span>
+    <tx-confetti [delay]="confettiDelay" />
+  }
+</div>

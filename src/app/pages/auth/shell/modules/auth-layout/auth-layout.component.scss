@@ -1,0 +1,5 @@
+@reference "#moss-tailwind";
+
+.auth-layout__main {
+  @apply flex w-full flex-1 flex-col motion-safe:animate-rise;
+}

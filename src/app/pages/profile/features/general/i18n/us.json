@@ -1,0 +1,51 @@
+{
+  "title": "Profile",
+  "subtitle": "Your name, photo and company as teammates see them.",
+  "details": {
+    "title": "Personal information",
+    "description": "Shown on deals, tasks and notes you own."
+  },
+  "roles": {
+    "admin": "Administrator",
+    "manager": "Manager",
+    "agent": "Agent",
+    "viewer": "Viewer"
+  },
+  "photo": {
+    "hint": "JPG or PNG up to 512 KB, a square works best.",
+    "change": "Change photo",
+    "remove": "Remove",
+    "removeTitle": "Remove your photo?",
+    "removeMessage": "Your initials will be shown instead. You can upload a new photo at any time.",
+    "title": "Profile photo",
+    "removeConfirm": "Remove photo",
+    "cancel": "Cancel"
+  },
+  "fields": {
+    "name": "Full name",
+    "company": "Company",
+    "email": "Email"
+  },
+  "placeholders": {
+    "name": "Olivia Hart",
+    "company": "Fernway Studio",
+    "email": "olivia.hart@example.com"
+  },
+  "hints": {
+    "email": "The email is changed with a confirmation code."
+  },
+  "changeEmail": "Change email",
+  "save": "Save changes",
+  "errors": {
+    "checkFields": "Check the highlighted fields.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  },
+  "toasts": {
+    "saved": "Profile saved.",
+    "photoSaved": "Photo updated.",
+    "photoRemoved": "Photo removed.",
+    "photoFailed": "The photo could not be saved. Try again.",
+    "photoTooLarge": "The photo is larger than 512 KB. Choose a smaller one."
+  }
+}

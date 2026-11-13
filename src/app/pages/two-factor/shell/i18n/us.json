@@ -1,0 +1,17 @@
+{
+  "title": "Check your authenticator",
+  "subtitle": "Enter the 6-digit code for {{ email }}.",
+  "submit": "Verify",
+  "back": "Use another account",
+  "demoHint": "Demo account: the code is {{ code }}.",
+  "fields": {
+    "code": "Verification code"
+  },
+  "errors": {
+    "invalidCode": "The code is wrong. Check the app and try again.",
+    "checkFields": "Check the highlighted fields.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  }
+}

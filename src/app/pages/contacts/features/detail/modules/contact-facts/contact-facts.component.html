@@ -1,0 +1,56 @@
+<section *transloco="let t; prefix: 'mossContactDetail'" class="contact-facts">
+  <h2 class="contact-facts__title">{{ t('facts.title') }}</h2>
+  <div class="contact-facts__grid" role="list">
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="envelope" /></span>
+      <span class="contact-facts__label">{{ t('facts.email') }}</span>
+      <a
+        class="contact-facts__value contact-facts__value--link"
+        [href]="'mailto:' + contact().email"
+      >
+        {{ contact().email }}
+      </a>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="phone" /></span>
+      <span class="contact-facts__label">{{ t('facts.phone') }}</span>
+      <a class="contact-facts__value contact-facts__value--link" [href]="'tel:' + contact().phone">
+        {{ contact().phone }}
+      </a>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="building" /></span>
+      <span class="contact-facts__label">{{ t('facts.company') }}</span>
+      <span class="contact-facts__value">{{ contact().company }}</span>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="briefcase" /></span>
+      <span class="contact-facts__label">{{ t('facts.jobTitle') }}</span>
+      <span class="contact-facts__value">{{ contact().jobTitle }}</span>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="user" /></span>
+      <span class="contact-facts__label">{{ t('facts.owner') }}</span>
+      <span class="contact-facts__value contact-facts__value--owner">
+        <tx-avatar size="small" [name]="contact().owner.name" />
+        {{ contact().owner.name }}
+      </span>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="clock" /></span>
+      <span class="contact-facts__label">{{ t('facts.lastActivity') }}</span>
+      <span class="contact-facts__value">
+        @if (contact().lastActivityAt; as lastActivityAt) {
+          {{ lastActivityAt | txRelativeTime }}
+        } @else {
+          <span class="contact-facts__muted">{{ t('facts.noActivity') }}</span>
+        }
+      </span>
+    </div>
+    <div class="contact-facts__row" role="listitem">
+      <span class="contact-facts__icon"><tx-icon name="calendar" /></span>
+      <span class="contact-facts__label">{{ t('facts.added') }}</span>
+      <span class="contact-facts__value">{{ contact().createdAt | mossDate }}</span>
+    </div>
+  </div>
+</section>

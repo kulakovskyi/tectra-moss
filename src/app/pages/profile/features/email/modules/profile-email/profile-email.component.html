@@ -1,0 +1,138 @@
+<section *transloco="let t; prefix: 'mossProfileEmail'" class="profile-email">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (user(); as user) {
+    <moss-profile-section [heading]="t('current.title')" [description]="t('current.description')">
+      <moss-email-current [email]="user.email" [verifiedAt]="user.emailVerifiedAt" />
+    </moss-profile-section>
+
+    <moss-profile-section [heading]="t('change.title')" [description]="t('change.description')">
+      <tx-steps variant="track" readonly [items]="steps()" [activeIndex]="step()" />
+
+      <div class="profile-email__layout">
+        <div class="profile-email__content">
+          @switch (step()) {
+            @case (ProfileEmailStep.Done) {
+              <div
+                class="profile-email__step profile-email__done"
+                animate.enter="profile-email__step--enter"
+                role="status"
+              >
+                <span class="profile-email__done-icon"><tx-icon name="check" /></span>
+                <span class="profile-email__done-title">{{ t('done.title') }}</span>
+                <span class="profile-email__done-text">
+                  {{ t('done.text', { email: changedEmail() }) }}
+                </span>
+                <button
+                  txButton
+                  outlined
+                  severity="secondary"
+                  icon="refresh"
+                  (click)="startNewEmailChange()"
+                >
+                  {{ t('done.again') }}
+                </button>
+              </div>
+            }
+            @case (ProfileEmailStep.Code) {
+              <div class="profile-email__step" animate.enter="profile-email__step--enter">
+                @if (pending(); as pending) {
+                  <moss-email-code-step
+                    [pending]="pending"
+                    [code]="code"
+                    [isExpired]="isExpired()"
+                    [isEndingSoon]="isEndingSoon()"
+                    [canResend]="canResend()"
+                    [expiresIn]="expiresIn()"
+                    [resendIn]="resendIn()"
+                    [isSendingCode]="isSendingCode()"
+                    [isConfirmingCode]="isConfirmingCode()"
+                    (confirmed)="confirmEmailChange()"
+                    (resent)="resendCode()"
+                    (editRequested)="editEmail()"
+                  />
+                }
+                @if (errorKey(); as errorKey) {
+                  <tx-message
+                    class="profile-email__error"
+                    severity="danger"
+                    icon="exclamation-circle"
+                    [text]="t('errors.' + errorKey)"
+                  />
+                }
+                <div class="profile-email__actions">
+                  <button
+                    txButton
+                    outlined
+                    severity="secondary"
+                    icon="arrow-left"
+                    [disabled]="isConfirmingCode()"
+                    (click)="editEmail()"
+                  >
+                    {{ t('change.back') }}
+                  </button>
+                  <button
+                    txButton
+                    icon="check"
+                    [loading]="isConfirmingCode()"
+                    [disabled]="isExpired()"
+                    (click)="confirmEmailChange()"
+                  >
+                    {{ t('change.confirm') }}
+                  </button>
+                </div>
+              </div>
+            }
+            @default {
+              <form
+                [formGroup]="form"
+                txScrollToInvalid
+                (validSubmit)="requestEmailChange()"
+                class="profile-email__step"
+                animate.enter="profile-email__step--enter"
+              >
+                <tx-field [label]="t('fields.email')" required>
+                  <input
+                    txInput
+                    fluid
+                    type="email"
+                    formControlName="email"
+                    [placeholder]="t('placeholders.email')"
+                    autocomplete="email"
+                  />
+                </tx-field>
+                @if (errorKey(); as errorKey) {
+                  <tx-message
+                    class="profile-email__error"
+                    severity="danger"
+                    icon="exclamation-circle"
+                    [text]="t('errors.' + errorKey)"
+                  />
+                }
+                <tx-message
+                  severity="info"
+                  icon="info-circle"
+                  [text]="t('change.alert', { email: user.email })"
+                />
+                <div class="profile-email__actions">
+                  <button txButton type="submit" icon="send" [loading]="isSendingCode()">
+                    {{ t('change.sendCode') }}
+                  </button>
+                </div>
+              </form>
+            }
+          }
+        </div>
+        <div class="profile-email__visual">
+          <moss-email-envelope-scene
+            class="profile-email__scene"
+            [email]="sceneEmail()"
+            [code]="sceneCode()"
+            [isCodeSent]="step() !== ProfileEmailStep.Email"
+            [isConfirmed]="step() === ProfileEmailStep.Done"
+          />
+        </div>
+      </div>
+    </moss-profile-section>
+  }
+</section>

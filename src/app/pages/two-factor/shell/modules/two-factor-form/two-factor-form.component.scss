@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-1 flex-col;
+}
+
+.two-factor-form__form {
+  @apply grid gap-4;
+}
+
+.two-factor-form__footer {
+  @apply m-0;
+}

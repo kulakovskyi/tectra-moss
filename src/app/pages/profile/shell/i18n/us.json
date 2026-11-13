@@ -1,0 +1,8 @@
+{
+  "navLabel": "Account settings",
+  "nav": {
+    "general": "General",
+    "email": "Email",
+    "password": "Password"
+  }
+}

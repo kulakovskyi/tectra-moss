@@ -1,0 +1,45 @@
+<section *transloco="let t; prefix: 'mossLanding'" id="pricing" class="landing-pricing">
+  <div class="landing-pricing__intro" txInView>
+    <h2 class="landing-pricing__title">{{ t('pricing.title') }}</h2>
+    <p class="landing-pricing__text">{{ t('pricing.text') }}</p>
+  </div>
+  <div class="landing-pricing__grid">
+    @for (plan of plans; track plan.key) {
+      <tx-card class="landing-pricing__plan" txInView [style.transition-delay.ms]="$index * 100">
+        <div class="landing-pricing__plan-body">
+          <div class="landing-pricing__plan-head">
+            <h3 class="landing-pricing__plan-name">{{ t('pricing.' + plan.key + '.name') }}</h3>
+            @if (plan.featured) {
+              <tx-tag [value]="t('pricing.popular')" severity="success" />
+            }
+          </div>
+          <p class="landing-pricing__plan-text">{{ t('pricing.' + plan.key + '.text') }}</p>
+          <div class="landing-pricing__price">
+            <span class="landing-pricing__price-value">{{
+              t('pricing.' + plan.key + '.price')
+            }}</span>
+            <span class="landing-pricing__price-period">{{ t('pricing.perMonth') }}</span>
+          </div>
+          <div class="landing-pricing__perks">
+            @for (perk of plan.perks; track perk) {
+              <div class="landing-pricing__perk">
+                <tx-icon name="check" class="landing-pricing__perk-icon" />
+                <span>{{ t('pricing.perks.' + perk) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+        <div txCardFooter class="landing-pricing__plan-footer">
+          <a
+            txButton
+            fluid
+            [routerLink]="startRoute()"
+            [severity]="plan.featured ? 'primary' : 'secondary'"
+            [outlined]="!plan.featured"
+            >{{ t('pricing.choose', { plan: t('pricing.' + plan.key + '.name') }) }}</a
+          >
+        </div>
+      </tx-card>
+    }
+  </div>
+</section>

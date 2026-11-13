@@ -1,0 +1,27 @@
+{
+  "title": "Set a new password",
+  "subtitle": "Choose a password you do not use anywhere else.",
+  "submit": "Save the password",
+  "missingToken": "This link is missing or has expired. Ask for a new one.",
+  "requestNew": "Send a new link",
+  "back": "Back to sign in",
+  "fields": {
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the password"
+  },
+  "placeholders": {
+    "newPassword": "Create a new password",
+    "confirmPassword": "Repeat the new password"
+  },
+  "errors": {
+    "linkExpired": "This link has expired. Ask for a new one.",
+    "passwordMismatch": "The passwords do not match.",
+    "checkFields": "Check the highlighted fields.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  },
+  "hints": {
+    "password": "At least 8 characters with upper and lower case letters and a digit."
+  }
+}

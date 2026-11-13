@@ -1,0 +1,31 @@
+<div class="contact-form-skeleton">
+  <div class="contact-form-skeleton__heading">
+    <tx-skeleton width="14rem" height="1.5rem" />
+    <tx-skeleton width="20rem" height="0.875rem" />
+  </div>
+  <div class="contact-form-skeleton__card">
+    @for (section of sections; track section.key) {
+      <div class="contact-form-skeleton__section">
+        <div class="contact-form-skeleton__intro">
+          <tx-skeleton width="6rem" height="1.125rem" />
+          <tx-skeleton width="12rem" height="0.75rem" />
+        </div>
+        <div class="contact-form-skeleton__fields">
+          @for (field of [].constructor(section.fields); track $index) {
+            <div
+              class="contact-form-skeleton__field"
+              [class.contact-form-skeleton__field--wide]="section.fields % 2 === 1 && $first"
+            >
+              <tx-skeleton width="6rem" height="0.875rem" />
+              <tx-skeleton height="2.5rem" borderRadius="999px" />
+            </div>
+          }
+        </div>
+      </div>
+    }
+    <div class="contact-form-skeleton__actions">
+      <tx-skeleton width="6rem" height="2.5rem" borderRadius="999px" />
+      <tx-skeleton width="9rem" height="2.5rem" borderRadius="999px" />
+    </div>
+  </div>
+</div>

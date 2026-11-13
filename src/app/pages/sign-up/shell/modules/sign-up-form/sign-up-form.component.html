@@ -1,0 +1,64 @@
+<ng-container *transloco="let t; prefix: 'mossSignUp'">
+  <moss-auth-frame [heading]="t('title')" [subtitle]="t('subtitle')">
+    <form [formGroup]="form" txScrollToInvalid (validSubmit)="signUp()" class="sign-up-form__form">
+      @if (errorKey(); as errorKey) {
+        <tx-message severity="danger" icon="exclamation-circle" [text]="t('errors.' + errorKey)" />
+      }
+      <tx-field [label]="t('fields.name')" required>
+        <input
+          txInput
+          fluid
+          formControlName="name"
+          [placeholder]="t('placeholders.name')"
+          autocomplete="name"
+        />
+      </tx-field>
+      <tx-field [label]="t('fields.company')" required>
+        <input
+          txInput
+          fluid
+          formControlName="company"
+          [placeholder]="t('placeholders.company')"
+          autocomplete="organization"
+        />
+      </tx-field>
+      <tx-field
+        [label]="t('fields.email')"
+        required
+        [errorText]="
+          fieldErrors()['email'] ? t('serverErrors.' + fieldErrors()['email']) : undefined
+        "
+      >
+        <input
+          txInput
+          fluid
+          type="email"
+          formControlName="email"
+          [placeholder]="t('placeholders.email')"
+          autocomplete="email"
+        />
+      </tx-field>
+      <tx-field [label]="t('fields.password')" required [hint]="t('hints.password')">
+        <tx-password
+          formControlName="password"
+          [placeholder]="t('placeholders.newPassword')"
+          [toggleMask]="true"
+          [feedback]="true"
+          autocomplete="new-password"
+          fluid
+        />
+      </tx-field>
+      <tx-field [messages]="{ required: t('errors.termsRequired') }">
+        <tx-checkbox formControlName="terms" [label]="t('fields.terms')" />
+      </tx-field>
+      <button txButton type="submit" fluid [loading]="isSubmitting()">
+        {{ t('submit') }}
+      </button>
+    </form>
+
+    <p mossAuthFooter class="sign-up-form__footer">
+      {{ t('haveAccount') }}
+      <a txButton link routerLink="/sign-in">{{ t('signIn') }}</a>
+    </p>
+  </moss-auth-frame>
+</ng-container>

@@ -1,0 +1,9 @@
+export const BYTES_IN_KILOBYTE = 1024;
+
+export const PROFILE_AVATAR_MAX_BYTES = 512 * BYTES_IN_KILOBYTE;
+
+export const PROFILE_AVATAR_SIZE = 80;
+
+export const PROFILE_NAME_MAX_LENGTH = 80;
+
+export const PROFILE_COMPANY_MAX_LENGTH = 120;

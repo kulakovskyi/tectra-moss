@@ -1,0 +1,87 @@
+<section *transloco="let t; prefix: 'mossProfileGeneral'" class="profile-general">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (user(); as user) {
+    <moss-profile-section [heading]="t('details.title')" [description]="t('details.description')">
+      <tx-pill
+        mossProfileSectionIntro
+        class="profile-general__role"
+        tone="primary"
+        size="small"
+        icon="shield"
+        [value]="t('roles.' + user.role)"
+      />
+
+      <moss-profile-photo
+        [user]="user"
+        [isLoading]="isSavingPhoto()"
+        (photoSelected)="savePhoto($event)"
+        (photoRemoved)="confirmPhotoRemoval()"
+      />
+
+      <form
+        [formGroup]="form"
+        txScrollToInvalid
+        (validSubmit)="saveProfile()"
+        class="profile-general__form"
+      >
+        @if (errorKey(); as errorKey) {
+          <tx-message
+            class="profile-general__error"
+            severity="danger"
+            icon="exclamation-circle"
+            [text]="t('errors.' + errorKey)"
+          />
+        }
+        <div class="profile-general__fields">
+          <tx-field [label]="t('fields.name')" required>
+            <input
+              txInput
+              fluid
+              formControlName="name"
+              [placeholder]="t('placeholders.name')"
+              autocomplete="name"
+            />
+          </tx-field>
+          <tx-field [label]="t('fields.company')">
+            <input
+              txInput
+              fluid
+              formControlName="company"
+              [placeholder]="t('placeholders.company')"
+              autocomplete="organization"
+            />
+          </tx-field>
+          <tx-field
+            class="profile-general__wide"
+            [label]="t('fields.email')"
+            [hint]="t('hints.email')"
+          >
+            <input
+              txInput
+              fluid
+              readonly
+              type="email"
+              [value]="user.email"
+              [placeholder]="t('placeholders.email')"
+            />
+          </tx-field>
+        </div>
+        <div class="profile-general__actions">
+          <a txButton text severity="secondary" icon="envelope" routerLink="/profile/email">
+            {{ t('changeEmail') }}
+          </a>
+          <button
+            txButton
+            type="submit"
+            icon="check"
+            [loading]="isSavingProfile()"
+            [disabled]="!changes.changed()"
+          >
+            {{ t('save') }}
+          </button>
+        </div>
+      </form>
+    </moss-profile-section>
+  }
+</section>

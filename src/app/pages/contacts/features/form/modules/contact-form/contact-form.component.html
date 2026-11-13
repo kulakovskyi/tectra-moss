@@ -1,0 +1,129 @@
+<section *transloco="let t; prefix: 'mossContactForm'" class="contact-form">
+  @if (isLoadingContact()) {
+    <moss-contact-form-skeleton />
+  } @else if (isNotFound()) {
+    <div class="contact-form__card">
+      <tx-empty-state icon="address-book" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/contacts">
+          {{ t('actions.backToList') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (contact.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage" />
+  } @else {
+    <tx-page-header
+      [title]="isEdit() ? t('editTitle', { name: contact.value()?.name ?? '' }) : t('createTitle')"
+      [subtitle]="isEdit() ? t('editSubtitle') : t('createSubtitle')"
+    />
+
+    <form
+      [formGroup]="form"
+      txScrollToInvalid
+      (validSubmit)="saveContact()"
+      class="contact-form__card"
+    >
+      <div class="contact-form__section">
+        <div class="contact-form__intro">
+          <h2 class="contact-form__title">{{ t('sections.person') }}</h2>
+          <p class="contact-form__description">{{ t('sections.personText') }}</p>
+        </div>
+        <div class="contact-form__fields">
+          <tx-field class="contact-form__wide" [label]="t('fields.name')" required>
+            <input
+              txInput
+              fluid
+              formControlName="name"
+              [placeholder]="t('placeholders.name')"
+              autocomplete="name"
+            />
+          </tx-field>
+          <tx-field
+            [label]="t('fields.email')"
+            required
+            [errorText]="
+              fieldErrors()['email'] ? t('serverErrors.' + fieldErrors()['email']) : undefined
+            "
+          >
+            <input
+              txInput
+              fluid
+              type="email"
+              formControlName="email"
+              [placeholder]="t('placeholders.email')"
+              autocomplete="email"
+            />
+          </tx-field>
+          <tx-field [label]="t('fields.phone')" [messages]="{ pattern: t('errors.phone') }">
+            <input
+              txInput
+              fluid
+              type="tel"
+              formControlName="phone"
+              [placeholder]="t('placeholders.phone')"
+              autocomplete="tel"
+            />
+          </tx-field>
+        </div>
+      </div>
+
+      <div class="contact-form__section">
+        <div class="contact-form__intro">
+          <h2 class="contact-form__title">{{ t('sections.work') }}</h2>
+          <p class="contact-form__description">{{ t('sections.workText') }}</p>
+        </div>
+        <div class="contact-form__fields">
+          <tx-field [label]="t('fields.company')" required>
+            <input
+              txInput
+              fluid
+              formControlName="company"
+              [placeholder]="t('placeholders.company')"
+              autocomplete="organization"
+            />
+          </tx-field>
+          <tx-field [label]="t('fields.jobTitle')">
+            <input
+              txInput
+              fluid
+              formControlName="jobTitle"
+              [placeholder]="t('placeholders.jobTitle')"
+              autocomplete="organization-title"
+            />
+          </tx-field>
+          <tx-field [label]="t('fields.status')" required>
+            <tx-select
+              fluid
+              formControlName="status"
+              [options]="statusOptions()"
+              [placeholder]="t('placeholders.status')"
+            />
+          </tx-field>
+          <tx-field
+            [label]="t('fields.owner')"
+            required
+            [errorText]="
+              fieldErrors()['ownerId'] ? t('serverErrors.' + fieldErrors()['ownerId']) : undefined
+            "
+          >
+            <tx-select
+              fluid
+              formControlName="ownerId"
+              [options]="ownerOptions()"
+              [placeholder]="t('placeholders.owner')"
+            />
+          </tx-field>
+        </div>
+      </div>
+
+      <div class="contact-form__actions">
+        <button txButton type="button" outlined severity="secondary" [txGoBack]="backLink()">
+          {{ t('actions.cancel') }}
+        </button>
+        <button txButton type="submit" icon="check" [loading]="isSaving()" [disabled]="isSaving()">
+          {{ isEdit() ? t('actions.save') : t('actions.create') }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

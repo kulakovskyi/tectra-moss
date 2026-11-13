@@ -1,0 +1,18 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply pointer-events-none absolute inset-0 -z-10;
+}
+
+.status-backdrop__grid {
+  @apply absolute inset-0;
+
+  --grid-line: color-mix(in srgb, var(--tx-text-primary) 8%, transparent);
+
+  background-image:
+    linear-gradient(var(--grid-line) --spacing(0.25), transparent --spacing(0.25)),
+    linear-gradient(90deg, var(--grid-line) --spacing(0.25), transparent --spacing(0.25));
+  background-position: center;
+  background-size: --spacing(8) --spacing(8);
+  mask-image: radial-gradient(ellipse at center, var(--tx-text-primary) 25%, transparent 75%);
+}

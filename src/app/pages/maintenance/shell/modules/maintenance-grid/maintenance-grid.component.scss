@@ -1,0 +1,97 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block w-full;
+}
+
+.maintenance-grid {
+  @apply relative grid gap-1.5 overflow-hidden rounded-lg bg-card p-4 ring-1 ring-border;
+
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+}
+
+.maintenance-grid__tile {
+  @apply block aspect-square rounded-xs bg-ground;
+
+  animation: maintenance-rebuild 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation-delay: calc(var(--tile-column) * 240ms + var(--tile-row) * 20ms);
+}
+
+.maintenance-grid__tile--filled {
+  @apply bg-primary;
+
+  animation-name: maintenance-rebuild-filled;
+}
+
+.maintenance-grid__scan {
+  @apply absolute top-3 bottom-3 left-0 w-0.5 rounded-full bg-primary;
+
+  animation: maintenance-scan 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes maintenance-rebuild-filled {
+  0%,
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  22% {
+    opacity: 0.15;
+    transform: scale(0.55);
+  }
+
+  40%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes maintenance-rebuild {
+  0%,
+  10% {
+    transform: scale(1);
+  }
+
+  24% {
+    transform: scale(0.7);
+  }
+
+  40%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes maintenance-scan {
+  0% {
+    left: --spacing(3);
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  60% {
+    left: calc(100% - --spacing(3.5));
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    left: calc(100% - --spacing(3.5));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-grid__tile {
+    animation: none;
+  }
+
+  .maintenance-grid__scan {
+    @apply hidden;
+  }
+}

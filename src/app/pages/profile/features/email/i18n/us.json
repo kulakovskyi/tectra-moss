@@ -1,0 +1,77 @@
+{
+  "title": "Email",
+  "subtitle": "The address for sign-in, password resets and security alerts.",
+  "current": {
+    "title": "Current address",
+    "description": "Confirmed with a code. Only you can change it.",
+    "verified": "Confirmed",
+    "since": "since {{ date }}",
+    "usages": {
+      "password": {
+        "title": "Password reset",
+        "hint": "Reset links are sent only here."
+      },
+      "alerts": {
+        "title": "Security alerts",
+        "hint": "We write here when your password is changed or reset."
+      },
+      "access": {
+        "title": "Sign-in",
+        "hint": "You sign in to Moss with this address."
+      }
+    }
+  },
+  "change": {
+    "title": "Change email",
+    "description": "The new address works after you enter the code sent to it.",
+    "steps": {
+      "email": "New address",
+      "code": "Code from the email",
+      "done": "Done"
+    },
+    "alert": "{{ email }} stays your email until you enter the code. After the change, reset links sent earlier stop working.",
+    "sendCode": "Send code",
+    "back": "Back",
+    "confirm": "Confirm"
+  },
+  "fields": {
+    "email": "New email"
+  },
+  "placeholders": {
+    "email": "anna@company.com"
+  },
+  "code": {
+    "sentTo": "We sent a 6-digit code to",
+    "changeEmail": "Change email",
+    "label": "Code from the email",
+    "demoHint": "Demo mode: the code is {{ code }}.",
+    "expiresIn": "Code is valid for {{ time }}",
+    "expired": "The code has expired",
+    "resend": "Send a new code",
+    "resendIn": "New code in {{ time }}",
+    "hint": "Can't find the email? Check Spam and Promotions, or send a new code."
+  },
+  "scene": {
+    "tag": "Code",
+    "confirmed": "Confirmed"
+  },
+  "done": {
+    "title": "Email changed",
+    "text": "{{ email }} is now your address. Reset links and security alerts go there.",
+    "again": "Change again"
+  },
+  "errors": {
+    "same": "This is already your email.",
+    "taken": "This email is already used by another account.",
+    "resendTooSoon": "Please wait a moment before asking for another code.",
+    "invalidCode": "The code is not correct. Check the email and try again.",
+    "codeExpired": "The code has expired. Send a new one.",
+    "checkFields": "Check the highlighted fields.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  },
+  "toasts": {
+    "codeSent": "We sent a code to the new address.",
+    "changed": "Email changed."
+  }
+}

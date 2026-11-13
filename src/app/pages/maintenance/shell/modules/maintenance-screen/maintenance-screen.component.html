@@ -1,0 +1,34 @@
+<main *transloco="let t; prefix: 'mossMaintenance'" class="maintenance-screen">
+  <div class="maintenance-screen__layout">
+    <section class="maintenance-screen__copy">
+      <div class="maintenance-screen__brand">
+        <tx-mascot size="40px" [playful]="false" />
+        <span class="maintenance-screen__app">Moss</span>
+      </div>
+
+      <h1 class="maintenance-screen__title">{{ t('title') }}</h1>
+      <p class="maintenance-screen__text">{{ t('text') }}</p>
+
+      <div class="maintenance-screen__facts" role="list" [attr.aria-label]="t('facts.label')">
+        @for (fact of facts; track fact.key) {
+          <div class="maintenance-screen__fact" role="listitem">
+            <span
+              class="maintenance-screen__fact-icon"
+              [class.maintenance-screen__fact-icon--done]="fact.isDone"
+            >
+              <tx-icon [name]="fact.icon" />
+            </span>
+            <span>{{ t('facts.' + fact.key) }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="maintenance-screen__actions">
+        <button txButton icon="refresh" (click)="reloadPage()">{{ t('reload') }}</button>
+        <span class="maintenance-screen__hint">{{ t('hint') }}</span>
+      </div>
+    </section>
+
+    <moss-maintenance-grid class="maintenance-screen__grid" />
+  </div>
+</main>

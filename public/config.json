@@ -1,0 +1,14 @@
+{
+  "api": {
+    "mode": "mock",
+    "baseUrl": "/api",
+    "mockLatencyMs": 400,
+    "mockFailureRate": 0
+  },
+  "features": {
+    "signUp": true,
+    "commandPalette": true,
+    "contactsExport": true,
+    "contactsBulkActions": true
+  }
+}

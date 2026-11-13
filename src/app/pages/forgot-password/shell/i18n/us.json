@@ -1,0 +1,22 @@
+{
+  "title": "Forgot your password?",
+  "subtitle": "Enter your email and we will send you a link to set a new one.",
+  "submit": "Send the link",
+  "sentTitle": "Check your inbox",
+  "sentText": "If an account exists for {{ email }}, a link to set a new password is on its way.",
+  "openPreview": "Open the reset link",
+  "previewHint": "The demo does not send emails, so the link opens here.",
+  "back": "Back to sign in",
+  "fields": {
+    "email": "Work email"
+  },
+  "placeholders": {
+    "email": "anna@company.com"
+  },
+  "errors": {
+    "checkFields": "Check the highlighted fields.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  }
+}

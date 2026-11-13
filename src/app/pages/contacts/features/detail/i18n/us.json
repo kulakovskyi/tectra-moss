@@ -1,0 +1,37 @@
+{
+  "actions": {
+    "back": "Back",
+    "backToList": "Back to contacts",
+    "edit": "Edit",
+    "delete": "Delete",
+    "email": "Write an email",
+    "call": "Call",
+    "retry": "Try again"
+  },
+  "facts": {
+    "title": "Details",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "jobTitle": "Job title",
+    "owner": "Owner",
+    "lastActivity": "Last activity",
+    "noActivity": "No activity yet",
+    "added": "Added"
+  },
+  "activity": {
+    "title": "Activity",
+    "empty": "No activity here yet",
+    "text": "Calls, emails, meetings and notes with this person will show up here."
+  },
+  "notFound": {
+    "title": "Contact not found",
+    "text": "It may have been deleted, or the link is wrong."
+  },
+  "confirmDelete": {
+    "title": "Delete {{ name }}?",
+    "message": "The contact and its history will be removed. This cannot be undone.",
+    "accept": "Delete contact",
+    "reject": "Cancel"
+  }
+}

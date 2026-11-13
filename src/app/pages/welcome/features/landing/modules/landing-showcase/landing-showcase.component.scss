@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+.landing-showcase {
+  @apply mx-auto grid max-w-6xl gap-20 px-4 py-16 sm:px-6 lg:gap-28 lg:py-24;
+}
+
+.landing-showcase__row {
+  @apply grid items-center gap-10 lg:grid-cols-2 lg:gap-16;
+}
+
+.landing-showcase__copy {
+  @apply grid max-w-md gap-5 reveal;
+}
+
+.landing-showcase__title {
+  @apply m-0 text-3xl font-bold;
+}
+
+.landing-showcase__text {
+  @apply m-0 text-lg text-muted;
+}
+
+.landing-showcase__points {
+  @apply grid gap-3;
+}
+
+.landing-showcase__point {
+  @apply flex items-center gap-3;
+}
+
+.landing-showcase__point-icon {
+  @apply text-primary;
+}
+
+.landing-showcase__visual {
+  @apply flex min-h-80 items-center justify-center rounded-xl bg-ground p-6 sm:p-10;
+}
+
+.landing-showcase__visual {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--tx-text-primary) 12%, transparent) 0.0625rem,
+    transparent 0.09rem
+  );
+  background-size: 1.25rem 1.25rem;
+  background-position: center;
+}
+
+@media (min-width: 64rem) {
+  .landing-showcase__row--flip > :first-child {
+    order: 2;
+  }
+}

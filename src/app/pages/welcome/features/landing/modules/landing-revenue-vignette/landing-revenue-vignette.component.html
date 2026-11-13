@@ -1,0 +1,24 @@
+<div *transloco="let t; prefix: 'mossLanding.revenue'" class="landing-revenue">
+  <div class="landing-revenue__head">
+    <div class="landing-revenue__heading">
+      <span class="landing-revenue__title">{{ t('title') }}</span>
+      <span class="landing-revenue__subtitle">{{ t('subtitle') }}</span>
+    </div>
+    <span class="landing-revenue__total">{{ total() }}</span>
+  </div>
+  <div class="landing-revenue__chart">
+    @for (item of months(); track item.month) {
+      <div class="landing-revenue__column">
+        <div class="landing-revenue__track">
+          <span
+            class="landing-revenue__bar"
+            [class.landing-revenue__bar--last]="item.last"
+            [style.height.%]="item.share"
+            [style.--bar-index]="item.index"
+          ></span>
+        </div>
+        <span class="landing-revenue__month">{{ item.name }}</span>
+      </div>
+    }
+  </div>
+</div>

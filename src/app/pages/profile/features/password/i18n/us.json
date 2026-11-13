@@ -1,0 +1,72 @@
+{
+  "title": "Password",
+  "subtitle": "Keep your account safe with a strong password.",
+  "status": {
+    "title": "Sign-in security",
+    "description": "How your account is protected right now.",
+    "changed": "Password changed {{ time }}",
+    "never": "The password has not been changed yet",
+    "twoFactorOn": "Two-factor sign-in is on",
+    "twoFactorOff": "Two-factor sign-in is off",
+    "alerts": "Alerts go to your email"
+  },
+  "form": {
+    "title": "Change password",
+    "description": "You stay signed in on this device; other sessions are signed out.",
+    "submit": "Update password",
+    "effect": "After the change, other sessions are signed out, reset links sent earlier stop working, and we email you about it."
+  },
+  "fields": {
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password"
+  },
+  "placeholders": {
+    "currentPassword": "Your current password",
+    "newPassword": "Create a new password",
+    "confirmPassword": "Repeat the new password"
+  },
+  "rules": {
+    "length": "8 characters or more",
+    "lower": "A lower-case letter",
+    "upper": "An upper-case letter",
+    "digit": "A digit",
+    "different": "Differs from the current one"
+  },
+  "strength": {
+    "empty": "Not set",
+    "weak": "Weak",
+    "fair": "Fair",
+    "good": "Good",
+    "strong": "Strong"
+  },
+  "scene": {
+    "open": "Waiting for a strong password",
+    "ready": "Ready to lock",
+    "protected": "Protected"
+  },
+  "errors": {
+    "currentInvalid": "The current password is not correct.",
+    "sameAsCurrent": "The new password must differ from the current one.",
+    "tooManyAttempts": "Too many wrong passwords. Wait a few minutes and try again.",
+    "passwordMismatch": "The passwords do not match.",
+    "checkFields": "Check the highlighted fields.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  },
+  "done": {
+    "title": "Password updated",
+    "text": "Use the new password the next time you sign in.",
+    "sessions": {
+      "one": "{{ count }} other session was signed out",
+      "few": "{{ count }} other sessions were signed out",
+      "many": "{{ count }} other sessions were signed out"
+    },
+    "noSessions": "There were no other active sessions",
+    "notification": "We emailed {{ email }} about the change",
+    "again": "Done"
+  },
+  "toasts": {
+    "changed": "Password changed."
+  }
+}

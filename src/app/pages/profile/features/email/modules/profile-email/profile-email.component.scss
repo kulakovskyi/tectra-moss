@@ -1,0 +1,115 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.profile-email {
+  @apply grid gap-6;
+}
+
+.profile-email__layout {
+  @apply grid grid-cols-1 gap-6;
+}
+
+.profile-email__content {
+  @apply min-w-0;
+}
+
+.profile-email__step {
+  @apply flex flex-col gap-5;
+}
+
+.profile-email__step--enter {
+  animation: profile-email-step-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.profile-email__error {
+  animation: profile-email-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.profile-email__actions {
+  @apply flex flex-wrap justify-end gap-2 border-t border-border pt-5;
+}
+
+.profile-email__done {
+  @apply items-start gap-3;
+}
+
+.profile-email__done-icon {
+  @apply flex size-12 items-center justify-center rounded-xl text-lg text-primary-contrast;
+
+  background-color: var(--tx-success-base);
+  animation: profile-email-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
+}
+
+.profile-email__done-title {
+  @apply text-lg font-semibold;
+}
+
+.profile-email__done-text {
+  @apply mb-2 text-sm text-muted;
+}
+
+.profile-email__visual {
+  @apply relative hidden h-112 overflow-hidden rounded-lg bg-ground;
+}
+
+@container (width >= 44rem) {
+  .profile-email__layout {
+    grid-template-columns: minmax(0, 1fr) --spacing(80);
+  }
+
+  .profile-email__visual {
+    @apply block;
+  }
+}
+
+.profile-email__scene {
+  @apply -mt-10 scale-90;
+}
+
+@keyframes profile-email-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes profile-email-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+}
+
+@keyframes profile-email-shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-email__step--enter,
+  .profile-email__error,
+  .profile-email__done-icon {
+    animation: none;
+  }
+}

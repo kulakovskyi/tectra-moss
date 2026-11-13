@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.contacts-bulk-bar {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-card px-4 py-2.5 ring-1 ring-border;
+}
+
+.contacts-bulk-bar__count {
+  @apply text-sm font-semibold text-text;
+}
+
+.contacts-bulk-bar__actions {
+  @apply flex flex-wrap items-center gap-2;
+}

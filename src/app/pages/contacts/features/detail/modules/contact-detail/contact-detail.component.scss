@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.contact-detail {
+  @apply grid gap-6;
+}
+
+.contact-detail__header-actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.contact-detail__grid {
+  @apply grid items-start gap-6 lg:grid-cols-3;
+}
+
+.contact-detail__summary {
+  @apply lg:sticky lg:top-6;
+}
+
+.contact-detail__main {
+  @apply grid gap-6 lg:col-span-2;
+}
+
+.contact-detail__activity {
+  @apply flex flex-col gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.contact-detail__section-title {
+  @apply m-0 text-base font-semibold;
+}
+
+.contact-detail__missing {
+  @apply rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.contact-detail__message {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}

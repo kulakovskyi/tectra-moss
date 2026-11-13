@@ -1,0 +1,8 @@
+{
+  "status": {
+    "lead": "Лід",
+    "prospect": "Потенційний",
+    "customer": "Клієнт",
+    "churned": "Пішов"
+  }
+}

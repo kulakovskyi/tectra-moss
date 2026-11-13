@@ -1,0 +1,163 @@
+{
+  "hero": {
+    "badge": "New: drag deals between stages",
+    "title": "The calm CRM for small teams",
+    "text": "Keep clients, deals and tasks in one quiet place. Moss shows what needs you today and stays out of the way the rest of the time.",
+    "start": "Start free",
+    "demo": "Try the demo",
+    "note": "No card needed. Free for up to 3 people."
+  },
+  "preview": {
+    "title": "Fernway Studio",
+    "subtitle": "This week",
+    "label": "Sales this week",
+    "openDeals": "Open deals",
+    "pipeline": "Pipeline",
+    "won": "Won this month",
+    "tasks": "Tasks for today"
+  },
+  "features": {
+    "title": "Everything a small sales team needs",
+    "text": "No setup weeks, no consultants. Moss is ready the moment you sign in.",
+    "contacts": {
+      "title": "Every client in one place",
+      "text": "People, companies, notes and the whole history of a relationship on one page."
+    },
+    "pipeline": {
+      "title": "A pipeline you can drag",
+      "text": "See every deal by stage and move it forward with one gesture."
+    },
+    "tasks": {
+      "title": "Tasks that find you",
+      "text": "Calls and follow-ups arrive on the day they are due, not a week later."
+    },
+    "reports": {
+      "title": "Reports without spreadsheets",
+      "text": "Revenue, win rate and pipeline health update while you work."
+    },
+    "roles": {
+      "title": "Roles that fit your team",
+      "text": "Admins, managers, agents and viewers see exactly what they need."
+    },
+    "languages": {
+      "title": "Speaks your language",
+      "text": "English and Ukrainian today, with dates and money in the local format."
+    }
+  },
+  "steps": {
+    "title": "Up and running in an afternoon",
+    "import": {
+      "title": "Bring your contacts",
+      "text": "Import a spreadsheet or add the first clients by hand."
+    },
+    "pipeline": {
+      "title": "Shape your pipeline",
+      "text": "Name the stages the way your team already talks about deals."
+    },
+    "invite": {
+      "title": "Invite the team",
+      "text": "Give each person a role and start working from one shared list."
+    }
+  },
+  "pricing": {
+    "title": "Simple pricing",
+    "text": "Start free and pay only when the team grows.",
+    "popular": "Most popular",
+    "perMonth": "per person / month",
+    "choose": "Choose {{ plan }}",
+    "starter": {
+      "name": "Starter",
+      "price": "$0",
+      "text": "For a founder and the first clients."
+    },
+    "team": {
+      "name": "Team",
+      "price": "$12",
+      "text": "For a sales team that closes every week."
+    },
+    "business": {
+      "name": "Business",
+      "price": "$24",
+      "text": "For companies with several teams."
+    },
+    "perks": {
+      "users": "Unlimited contacts and deals",
+      "contacts": "Notes, files and history",
+      "pipeline": "Pipeline with custom stages",
+      "reports": "Reports and forecasts",
+      "roles": "Custom roles and audit log",
+      "support": "Priority support"
+    }
+  },
+  "faq": {
+    "title": "Questions, answered",
+    "trial": {
+      "question": "Is there a free plan?",
+      "answer": "Yes. Starter is free for up to three people, with no time limit and no card."
+    },
+    "import": {
+      "question": "Can I bring my data from another tool?",
+      "answer": "Export your contacts and deals to a spreadsheet and import it in a few clicks."
+    },
+    "languages": {
+      "question": "Which languages does Moss speak?",
+      "answer": "English and Ukrainian. Each person picks their own language in the top bar."
+    },
+    "security": {
+      "question": "Who can see our deals?",
+      "answer": "Only the people you invite, and only what their role allows. Two-step sign-in is available for every account."
+    }
+  },
+  "cta": {
+    "title": "Bring calm to your sales",
+    "text": "Create a workspace in a minute and invite the team when you are ready.",
+    "action": "Create a free workspace"
+  },
+  "showcase": {
+    "pipeline": {
+      "title": "See every deal at a glance",
+      "text": "Deals move through the stages your team already uses. Drag a card when a client says yes.",
+      "points": {
+        "stages": "Stages named your way",
+        "drag": "Move deals with one gesture",
+        "forecast": "Forecast from the pipeline value"
+      }
+    },
+    "revenue": {
+      "title": "Know where the month is going",
+      "text": "Revenue builds up as deals close, so the team sees the trend long before the month ends.",
+      "points": {
+        "live": "Updates as deals close",
+        "compare": "Compare with previous months",
+        "export": "Export for your accountant"
+      }
+    },
+    "tasks": {
+      "title": "Never miss a follow-up",
+      "text": "Calls, proposals and contracts arrive on the right day and tick off as you go.",
+      "points": {
+        "today": "A clear list for today",
+        "reminders": "Reminders before a deal goes cold",
+        "team": "Shared with the whole team"
+      }
+    }
+  },
+  "pipeline": {
+    "title": "Pipeline",
+    "lead": "Lead",
+    "proposal": "Proposal",
+    "won": "Won"
+  },
+  "revenue": {
+    "title": "Revenue",
+    "subtitle": "Last six months"
+  },
+  "tasks": {
+    "title": "Today",
+    "dueToday": "Today",
+    "call": "Call Northwind Bakery",
+    "proposal": "Send the proposal to Atlas Studio",
+    "contract": "Prepare the Pinecrest contract",
+    "demo": "Book a demo with Lumen Clinic"
+  }
+}

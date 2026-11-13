@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.profile-general {
+  @apply grid gap-6;
+}
+
+.profile-general__role {
+  @apply mt-3 self-start;
+}
+
+.profile-general__photo {
+  @apply self-start;
+}
+
+.profile-general__form {
+  @apply grid gap-5;
+}
+
+.profile-general__error {
+  @apply motion-safe:animate-rise;
+}
+
+.profile-general__fields {
+  @apply grid gap-x-4 gap-y-5 md:grid-cols-2;
+}
+
+.profile-general__wide {
+  @apply md:col-span-2;
+}
+
+.profile-general__actions {
+  @apply flex flex-wrap items-center justify-end gap-2 border-t border-border pt-5;
+}

@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "label": "Main",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ"
+  },
+  "actions": {
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "tectra": "Built on tectra"
+  }
+}

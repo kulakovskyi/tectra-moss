@@ -1,0 +1,27 @@
+<div *transloco="let t; prefix: 'mossProfileEmail.current'" class="email-current">
+  <div class="email-current__hero">
+    <span class="email-current__icon"><tx-icon name="envelope" /></span>
+    <div class="email-current__address">
+      <span class="email-current__email">{{ email() }}</span>
+      <span class="email-current__meta">
+        <tx-pill tone="success" size="small" icon="verified" [value]="t('verified')" />
+        @if (verifiedAt(); as verifiedAt) {
+          <span class="email-current__since">
+            {{ t('since', { date: verifiedAt | mossDate }) }}
+          </span>
+        }
+      </span>
+    </div>
+  </div>
+  <div class="email-current__usages" role="list">
+    @for (usage of usages; track usage.key; let index = $index) {
+      <div class="email-current__usage" role="listitem" [style.animation-delay.ms]="index * 80">
+        <span class="email-current__usage-icon"><tx-icon [name]="usage.icon" /></span>
+        <span class="email-current__usage-text">
+          <span class="email-current__usage-title">{{ t('usages.' + usage.key + '.title') }}</span>
+          <span class="email-current__usage-hint">{{ t('usages.' + usage.key + '.hint') }}</span>
+        </span>
+      </div>
+    }
+  </div>
+</div>

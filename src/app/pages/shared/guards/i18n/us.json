@@ -1,0 +1,8 @@
+{
+  "unsavedChanges": {
+    "title": "Leave without saving?",
+    "message": "Your changes on this page will be lost.",
+    "accept": "Leave",
+    "reject": "Stay"
+  }
+}

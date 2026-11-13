@@ -1,0 +1,33 @@
+<div *transloco="let t; prefix: 'mossAuth.topBar'" class="auth-top-bar">
+  @if (features().commandPalette) {
+    <tx-command-palette
+      localFilter
+      [label]="t('search')"
+      [placeholder]="t('searchPlaceholder')"
+      [items]="paletteItems()"
+      [groupLabels]="{ pages: t('pages') }"
+    />
+  }
+  @if (!isCompact()) {
+    <tx-topbar-preferences raised />
+  }
+  @if (user(); as user) {
+    <span class="auth-top-bar__divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="auth-top-bar__account"
+      [attr.aria-label]="t('account')"
+      [txPopoverTrigger]="accountPopover"
+    >
+      <tx-avatar shape="square" [name]="user.name" [image]="user.avatar" />
+    </button>
+    <tx-popover #accountPopover placement="bottom-end" [dt]="popoverDt" [ariaLabel]="t('account')">
+      <moss-auth-account-menu
+        [user]="user"
+        [preferences]="isCompact()"
+        (navigated)="accountPopover.hide()"
+        (signedOut)="signOut()"
+      />
+    </tx-popover>
+  }
+</div>

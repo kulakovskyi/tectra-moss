@@ -1,0 +1,36 @@
+{
+  "title": "Create your workspace",
+  "subtitle": "Free for up to three people. No card needed.",
+  "submit": "Create account",
+  "haveAccount": "Already have an account?",
+  "signIn": "Sign in",
+  "fields": {
+    "name": "Your name",
+    "company": "Company",
+    "email": "Work email",
+    "password": "Password",
+    "terms": "I agree to the terms of service and the privacy policy"
+  },
+  "placeholders": {
+    "name": "Anna Morgan",
+    "company": "Bright Studio",
+    "email": "anna@company.com",
+    "newPassword": "Create a password"
+  },
+  "errors": {
+    "checkFields": "Check the highlighted fields.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment.",
+    "termsRequired": "Accept the terms to continue."
+  },
+  "hints": {
+    "password": "At least 8 characters with upper and lower case letters and a digit."
+  },
+  "serverErrors": {
+    "taken": "An account with this email already exists.",
+    "invalidCode": "The code is wrong. Check the app and try again.",
+    "expired": "The code has expired. Sign in again.",
+    "invalid": "This value is not valid."
+  }
+}

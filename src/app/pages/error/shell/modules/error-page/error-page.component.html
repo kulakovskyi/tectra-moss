@@ -1,0 +1,11 @@
+<moss-status-page
+  *transloco="let t; prefix: 'mossErrorPage'"
+  role="alert"
+  mascotState="thinking"
+  [title]="t('title')"
+  [text]="t('text')"
+>
+  <button txButton outlined severity="secondary" icon="refresh" (click)="tryAgain()">
+    {{ t('tryAgain') }}
+  </button>
+</moss-status-page>

@@ -1,0 +1,22 @@
+<tx-public-header *transloco="let t; prefix: 'mossNotAuth'" brand="Moss">
+  <span txPublicHeaderBrand class="not-auth-top-bar__brand">
+    <tx-mascot size="28px" [playful]="false" />
+    <span class="not-auth-top-bar__brand-name">Moss</span>
+  </span>
+  <nav txPublicHeaderNav [attr.aria-label]="t('nav.label')">
+    <a routerLink="/" fragment="features" (click)="scrollToSection('features')">{{
+      t('nav.features')
+    }}</a>
+    <a routerLink="/" fragment="how-it-works" (click)="scrollToSection('how-it-works')">{{
+      t('nav.howItWorks')
+    }}</a>
+    <a routerLink="/" fragment="pricing" (click)="scrollToSection('pricing')">{{
+      t('nav.pricing')
+    }}</a>
+    <a routerLink="/" fragment="faq" (click)="scrollToSection('faq')">{{ t('nav.faq') }}</a>
+  </nav>
+  <div txPublicHeaderActions>
+    <a txButton severity="secondary" text routerLink="/sign-in">{{ t('actions.signIn') }}</a>
+    <a txButton [routerLink]="startRoute()">{{ t('actions.getStarted') }}</a>
+  </div>
+</tx-public-header>

@@ -1,0 +1,40 @@
+<section *transloco="let t; prefix: 'mossLanding'" class="landing-hero">
+  <div class="landing-hero__intro">
+    <tx-tag [value]="t('hero.badge')" icon="sparkles" severity="success" />
+    <h1 class="landing-hero__title">{{ t('hero.title') }}</h1>
+    <p class="landing-hero__lead">{{ t('hero.text') }}</p>
+    <div class="landing-hero__actions">
+      <a txButton size="large" [routerLink]="startRoute()" icon="arrow-right" iconPos="right">{{
+        t('hero.start')
+      }}</a>
+      <a txButton size="large" severity="secondary" outlined routerLink="/sign-in">{{
+        t('hero.demo')
+      }}</a>
+    </div>
+    <p class="landing-hero__note">{{ t('hero.note') }}</p>
+  </div>
+
+  <tx-card
+    class="landing-hero__preview"
+    [title]="t('preview.title')"
+    [subtitle]="t('preview.subtitle')"
+  >
+    <div class="landing-hero__preview-body">
+      <tx-stat-tiles [ariaLabel]="t('preview.label')">
+        @for (stat of stats(); track stat.key) {
+          <tx-stat-tile
+            [label]="t('preview.' + stat.key)"
+            [icon]="stat.icon"
+            [value]="stat.formatted"
+          />
+        }
+      </tx-stat-tiles>
+      <div class="landing-hero__preview-footer">
+        <tx-mascot size="56px" />
+        <a txButton text routerLink="/sign-in" icon="arrow-right" iconPos="right">{{
+          t('hero.demo')
+        }}</a>
+      </div>
+    </div>
+  </tx-card>
+</section>

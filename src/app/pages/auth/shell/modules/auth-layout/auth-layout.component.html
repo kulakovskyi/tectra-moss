@@ -1,0 +1,13 @@
+<tx-app-layout
+  [title]="brandName"
+  logo="/moss-logo.svg"
+  stateKey="moss.sidebar"
+  [model]="menu()"
+  [menuLabel]="menuLabel()"
+>
+  <moss-auth-top-bar txAppTopbar [menu]="menu()" />
+  <main class="auth-layout__main">
+    <router-outlet />
+  </main>
+  <tx-app-footer txAppFooter variant="app" name="Moss" />
+</tx-app-layout>

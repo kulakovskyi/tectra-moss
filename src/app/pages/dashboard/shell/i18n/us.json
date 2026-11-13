@@ -1,0 +1,29 @@
+{
+  "title": "Hello, {{ name }}",
+  "subtitle": "{{ company }} · {{ role }}",
+  "roles": {
+    "admin": "Admin",
+    "manager": "Manager",
+    "agent": "Agent",
+    "viewer": "Viewer"
+  },
+  "welcome": {
+    "title": "Your workspace is ready",
+    "text": "Contacts, deals and tasks arrive here stage by stage. The menu on the left already shows where everything will live."
+  },
+  "shortcuts": {
+    "title": "Start here",
+    "contacts": {
+      "title": "Add your first contacts",
+      "text": "People and companies you work with"
+    },
+    "deals": {
+      "title": "Shape the pipeline",
+      "text": "Stages your team already uses"
+    },
+    "tasks": {
+      "title": "Plan the week",
+      "text": "Calls and follow-ups with due dates"
+    }
+  }
+}

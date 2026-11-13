@@ -1,0 +1,37 @@
+<div *transloco="let t; prefix: 'mossAuth.accountMenu'" class="auth-account-menu">
+  <div class="auth-account-menu__user">
+    <tx-avatar size="large" [name]="user().name" [image]="user().avatar" />
+    <div class="auth-account-menu__identity">
+      <span class="auth-account-menu__name">{{ user().name }}</span>
+      <span class="auth-account-menu__email">{{ user().email }}</span>
+    </div>
+  </div>
+  <tx-pill
+    class="auth-account-menu__role"
+    tone="primary"
+    size="small"
+    icon="shield"
+    [value]="t('roles.' + user().role)"
+  />
+  <nav class="auth-account-menu__list" [attr.aria-label]="t('label')">
+    @for (link of links; track link.key) {
+      <a class="auth-account-menu__item" [routerLink]="link.route" (click)="navigated.emit()">
+        <tx-icon class="auth-account-menu__icon" [name]="link.icon" />
+        <span>{{ t('links.' + link.key) }}</span>
+      </a>
+    }
+  </nav>
+  <div class="auth-account-menu__list">
+    <button
+      type="button"
+      class="auth-account-menu__item auth-account-menu__item--danger"
+      (click)="navigated.emit(); signedOut.emit()"
+    >
+      <tx-icon class="auth-account-menu__icon" name="sign-out" />
+      <span>{{ t('signOut') }}</span>
+    </button>
+  </div>
+  @if (preferences()) {
+    <tx-topbar-preferences class="auth-account-menu__preferences" layout="stacked" />
+  }
+</div>

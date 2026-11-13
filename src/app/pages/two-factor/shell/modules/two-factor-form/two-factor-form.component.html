@@ -1,0 +1,34 @@
+<ng-container *transloco="let t; prefix: 'mossTwoFactor'">
+  <moss-auth-frame
+    [heading]="t('title')"
+    [subtitle]="t('subtitle', { email: email() })"
+    mascotState="thinking"
+  >
+    <form class="two-factor-form__form" (ngSubmit)="verifyCode()">
+      @if (errorKey(); as errorKey) {
+        <tx-message severity="danger" icon="exclamation-circle" [text]="t('errors.' + errorKey)" />
+      }
+      @if (demoCode(); as demoCode) {
+        <tx-message severity="info" icon="info-circle" [text]="t('demoHint', { code: demoCode })" />
+      }
+      <tx-field [label]="t('fields.code')" required [control]="code">
+        <tx-input-otp
+          [formControl]="code"
+          [length]="codeLength"
+          [integerOnly]="true"
+          [groupSize]="3"
+          autoFocus
+          [ariaLabel]="t('fields.code')"
+          (completed)="verifyCode()"
+        />
+      </tx-field>
+      <button txButton type="submit" fluid [loading]="isSubmitting()">
+        {{ t('submit') }}
+      </button>
+    </form>
+
+    <p mossAuthFooter class="two-factor-form__footer">
+      <a txButton link routerLink="/sign-in" (click)="useAnotherAccount()">{{ t('back') }}</a>
+    </p>
+  </moss-auth-frame>
+</ng-container>

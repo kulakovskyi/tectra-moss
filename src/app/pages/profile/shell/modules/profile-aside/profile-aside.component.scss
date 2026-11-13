@@ -1,0 +1,52 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.profile-aside {
+  @apply flex flex-col gap-2 rounded-xl border border-border bg-card p-2;
+}
+
+.profile-aside__user {
+  @apply flex items-center gap-3 border-b border-border px-2.5 pt-2.5 pb-3;
+}
+
+.profile-aside__identity {
+  @apply flex min-w-0 flex-col;
+}
+
+.profile-aside__name {
+  @apply truncate text-sm font-semibold;
+}
+
+.profile-aside__email {
+  @apply truncate text-xs text-muted;
+}
+
+.profile-aside__list {
+  @apply flex flex-col gap-0.5;
+}
+
+.profile-aside__item {
+  @apply flex items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium text-text no-underline transition-colors duration-150 outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-focus;
+}
+
+.profile-aside__icon {
+  @apply flex size-7 shrink-0 items-center justify-center rounded-md bg-ground text-xs text-muted transition-colors duration-150;
+}
+
+.profile-aside__item--active {
+  @apply bg-primary-soft text-primary-soft-text hover:bg-primary-soft;
+
+  .profile-aside__icon {
+    @apply bg-primary text-primary-contrast;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-aside__item,
+  .profile-aside__icon {
+    @apply transition-none;
+  }
+}

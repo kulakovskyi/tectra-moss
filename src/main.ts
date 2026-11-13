@@ -1,5 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { loadMossConfig } from '@moss-pages/shared/config';
+import { AppComponent } from './app/app.component';
+import { createAppConfig } from './app/app.config';
 
-bootstrapApplication(App, appConfig).catch((err) => console.error(err));
+loadMossConfig()
+  .then((config) => bootstrapApplication(AppComponent, createAppConfig(config)))
+  .catch((error: unknown) => console.error(error));
