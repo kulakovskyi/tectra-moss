@@ -27,5 +27,6 @@
   "editContact": "Edit contact",
   "error": "Something went wrong",
   "notFound": "Page not found",
-  "maintenance": "Maintenance"
+  "maintenance": "Maintenance",
+  "forbidden": "No access"
 }

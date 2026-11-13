@@ -24,6 +24,7 @@
       "settingsIntegrations": "Інтеграції",
       "errorPage": "Сторінка помилки",
       "notFoundPage": "Сторінка 404",
+      "forbiddenPage": "Сторінка 403",
       "maintenancePage": "Технічні роботи"
     }
   },

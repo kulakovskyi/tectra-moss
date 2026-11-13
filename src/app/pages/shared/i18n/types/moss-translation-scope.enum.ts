@@ -15,6 +15,7 @@ export enum MossTranslationScope {
   ErrorPage = 'mossErrorPage',
   StatusPage = 'mossStatusPage',
   NotFound = 'mossNotFound',
+  Forbidden = 'mossForbidden',
   Maintenance = 'mossMaintenance',
   Contacts = 'mossContacts',
   ContactsList = 'mossContactsList',

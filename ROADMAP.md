@@ -37,11 +37,11 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Landing page: hero with a product preview, features, a showcase of animated vignettes (pipeline, revenue, tasks), how it works, pricing, FAQ, call to action; blocks rise in on load and on scroll, sticky header with smooth scrolling to the sections
 - [x] Theme follows the system until the user picks one, then remembers the choice
 - [x] `tx-app-layout` with the menu built from the `AUTH_MENU` config (sections, icons), the Moss logo, the sidebar pinned state remembered
-- [ ] Menu badges and a permission per item
+- [x] Menu badges
 - [x] Top bar: command palette search over the menu (⌘K), language and theme switch, user menu with sign-out
 - [ ] Top bar: notifications, style switch
 - [ ] Breadcrumbs from route data, `page-header` block on every page
-- [ ] 404, 403, 500 and maintenance pages with the Moss mascot
+- [x] 404, 403, 500 and maintenance pages with the Moss mascot
 
 ## Stage 3 — auth and access
 
@@ -49,7 +49,6 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [ ] Token refresh before expiry
 - [x] Pages: sign in, sign up, forgot and reset password, two-factor code (`tx-input-otp`)
 - [x] Guards for signed-in and guest routes, token interceptor, redirect back after sign-in, sign-out on `401`
-- [ ] Roles and permissions: route data, menu filtering, `*mossCan` directive
 - [x] Mock auth with demo users per role, documented in the README
 - [x] Signed-in pages inside the app shell: overview at `/` with shortcuts, a "coming soon" page for every section that is not built yet
 
@@ -73,7 +72,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 
 - [ ] Profile: personal data, avatar, password, sessions, two-factor setup
 - [ ] Settings: theme, style, language, notifications
-- [ ] Users and roles: invite, change role, deactivate; role editor with permissions
+- [ ] Users: list, invite, change role, deactivate
 - [ ] Audit log with filters
 
 ## Stage 7 — ship
@@ -90,7 +89,7 @@ Parts that every template will need. They are built in the tectra kit (its own r
 
 - Auth forms block: sign in, sign up, reset, two-factor code
 - CRUD resource helper: list query state, paging, sorting, filters in the URL, mock table helpers
-- Menu from config with permission filtering for `tx-app-layout`
+- Menu from config for `tx-app-layout`
 - Tailwind theme of the tokens shipped by the kit (for example `@tectra-ng/themes/tailwind.css`), so every template imports one file instead of keeping its own `src/tailwind.css`
 - Per-template mascot sprites for `tx-mascot` (a `sprite` input), so Moss shows its turtle
 

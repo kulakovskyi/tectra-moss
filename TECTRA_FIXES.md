@@ -344,6 +344,30 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 20. `tx-table-actions` reads an action's required input before it is set
+
+**Where:** `/contacts` row actions wrapped in a condition (`@if (canEdit()) { <a *txTableAction="…"> }`, or any structural directive or `ngTemplateOutlet` around them) — the console fills with `NG0950: Input "txTableAction" is required but no value is available yet`, one per row and wrapped action.
+
+**Cause:** `packages/ui/table` `TxTableActions` reads `action.id()` / `action.label()` of `contentChildren(TxTableAction, { descendants: true })` in its `present` computed, and the registering `effect` in its constructor reads `present`. That effect belongs to the view that declares `<tx-table-actions>` (the `txTableActions` template), and Angular runs a view's effects before it refreshes the embedded views nested in it (`refreshView` → `runEffectsInView`, then `detectChangesInEmbeddedViews`). A wrapped action's view already exists, so the query returns its `TxTableAction`, but its bindings have not run yet, and the required `txTableAction` input throws. Unwrapped actions are fine because their bindings belong to the declaring view itself.
+
+**Fix:** make the config input optional (`input<TxTableActionConfig>()`) and skip actions without a config in `present`, or register the actions in `afterRenderEffect` instead of `effect`. Showing a row action only for some users or some rows is a normal case and should work without errors.
+
+**Moss today:** row actions are not conditional. **Moss drops after the release:** nothing.
+
+---
+
+## 21. Sidebar menu badges blink every time the rail expands or collapses
+
+**Where:** the Moss sidebar with the menu unpinned (rail). Hovering the rail and clicking a page, then moving away, makes the "3" badge on Tasks fade out and pop in again on every navigation. The rail expands on hover and collapses after the pick, so it looks like the badge restarts on every page change.
+
+**Cause:** `packages/ui/panel-menu` gives the sidebar badge a mount animation, `animation: tx-panel-menu-settle …` (`0% { opacity: 0; scale: .6 }`). The collapsed state switches it with `animation-name: tx-panel-menu-settle-collapsed`. Changing `animation-name` restarts the animation, so each `tx-panel-menu--collapsed` toggle (from `[collapsed]="!wide()"` in `tx-app-layout`) replays the entrance from zero opacity. The badge element is not re-created: recorded in Moss, every `collapsed=true/false` is followed within ~25 ms by an `animationstart` of the other keyframes.
+
+**Fix:** play the entrance only when a badge appears or its value changes, not on a layout change. Use one keyframes name for both states and move the collapsed position into plain properties (they can transition), or start the animation from a class added when the badge mounts or changes and removed on `animationend`.
+
+**Moss today:** nothing. The badge stays and blinks on the rail. **Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

@@ -15,6 +15,11 @@ export const AUTH_ROUTES: Routes = [
     loadChildren: () => import('@moss-pages/not-found/shell').then((m) => m.NOT_FOUND_ROUTES),
   },
   {
+    path: 'forbidden',
+    title: 'forbidden',
+    loadChildren: () => import('@moss-pages/forbidden/shell').then((m) => m.FORBIDDEN_ROUTES),
+  },
+  {
     path: 'maintenance',
     title: 'maintenance',
     loadChildren: () => import('@moss-pages/maintenance/shell').then((m) => m.MAINTENANCE_ROUTES),

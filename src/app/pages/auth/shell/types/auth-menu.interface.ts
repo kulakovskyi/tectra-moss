@@ -9,5 +9,6 @@ export interface AuthMenuItem {
   key: string;
   icon: TxIconName;
   route?: string;
+  badge?: number | string;
   children?: readonly AuthMenuItem[];
 }

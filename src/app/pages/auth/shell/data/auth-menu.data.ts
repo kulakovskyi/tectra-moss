@@ -8,7 +8,7 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
       { key: 'contacts', icon: 'address-book', route: '/contacts' },
       { key: 'companies', icon: 'building', route: '/companies' },
       { key: 'deals', icon: 'objects-column', route: '/deals' },
-      { key: 'tasks', icon: 'list-check', route: '/tasks' },
+      { key: 'tasks', icon: 'list-check', route: '/tasks', badge: 3 },
     ],
   },
   {
@@ -45,6 +45,7 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
     items: [
       { key: 'errorPage', icon: 'exclamation-triangle', route: '/error' },
       { key: 'notFoundPage', icon: 'compass', route: '/not-found' },
+      { key: 'forbiddenPage', icon: 'lock', route: '/forbidden' },
       { key: 'maintenancePage', icon: 'wrench', route: '/maintenance' },
     ],
   },

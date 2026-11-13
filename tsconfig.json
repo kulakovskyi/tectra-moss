@@ -20,6 +20,7 @@
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],
       "@moss-pages/coming-soon/shell": ["./src/app/pages/coming-soon/shell/index.ts"],
+      "@moss-pages/forbidden/shell": ["./src/app/pages/forbidden/shell/index.ts"],
       "@moss-pages/maintenance/shell": ["./src/app/pages/maintenance/shell/index.ts"],
       "@moss-pages/not-found/shell": ["./src/app/pages/not-found/shell/index.ts"],
       "@moss-pages/contacts/detail": ["./src/app/pages/contacts/features/detail/index.ts"],

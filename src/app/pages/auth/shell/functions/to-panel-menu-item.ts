@@ -10,6 +10,7 @@ export function toPanelMenuItem(
     icon: item.icon,
     routerLink: item.route,
     routerLinkActiveOptions: { exact: item.route === '/' },
+    badge: item.badge,
     items: item.children?.map((child) => toPanelMenuItem(child, labels)),
   };
 }
