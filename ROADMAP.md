@@ -1,21 +1,22 @@
 # Roadmap
 
-Moss is built in stages, in this order. An item is ticked only when the code, its tests and the demo page exist.
+Moss is built in stages, in this order. An item is ticked only when the code and the demo page exist and the page was checked.
 
 ## Definition of done (every item)
 
 - Built from tectra components, blocks and the Moss preset; no hand-written colours.
 - Works on the mock API; the HTTP implementation follows the same contract.
-- Unit tests for the store, the API implementations and every non-trivial component.
 - Keyboard, screen reader and both themes checked; no console errors.
-- `npm run lint`, `npm run format:check`, `npm test` and `npm run build` pass.
+- `npm run lint`, `npm run format:check` and `npm run build` pass.
 
 ## Stage 0 — foundation ✅
 
-- [x] Angular 22 app: standalone, zoneless, signals, `moss-` prefix, Vitest, ESLint, Prettier
+- [x] Angular 22 app: standalone, zoneless, signals, `moss-` prefix, ESLint, Prettier
 - [x] tectra installed with `ng add tectra-ng`; Moss preset (soft style, emerald primary, olive surface)
+- [x] Tailwind CSS 4 with its theme mapped onto the tectra tokens (no default palette, `dark:` on the tectra theme)
+- [x] Translations with Transloco: `us` and `ua`, one lazy scope per feature, `MossLanguageService` that also switches the tectra locale and remembers the choice
 - [x] Repository files: README with the templates family, license, security, contributing, support, governance, code of conduct
-- [x] CI: lint, format, unit tests, build, sign-off, conventional PR titles; CodeQL and dependency review once the repository is public; Dependabot
+- [x] CI: lint, format, build, sign-off, conventional PR titles; CodeQL and dependency review once the repository is public; Dependabot
 - [x] Cloudflare deploy of the demo to `moss.tectra-ng.com` (turned on with the `DEPLOY_DEMO` variable)
 
 ## Stage 1 — core
@@ -23,7 +24,7 @@ Moss is built in stages, in this order. An item is ticked only when the code, it
 - [ ] Runtime config: `/config.json` loaded before start (`api.mode`, `api.baseUrl`, feature flags), typed `AppConfig`
 - [ ] HTTP: base URL interceptor, error interceptor that maps failures to `tx-toast` messages, retry for idempotent requests
 - [ ] Mock backend helpers: latency, random failures on demand, in-memory tables with paging, sorting and filtering
-- [ ] i18n on `@tectra-ng/core/i18n`: English and Ukrainian, language switch, date and number formats
+- [ ] Dates, numbers and money in the current language (tectra formats on the active locale)
 - [ ] Page titles and the global error page
 
 ## Stage 2 — shell
@@ -79,6 +80,7 @@ Parts that every template will need. They are built in the tectra kit (its own r
 - Auth forms block: sign in, sign up, reset, two-factor code
 - CRUD resource helper: list query state, paging, sorting, filters in the URL, mock table helpers
 - Menu from config with permission filtering for `tx-app-layout`
+- Tailwind theme of the tokens shipped by the kit (for example `@tectra-ng/themes/tailwind.css`), so every template imports one file instead of keeping its own `src/tailwind.css`
 - Per-template mascot sprites for `tx-mascot` (a `sprite` input), so Moss shows its turtle
 
 ## The family

@@ -10,11 +10,13 @@ Moss is a calm, soft-edged workspace for teams that manage clients, deals and ta
 
 - **Angular 22**: standalone components, signals, zoneless, `OnPush`, lazy routes.
 - **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (soft style, emerald primary, olive surface) in light and dark.
+- **Tailwind CSS 4 on the kit's tokens** — page layout and spacing with utility classes; colours, fonts, radii and shadows come from the tectra preset (`bg-card`, `text-muted`, `border-border`), so the theme, the style and dark mode switch them all at once.
 - **Works without a backend.** Every API resource has an HTTP implementation and an in-memory mock with fixtures; the demo runs on the mocks, and one config value switches to your API.
 - **Auth and access** — sign in, sign up, password reset, two-factor code, session with token refresh, roles and permissions for routes, menu items and buttons.
 - **CRUD done once** — list with filters in the URL, sorting, paging, bulk actions and export; detail page; form with validation; delete with confirmation.
 - **CRM pages** — dashboard, contacts, companies, deals pipeline, tasks and activity, settings, users and roles.
-- **Ready to ship** — runtime config, unit tests, lint, CI, a Docker image with nginx and a Cloudflare deploy.
+- **Two languages from day one** — English and Ukrainian with Transloco, one lazy-loaded translation scope per feature; the language switch also switches the texts inside tectra components.
+- **Ready to ship** — runtime config, lint, CI, a Docker image with nginx and a Cloudflare deploy.
 
 What is done and what is next: [ROADMAP.md](ROADMAP.md).
 
@@ -35,7 +37,6 @@ Open http://localhost:4400. Node 22.12 or newer (24 recommended, see [.nvmrc](.n
 | ------------------------------------------------ | ----------------------------------------- |
 | Dev server on port 4400                          | `npm start`                               |
 | Production build into `dist/tectra-moss/browser` | `npm run build`                           |
-| Unit tests (Vitest)                              | `npm test`                                |
 | Lint, no warnings allowed                        | `npm run lint`                            |
 | Format / check formatting                        | `npm run format` / `npm run format:check` |
 
