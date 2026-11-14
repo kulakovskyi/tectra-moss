@@ -1,0 +1,27 @@
+{
+  "title": "Connection and cookies",
+  "subtitle": "Two notices Moss shows without being asked. Try them here.",
+  "network": {
+    "title": "Lost connection",
+    "text": "When the browser goes offline, Moss shows a pill at the bottom of the window and says when the connection is back. Your edits stay on the page.",
+    "state": "Right now",
+    "states": {
+      "online": "Online",
+      "offline": "Offline",
+      "restored": "Back online"
+    },
+    "goOffline": "Go offline",
+    "goOnline": "Reconnect"
+  },
+  "cookies": {
+    "title": "Cookie notice",
+    "text": "Guests see this card on the public pages until they press the button. Here it opens on demand and forgets your choice.",
+    "show": "Show the cookie notice",
+    "notice": {
+      "label": "Cookie notice",
+      "title": "Only the cookies Moss needs",
+      "text": "Moss keeps you signed in and remembers your language and theme. Nothing here tracks you.",
+      "accept": "Got it"
+    }
+  }
+}

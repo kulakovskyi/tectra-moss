@@ -45,6 +45,8 @@
       "@moss-pages/profile/shell": ["./src/app/pages/profile/shell/index.ts"],
       "@moss-pages/reset-password/shell": ["./src/app/pages/reset-password/shell/index.ts"],
       "@moss-pages/shared/auth": ["./src/app/pages/shared/auth/index.ts"],
+      "@moss-pages/shared/network": ["./src/app/pages/shared/network/index.ts"],
+      "@moss-pages/system-notices/shell": ["./src/app/pages/system-notices/shell/index.ts"],
       "@moss-pages/shared/auth-flow": ["./src/app/pages/shared/auth-flow/index.ts"],
       "@moss-pages/shared/config": ["./src/app/pages/shared/config/index.ts"],
       "@moss-pages/shared/errors": ["./src/app/pages/shared/errors/index.ts"],

@@ -117,6 +117,12 @@ export const AUTH_ROUTES: Routes = [
         loadChildren: () =>
           import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
       },
+      {
+        path: 'system-notices',
+        title: 'systemNotices',
+        loadChildren: () =>
+          import('@moss-pages/system-notices/shell').then((m) => m.SYSTEM_NOTICES_ROUTES),
+      },
     ],
   },
   {

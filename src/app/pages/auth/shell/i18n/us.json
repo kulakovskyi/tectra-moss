@@ -25,7 +25,8 @@
       "errorPage": "Error page",
       "notFoundPage": "Not found page",
       "forbiddenPage": "No access page",
-      "maintenancePage": "Maintenance page"
+      "maintenancePage": "Maintenance page",
+      "systemNoticesPage": "System notices"
     }
   },
   "topBar": {

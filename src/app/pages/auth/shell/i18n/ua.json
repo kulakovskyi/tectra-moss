@@ -25,7 +25,8 @@
       "errorPage": "Сторінка помилки",
       "notFoundPage": "Сторінка 404",
       "forbiddenPage": "Сторінка 403",
-      "maintenancePage": "Технічні роботи"
+      "maintenancePage": "Технічні роботи",
+      "systemNoticesPage": "Системні сповіщення"
     }
   },
   "topBar": {

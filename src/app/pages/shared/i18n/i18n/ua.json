@@ -28,5 +28,6 @@
   "error": "Щось пішло не так",
   "notFound": "Сторінку не знайдено",
   "maintenance": "Технічні роботи",
-  "forbidden": "Немає доступу"
+  "forbidden": "Немає доступу",
+  "systemNotices": "З’єднання та cookies"
 }

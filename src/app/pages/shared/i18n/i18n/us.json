@@ -28,5 +28,6 @@
   "error": "Something went wrong",
   "notFound": "Page not found",
   "maintenance": "Maintenance",
-  "forbidden": "No access"
+  "forbidden": "No access",
+  "systemNotices": "Connection and cookies"
 }

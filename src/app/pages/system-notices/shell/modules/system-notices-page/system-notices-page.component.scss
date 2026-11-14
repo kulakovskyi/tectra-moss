@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.system-notices-page {
+  @apply grid gap-6;
+}
+
+.system-notices-page__grid {
+  @apply grid items-start gap-4 lg:grid-cols-2;
+}
+
+.system-notices-page__body {
+  @apply grid gap-4;
+}
+
+.system-notices-page__text {
+  @apply m-0 max-w-prose text-sm text-muted;
+}
+
+.system-notices-page__state {
+  @apply flex items-center gap-3;
+}
+
+.system-notices-page__label {
+  @apply text-sm font-medium text-text;
+}
+
+.system-notices-page__actions {
+  @apply flex flex-wrap gap-2;
+}

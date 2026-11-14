@@ -1,0 +1,61 @@
+<section *transloco="let t; prefix: 'mossSystemNotices'" class="system-notices-page">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+  <div class="system-notices-page__grid">
+    <tx-card [title]="t('network.title')">
+      <div class="system-notices-page__body">
+        <p class="system-notices-page__text">{{ t('network.text') }}</p>
+        <div class="system-notices-page__state">
+          <span class="system-notices-page__label">{{ t('network.state') }}</span>
+          <tx-pill [tone]="networkTone()" [value]="t('network.states.' + networkState())" />
+        </div>
+        <div class="system-notices-page__actions">
+          @if (isOffline()) {
+            <button txButton type="button" icon="wifi" (click)="simulateOnline()">
+              {{ t('network.goOnline') }}
+            </button>
+          } @else {
+            <button
+              txButton
+              type="button"
+              icon="power-off"
+              severity="secondary"
+              outlined
+              (click)="simulateOffline()"
+            >
+              {{ t('network.goOffline') }}
+            </button>
+          }
+        </div>
+      </div>
+    </tx-card>
+    <tx-card [title]="t('cookies.title')">
+      <div class="system-notices-page__body">
+        <p class="system-notices-page__text">{{ t('cookies.text') }}</p>
+        <div class="system-notices-page__actions">
+          <button
+            txButton
+            type="button"
+            icon="shield"
+            severity="secondary"
+            outlined
+            [disabled]="isCookieNoticeShown()"
+            (click)="showCookieNotice()"
+          >
+            {{ t('cookies.show') }}
+          </button>
+        </div>
+      </div>
+    </tx-card>
+  </div>
+  @if (isCookieNoticeShown()) {
+    <tx-cookie-notice
+      [cookieName]="cookiePreviewName"
+      [maxAgeDays]="0"
+      [title]="t('cookies.notice.title')"
+      [text]="t('cookies.notice.text')"
+      [acceptLabel]="t('cookies.notice.accept')"
+      [label]="t('cookies.notice.label')"
+      (dismissed)="hideCookieNotice()"
+    />
+  }
+</section>

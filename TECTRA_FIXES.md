@@ -452,6 +452,18 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 29. The offline pill covers the cookie notice on a phone
+
+**Where:** any Moss guest page at phone width (390px) with the cookie notice still open, when the connection drops. The `tx-network-status` pill ("No internet connection") is drawn on top of the `tx-cookie-notice` card, over its text and next to its "Got it" button. On a wide screen they do not meet: the notice sits bottom-left and the pill bottom-centre.
+
+**Cause:** both blocks are `position: fixed` at the bottom of the window and know nothing about each other. Below its wide breakpoint the cookie notice stretches between `left` and `right` insets (`inset: 14px`, card about 123px high), while the network pill sits about 20px above the bottom edge in the middle, so it lands inside the card. `tx-network-status` already puts `tx-offline` on `<body>` while it is shown, but nothing uses it.
+
+**Fix:** let bottom overlays share one offset: the network status writes its height to a `--tx-bottom-overlay-offset` variable on `<body>` (or the cookie notice lifts itself under `body.tx-offline`), and the cookie notice adds it to its `bottom`; or put the pill above the notice with a higher z-index and a top placement on narrow screens.
+
+**Moss today:** nothing. On a phone the pill covers part of the cookie notice while offline. **Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

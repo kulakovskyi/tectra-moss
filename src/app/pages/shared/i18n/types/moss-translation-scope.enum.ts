@@ -27,4 +27,5 @@ export enum MossTranslationScope {
   ProfileGeneral = 'mossProfileGeneral',
   ProfileEmail = 'mossProfileEmail',
   ProfilePassword = 'mossProfilePassword',
+  SystemNotices = 'mossSystemNotices',
 }
