@@ -4,6 +4,18 @@
   @apply grid gap-6;
 }
 
+.system-notices-page__section {
+  @apply grid gap-3;
+}
+
+.system-notices-page__heading {
+  @apply m-0 text-base font-semibold text-text;
+}
+
+.system-notices-page__changed {
+  @apply flex flex-wrap items-center gap-2;
+}
+
 .system-notices-page__grid {
   @apply grid items-start gap-4 lg:grid-cols-2;
 }

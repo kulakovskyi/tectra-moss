@@ -1,52 +1,83 @@
 <section *transloco="let t; prefix: 'mossSystemNotices'" class="system-notices-page">
-  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
-  <div class="system-notices-page__grid">
-    <tx-card [title]="t('network.title')">
-      <div class="system-notices-page__body">
-        <p class="system-notices-page__text">{{ t('network.text') }}</p>
-        <div class="system-notices-page__state">
-          <span class="system-notices-page__label">{{ t('network.state') }}</span>
-          <tx-pill [tone]="networkTone()" [value]="t('network.states.' + networkState())" />
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    @if (isBehaviourChanged()) {
+      <div class="system-notices-page__changed">
+        <tx-pill tone="warn" icon="sliders-h" [value]="t('api.changed')" />
+        <button
+          txButton
+          type="button"
+          outlined
+          severity="secondary"
+          size="small"
+          icon="refresh"
+          (click)="resetApiBehaviour()"
+        >
+          {{ t('api.reset') }}
+        </button>
+      </div>
+    }
+  </tx-page-header>
+  <section class="system-notices-page__section">
+    <h2 class="system-notices-page__heading">{{ t('api.heading') }}</h2>
+    <moss-demo-api-states
+      [behaviour]="behaviour()"
+      (speedChanged)="changeApiSpeed($event)"
+      (failuresChanged)="changeApiFailures($event)"
+      (emptyChanged)="changeEmptyData($event)"
+      (reloaded)="reloadApp()"
+      (apiDownRequested)="reloadWithApiDown()"
+    />
+  </section>
+  <section class="system-notices-page__section">
+    <h2 class="system-notices-page__heading">{{ t('noticesHeading') }}</h2>
+    <div class="system-notices-page__grid">
+      <tx-card [title]="t('network.title')">
+        <div class="system-notices-page__body">
+          <p class="system-notices-page__text">{{ t('network.text') }}</p>
+          <div class="system-notices-page__state">
+            <span class="system-notices-page__label">{{ t('network.state') }}</span>
+            <tx-pill [tone]="networkTone()" [value]="t('network.states.' + networkState())" />
+          </div>
+          <div class="system-notices-page__actions">
+            @if (isOffline()) {
+              <button txButton type="button" icon="wifi" (click)="simulateOnline()">
+                {{ t('network.goOnline') }}
+              </button>
+            } @else {
+              <button
+                txButton
+                type="button"
+                icon="power-off"
+                severity="secondary"
+                outlined
+                (click)="simulateOffline()"
+              >
+                {{ t('network.goOffline') }}
+              </button>
+            }
+          </div>
         </div>
-        <div class="system-notices-page__actions">
-          @if (isOffline()) {
-            <button txButton type="button" icon="wifi" (click)="simulateOnline()">
-              {{ t('network.goOnline') }}
-            </button>
-          } @else {
+      </tx-card>
+      <tx-card [title]="t('cookies.title')">
+        <div class="system-notices-page__body">
+          <p class="system-notices-page__text">{{ t('cookies.text') }}</p>
+          <div class="system-notices-page__actions">
             <button
               txButton
               type="button"
-              icon="power-off"
+              icon="shield"
               severity="secondary"
               outlined
-              (click)="simulateOffline()"
+              [disabled]="isCookieNoticeShown()"
+              (click)="showCookieNotice()"
             >
-              {{ t('network.goOffline') }}
+              {{ t('cookies.show') }}
             </button>
-          }
+          </div>
         </div>
-      </div>
-    </tx-card>
-    <tx-card [title]="t('cookies.title')">
-      <div class="system-notices-page__body">
-        <p class="system-notices-page__text">{{ t('cookies.text') }}</p>
-        <div class="system-notices-page__actions">
-          <button
-            txButton
-            type="button"
-            icon="shield"
-            severity="secondary"
-            outlined
-            [disabled]="isCookieNoticeShown()"
-            (click)="showCookieNotice()"
-          >
-            {{ t('cookies.show') }}
-          </button>
-        </div>
-      </div>
-    </tx-card>
-  </div>
+      </tx-card>
+    </div>
+  </section>
   @if (isCookieNoticeShown()) {
     <tx-cookie-notice
       [cookieName]="cookiePreviewName"

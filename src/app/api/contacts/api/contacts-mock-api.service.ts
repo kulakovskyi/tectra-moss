@@ -328,7 +328,7 @@ export class ContactsMockApiService extends ContactsApiService {
   }
 
   private queryContacts(query: ContactsQuery): ListPage<Contact> {
-    return mockListPage(this.contacts(), query, {
+    return mockListPage(this.mockBackendService.visibleRows(this.contacts()), query, {
       searchIn: ['name', 'email', 'company'],
       filter: (contact) =>
         (!query.status.length || query.status.includes(contact.status)) &&

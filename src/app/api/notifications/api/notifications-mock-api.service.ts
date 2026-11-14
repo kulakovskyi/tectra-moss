@@ -20,7 +20,7 @@ export class NotificationsMockApiService extends NotificationsApiService {
 
   listNotifications(query: NotificationsQuery): Observable<ListPage<UserNotification>> {
     return this.mockBackendService.respond(() =>
-      mockListPage(this.notifications(), query, {
+      mockListPage(this.mockBackendService.visibleRows(this.notifications()), query, {
         searchIn: ['actor', 'target'],
         filter: (notification) => this.matchesFilter(notification, query.filter),
       }),
@@ -29,7 +29,9 @@ export class NotificationsMockApiService extends NotificationsApiService {
 
   getNotificationsSummary(): Observable<NotificationsSummary> {
     return this.mockBackendService.respond(() => {
-      const unread = this.notifications().filter((notification) => !notification.read);
+      const unread = this.mockBackendService
+        .visibleRows(this.notifications())
+        .filter((notification) => !notification.read);
       return {
         unread: unread.length,
         mentions: unread.filter((notification) => notification.kind === NotificationKind.Mention)

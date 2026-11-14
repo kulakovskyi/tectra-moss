@@ -1,7 +1,11 @@
 <section *transloco="let t; prefix: 'mossContactsList'" class="contacts-list">
   <tx-page-header
     [title]="t('title')"
-    [subtitle]="t('subtitle.' + (total() | txPluralForm), { count: total() | mossNumber })"
+    [subtitle]="
+      contactsPage()
+        ? t('subtitle.' + (total() | txPluralForm), { count: total() | mossNumber })
+        : undefined
+    "
   >
     <div class="contacts-list__header-actions">
       @if (features().contactsExport) {

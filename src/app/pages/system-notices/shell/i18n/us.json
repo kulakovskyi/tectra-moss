@@ -1,6 +1,6 @@
 {
-  "title": "Connection and cookies",
-  "subtitle": "Two notices Moss shows without being asked. Try them here.",
+  "title": "Demo states",
+  "subtitle": "Switch how the mock API behaves and see every loading, empty and error state Moss has.",
   "network": {
     "title": "Lost connection",
     "text": "When the browser goes offline, Moss shows a pill at the bottom of the window and says when the connection is back. Your edits stay on the page.",
@@ -22,6 +22,42 @@
       "title": "Only the cookies Moss needs",
       "text": "Moss keeps you signed in and remembers your language and theme. Nothing here tracks you.",
       "accept": "Got it"
+    }
+  },
+  "noticesHeading": "Notices",
+  "api": {
+    "heading": "Mock API",
+    "changed": "Demo settings are on",
+    "reset": "Reset demo",
+    "openContacts": "Open contacts",
+    "speed": {
+      "title": "Slow answers",
+      "text": "Pages show skeletons while data loads, and the app shows its start screen while it signs you back in.",
+      "options": {
+        "normal": "Normal",
+        "slow": "3 seconds"
+      },
+      "reload": "Reload the app"
+    },
+    "errors": {
+      "title": "Failed requests",
+      "text": "Pages and tabs show what failed with a Try again button, and failed saves show a toast.",
+      "options": {
+        "none": "None",
+        "sometimes": "Sometimes",
+        "always": "Always"
+      },
+      "openContact": "Open a contact"
+    },
+    "empty": {
+      "title": "Empty workspace",
+      "text": "Contacts and notifications come back empty, so you see the screens a new team starts with.",
+      "toggle": "Return empty lists"
+    },
+    "down": {
+      "title": "API down at start",
+      "text": "Moss keeps you signed in and shows the error page with Try again, instead of sending you to the sign-in page.",
+      "action": "Reload with the API down"
     }
   }
 }

@@ -51,7 +51,7 @@ export class AuthMockApiService extends AuthApiService {
   private passwordFailures = new Map<string, number>();
 
   signIn(credentials: SignInCredentials): Observable<SignInResult> {
-    return this.mockBackendService.respond<SignInResult>(() => {
+    return this.mockBackendService.respondEssential<SignInResult>(() => {
       const user = this.findUserByEmail(credentials.email);
       if (!user || user.password !== credentials.password) {
         throw unauthorizedError('invalidCredentials');
@@ -66,7 +66,7 @@ export class AuthMockApiService extends AuthApiService {
   }
 
   verifyTwoFactor(verification: TwoFactorVerification): Observable<AuthSession> {
-    return this.mockBackendService.respond(() => {
+    return this.mockBackendService.respondEssential(() => {
       const userId = this.challenges.get(verification.challengeId);
       const user = this.users().find((item) => item.id === userId);
       if (!user) {
@@ -131,7 +131,7 @@ export class AuthMockApiService extends AuthApiService {
   }
 
   getCurrentUser(): Observable<SessionUser> {
-    return this.mockBackendService.respond(() => toSessionUser(this.findCurrentUser()));
+    return this.mockBackendService.respondEssential(() => toSessionUser(this.findCurrentUser()));
   }
 
   updateProfile(draft: ProfileDraft): Observable<SessionUser> {
@@ -229,7 +229,7 @@ export class AuthMockApiService extends AuthApiService {
   }
 
   signOut(): Observable<void> {
-    return this.mockBackendService.respond(() => undefined);
+    return this.mockBackendService.respondEssential(() => undefined);
   }
 
   demoAccounts(): DemoAccount[] {

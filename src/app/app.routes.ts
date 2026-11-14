@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { signedInGuard } from '@moss-pages/shared/guards';
+import { sessionReachableGuard, signedInGuard } from '@moss-pages/shared/guards';
 
 export const routes: Routes = [
   {
@@ -9,6 +9,7 @@ export const routes: Routes = [
   },
   {
     path: '',
+    canMatch: [sessionReachableGuard],
     loadChildren: () => import('@moss-pages/not-auth/shell').then((m) => m.NOT_AUTH_ROUTES),
   },
 ];

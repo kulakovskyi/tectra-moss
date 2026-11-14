@@ -576,6 +576,18 @@ The same holds for `packages/ui/data-view` (`TxDataViewGrid`, `TxDataViewList`: 
 
 ---
 
+## 39. A soft `tx-message` nearly disappears on the page background
+
+**Where:** the Moss Demo states page (`/system-notices`) had an info `tx-message` placed straight on the page, not inside a card. Its pale blue fill on the grey `surface-ground` of the `soft` style and `ink` surface is barely visible; only the left accent bar and the icon show where the message is.
+
+**Cause:** `packages/ui/message` uses a light tint of the severity colour for the background, picked to read well on `surface-card`. On `surface-ground`, which is itself a light grey, the tint and the ground are close in lightness, and the message has no border or shadow to separate it.
+
+**Fix:** give the soft message a hairline ring in the severity colour (`ringColor` token, a mix of the severity colour at about 25%), or mix the background against `surface-card` instead of using a fixed tint, so it reads on both surfaces.
+
+**Moss today:** the Demo states page shows a `tx-pill` and a Reset button in the page header instead of a message. **Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

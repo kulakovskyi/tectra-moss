@@ -20,3 +20,32 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.moss-splash {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+}
+
+.moss-splash__logo {
+  animation: moss-splash-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes moss-splash-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moss-splash__logo {
+    animation: none;
+  }
+}

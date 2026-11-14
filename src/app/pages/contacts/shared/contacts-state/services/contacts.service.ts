@@ -102,6 +102,12 @@ export class ContactsService {
     this.selection.set(selection);
   }
 
+  retryFailedContacts(): void {
+    if (this.contacts.error()) {
+      this.contacts.reload();
+    }
+  }
+
   clearSelection(): void {
     this.selection.set([]);
   }

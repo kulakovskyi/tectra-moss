@@ -1,9 +1,6 @@
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { MossTranslationScope, scopeLoader } from '@moss-pages/shared/i18n';
+import { SYSTEM_NOTICES_SCOPE } from '../data/system-notices-scope.data';
 
 export function provideSystemNoticesScope() {
-  return provideTranslocoScope({
-    scope: MossTranslationScope.SystemNotices,
-    loader: scopeLoader((language, root) => import(`../${root}/${language}.json`)),
-  });
+  return provideTranslocoScope(SYSTEM_NOTICES_SCOPE);
 }
