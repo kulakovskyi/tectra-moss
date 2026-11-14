@@ -464,13 +464,15 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
-## 30. `tx-table` cell templates give an untyped row
+## 30. `tx-table`, `tx-data-view` and `tx-virtual-scroller` templates give an untyped row
 
 **Where:** the deals tab of a Moss contact (`/contacts/:id`). In `<ng-template txTableCell="stage" let-deal>` the row is `any`, so `[tone]="stageTones[deal.stage]"` fails the strict template check with `TS7053`, and typos in `deal.…` are not caught. Same class of problem as item 23, in the table.
 
 **Cause:** `packages/ui/table` `TxTableCell`, `TxTableEditor` and `TxTableHeaderCell` have no `static ngTemplateContextGuard`, and `TxTableCellContext<T>` is not linked to the `value` input of `tx-table`.
 
 **Fix:** add context guards to the table template directives (`ctx is TxTableCellContext<T>`) and let `T` be inferred, either from a typing input on the directive (`[txTableCellOf]="deals"`) or by making `tx-table` generic over `value` and reading `T` from it the way `ngFor` does.
+
+The same holds for `packages/ui/data-view` (`TxDataViewGrid`, `TxDataViewList`: `let-items` is `any`) and `packages/ui/virtual-scroller` (`TxVirtualScrollerItem`: `let-item` is `any`), found while trying card and virtual-list views of the Moss contacts.
 
 **Moss today:** the stage tone goes through the `mossContactDealTone` pipe (`src/app/pages/contacts/features/detail/pipes/contact-deal-tone.pipe.ts`). **Moss drops after the release:** that pipe.
 
@@ -533,6 +535,18 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 **Fix:** turn scrolling on by itself when the list overflows (measure in `afterRenderEffect`), or make `scrollable` the default for the `line` and `pills` variants.
 
 **Moss today:** the contact tabs set `scrollable`. **Moss drops after the release:** the input.
+
+---
+
+## 36. `tx-data-view` logs `NG0956` every time the layout changes
+
+**Where:** found while trying a card view of the Moss contacts list. Each press of the grid / list switch (`tx-data-view-layout`) prints in the console: "NG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 1".
+
+**Cause:** `packages/ui/data-view` remounts its content on a layout change with `@for (mode of layoutKey(); track mode)` over a one-item array. When the key changes, Angular re-creates the whole collection and warns about it in development; the trick works, but every app that uses the switch gets a console warning.
+
+**Fix:** remount with control flow instead of a one-item loop: `@switch (layout()) { @case ('grid') { … } @case ('list') { … } }`, or `@if` per layout, each holding the content block.
+
+**Moss today:** Moss does not use `tx-data-view`. **Moss drops after the release:** nothing.
 
 ---
 
