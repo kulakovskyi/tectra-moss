@@ -368,6 +368,78 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 22. `tx-timeline` gives half its width to an empty opposite column
+
+**Where:** the notifications popover in the Moss top bar (bell). With only `txTimelineContent` and `txTimelineMarker` templates, the text of each event is squeezed into the right half of the panel and the left half stays empty.
+
+**Cause:** `packages/ui/timeline` always renders `.tx-timeline__opposite`, also when there is no `txTimelineOpposite` template, and gives it `flex: 1` and the vertical content padding, same as `.tx-timeline__content`. In the vertical layout the common case, events on one side with nothing opposite, loses half the width.
+
+**Fix:** render the opposite cell only when `oppositeTemplate()` is set (or mark the event with a `data-opposite` state), and give `.tx-timeline__opposite` `flex: 0` and no padding when it is empty, so the content takes the whole row. The `alternate` align keeps both cells.
+
+**Moss today:** `NOTIFICATIONS_TIMELINE_PT` in `src/app/pages/auth/shell/data/notifications.data.ts` sets `eventOpposite: { style: { flex: '0', padding: '0' } }`. **Moss drops after the release:** that `pt` constant and the `[pt]` binding.
+
+---
+
+## 23. `tx-timeline` templates give an untyped `let-event`
+
+**Where:** the notifications popover. `<ng-template txTimelineMarker let-item>` gives `item` the type `any`, so `[name]="icons[item.kind]"` fails the strict template check with `TS7053`, and typos in `item.…` are not caught.
+
+**Cause:** `TxTimelineContent`, `TxTimelineOpposite`, `TxTimelineMarker` and `TxTimelineConnector` have no `static ngTemplateContextGuard`, and the context type `TxTimelineEventContext<T>` is not linked to the `value` input of `tx-timeline`. Other kit templates (`TxCarouselIndicatorTemplate`, `TxPanelMenuItemTemplate`, `TxCountdownValue`) already have guards.
+
+**Fix:** add `static ngTemplateContextGuard<T>(dir: TxTimelineContent<T>, ctx: unknown): ctx is TxTimelineEventContext<T>` to the four directives, and an optional typing input such as `txTimelineContentOf` (`[txTimelineContentOf]="items"`) so `T` is inferred, the way `ngFor` / `cdkVirtualFor` do it.
+
+**Moss today:** the marker icon goes through the `mossNotificationIcon` pipe and the event content through the typed `moss-auth-notification-item` component, so the `any` stops at an input. **Moss drops after the release:** the pipe can go, the item component stays.
+
+---
+
+## 24. Vertical `tx-radio-group` tiles have different widths
+
+**Where:** the style switch in the Moss top bar (palette button): four `tx-radio-button tile` options in `tx-radio-group orientation="vertical"` — each tile is as wide as its own text, so the right edges are ragged.
+
+**Cause:** the `tx-radio-group` host is `display: flex; flex-direction: column; align-items: flex-start`, so in a column every tile shrinks to its content.
+
+**Fix:** stretch tiles in a vertical group: `align-items: stretch` on the host when it holds tiles (for example `:host:has(.tx-radio-button--tile)` or a `data-tiles` state), keeping `flex-start` for plain radios.
+
+**Moss today:** `STYLE_SWITCH_GROUP_PT` in `src/app/pages/auth/shell/data/style-switch.data.ts` sets `root: { style: { alignItems: 'stretch' } }`. **Moss drops after the release:** that constant and the `[pt]` binding.
+
+---
+
+## 25. No kit theme configurator: style, primary and surface at run time
+
+**Where:** the Moss top bar (palette button). `tx-topbar-preferences` holds the language and the theme mode, but switching the style (`tectra`, `soft`, `edge`, `paper`), the primary colour and the surface palette has to be built by each template, the same way the docs site builds its own configurator.
+
+**Cause:** `TxThemeService` has `applyPreset(preset)` and `preset()`, but no notion of the current style, primary or surface: a template must rebuild the preset with `createTectraPreset({ style, primary, surface })`, re-apply its own `definePreset` overrides, remember the choice in storage and restore it before the first paint. There is also no colour-swatch control, so a swatch row is either native buttons or radio buttons recoloured through `dt`.
+
+**Fix:** a `tx-theme-configurator` block (primary swatches, surface swatches, style segments, ripple switch) on top of `TxThemeService.updateTheme({ style, primary, surface })`, which rebuilds the current preset with the app's own overrides (a `presetOverrides` option in `provideTectra`) and an optional `storageKey` to remember the choice; plus a `tx-color-swatches` control (a radiogroup of colour dots) that the block and colour fields can share.
+
+**Moss today:** `MossThemeService.updateTheme()` / `setRipple()` / `restoreTheme()` with `createMossPreset(choice)`, the `moss-auth-theme-palette` module, and `swatchRadioDt()` that paints `tx-radio-button` as a swatch. **Moss drops after the release:** the palette module, `swatchRadioDt()`, `readMossPalette()` and the palette part of `MossThemeService`.
+
+---
+
+## 26. A `tx-radio-button` without a label keeps the label gap
+
+**Where:** the colour swatches in the Moss theme palette — `tx-radio-button` with only `ariaLabel`. Each 22px swatch takes 30px, the circle sits at the left of its box, and a row of swatches cannot be aligned to the right edge of the panel.
+
+**Cause:** `packages/ui/radio-button` always renders `.tx-radio-button__text` with the empty label and description, and the host keeps `gap: var(--tx-radio-button-gap)` between the box and that empty text. `tx-checkbox` and `tx-toggle-switch` have the same pattern.
+
+**Fix:** render `.tx-radio-button__text` only when there is a label, a description or projected content (or drop the gap with `:host(:not([data-has-text]))`).
+
+**Moss today:** `THEME_SWATCH_PT` in `src/app/pages/auth/shell/data/theme-palette.data.ts` sets `root: { style: { gap: '0' } }`. **Moss drops after the release:** that constant and the `[pt]` binding on the swatches.
+
+---
+
+## 27. `txPopoverHeader` content goes inside the popover title
+
+**Where:** the notifications popover in the Moss top bar. A "Mark all as read" button put in `<div txPopoverHeader>` next to `[header]="…"` wraps under the title instead of sitting at the end of the header row, and screen readers announce the dialog as "Notifications Mark all as read".
+
+**Cause:** `packages/ui/popover` projects `<ng-content select="[txPopoverHeader]" />` inside `.tx-popover__title`, the element whose `id` is the dialog's `aria-labelledby`. The title is a plain block with `flex: 1`, so the projected actions flow under the text, and their text becomes part of the accessible name. The slot's own doc says "header content after the `header` text", which reads as a sibling of the title.
+
+**Fix:** move the slot out of `.tx-popover__title`, between the title and the close button (`.tx-popover__header` is already `display: flex; align-items: center` with a gap), so actions sit at the end of the row and `aria-labelledby` covers the title text only.
+
+**Moss today:** "Mark all as read" lives in the `txPopoverFooter` slot next to "Notification settings". **Moss drops after the release:** nothing required; the button may move back to the header.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

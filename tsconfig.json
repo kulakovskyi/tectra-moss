@@ -16,6 +16,7 @@
     "paths": {
       "@moss-api/auth": ["./src/app/api/auth/index.ts"],
       "@moss-api/contacts": ["./src/app/api/contacts/index.ts"],
+      "@moss-api/notifications": ["./src/app/api/notifications/index.ts"],
       "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],

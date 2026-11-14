@@ -1,0 +1,125 @@
+<ng-container *transloco="let t; prefix: 'mossAuth.notifications'">
+  <tx-overlay-badge
+    severity="danger"
+    [dt]="badgeDt"
+    [value]="unreadCount()"
+    [max]="unreadMax"
+    [ariaLabel]="t('unreadCount', { count: unreadCount() })"
+  >
+    <button
+      txButton
+      type="button"
+      severity="secondary"
+      rounded
+      raised
+      icon="bell"
+      [dt]="buttonDt"
+      [attr.aria-label]="t('open')"
+      [txPopoverTrigger]="panel"
+    ></button>
+  </tx-overlay-badge>
+  <tx-popover
+    #panel
+    placement="bottom-end"
+    [header]="t('title')"
+    [dt]="popoverDt"
+    (opened)="openNotifications()"
+    (closed)="closeNotifications()"
+  >
+    <ng-template txPopoverContent>
+      <div class="auth-notifications">
+        <tx-tabs
+          variant="line"
+          size="small"
+          [tabs]="tabs()"
+          [value]="filter()"
+          [ariaLabel]="t('tabsLabel')"
+          (valueChange)="changeFilter($event)"
+        />
+        <div
+          class="auth-notifications__body"
+          [class.auth-notifications__body--busy]="notifications.isLoading()"
+          [attr.aria-busy]="notifications.isLoading()"
+        >
+          @if (items(); as items) {
+            @if (items.length) {
+              <tx-timeline [value]="items" [pt]="timelinePt" [ariaLabel]="t('title')">
+                <ng-template txTimelineMarker let-item>
+                  <span
+                    class="auth-notifications__marker"
+                    [class.auth-notifications__marker--unread]="!item.read"
+                  >
+                    <tx-icon [name]="item | mossNotificationIcon" />
+                  </span>
+                </ng-template>
+                <ng-template txTimelineContent let-item>
+                  <moss-auth-notification-item
+                    [notification]="item"
+                    (opened)="openNotification($event); panel.hide()"
+                  />
+                </ng-template>
+              </tx-timeline>
+            } @else {
+              <tx-empty-state
+                size="compact"
+                icon="bell-slash"
+                [title]="t('empty.' + filter() + '.title')"
+                [text]="t('empty.' + filter() + '.text')"
+              />
+            }
+          } @else if (notifications.error(); as error) {
+            <tx-message severity="danger" icon="exclamation-circle">
+              <div class="auth-notifications__error">
+                <span>{{ error | mossErrorMessage }}</span>
+                <button
+                  txButton
+                  type="button"
+                  text
+                  size="small"
+                  icon="refresh"
+                  (click)="reloadNotifications()"
+                >
+                  {{ t('retry') }}
+                </button>
+              </div>
+            </tx-message>
+          } @else {
+            <div class="auth-notifications__skeleton" [attr.aria-label]="t('loading')">
+              @for (row of skeletonRows; track row) {
+                <div class="auth-notifications__skeleton-row">
+                  <tx-skeleton shape="circle" size="2rem" />
+                  <tx-skeleton [lines]="2" />
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>
+    <div txPopoverFooter class="auth-notifications__footer">
+      <button
+        txButton
+        type="button"
+        text
+        size="small"
+        icon="check"
+        [loading]="isMarkingAll()"
+        [disabled]="!unreadCount() || isMarkingAll()"
+        (click)="markAllNotificationsRead()"
+      >
+        {{ t('markAll') }}
+      </button>
+      <a
+        txButton
+        text
+        size="small"
+        severity="secondary"
+        icon="cog"
+        routerLink="/settings/notifications"
+        (click)="panel.hide()"
+      >
+        {{ t('settings') }}
+      </a>
+    </div>
+  </tx-popover>
+</ng-container>

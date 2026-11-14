@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.auth-theme-palette {
+  @apply grid w-80 max-w-full grid-cols-1 gap-5;
+}
+
+.auth-theme-palette__section {
+  @apply grid min-w-0 grid-cols-1 gap-2.5;
+}
+
+.auth-theme-palette__heading {
+  @apply flex items-baseline justify-between gap-3;
+}
+
+.auth-theme-palette__label {
+  @apply text-sm font-semibold text-text;
+}
+
+.auth-theme-palette__value {
+  @apply truncate text-xs text-muted;
+}
+
+.auth-theme-palette__footer {
+  @apply flex items-center justify-between gap-3 border-t border-border pt-3;
+}

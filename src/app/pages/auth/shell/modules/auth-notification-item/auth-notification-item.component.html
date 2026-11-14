@@ -1,0 +1,22 @@
+<a
+  *transloco="let t; prefix: 'mossAuth.notifications'"
+  class="auth-notification-item"
+  [class.auth-notification-item--unread]="!notification().read"
+  [routerLink]="notification().link"
+  (click)="opened.emit(notification())"
+>
+  <span class="auth-notification-item__text">
+    {{
+      t('kinds.' + notification().kind, {
+        actor: notification().actor,
+        target: notification().target,
+      })
+    }}
+  </span>
+  <span class="auth-notification-item__time">
+    {{ notification().createdAt | txRelativeTime }}
+    @if (!notification().read) {
+      <span class="auth-notification-item__state">{{ t('unread') }}</span>
+    }
+  </span>
+</a>

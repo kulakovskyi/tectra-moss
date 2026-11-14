@@ -1,0 +1,31 @@
+@reference "#moss-tailwind";
+
+.auth-notification-item {
+  @apply -mx-2 grid gap-0.5 rounded-md px-2 py-1.5 text-sm text-muted no-underline transition-colors duration-150 outline-none hover:bg-hover hover:text-text focus-visible:ring-2 focus-visible:ring-focus;
+}
+
+.auth-notification-item--unread {
+  @apply text-text;
+}
+
+.auth-notification-item__text {
+  @apply leading-snug;
+}
+
+.auth-notification-item--unread .auth-notification-item__text {
+  @apply font-medium;
+}
+
+.auth-notification-item__time {
+  @apply flex items-center gap-2 text-xs text-muted;
+}
+
+.auth-notification-item__state {
+  @apply font-medium text-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-notification-item {
+    @apply transition-none;
+  }
+}

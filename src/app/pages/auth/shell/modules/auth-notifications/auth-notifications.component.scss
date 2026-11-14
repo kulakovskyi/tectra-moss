@@ -1,0 +1,45 @@
+@reference "#moss-tailwind";
+
+.auth-notifications {
+  @apply grid w-80 gap-3 sm:w-96;
+}
+
+.auth-notifications__body {
+  @apply max-h-96 overflow-y-auto pr-1 transition-opacity duration-200;
+}
+
+.auth-notifications__body--busy {
+  @apply opacity-60;
+}
+
+.auth-notifications__marker {
+  @apply grid size-8 place-items-center rounded-full bg-hover text-sm text-muted;
+}
+
+.auth-notifications__marker--unread {
+  @apply bg-primary-soft text-primary-soft-text;
+}
+
+.auth-notifications__error {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.auth-notifications__skeleton {
+  @apply grid gap-4 py-1;
+}
+
+.auth-notifications__skeleton-row {
+  @apply grid items-center gap-3;
+
+  grid-template-columns: auto 1fr;
+}
+
+.auth-notifications__footer {
+  @apply flex w-full items-center justify-between gap-2 border-t border-border pt-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-notifications__body {
+    @apply transition-none;
+  }
+}
