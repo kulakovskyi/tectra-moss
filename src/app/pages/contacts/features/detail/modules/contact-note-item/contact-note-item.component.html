@@ -1,0 +1,26 @@
+<article *transloco="let t; prefix: 'mossContactDetail.notes'" class="contact-note-item">
+  <header class="contact-note-item__header">
+    <span class="contact-note-item__author">{{ note().author.name }}</span>
+    <span class="contact-note-item__time">{{ note().createdAt | txRelativeTime }}</span>
+    @if (canDelete()) {
+      <button
+        txButton
+        type="button"
+        text
+        rounded
+        size="small"
+        severity="secondary"
+        icon="trash"
+        class="contact-note-item__delete"
+        [attr.aria-label]="t('delete')"
+        [loading]="isDeleting()"
+        (click)="deleted.emit(note())"
+      ></button>
+    }
+  </header>
+  <p class="contact-note-item__text">
+    @for (segment of segments(); track $index) {
+      <span [class.contact-note-item__mention]="segment.mention">{{ segment.text }}</span>
+    }
+  </p>
+</article>

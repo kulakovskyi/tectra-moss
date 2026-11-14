@@ -14,5 +14,11 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "tectra": "Built on tectra"
+  },
+  "cookies": {
+    "label": "Cookie notice",
+    "title": "Only the cookies Moss needs",
+    "text": "Moss keeps you signed in and remembers your language and theme. Nothing here tracks you.",
+    "accept": "Got it"
   }
 }

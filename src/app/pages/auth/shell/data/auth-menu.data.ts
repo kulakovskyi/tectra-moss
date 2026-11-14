@@ -47,6 +47,7 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
       { key: 'notFoundPage', icon: 'compass', route: '/not-found' },
       { key: 'forbiddenPage', icon: 'lock', route: '/forbidden' },
       { key: 'maintenancePage', icon: 'wrench', route: '/maintenance' },
+      { key: 'systemNoticesPage', icon: 'wifi', route: '/system-notices' },
     ],
   },
 ];

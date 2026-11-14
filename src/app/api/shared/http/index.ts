@@ -10,3 +10,7 @@ export * from './types/list-page.interface';
 export * from './types/list-query.interface';
 export * from './types/mock-backend-options.interface';
 export * from './types/mock-list-options.interface';
+export * from './data/mock-backend.data';
+export * from './types/mock-behaviour.interface';
+export * from './types/mock-failures.type';
+export * from './types/mock-speed.type';

@@ -14,6 +14,7 @@ export class MossSessionService {
   private readonly challenge = signal<PendingChallenge | null>(null);
 
   readonly user = this.currentUser.asReadonly();
+  readonly isUnreachable = signal(false);
   readonly isSignedIn = computed(() => this.currentUser() !== null);
   readonly pendingChallenge = this.challenge.asReadonly();
 
@@ -27,6 +28,8 @@ export class MossSessionService {
         catchError((error: unknown) => {
           if (isApiError(error) && error.status === 401) {
             this.sessionTokenService.clearToken();
+          } else {
+            this.isUnreachable.set(true);
           }
           return of(undefined);
         }),
@@ -35,6 +38,7 @@ export class MossSessionService {
   }
 
   startSession(session: AuthSession, remember: boolean): void {
+    this.isUnreachable.set(false);
     this.sessionTokenService.storeToken(session.token, remember);
     this.currentUser.set(session.user);
     this.challenge.set(null);

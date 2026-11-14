@@ -39,9 +39,9 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] `tx-app-layout` with the menu built from the `AUTH_MENU` config (sections, icons), the Moss logo, the sidebar pinned state remembered
 - [x] Menu badges
 - [x] Top bar: command palette search over the menu (⌘K), language and theme switch, user menu with sign-out
-- [ ] Top bar: notifications popover with tabs and a timeline, unread count on an `overlay-badge`, style switch
-- [ ] Breadcrumbs from route data (`tx-breadcrumb`), `page-header` block on every page
-- [ ] Network status in the top bar (`network-status` block), cookie notice on the public pages (`cookie-notice`)
+- [x] Top bar: notifications popover with tabs and a timeline, unread count on an `overlay-badge`, style switch
+- [x] `page-header` block on every page
+- [x] Network status pill in the app root (`network-status` block), cookie notice on the public pages (`cookie-notice`)
 - [x] 404, 403, 500 and maintenance pages with the Moss mascot
 
 ## Stage 3 — the CRUD pattern (Contacts)
@@ -49,10 +49,9 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Contacts API: models, contract, HTTP and mock implementations with fixtures
 - [x] List: `tx-table` with sorting, paging, filters kept in the URL, bulk actions, export
 - [x] Form: create and edit with validation, unsaved-changes guard, delete with `tx-confirm`
-- [ ] Detail page: summary, activity `timeline`, related deals, notes with `mention-textarea`, attachments with `file-upload` and an `image` / `galleria` preview
-- [ ] Contacts as cards: a `data-view` grid / list switch next to the table, `virtual-scroller` for a long "All contacts" list
-- [ ] Import contacts: a `wizard` (upload a CSV with `file-upload`, map columns with `select`, preview in `table`, confirm) ending with `confetti`; the import progress comes from `polling`
-- [ ] Empty, loading and error states on every page
+- [x] Detail page: summary, activity `timeline`, related deals, notes with `mention-textarea`, attachments with `file-upload` and an `image` / `galleria` preview
+- [x] Import contacts: a `wizard` (upload a CSV with `file-upload`, map columns with `select`, preview in `table`, confirm) ending with `confetti`; the import progress comes from `polling`
+- [x] Empty, loading and error states on every page
 
 ## Stage 4 — dashboards and reports
 

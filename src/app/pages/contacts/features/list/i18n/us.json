@@ -42,7 +42,8 @@
     "copyEmail": "Copy email",
     "assignToMe": "Assign to me",
     "create": "New contact",
-    "edit": "Edit"
+    "edit": "Edit",
+    "import": "Import"
   },
   "empty": {
     "title": "No contacts yet",

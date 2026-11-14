@@ -14,6 +14,7 @@ import {
 } from '@angular/router';
 import { provideAuthApi } from '@moss-api/auth';
 import { provideContactsApi } from '@moss-api/contacts';
+import { provideNotificationsApi } from '@moss-api/notifications';
 import { provideMockBackend } from '@moss-api/shared/http';
 import { provideMossScrolling } from '@moss-pages/shared/scrolling';
 import { provideMossAuth } from '@moss-pages/shared/auth';
@@ -55,10 +56,11 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       }),
       provideAuthApi(config.api.mode),
       provideContactsApi(config.api.mode),
+      provideNotificationsApi(config.api.mode),
       ...provideMossI18n(),
       provideMossAuth(),
       ...provideMossTitle(),
-      provideAppInitializer(() => inject(MossThemeService).restoreMode()),
+      provideAppInitializer(() => inject(MossThemeService).restoreTheme()),
       provideAppInitializer(() => inject(ViewportScroller).setOffset([0, MOSS_HEADER_OFFSET])),
       provideMossScrolling(),
     ],

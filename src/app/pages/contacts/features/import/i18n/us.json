@@ -1,0 +1,84 @@
+{
+  "title": "Import contacts",
+  "subtitle": "Bring people in from a spreadsheet in four short steps.",
+  "progress": {
+    "title": "Importing contacts",
+    "lead": "Keep this page open, it takes a few seconds.",
+    "status": "Done: {{ processed }} of {{ total }}",
+    "doneTitle": {
+      "one": "{{ count }} contact added",
+      "few": "{{ count }} contacts added",
+      "many": "{{ count }} contacts added"
+    },
+    "doneLead": "Everyone from the file is in your contacts now.",
+    "doneSkipped": {
+      "one": "{{ count }} row was skipped: it is already in Moss or has no name or email.",
+      "few": "{{ count }} rows were skipped: they are already in Moss or have no name or email.",
+      "many": "{{ count }} rows were skipped: they are already in Moss or have no name or email."
+    },
+    "open": "Open contacts",
+    "another": "Import another file"
+  },
+  "mascot": "Moss helps with the import",
+  "steps": {
+    "upload": "Upload",
+    "mapping": "Match columns",
+    "preview": "Check",
+    "import": "Import"
+  },
+  "actions": {
+    "back": "Back to contacts",
+    "backStep": "Back",
+    "next": "Continue",
+    "import": "Import {{ count }} contacts"
+  },
+  "upload": {
+    "title": "Upload a CSV file",
+    "lead": "Export the list from your spreadsheet or old CRM as CSV. The first row should hold the column names.",
+    "choose": "choose a file",
+    "hint": "One CSV file, comma or semicolon separated.",
+    "read": "{{ name }}: {{ count }} rows found.",
+    "sample": "No file at hand?",
+    "sampleLink": "Download a sample CSV",
+    "errors": {
+      "required": "Choose a CSV file to continue.",
+      "empty": "This file has no rows under the header.",
+      "unreadable": "This file could not be read. Save it as CSV and try again."
+    }
+  },
+  "mapping": {
+    "title": "Match the columns",
+    "lead": "Tell Moss which column holds what. We guessed from the column names.",
+    "missing": "Pick a column for the name and the email.",
+    "skip": "Do not import",
+    "placeholder": "Choose a column",
+    "example": "First row: {{ value }}",
+    "noExample": "Not imported",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "jobTitle": "Job title",
+      "status": "Status"
+    }
+  },
+  "preview": {
+    "title": "Check before importing",
+    "lead": "Ready to import: {{ valid }}.",
+    "leadProblems": "Ready to import: {{ valid }}. Skipped because of problems: {{ problems }}.",
+    "ready": "Ready",
+    "problems": {
+      "name": "No name",
+      "email": "Wrong email",
+      "missingEmail": "No email"
+    },
+    "columns": {
+      "line": "Row",
+      "name": "Contact",
+      "problem": "Check"
+    },
+    "noEmail": "No email"
+  },
+  "stepOf": "Step {{ current }} of {{ total }}"
+}

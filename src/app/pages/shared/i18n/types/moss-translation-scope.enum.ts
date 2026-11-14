@@ -22,9 +22,11 @@ export enum MossTranslationScope {
   ContactStatus = 'mossContactStatus',
   ContactDetail = 'mossContactDetail',
   ContactForm = 'mossContactForm',
+  ContactsImport = 'mossContactsImport',
   Guards = 'mossGuards',
   Profile = 'mossProfile',
   ProfileGeneral = 'mossProfileGeneral',
   ProfileEmail = 'mossProfileEmail',
   ProfilePassword = 'mossProfilePassword',
+  SystemNotices = 'mossSystemNotices',
 }

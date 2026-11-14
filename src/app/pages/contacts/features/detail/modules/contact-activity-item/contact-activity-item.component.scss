@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.contact-activity-item {
+  @apply grid gap-0.5 pb-1;
+}
+
+.contact-activity-item__text {
+  @apply text-sm leading-snug text-text;
+}
+
+.contact-activity-item__time {
+  @apply text-xs text-muted;
+}

@@ -1,0 +1,75 @@
+<section *transloco="let t; prefix: 'mossContactsImport'" class="contacts-import">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/contacts">
+      {{ t('actions.back') }}
+    </a>
+  </tx-page-header>
+
+  <tx-wizard-layout class="contacts-import__wizard" responsive="container" [dt]="wizardDt">
+    <tx-wizard-progress
+      txWizardHeader
+      [total]="stepCount"
+      [current]="stepIndex()"
+      [label]="t('stepOf', { current: stepIndex() + 1, total: stepCount })"
+      [stepLabels]="stepLabels()"
+    />
+    <div txWizardBody>
+      @switch (step()) {
+        @case (steps.Upload) {
+          <moss-import-upload-step
+            [fileName]="fileName()"
+            [rowCount]="rowCount()"
+            [error]="fileError()"
+            (fileSelected)="selectFile($event)"
+            (cleared)="clearFile()"
+          />
+        }
+        @case (steps.Mapping) {
+          @if (table(); as table) {
+            <moss-import-mapping-step
+              [table]="table"
+              [mapping]="mapping()"
+              [missing]="missingFields()"
+              [showErrors]="showErrors()"
+              (fieldMapped)="mapField($event)"
+            />
+          }
+        }
+        @case (steps.Preview) {
+          <moss-import-preview-step [rows]="checkRows()" [validCount]="validCount()" />
+        }
+        @default {
+          <moss-import-progress-step
+            [job]="job()"
+            [done]="isDone()"
+            (restarted)="restartImport()"
+          />
+        }
+      }
+    </div>
+    @if (step() !== steps.Import) {
+      <tx-wizard-footer
+        txWizardFooter
+        [showBack]="stepIndex() > 0"
+        [backLabel]="t('actions.backStep')"
+        [nextLabel]="
+          step() === steps.Preview
+            ? t('actions.import', { count: validCount() })
+            : t('actions.next')
+        "
+        [nextIcon]="step() === steps.Preview ? 'user-plus' : 'arrow-right'"
+        [loading]="isStarting()"
+        (back)="goBack()"
+        (next)="goNext()"
+      />
+    }
+    <tx-wizard-stage
+      txWizardVisual
+      [direction]="direction()"
+      [number]="stepIndex() + 1"
+      [caption]="caption()"
+    >
+      <tx-mascot size="9rem" playful [state]="mascotState()" [label]="t('mascot')" />
+    </tx-wizard-stage>
+  </tx-wizard-layout>
+</section>

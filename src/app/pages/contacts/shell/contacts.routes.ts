@@ -20,6 +20,12 @@ export const CONTACTS_ROUTES: Routes = [
           import('@moss-pages/contacts/form').then((m) => m.ContactFormComponent),
       },
       {
+        path: 'import',
+        title: 'importContacts',
+        loadComponent: () =>
+          import('@moss-pages/contacts/import').then((m) => m.ContactsImportComponent),
+      },
+      {
         path: ':id',
         title: 'contact',
         loadComponent: () =>

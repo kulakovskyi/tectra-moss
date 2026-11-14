@@ -28,5 +28,7 @@
   "error": "Something went wrong",
   "notFound": "Page not found",
   "maintenance": "Maintenance",
-  "forbidden": "No access"
+  "forbidden": "No access",
+  "systemNotices": "Demo states",
+  "importContacts": "Import contacts"
 }

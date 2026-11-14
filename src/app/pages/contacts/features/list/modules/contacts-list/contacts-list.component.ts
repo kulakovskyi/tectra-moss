@@ -132,6 +132,10 @@ export class ContactsListComponent {
     return CONTACTS_COLUMNS.map((column) => ({ ...column, header: headers?.[column.field] ?? '' }));
   });
 
+  constructor() {
+    this.contactsService.retryFailedContacts();
+  }
+
   changePage(event: TxTableLazyLoadEvent): void {
     this.contactsService.changePage(event);
   }

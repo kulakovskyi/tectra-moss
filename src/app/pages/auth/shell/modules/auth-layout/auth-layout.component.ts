@@ -7,6 +7,7 @@ import { TxPanelMenuItem } from '@tectra-ng/ui/panel-menu';
 import { AUTH_MENU } from '../../data/auth-menu.data';
 import { AUTH_SCOPE } from '../../data/auth-scope.data';
 import { toPanelMenuItem } from '../../functions/to-panel-menu-item';
+import { NotificationsService } from '../../services/notifications.service';
 import { AuthTopBarComponent } from '../auth-top-bar/auth-top-bar.component';
 
 @Component({
@@ -14,6 +15,7 @@ import { AuthTopBarComponent } from '../auth-top-bar/auth-top-bar.component';
   imports: [RouterOutlet, TxAppLayout, TxAppFooter, AuthTopBarComponent],
   templateUrl: './auth-layout.component.html',
   styleUrl: './auth-layout.component.scss',
+  providers: [NotificationsService],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthLayoutComponent {

@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.import-preview-step {
+  @apply grid gap-5;
+}
+
+.import-preview-step__person {
+  @apply grid min-w-0;
+}
+
+.import-preview-step__name {
+  @apply truncate text-sm font-medium;
+}
+
+.import-preview-step__email {
+  @apply truncate text-xs text-muted;
+}

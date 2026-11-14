@@ -368,6 +368,226 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 22. `tx-timeline` gives half its width to an empty opposite column
+
+**Where:** the notifications popover in the Moss top bar (bell). With only `txTimelineContent` and `txTimelineMarker` templates, the text of each event is squeezed into the right half of the panel and the left half stays empty.
+
+**Cause:** `packages/ui/timeline` always renders `.tx-timeline__opposite`, also when there is no `txTimelineOpposite` template, and gives it `flex: 1` and the vertical content padding, same as `.tx-timeline__content`. In the vertical layout the common case, events on one side with nothing opposite, loses half the width.
+
+**Fix:** render the opposite cell only when `oppositeTemplate()` is set (or mark the event with a `data-opposite` state), and give `.tx-timeline__opposite` `flex: 0` and no padding when it is empty, so the content takes the whole row. The `alternate` align keeps both cells.
+
+**Moss today:** `NOTIFICATIONS_TIMELINE_PT` in `src/app/pages/auth/shell/data/notifications.data.ts` sets `eventOpposite: { style: { flex: '0', padding: '0' } }`. **Moss drops after the release:** that `pt` constant and the `[pt]` binding.
+
+---
+
+## 23. `tx-timeline` templates give an untyped `let-event`
+
+**Where:** the notifications popover. `<ng-template txTimelineMarker let-item>` gives `item` the type `any`, so `[name]="icons[item.kind]"` fails the strict template check with `TS7053`, and typos in `item.…` are not caught.
+
+**Cause:** `TxTimelineContent`, `TxTimelineOpposite`, `TxTimelineMarker` and `TxTimelineConnector` have no `static ngTemplateContextGuard`, and the context type `TxTimelineEventContext<T>` is not linked to the `value` input of `tx-timeline`. Other kit templates (`TxCarouselIndicatorTemplate`, `TxPanelMenuItemTemplate`, `TxCountdownValue`) already have guards.
+
+**Fix:** add `static ngTemplateContextGuard<T>(dir: TxTimelineContent<T>, ctx: unknown): ctx is TxTimelineEventContext<T>` to the four directives, and an optional typing input such as `txTimelineContentOf` (`[txTimelineContentOf]="items"`) so `T` is inferred, the way `ngFor` / `cdkVirtualFor` do it.
+
+**Moss today:** the marker icon goes through the `mossNotificationIcon` pipe and the event content through the typed `moss-auth-notification-item` component, so the `any` stops at an input. **Moss drops after the release:** the pipe can go, the item component stays.
+
+---
+
+## 24. Vertical `tx-radio-group` tiles have different widths
+
+**Where:** the style switch in the Moss top bar (palette button): four `tx-radio-button tile` options in `tx-radio-group orientation="vertical"` — each tile is as wide as its own text, so the right edges are ragged.
+
+**Cause:** the `tx-radio-group` host is `display: flex; flex-direction: column; align-items: flex-start`, so in a column every tile shrinks to its content.
+
+**Fix:** stretch tiles in a vertical group: `align-items: stretch` on the host when it holds tiles (for example `:host:has(.tx-radio-button--tile)` or a `data-tiles` state), keeping `flex-start` for plain radios.
+
+**Moss today:** `STYLE_SWITCH_GROUP_PT` in `src/app/pages/auth/shell/data/style-switch.data.ts` sets `root: { style: { alignItems: 'stretch' } }`. **Moss drops after the release:** that constant and the `[pt]` binding.
+
+---
+
+## 25. No kit theme configurator: style, primary and surface at run time
+
+**Where:** the Moss top bar (palette button). `tx-topbar-preferences` holds the language and the theme mode, but switching the style (`tectra`, `soft`, `edge`, `paper`), the primary colour and the surface palette has to be built by each template, the same way the docs site builds its own configurator.
+
+**Cause:** `TxThemeService` has `applyPreset(preset)` and `preset()`, but no notion of the current style, primary or surface: a template must rebuild the preset with `createTectraPreset({ style, primary, surface })`, re-apply its own `definePreset` overrides, remember the choice in storage and restore it before the first paint. There is also no colour-swatch control, so a swatch row is either native buttons or radio buttons recoloured through `dt`.
+
+**Fix:** a `tx-theme-configurator` block (primary swatches, surface swatches, style segments, ripple switch) on top of `TxThemeService.updateTheme({ style, primary, surface })`, which rebuilds the current preset with the app's own overrides (a `presetOverrides` option in `provideTectra`) and an optional `storageKey` to remember the choice; plus a `tx-color-swatches` control (a radiogroup of colour dots) that the block and colour fields can share.
+
+**Moss today:** `MossThemeService.updateTheme()` / `setRipple()` / `restoreTheme()` with `createMossPreset(choice)`, the `moss-auth-theme-palette` module, and `swatchRadioDt()` that paints `tx-radio-button` as a swatch. **Moss drops after the release:** the palette module, `swatchRadioDt()`, `readMossPalette()` and the palette part of `MossThemeService`.
+
+---
+
+## 26. A `tx-radio-button` without a label keeps the label gap
+
+**Where:** the colour swatches in the Moss theme palette — `tx-radio-button` with only `ariaLabel`. Each 22px swatch takes 30px, the circle sits at the left of its box, and a row of swatches cannot be aligned to the right edge of the panel.
+
+**Cause:** `packages/ui/radio-button` always renders `.tx-radio-button__text` with the empty label and description, and the host keeps `gap: var(--tx-radio-button-gap)` between the box and that empty text. `tx-checkbox` and `tx-toggle-switch` have the same pattern.
+
+**Fix:** render `.tx-radio-button__text` only when there is a label, a description or projected content (or drop the gap with `:host(:not([data-has-text]))`).
+
+**Moss today:** `THEME_SWATCH_PT` in `src/app/pages/auth/shell/data/theme-palette.data.ts` sets `root: { style: { gap: '0' } }`. **Moss drops after the release:** that constant and the `[pt]` binding on the swatches.
+
+---
+
+## 27. `txPopoverHeader` content goes inside the popover title
+
+**Where:** the notifications popover in the Moss top bar. A "Mark all as read" button put in `<div txPopoverHeader>` next to `[header]="…"` wraps under the title instead of sitting at the end of the header row, and screen readers announce the dialog as "Notifications Mark all as read".
+
+**Cause:** `packages/ui/popover` projects `<ng-content select="[txPopoverHeader]" />` inside `.tx-popover__title`, the element whose `id` is the dialog's `aria-labelledby`. The title is a plain block with `flex: 1`, so the projected actions flow under the text, and their text becomes part of the accessible name. The slot's own doc says "header content after the `header` text", which reads as a sibling of the title.
+
+**Fix:** move the slot out of `.tx-popover__title`, between the title and the close button (`.tx-popover__header` is already `display: flex; align-items: center` with a gap), so actions sit at the end of the row and `aria-labelledby` covers the title text only.
+
+**Moss today:** "Mark all as read" lives in the `txPopoverFooter` slot next to "Notification settings". **Moss drops after the release:** nothing required; the button may move back to the header.
+
+---
+
+## 28. A `tx-breadcrumb` item without a link looks like a link
+
+**Where:** found while trying breadcrumbs in the Moss shell (`Reports › Pipeline`, `Settings › Workspace`). "Reports" and "Settings" are groups with no page of their own, so their items have no `routerLink` or `url`. They render in the same muted colour and size as a linked item such as "Contacts", so people cannot tell which steps lead somewhere until they hover.
+
+**Cause:** `packages/ui/breadcrumb` renders a text item (`kind: 'text'`) as `<span class="tx-breadcrumb__link">`, and every colour token applies to `.tx-breadcrumb__link` as a whole. Only the hover colour and `cursor: pointer` are limited to `a` / `button`, and the theme has no token for a plain text step.
+
+**Fix:** give text items their own class (`tx-breadcrumb__text`) and tokens (`item.textColor`, default a step lighter than the link colour, or the link colour with links drawn `item.color` + underline on hover), so a step that only names a group reads as text, not as a link.
+
+**Moss today:** Moss does not use breadcrumbs. **Moss drops after the release:** nothing.
+
+---
+
+## 29. The offline pill covers the cookie notice on a phone
+
+**Where:** any Moss guest page at phone width (390px) with the cookie notice still open, when the connection drops. The `tx-network-status` pill ("No internet connection") is drawn on top of the `tx-cookie-notice` card, over its text and next to its "Got it" button. On a wide screen they do not meet: the notice sits bottom-left and the pill bottom-centre.
+
+**Cause:** both blocks are `position: fixed` at the bottom of the window and know nothing about each other. Below its wide breakpoint the cookie notice stretches between `left` and `right` insets (`inset: 14px`, card about 123px high), while the network pill sits about 20px above the bottom edge in the middle, so it lands inside the card. `tx-network-status` already puts `tx-offline` on `<body>` while it is shown, but nothing uses it.
+
+**Fix:** let bottom overlays share one offset: the network status writes its height to a `--tx-bottom-overlay-offset` variable on `<body>` (or the cookie notice lifts itself under `body.tx-offline`), and the cookie notice adds it to its `bottom`; or put the pill above the notice with a higher z-index and a top placement on narrow screens.
+
+**Moss today:** nothing. On a phone the pill covers part of the cookie notice while offline. **Moss drops after the release:** nothing.
+
+---
+
+## 30. `tx-table`, `tx-data-view` and `tx-virtual-scroller` templates give an untyped row
+
+**Where:** the deals tab of a Moss contact (`/contacts/:id`). In `<ng-template txTableCell="stage" let-deal>` the row is `any`, so `[tone]="stageTones[deal.stage]"` fails the strict template check with `TS7053`, and typos in `deal.…` are not caught. Same class of problem as item 23, in the table.
+
+**Cause:** `packages/ui/table` `TxTableCell`, `TxTableEditor` and `TxTableHeaderCell` have no `static ngTemplateContextGuard`, and `TxTableCellContext<T>` is not linked to the `value` input of `tx-table`.
+
+**Fix:** add context guards to the table template directives (`ctx is TxTableCellContext<T>`) and let `T` be inferred, either from a typing input on the directive (`[txTableCellOf]="deals"`) or by making `tx-table` generic over `value` and reading `T` from it the way `ngFor` does.
+
+The same holds for `packages/ui/data-view` (`TxDataViewGrid`, `TxDataViewList`: `let-items` is `any`) and `packages/ui/virtual-scroller` (`TxVirtualScrollerItem`: `let-item` is `any`), found while trying card and virtual-list views of the Moss contacts.
+
+**Moss today:** the stage tone goes through the `mossContactDealTone` pipe (`src/app/pages/contacts/features/detail/pipes/contact-deal-tone.pipe.ts`). **Moss drops after the release:** that pipe.
+
+---
+
+## 31. Uploaded files stay in the `tx-file-upload` list with no way to clear them
+
+**Where:** the files tab of a Moss contact. With `auto` + `customUpload`, files that the app saved (`event.complete()`) stay in the upload list as "Uploaded" under the drop zone, while the same files already appear in the contact's own file grid, so every upload shows twice until the page is left.
+
+**Cause:** `packages/ui/file-upload` moves completed entries into `uploadedEntries` and always renders them. `clear()` only removes waiting files, there is no input to hide uploaded ones, and the `uploadedEntries` signal is only writable by reaching into the component.
+
+**Fix:** an input such as `keepUploaded` (default `true`; `false` drops an entry once it is uploaded, after a short "Uploaded" flash), and a public `clearUploaded()` method next to `clear()`.
+
+**Moss today:** nothing. Uploaded files show both in the upload list and in the file grid. **Moss drops after the release:** nothing; Moss sets the new input.
+
+---
+
+## 32. Two file size formats in the kit, and `txFileSize` ignores the language
+
+**Where:** the files tab of a Moss contact. The `tx-file-upload` list under the drop zone says "15 byte" and "1.1 kB", while the file grid next to it, built with the `txFileSize` pipe, says "15 B" and "1.1 KB" for the same files. In Ukrainian the pipe still prints `B` / `KB`.
+
+**Cause:** `packages/ui/file-upload` formats sizes with its own `fileSizeParts()` and `Intl.NumberFormat` `style: 'unit'` (`byte`, `kilobyte`, … translated by the browser), while `packages/utils/file` `formatFileSize()` appends hard-coded English `UNITS = ['B', 'KB', 'MB', …]` and only localises the number.
+
+**Fix:** one formatter for both: `formatFileSize()` uses `Intl.NumberFormat` with `style: 'unit'` and `unitDisplay: 'short'` on the active locale (the units come translated), and `tx-file-upload` calls it instead of its own `fileSizeParts()`.
+
+**Moss today:** nothing; the two formats sit next to each other on the files tab. **Moss drops after the release:** nothing.
+
+---
+
+## 33. `tx-cookie-notice` cannot start closed or be previewed
+
+**Where:** the Moss "System notices" page (`/system-notices`), which shows the cookie notice on demand. The notice opens on its own whenever its cookie is not set, so a page that wants to open it only from a button has to wrap it in `@if` and pass `[maxAgeDays]="0"` with a separate `cookieName`, so the choice is never kept and it opens as soon as it renders.
+
+**Cause:** `packages/blocks/cookie-notice` sets `visible` from the cookie in the constructor; `show()` exists, but there is no input to keep it closed until `show()` (for a "Cookie settings" link or a preview), and no way to show it without writing the cookie on dismiss.
+
+**Fix:** an `autoShow` input (default `true`; `false` keeps it closed until `show()`), and a `preview` input that shows it and skips writing the cookie on dismiss.
+
+**Moss today:** `system-notices-page` renders the notice under `@if (isCookieNoticeShown())` with `cookieName="moss.cookies-preview"` and `[maxAgeDays]="0"`. **Moss drops after the release:** the `@if`, the preview cookie name and `maxAgeDays`.
+
+---
+
+## 34. `tx-network-status` can only be driven through the component instance
+
+**Where:** the Moss "System notices" page, whose "Go offline" / "Reconnect" buttons drive the one network pill in the app root. The page cannot reach it: `onOffline()`, `onOnline()` and `status` live on the `TxNetworkStatus` component only.
+
+**Cause:** `packages/blocks/network-status` keeps the state inside the component and listens to the window itself; there is no injectable service with the state, so anything outside the root template (a page, a guard, an HTTP interceptor that knows the API is unreachable) cannot read or set it.
+
+**Fix:** a root `TxNetworkService` with `status` (signal), `markOffline()` and `markOnline()`, fed by the browser events; `tx-network-status` reads it and only draws the pill.
+
+**Moss today:** `@moss-pages/shared/network` (`MossNetworkService`), fed by a `viewChild(TxNetworkStatus)` in `AppComponent`. **Moss drops after the release:** that library and the `viewChild` in `AppComponent`.
+
+---
+
+## 35. `tx-tabs` clips the last tabs on a narrow screen unless `scrollable` is set
+
+**Where:** the tabs of a Moss contact (Activity, Notes, Deals, Files) at phone width: without `scrollable`, "Files" is cut off at the card edge and cannot be reached by touch or by looking; nothing shows that more tabs exist.
+
+**Cause:** `packages/ui/tabs` keeps the tab list on one line with overflow hidden by default; scrolling and the previous / next buttons only come with the `scrollable` input.
+
+**Fix:** turn scrolling on by itself when the list overflows (measure in `afterRenderEffect`), or make `scrollable` the default for the `line` and `pills` variants.
+
+**Moss today:** the contact tabs set `scrollable`. **Moss drops after the release:** the input.
+
+---
+
+## 36. `tx-data-view` and `tx-wizard-stage` log `NG0956` on every change
+
+**Where:** found while trying a card view of the Moss contacts list. Each press of the grid / list switch (`tx-data-view-layout`) prints in the console: "NG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 1".
+
+**Cause:** `packages/ui/data-view` remounts its content on a layout change with `@for (mode of layoutKey(); track mode)` over a one-item array. When the key changes, Angular re-creates the whole collection and warns about it in development; the trick works, but every app that uses the switch gets a console warning.
+
+`packages/blocks/wizard` does the same for the stage caption: `@for (current of [text]; track current)` re-creates the caption so it rises in again. On the Moss contacts import (`/contacts/import`) every step change prints the same `NG0956` warning.
+
+**Fix:** remount with control flow instead of a one-item loop: `@switch (layout()) { @case ('grid') { … } @case ('list') { … } }`, or `@if` per layout, each holding the content block; for the wizard caption, replay the rise with the Web Animations API (or a class toggled in `afterRenderEffect`) when `caption` changes instead of re-creating the element.
+
+**Moss today:** the import wizard shows the warning in development on each step; Moss does not use `tx-data-view`. **Moss drops after the release:** nothing.
+
+---
+
+## 37. `tx-wizard-progress` sets its label in capitals, which breaks Ukrainian
+
+**Where:** the Moss contacts import (`/contacts/import`) in Ukrainian. The label "Крок 4 з 4" is drawn as "КРОК 4 З 4", where the capital "З" looks like the digit 3, so it reads "step 4 3 4". Moss writes "із" to avoid it.
+
+**Cause:** `packages/blocks/wizard` styles `.tx-wizard-progress__label` with `text-transform: uppercase` and letter spacing, so any text passed in `label` is capitalised by CSS, whatever the language.
+
+**Fix:** drop the forced `text-transform` (keep the small size and the muted colour), or move it to a token (`progress.labelTransform`, default `none`) so a design that wants capitals can opt in.
+
+**Moss today:** the Ukrainian label uses "із" instead of "з". **Moss drops after the release:** nothing; the text can go back to "з".
+
+---
+
+## 38. The `tx-wizard-layout` stage ends before a tall step does
+
+**Where:** the Moss contacts import, wide layout. When a step is taller than the layout's `minHeight` (the column mapping, the preview table), the illustrated stage on the right stops at `minHeight` and an empty strip of the layout background shows under it.
+
+**Cause:** `packages/blocks/wizard` `wizard-layout.component.scss` gives `.tx-wizard-layout__visual` `position: sticky` and a fixed `height: var(--tx-wizard-layout-min-height)` in the wide layout. That fits a full-screen wizard that scrolls the window; in a layout embedded in a page the panel can grow past it and the stage does not follow.
+
+**Fix:** let the stage fill the row when the panel is taller: `align-self: stretch` with `min-height: var(--tx-wizard-layout-min-height)` instead of a fixed `height`, and keep the inner stage `sticky` so it still stays in view while a long step scrolls.
+
+**Moss today:** `CONTACTS_IMPORT_WIZARD_DT` sets `minHeight: '46rem'`, tall enough for the tallest step. **Moss drops after the release:** the larger `minHeight`.
+
+---
+
+## 39. A soft `tx-message` nearly disappears on the page background
+
+**Where:** the Moss Demo states page (`/system-notices`) had an info `tx-message` placed straight on the page, not inside a card. Its pale blue fill on the grey `surface-ground` of the `soft` style and `ink` surface is barely visible; only the left accent bar and the icon show where the message is.
+
+**Cause:** `packages/ui/message` uses a light tint of the severity colour for the background, picked to read well on `surface-card`. On `surface-ground`, which is itself a light grey, the tint and the ground are close in lightness, and the message has no border or shadow to separate it.
+
+**Fix:** give the soft message a hairline ring in the severity colour (`ringColor` token, a mix of the severity colour at about 25%), or mix the background against `surface-card` instead of using a fixed tint, so it reads on both surfaces.
+
+**Moss today:** the Demo states page shows a `tx-pill` and a Reset button in the page header instead of a message. **Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

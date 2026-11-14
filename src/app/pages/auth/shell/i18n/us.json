@@ -25,7 +25,8 @@
       "errorPage": "Error page",
       "notFoundPage": "Not found page",
       "forbiddenPage": "No access page",
-      "maintenancePage": "Maintenance page"
+      "maintenancePage": "Maintenance page",
+      "systemNoticesPage": "Demo states"
     }
   },
   "topBar": {
@@ -48,6 +49,101 @@
       "manager": "Manager",
       "agent": "Agent",
       "viewer": "Viewer"
+    }
+  },
+  "notifications": {
+    "open": "Notifications",
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "settings": "Notification settings",
+    "unread": "Unread",
+    "unreadCount": "{{count}} unread",
+    "tabsLabel": "Show notifications",
+    "loading": "Loading notifications",
+    "retry": "Try again",
+    "tabs": {
+      "all": "All",
+      "unread": "Unread",
+      "mentions": "Mentions"
+    },
+    "kinds": {
+      "deal-won": "{{actor}} won {{target}}",
+      "deal-moved": "{{actor}} moved {{target}} to the next stage",
+      "mention": "{{actor}} mentioned you in {{target}}",
+      "comment": "{{actor}} commented on {{target}}",
+      "contact-assigned": "{{actor}} assigned {{target}} to you",
+      "task-due": "{{target}} is due today",
+      "invoice-paid": "{{actor}} paid invoice {{target}}",
+      "import-done": "We imported {{target}}"
+    },
+    "empty": {
+      "all": {
+        "title": "No notifications yet",
+        "text": "Deals, mentions and tasks will show up here."
+      },
+      "unread": {
+        "title": "You are all caught up",
+        "text": "Nothing new since you last looked."
+      },
+      "mentions": {
+        "title": "No mentions",
+        "text": "When someone tags you in a note, you will see it here."
+      }
+    }
+  },
+  "palette": {
+    "open": "Theme settings",
+    "title": "Theme",
+    "primary": "Accent",
+    "surface": "Neutral tone",
+    "style": "Style",
+    "ripple": "Click ripple",
+    "styles": {
+      "soft": "Soft",
+      "tectra": "Classic",
+      "edge": "Edge",
+      "paper": "Paper"
+    },
+    "primaries": {
+      "noir": "Noir",
+      "emerald": "Emerald",
+      "green": "Green",
+      "lime": "Lime",
+      "orange": "Orange",
+      "amber": "Amber",
+      "yellow": "Yellow",
+      "teal": "Teal",
+      "cyan": "Cyan",
+      "sky": "Sky",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "purple": "Purple",
+      "fuchsia": "Fuchsia",
+      "pink": "Pink",
+      "rose": "Rose"
+    },
+    "surfaces": {
+      "ink": "Ink",
+      "slate": "Slate",
+      "gray": "Gray",
+      "zinc": "Zinc",
+      "neutral": "Neutral",
+      "stone": "Stone",
+      "soho": "Soho",
+      "viva": "Viva",
+      "ocean": "Ocean",
+      "mauve": "Mauve",
+      "olive": "Olive",
+      "mist": "Mist",
+      "taupe": "Taupe"
+    },
+    "reset": "Reset to default",
+    "styleHints": {
+      "soft": "Pill buttons, filled fields",
+      "tectra": "The base look",
+      "edge": "Sharp corners, strong borders",
+      "paper": "Underlined fields, shadows"
     }
   }
 }

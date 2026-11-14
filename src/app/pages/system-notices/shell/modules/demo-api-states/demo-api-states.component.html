@@ -1,0 +1,96 @@
+<div *transloco="let t; prefix: 'mossSystemNotices.api'" class="demo-api-states">
+  <tx-card [title]="t('speed.title')">
+    <div class="demo-api-states__body">
+      <p class="demo-api-states__text">{{ t('speed.text') }}</p>
+      <tx-tabs
+        size="small"
+        [tabs]="speedTabs()"
+        [value]="behaviour().speed"
+        [ariaLabel]="t('speed.title')"
+        (valueChange)="changeSpeed($event)"
+      />
+      <div class="demo-api-states__actions">
+        <a
+          txButton
+          outlined
+          severity="secondary"
+          size="small"
+          icon="address-book"
+          routerLink="/contacts"
+        >
+          {{ t('openContacts') }}
+        </a>
+        <button txButton type="button" text size="small" icon="refresh" (click)="reloaded.emit()">
+          {{ t('speed.reload') }}
+        </button>
+      </div>
+    </div>
+  </tx-card>
+
+  <tx-card [title]="t('errors.title')">
+    <div class="demo-api-states__body">
+      <p class="demo-api-states__text">{{ t('errors.text') }}</p>
+      <tx-tabs
+        size="small"
+        [tabs]="failureTabs()"
+        [value]="behaviour().failures"
+        [ariaLabel]="t('errors.title')"
+        (valueChange)="changeFailures($event)"
+      />
+      <div class="demo-api-states__actions">
+        <a
+          txButton
+          outlined
+          severity="secondary"
+          size="small"
+          icon="user"
+          [routerLink]="errorContactRoute"
+        >
+          {{ t('errors.openContact') }}
+        </a>
+      </div>
+    </div>
+  </tx-card>
+
+  <tx-card [title]="t('empty.title')">
+    <div class="demo-api-states__body">
+      <p class="demo-api-states__text">{{ t('empty.text') }}</p>
+      <tx-toggle-switch
+        [label]="t('empty.toggle')"
+        [ngModel]="behaviour().empty"
+        (ngModelChange)="emptyChanged.emit($event)"
+      />
+      <div class="demo-api-states__actions">
+        <a
+          txButton
+          outlined
+          severity="secondary"
+          size="small"
+          icon="address-book"
+          routerLink="/contacts"
+        >
+          {{ t('openContacts') }}
+        </a>
+      </div>
+    </div>
+  </tx-card>
+
+  <tx-card [title]="t('down.title')">
+    <div class="demo-api-states__body">
+      <p class="demo-api-states__text">{{ t('down.text') }}</p>
+      <div class="demo-api-states__actions">
+        <button
+          txButton
+          type="button"
+          outlined
+          severity="danger"
+          size="small"
+          icon="power-off"
+          (click)="apiDownRequested.emit()"
+        >
+          {{ t('down.action') }}
+        </button>
+      </div>
+    </div>
+  </tx-card>
+</div>

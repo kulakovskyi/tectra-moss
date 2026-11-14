@@ -16,6 +16,7 @@
     "paths": {
       "@moss-api/auth": ["./src/app/api/auth/index.ts"],
       "@moss-api/contacts": ["./src/app/api/contacts/index.ts"],
+      "@moss-api/notifications": ["./src/app/api/notifications/index.ts"],
       "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],
@@ -24,6 +25,7 @@
       "@moss-pages/maintenance/shell": ["./src/app/pages/maintenance/shell/index.ts"],
       "@moss-pages/not-found/shell": ["./src/app/pages/not-found/shell/index.ts"],
       "@moss-pages/contacts/detail": ["./src/app/pages/contacts/features/detail/index.ts"],
+      "@moss-pages/contacts/import": ["./src/app/pages/contacts/features/import/index.ts"],
       "@moss-pages/contacts/form": ["./src/app/pages/contacts/features/form/index.ts"],
       "@moss-pages/contacts/list": ["./src/app/pages/contacts/features/list/index.ts"],
       "@moss-pages/contacts/shared/contact-status": [
@@ -44,6 +46,8 @@
       "@moss-pages/profile/shell": ["./src/app/pages/profile/shell/index.ts"],
       "@moss-pages/reset-password/shell": ["./src/app/pages/reset-password/shell/index.ts"],
       "@moss-pages/shared/auth": ["./src/app/pages/shared/auth/index.ts"],
+      "@moss-pages/shared/network": ["./src/app/pages/shared/network/index.ts"],
+      "@moss-pages/system-notices/shell": ["./src/app/pages/system-notices/shell/index.ts"],
       "@moss-pages/shared/auth-flow": ["./src/app/pages/shared/auth-flow/index.ts"],
       "@moss-pages/shared/config": ["./src/app/pages/shared/config/index.ts"],
       "@moss-pages/shared/errors": ["./src/app/pages/shared/errors/index.ts"],

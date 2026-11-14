@@ -128,3 +128,5 @@ export function createContactsFixtures(): Contact[] {
     };
   });
 }
+
+export const CONTACTS_IMPORT_ROWS_PER_SECOND = 6;

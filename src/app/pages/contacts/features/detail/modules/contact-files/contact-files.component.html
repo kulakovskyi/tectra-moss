@@ -1,0 +1,129 @@
+<div *transloco="let t; prefix: 'mossContactDetail'" class="contact-files">
+  <tx-file-upload
+    multiple
+    auto
+    customUpload
+    [accept]="accept"
+    [maxFileSize]="maxFileSize"
+    [description]="t('files.hint')"
+    [chooseLabel]="t('files.choose')"
+    [ariaLabel]="t('files.upload')"
+    (uploadHandler)="uploadRequested.emit($event)"
+  />
+
+  @if (files(); as files) {
+    @if (files.length) {
+      <div class="contact-files__toolbar">
+        <span class="contact-files__count">{{ t('files.count', { count: files.length }) }}</span>
+        @if (images().length) {
+          <button txButton type="button" text size="small" icon="images" (click)="openGallery(0)">
+            {{ t('files.viewPhotos', { count: images().length }) }}
+          </button>
+        }
+      </div>
+      <div class="contact-files__grid" role="list" [attr.aria-label]="t('tabs.files')">
+        @for (tile of tiles(); track tile.file.id) {
+          <div class="contact-files__tile" role="listitem">
+            <div class="contact-files__preview">
+              @if (tile.imageIndex !== null) {
+                <tx-image
+                  class="contact-files__image"
+                  preview
+                  loading="lazy"
+                  [src]="tile.file.url"
+                  [alt]="tile.file.name"
+                  [pt]="imagePt"
+                />
+              } @else {
+                <tx-icon class="contact-files__icon" [name]="tile.icon" />
+              }
+            </div>
+            <div class="contact-files__meta">
+              <span class="contact-files__name" [title]="tile.file.name">{{ tile.file.name }}</span>
+              <span class="contact-files__details">
+                {{
+                  t('files.details', {
+                    size: tile.file.size | txFileSize,
+                    time: tile.file.uploadedAt | txRelativeTime,
+                  })
+                }}
+              </span>
+            </div>
+            <div class="contact-files__actions">
+              @if (tile.imageIndex !== null) {
+                <button
+                  txButton
+                  type="button"
+                  text
+                  rounded
+                  size="small"
+                  severity="secondary"
+                  icon="images"
+                  [attr.aria-label]="t('files.open', { name: tile.file.name })"
+                  (click)="openGallery(tile.imageIndex)"
+                ></button>
+              }
+              <a
+                txButton
+                text
+                rounded
+                size="small"
+                severity="secondary"
+                icon="download"
+                [href]="tile.file.url"
+                [attr.download]="tile.file.name"
+                [attr.aria-label]="t('files.download', { name: tile.file.name })"
+              ></a>
+              <button
+                txButton
+                type="button"
+                text
+                rounded
+                size="small"
+                severity="danger"
+                icon="trash"
+                [loading]="deletingId() === tile.file.id"
+                [attr.aria-label]="t('files.delete', { name: tile.file.name })"
+                (click)="deleted.emit(tile.file)"
+              ></button>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <tx-empty-state
+        size="compact"
+        icon="paperclip"
+        [title]="t('files.empty')"
+        [text]="t('files.emptyText')"
+      />
+    }
+  } @else if (error()) {
+    <tx-message severity="danger" icon="exclamation-circle">
+      <div class="contact-files__error">
+        <span>{{ error() | mossErrorMessage }}</span>
+        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
+          {{ t('actions.retry') }}
+        </button>
+      </div>
+    </tx-message>
+  } @else {
+    <div class="contact-files__grid">
+      @for (row of skeletonRows; track row) {
+        <tx-skeleton height="11rem" />
+      }
+    </div>
+  }
+
+  <tx-galleria
+    fullScreen
+    circular
+    showItemNavigators
+    [showThumbnails]="images().length > 1"
+    [numVisible]="5"
+    [value]="images()"
+    [ariaLabel]="t('files.gallery')"
+    [(visible)]="isGalleryOpen"
+    [(activeIndex)]="galleryIndex"
+  />
+</div>

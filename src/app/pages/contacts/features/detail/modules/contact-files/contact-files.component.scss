@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+.contact-files {
+  @apply grid gap-5;
+}
+
+.contact-files__toolbar {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.contact-files__count {
+  @apply text-sm font-medium text-muted;
+}
+
+.contact-files__grid {
+  @apply grid gap-3 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.contact-files__tile {
+  @apply grid overflow-hidden rounded-lg bg-card ring-1 ring-border;
+
+  grid-template-rows: auto 1fr auto;
+}
+
+.contact-files__preview {
+  @apply grid h-32 place-items-center overflow-hidden bg-ground text-3xl text-muted;
+
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.contact-files__image {
+  @apply block size-full;
+}
+
+.contact-files__meta {
+  @apply grid min-w-0 gap-0.5 px-3 pt-3;
+}
+
+.contact-files__name {
+  @apply truncate text-sm font-medium text-text;
+}
+
+.contact-files__details {
+  @apply text-xs text-muted;
+}
+
+.contact-files__actions {
+  @apply flex justify-end gap-1 px-2 pb-2;
+}
+
+.contact-files__error {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
