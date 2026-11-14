@@ -440,6 +440,18 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 28. A `tx-breadcrumb` item without a link looks like a link
+
+**Where:** found while trying breadcrumbs in the Moss shell (`Reports › Pipeline`, `Settings › Workspace`). "Reports" and "Settings" are groups with no page of their own, so their items have no `routerLink` or `url`. They render in the same muted colour and size as a linked item such as "Contacts", so people cannot tell which steps lead somewhere until they hover.
+
+**Cause:** `packages/ui/breadcrumb` renders a text item (`kind: 'text'`) as `<span class="tx-breadcrumb__link">`, and every colour token applies to `.tx-breadcrumb__link` as a whole. Only the hover colour and `cursor: pointer` are limited to `a` / `button`, and the theme has no token for a plain text step.
+
+**Fix:** give text items their own class (`tx-breadcrumb__text`) and tokens (`item.textColor`, default a step lighter than the link colour, or the link colour with links drawn `item.color` + underline on hover), so a step that only names a group reads as text, not as a link.
+
+**Moss today:** Moss does not use breadcrumbs. **Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

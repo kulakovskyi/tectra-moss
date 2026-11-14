@@ -40,7 +40,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Menu badges
 - [x] Top bar: command palette search over the menu (⌘K), language and theme switch, user menu with sign-out
 - [x] Top bar: notifications popover with tabs and a timeline, unread count on an `overlay-badge`, style switch
-- [ ] Breadcrumbs from route data (`tx-breadcrumb`), `page-header` block on every page
+- [x] `page-header` block on every page
 - [ ] Network status in the top bar (`network-status` block), cookie notice on the public pages (`cookie-notice`)
 - [x] 404, 403, 500 and maintenance pages with the Moss mascot
 
