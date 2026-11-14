@@ -5,8 +5,10 @@ import {
   MockBackendService,
   mockListPage,
   notFoundError,
+  unauthorizedError,
   validationError,
 } from '@moss-api/shared/http';
+import { SessionTokenService } from '@moss-api/shared/session';
 import { ContactsApiService } from './contacts-api.service';
 import {
   Contact,
@@ -16,11 +18,30 @@ import {
   ContactsQuery,
 } from '../dto/contact.dto';
 import { CONTACT_OWNERS, createContactsFixtures } from '../data/contacts-fixtures.data';
+import {
+  createContactActivityFixtures,
+  createContactDealFixtures,
+  createContactFileFixtures,
+  createContactNoteFixtures,
+} from '../data/contact-details-fixtures.data';
+import {
+  ContactActivity,
+  ContactDeal,
+  ContactFile,
+  ContactNote,
+  ContactNoteDraft,
+} from '../dto/contact-details.dto';
+import { ContactActivityKind } from '../dto/contact-activity-kind.enum';
 
 @Injectable({ providedIn: 'root' })
 export class ContactsMockApiService extends ContactsApiService {
   private mockBackendService = inject(MockBackendService);
+  private sessionTokenService = inject(SessionTokenService);
   private readonly contacts = signal<Contact[]>(createContactsFixtures());
+  private readonly activity = signal<ContactActivity[]>(createContactActivityFixtures());
+  private readonly deals = signal<ContactDeal[]>(createContactDealFixtures());
+  private readonly notes = signal<ContactNote[]>(createContactNoteFixtures());
+  private readonly files = signal<ContactFile[]>(createContactFileFixtures());
 
   listContacts(query: ContactsQuery): Observable<ListPage<Contact>> {
     return this.mockBackendService.respond(() => this.queryContacts(query));
@@ -97,6 +118,130 @@ export class ContactsMockApiService extends ContactsApiService {
       const removed = new Set(ids);
       this.contacts.update((contacts) => contacts.filter((item) => !removed.has(item.id)));
     });
+  }
+
+  listContactActivity(contactId: string): Observable<ContactActivity[]> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      return this.newestFirst(this.activity().filter((item) => item.contactId === contactId));
+    });
+  }
+
+  listContactDeals(contactId: string): Observable<ContactDeal[]> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      return this.deals()
+        .filter((deal) => deal.contactId === contactId)
+        .sort((a, b) => a.closeDate.localeCompare(b.closeDate));
+    });
+  }
+
+  listContactNotes(contactId: string): Observable<ContactNote[]> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      return this.newestFirst(this.notes().filter((note) => note.contactId === contactId));
+    });
+  }
+
+  createContactNote(contactId: string, draft: ContactNoteDraft): Observable<ContactNote> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      const text = draft.text.trim();
+      if (!text) {
+        throw validationError({ text: 'required' });
+      }
+      const author = this.currentOwner();
+      const note: ContactNote = {
+        id: this.mockBackendService.nextId('note'),
+        contactId,
+        author,
+        text,
+        mentions: draft.mentions,
+        createdAt: this.mockBackendService.now(),
+      };
+      this.notes.update((notes) => [note, ...notes]);
+      this.logActivity(contactId, ContactActivityKind.NoteAdded, author.name, null);
+      return note;
+    });
+  }
+
+  deleteContactNote(contactId: string, noteId: string): Observable<void> {
+    return this.mockBackendService.respond(() => {
+      if (!this.notes().some((note) => note.id === noteId && note.contactId === contactId)) {
+        throw notFoundError();
+      }
+      this.notes.update((notes) => notes.filter((note) => note.id !== noteId));
+    });
+  }
+
+  listContactFiles(contactId: string): Observable<ContactFile[]> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      return this.files()
+        .filter((file) => file.contactId === contactId)
+        .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
+    });
+  }
+
+  uploadContactFiles(contactId: string, files: File[]): Observable<ContactFile[]> {
+    return this.mockBackendService.respond(() => {
+      this.findContact(contactId);
+      const author = this.currentOwner();
+      const uploaded: ContactFile[] = files.map((file) => ({
+        id: this.mockBackendService.nextId('file'),
+        contactId,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        url: URL.createObjectURL(file),
+        uploadedBy: author.name,
+        uploadedAt: this.mockBackendService.now(),
+      }));
+      this.files.update((current) => [...uploaded, ...current]);
+      uploaded.forEach((file) =>
+        this.logActivity(contactId, ContactActivityKind.FileAdded, author.name, file.name),
+      );
+      return uploaded;
+    });
+  }
+
+  deleteContactFile(contactId: string, fileId: string): Observable<void> {
+    return this.mockBackendService.respond(() => {
+      if (!this.files().some((file) => file.id === fileId && file.contactId === contactId)) {
+        throw notFoundError();
+      }
+      this.files.update((files) => files.filter((file) => file.id !== fileId));
+    });
+  }
+
+  private currentOwner(): ContactOwner {
+    const userId = this.sessionTokenService.value()?.replace('mock.', '');
+    const owner = CONTACT_OWNERS.find((item) => item.id === userId);
+    if (!owner) {
+      throw unauthorizedError();
+    }
+    return owner;
+  }
+
+  private logActivity(
+    contactId: string,
+    kind: ContactActivityKind,
+    actor: string,
+    subject: string | null,
+  ): void {
+    const entry: ContactActivity = {
+      id: this.mockBackendService.nextId('activity'),
+      contactId,
+      kind,
+      actor,
+      subject,
+      createdAt: this.mockBackendService.now(),
+    };
+    this.activity.update((activity) => [entry, ...activity]);
+  }
+
+  private newestFirst<T extends { createdAt: string }>(items: T[]): T[] {
+    return [...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
   private queryContacts(query: ContactsQuery): ListPage<Contact> {

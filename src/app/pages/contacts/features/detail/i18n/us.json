@@ -22,7 +22,17 @@
   "activity": {
     "title": "Activity",
     "empty": "No activity here yet",
-    "text": "Calls, emails, meetings and notes with this person will show up here."
+    "text": "Calls, emails, meetings and notes with this person will show up here.",
+    "kinds": {
+      "created": "{{ actor }} added this contact",
+      "call": "{{ actor }} called about {{ subject }}",
+      "email": "{{ actor }} sent an email: {{ subject }}",
+      "meeting": "{{ actor }} met for {{ subject }}",
+      "status-changed": "{{ actor }} changed the status",
+      "deal-created": "{{ actor }} opened the deal {{ subject }}",
+      "note-added": "{{ actor }} added a note",
+      "file-added": "{{ actor }} attached {{ subject }}"
+    }
   },
   "notFound": {
     "title": "Contact not found",
@@ -32,6 +42,75 @@
     "title": "Delete {{ name }}?",
     "message": "The contact and its history will be removed. This cannot be undone.",
     "accept": "Delete contact",
+    "reject": "Cancel"
+  },
+  "tabs": {
+    "label": "Contact history",
+    "activity": "Activity",
+    "notes": "Notes",
+    "deals": "Deals",
+    "files": "Files"
+  },
+  "placeholders": {
+    "note": "Called Anna, she wants the price for 25 seats. @Priya Nair can you send it?"
+  },
+  "notes": {
+    "label": "New note",
+    "hint": "Type @ to mention a teammate.",
+    "add": "Add note",
+    "delete": "Delete note",
+    "empty": "No notes yet",
+    "emptyText": "Write down what you learned on the last call, so the team knows too."
+  },
+  "deals": {
+    "columns": {
+      "name": "Deal",
+      "stage": "Stage",
+      "amount": "Amount",
+      "closeDate": "Close date"
+    },
+    "stages": {
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "total": "Total",
+    "empty": "No deals with this contact",
+    "emptyText": "Deals you open for this person will show up here."
+  },
+  "files": {
+    "hint": "Images, PDF, CSV, Excel or Word, up to 10 MB each.",
+    "choose": "Choose files",
+    "upload": "Attach files",
+    "count": "Files: {{ count }}",
+    "viewPhotos": "View photos ({{ count }})",
+    "open": "Open {{ name }}",
+    "download": "Download {{ name }}",
+    "delete": "Delete {{ name }}",
+    "details": "{{ size }}, {{ time }}",
+    "gallery": "Photos of this contact",
+    "uploadFailed": "The file was not saved. Try again.",
+    "empty": "No files yet",
+    "emptyText": "Drop proposals, contracts or photos above to keep them with the contact."
+  },
+  "toasts": {
+    "noteAdded": "Note added",
+    "noteDeleted": "Note deleted",
+    "filesUploaded": "Files attached",
+    "fileDeleted": "File deleted"
+  },
+  "confirmDeleteNote": {
+    "title": "Delete this note?",
+    "message": "The note will be removed for the whole team.",
+    "accept": "Delete note",
+    "reject": "Cancel"
+  },
+  "confirmDeleteFile": {
+    "title": "Delete {{ name }}?",
+    "message": "The file will be removed from this contact.",
+    "accept": "Delete file",
     "reject": "Cancel"
   }
 }

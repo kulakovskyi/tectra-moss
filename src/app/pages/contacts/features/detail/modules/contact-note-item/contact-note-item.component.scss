@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block pb-3;
+}
+
+.contact-note-item {
+  @apply grid gap-1.5 rounded-lg bg-ground px-4 py-3;
+}
+
+.contact-note-item__header {
+  @apply flex items-center gap-2;
+}
+
+.contact-note-item__author {
+  @apply text-sm font-semibold text-text;
+}
+
+.contact-note-item__time {
+  @apply text-xs text-muted;
+}
+
+.contact-note-item__delete {
+  @apply ml-auto;
+}
+
+.contact-note-item__text {
+  @apply m-0 text-sm leading-relaxed whitespace-pre-line text-text;
+}
+
+.contact-note-item__mention {
+  @apply rounded-sm bg-primary-soft px-1 font-medium text-primary-soft-text;
+}

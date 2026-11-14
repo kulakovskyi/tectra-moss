@@ -5,6 +5,13 @@ import { Observable } from 'rxjs';
 import { ListPage } from '@moss-api/shared/http';
 import { ContactsApiService } from './contacts-api.service';
 import {
+  ContactActivity,
+  ContactDeal,
+  ContactFile,
+  ContactNote,
+  ContactNoteDraft,
+} from '../dto/contact-details.dto';
+import {
   Contact,
   ContactDraft,
   ContactOwner,
@@ -57,5 +64,47 @@ export class ContactsHttpApiService extends ContactsApiService {
 
   deleteContacts(ids: string[]): Observable<void> {
     return this.httpClient.post<void>(`${this.route}/bulk-delete`, { ids });
+  }
+
+  listContactActivity(contactId: string): Observable<ContactActivity[]> {
+    return this.httpClient
+      .get<ContactActivity[]>(`${this.route}/${contactId}/activity`)
+      .pipe(retryHttpReads());
+  }
+
+  listContactDeals(contactId: string): Observable<ContactDeal[]> {
+    return this.httpClient
+      .get<ContactDeal[]>(`${this.route}/${contactId}/deals`)
+      .pipe(retryHttpReads());
+  }
+
+  listContactNotes(contactId: string): Observable<ContactNote[]> {
+    return this.httpClient
+      .get<ContactNote[]>(`${this.route}/${contactId}/notes`)
+      .pipe(retryHttpReads());
+  }
+
+  createContactNote(contactId: string, draft: ContactNoteDraft): Observable<ContactNote> {
+    return this.httpClient.post<ContactNote>(`${this.route}/${contactId}/notes`, draft);
+  }
+
+  deleteContactNote(contactId: string, noteId: string): Observable<void> {
+    return this.httpClient.delete<void>(`${this.route}/${contactId}/notes/${noteId}`);
+  }
+
+  listContactFiles(contactId: string): Observable<ContactFile[]> {
+    return this.httpClient
+      .get<ContactFile[]>(`${this.route}/${contactId}/files`)
+      .pipe(retryHttpReads());
+  }
+
+  uploadContactFiles(contactId: string, files: File[]): Observable<ContactFile[]> {
+    const body = new FormData();
+    files.forEach((file) => body.append('files', file, file.name));
+    return this.httpClient.post<ContactFile[]>(`${this.route}/${contactId}/files`, body);
+  }
+
+  deleteContactFile(contactId: string, fileId: string): Observable<void> {
+    return this.httpClient.delete<void>(`${this.route}/${contactId}/files/${fileId}`);
   }
 }

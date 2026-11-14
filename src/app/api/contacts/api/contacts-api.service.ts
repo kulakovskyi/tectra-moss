@@ -1,6 +1,13 @@
 import { Observable } from 'rxjs';
 import { ListPage } from '@moss-api/shared/http';
 import {
+  ContactActivity,
+  ContactDeal,
+  ContactFile,
+  ContactNote,
+  ContactNoteDraft,
+} from '../dto/contact-details.dto';
+import {
   Contact,
   ContactDraft,
   ContactOwner,
@@ -18,4 +25,12 @@ export abstract class ContactsApiService {
   abstract deleteContact(id: string): Observable<void>;
   abstract updateContacts(update: ContactsBulkUpdate): Observable<Contact[]>;
   abstract deleteContacts(ids: string[]): Observable<void>;
+  abstract listContactActivity(contactId: string): Observable<ContactActivity[]>;
+  abstract listContactDeals(contactId: string): Observable<ContactDeal[]>;
+  abstract listContactNotes(contactId: string): Observable<ContactNote[]>;
+  abstract createContactNote(contactId: string, draft: ContactNoteDraft): Observable<ContactNote>;
+  abstract deleteContactNote(contactId: string, noteId: string): Observable<void>;
+  abstract listContactFiles(contactId: string): Observable<ContactFile[]>;
+  abstract uploadContactFiles(contactId: string, files: File[]): Observable<ContactFile[]>;
+  abstract deleteContactFile(contactId: string, fileId: string): Observable<void>;
 }

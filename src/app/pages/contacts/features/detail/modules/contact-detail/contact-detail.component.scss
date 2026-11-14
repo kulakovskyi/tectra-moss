@@ -24,14 +24,6 @@
   @apply grid gap-6 lg:col-span-2;
 }
 
-.contact-detail__activity {
-  @apply flex flex-col gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
-}
-
-.contact-detail__section-title {
-  @apply m-0 text-base font-semibold;
-}
-
 .contact-detail__missing {
   @apply rounded-lg bg-card p-6 ring-1 ring-border;
 }

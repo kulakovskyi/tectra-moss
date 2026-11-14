@@ -464,6 +464,78 @@ Measured with it: 2.5 device pixels (0.6 CSS px), the rest comes from the logo a
 
 ---
 
+## 30. `tx-table` cell templates give an untyped row
+
+**Where:** the deals tab of a Moss contact (`/contacts/:id`). In `<ng-template txTableCell="stage" let-deal>` the row is `any`, so `[tone]="stageTones[deal.stage]"` fails the strict template check with `TS7053`, and typos in `deal.…` are not caught. Same class of problem as item 23, in the table.
+
+**Cause:** `packages/ui/table` `TxTableCell`, `TxTableEditor` and `TxTableHeaderCell` have no `static ngTemplateContextGuard`, and `TxTableCellContext<T>` is not linked to the `value` input of `tx-table`.
+
+**Fix:** add context guards to the table template directives (`ctx is TxTableCellContext<T>`) and let `T` be inferred, either from a typing input on the directive (`[txTableCellOf]="deals"`) or by making `tx-table` generic over `value` and reading `T` from it the way `ngFor` does.
+
+**Moss today:** the stage tone goes through the `mossContactDealTone` pipe (`src/app/pages/contacts/features/detail/pipes/contact-deal-tone.pipe.ts`). **Moss drops after the release:** that pipe.
+
+---
+
+## 31. Uploaded files stay in the `tx-file-upload` list with no way to clear them
+
+**Where:** the files tab of a Moss contact. With `auto` + `customUpload`, files that the app saved (`event.complete()`) stay in the upload list as "Uploaded" under the drop zone, while the same files already appear in the contact's own file grid, so every upload shows twice until the page is left.
+
+**Cause:** `packages/ui/file-upload` moves completed entries into `uploadedEntries` and always renders them. `clear()` only removes waiting files, there is no input to hide uploaded ones, and the `uploadedEntries` signal is only writable by reaching into the component.
+
+**Fix:** an input such as `keepUploaded` (default `true`; `false` drops an entry once it is uploaded, after a short "Uploaded" flash), and a public `clearUploaded()` method next to `clear()`.
+
+**Moss today:** nothing. Uploaded files show both in the upload list and in the file grid. **Moss drops after the release:** nothing; Moss sets the new input.
+
+---
+
+## 32. Two file size formats in the kit, and `txFileSize` ignores the language
+
+**Where:** the files tab of a Moss contact. The `tx-file-upload` list under the drop zone says "15 byte" and "1.1 kB", while the file grid next to it, built with the `txFileSize` pipe, says "15 B" and "1.1 KB" for the same files. In Ukrainian the pipe still prints `B` / `KB`.
+
+**Cause:** `packages/ui/file-upload` formats sizes with its own `fileSizeParts()` and `Intl.NumberFormat` `style: 'unit'` (`byte`, `kilobyte`, … translated by the browser), while `packages/utils/file` `formatFileSize()` appends hard-coded English `UNITS = ['B', 'KB', 'MB', …]` and only localises the number.
+
+**Fix:** one formatter for both: `formatFileSize()` uses `Intl.NumberFormat` with `style: 'unit'` and `unitDisplay: 'short'` on the active locale (the units come translated), and `tx-file-upload` calls it instead of its own `fileSizeParts()`.
+
+**Moss today:** nothing; the two formats sit next to each other on the files tab. **Moss drops after the release:** nothing.
+
+---
+
+## 33. `tx-cookie-notice` cannot start closed or be previewed
+
+**Where:** the Moss "System notices" page (`/system-notices`), which shows the cookie notice on demand. The notice opens on its own whenever its cookie is not set, so a page that wants to open it only from a button has to wrap it in `@if` and pass `[maxAgeDays]="0"` with a separate `cookieName`, so the choice is never kept and it opens as soon as it renders.
+
+**Cause:** `packages/blocks/cookie-notice` sets `visible` from the cookie in the constructor; `show()` exists, but there is no input to keep it closed until `show()` (for a "Cookie settings" link or a preview), and no way to show it without writing the cookie on dismiss.
+
+**Fix:** an `autoShow` input (default `true`; `false` keeps it closed until `show()`), and a `preview` input that shows it and skips writing the cookie on dismiss.
+
+**Moss today:** `system-notices-page` renders the notice under `@if (isCookieNoticeShown())` with `cookieName="moss.cookies-preview"` and `[maxAgeDays]="0"`. **Moss drops after the release:** the `@if`, the preview cookie name and `maxAgeDays`.
+
+---
+
+## 34. `tx-network-status` can only be driven through the component instance
+
+**Where:** the Moss "System notices" page, whose "Go offline" / "Reconnect" buttons drive the one network pill in the app root. The page cannot reach it: `onOffline()`, `onOnline()` and `status` live on the `TxNetworkStatus` component only.
+
+**Cause:** `packages/blocks/network-status` keeps the state inside the component and listens to the window itself; there is no injectable service with the state, so anything outside the root template (a page, a guard, an HTTP interceptor that knows the API is unreachable) cannot read or set it.
+
+**Fix:** a root `TxNetworkService` with `status` (signal), `markOffline()` and `markOnline()`, fed by the browser events; `tx-network-status` reads it and only draws the pill.
+
+**Moss today:** `@moss-pages/shared/network` (`MossNetworkService`), fed by a `viewChild(TxNetworkStatus)` in `AppComponent`. **Moss drops after the release:** that library and the `viewChild` in `AppComponent`.
+
+---
+
+## 35. `tx-tabs` clips the last tabs on a narrow screen unless `scrollable` is set
+
+**Where:** the tabs of a Moss contact (Activity, Notes, Deals, Files) at phone width: without `scrollable`, "Files" is cut off at the card edge and cannot be reached by touch or by looking; nothing shows that more tabs exist.
+
+**Cause:** `packages/ui/tabs` keeps the tab list on one line with overflow hidden by default; scrolling and the previous / next buttons only come with the `scrollable` input.
+
+**Fix:** turn scrolling on by itself when the list overflows (measure in `afterRenderEffect`), or make `scrollable` the default for the `line` and `pills` variants.
+
+**Moss today:** the contact tabs set `scrollable`. **Moss drops after the release:** the input.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

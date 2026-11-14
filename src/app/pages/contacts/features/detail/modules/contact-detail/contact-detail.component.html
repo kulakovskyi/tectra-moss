@@ -43,15 +43,68 @@
       <moss-contact-summary class="contact-detail__summary" [contact]="contact" />
       <div class="contact-detail__main">
         <moss-contact-facts [contact]="contact" />
-        <section class="contact-detail__activity">
-          <h2 class="contact-detail__section-title">{{ t('activity.title') }}</h2>
-          <tx-empty-state
-            icon="history"
-            size="compact"
-            [title]="t('activity.empty')"
-            [text]="t('activity.text')"
-          />
-        </section>
+        <tx-card class="contact-detail__workspace">
+          <tx-tabs
+            variant="line"
+            lazy
+            scrollable
+            [tabs]="tabs()"
+            [value]="tab()"
+            [ariaLabel]="t('tabs.label')"
+            (valueChange)="selectTab($event)"
+          >
+            <tx-tab-panels>
+              <tx-tab-panel value="activity">
+                <ng-template txTabPanelContent>
+                  <moss-contact-activity
+                    [activity]="activityItems()"
+                    [error]="activity.error()"
+                    (retried)="reloadActivity()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel value="notes">
+                <ng-template txTabPanelContent>
+                  <moss-contact-notes
+                    [notes]="noteItems()"
+                    [error]="notes.error()"
+                    [people]="people()"
+                    [control]="noteControl"
+                    [isSaving]="isSavingNote()"
+                    [deletingId]="deletingNoteId()"
+                    [currentUserId]="currentUserId()"
+                    (submitted)="addNote()"
+                    (deleted)="confirmDeleteNote($event)"
+                    (retried)="reloadNotes()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel value="deals">
+                <ng-template txTabPanelContent>
+                  <moss-contact-deals
+                    [deals]="dealItems()"
+                    [error]="deals.error()"
+                    [loading]="deals.isLoading()"
+                    (retried)="reloadDeals()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel value="files">
+                <ng-template txTabPanelContent>
+                  <moss-contact-files
+                    [files]="fileItems()"
+                    [images]="images()"
+                    [error]="files.error()"
+                    [deletingId]="deletingFileId()"
+                    (uploadRequested)="uploadFiles($event)"
+                    (deleted)="confirmDeleteFile($event)"
+                    (retried)="reloadFiles()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+            </tx-tab-panels>
+          </tx-tabs>
+        </tx-card>
       </div>
     </div>
   }

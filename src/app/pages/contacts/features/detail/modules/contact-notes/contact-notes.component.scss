@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.contact-notes {
+  @apply grid gap-6;
+}
+
+.contact-notes__composer {
+  @apply grid gap-2;
+}
+
+.contact-notes__composer-footer {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.contact-notes__hint {
+  @apply text-xs text-muted;
+}
+
+.contact-notes__error {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.contact-notes__skeleton {
+  @apply grid gap-3;
+}

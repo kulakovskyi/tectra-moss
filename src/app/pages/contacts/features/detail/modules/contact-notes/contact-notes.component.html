@@ -1,0 +1,67 @@
+<div *transloco="let t; prefix: 'mossContactDetail'" class="contact-notes">
+  <div class="contact-notes__composer">
+    <tx-mention-textarea
+      autoResize
+      [lines]="3"
+      [formControl]="control()"
+      [suggestions]="people()"
+      [placeholder]="t('placeholders.note')"
+      [ariaLabel]="t('notes.label')"
+    />
+    <div class="contact-notes__composer-footer">
+      <span class="contact-notes__hint">{{ t('notes.hint') }}</span>
+      <button
+        txButton
+        type="button"
+        size="small"
+        icon="check"
+        [loading]="isSaving()"
+        [disabled]="isSaving() || !control().value.trim()"
+        (click)="submitted.emit()"
+      >
+        {{ t('notes.add') }}
+      </button>
+    </div>
+  </div>
+
+  @if (notes(); as notes) {
+    @if (notes.length) {
+      <tx-timeline [value]="notes" [pt]="timelinePt" [ariaLabel]="t('tabs.notes')">
+        <ng-template txTimelineMarker let-item>
+          <tx-avatar size="small" [name]="item.author.name" />
+        </ng-template>
+        <ng-template txTimelineContent let-item>
+          <moss-contact-note-item
+            [note]="item"
+            [people]="peopleNames()"
+            [canDelete]="item.author.id === currentUserId()"
+            [isDeleting]="deletingId() === item.id"
+            (deleted)="deleted.emit($event)"
+          />
+        </ng-template>
+      </tx-timeline>
+    } @else {
+      <tx-empty-state
+        size="compact"
+        icon="note-sticky"
+        [title]="t('notes.empty')"
+        [text]="t('notes.emptyText')"
+      />
+    }
+  } @else if (error()) {
+    <tx-message severity="danger" icon="exclamation-circle">
+      <div class="contact-notes__error">
+        <span>{{ error() | mossErrorMessage }}</span>
+        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
+          {{ t('actions.retry') }}
+        </button>
+      </div>
+    </tx-message>
+  } @else {
+    <div class="contact-notes__skeleton">
+      @for (row of skeletonRows; track row) {
+        <tx-skeleton height="4rem" />
+      }
+    </div>
+  }
+</div>

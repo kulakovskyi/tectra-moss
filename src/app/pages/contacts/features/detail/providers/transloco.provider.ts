@@ -1,9 +1,6 @@
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { MossTranslationScope, scopeLoader } from '@moss-pages/shared/i18n';
+import { CONTACT_DETAIL_SCOPE } from '../data/contact-detail-scope.data';
 
 export function provideContactDetailScope() {
-  return provideTranslocoScope({
-    scope: MossTranslationScope.ContactDetail,
-    loader: scopeLoader((language, root) => import(`../${root}/${language}.json`)),
-  });
+  return provideTranslocoScope(CONTACT_DETAIL_SCOPE);
 }

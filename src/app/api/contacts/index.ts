@@ -5,3 +5,7 @@ export * from './data/contacts-fixtures.data';
 export * from './dto/contact-status.enum';
 export * from './dto/contact.dto';
 export * from './providers/contacts-api.provider';
+export * from './data/contact-details-fixtures.data';
+export * from './dto/contact-activity-kind.enum';
+export * from './dto/contact-deal-stage.enum';
+export * from './dto/contact-details.dto';

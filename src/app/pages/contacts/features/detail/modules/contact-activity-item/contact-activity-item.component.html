@@ -1,0 +1,11 @@
+<div *transloco="let t; prefix: 'mossContactDetail.activity'" class="contact-activity-item">
+  <span class="contact-activity-item__text">
+    {{
+      t('kinds.' + activity().kind, {
+        actor: activity().actor,
+        subject: activity().subject,
+      })
+    }}
+  </span>
+  <span class="contact-activity-item__time">{{ activity().createdAt | txRelativeTime }}</span>
+</div>

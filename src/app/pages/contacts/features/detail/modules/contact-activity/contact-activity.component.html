@@ -1,0 +1,41 @@
+<ng-container *transloco="let t; prefix: 'mossContactDetail'">
+  @if (activity(); as activity) {
+    @if (activity.length) {
+      <tx-timeline [value]="activity" [pt]="timelinePt" [ariaLabel]="t('tabs.activity')">
+        <ng-template txTimelineMarker let-item>
+          <span class="contact-activity__marker">
+            <tx-icon [name]="item | mossContactActivityIcon" />
+          </span>
+        </ng-template>
+        <ng-template txTimelineContent let-item>
+          <moss-contact-activity-item [activity]="item" />
+        </ng-template>
+      </tx-timeline>
+    } @else {
+      <tx-empty-state
+        size="compact"
+        icon="history"
+        [title]="t('activity.empty')"
+        [text]="t('activity.text')"
+      />
+    }
+  } @else if (error()) {
+    <tx-message severity="danger" icon="exclamation-circle">
+      <div class="contact-activity__error">
+        <span>{{ error() | mossErrorMessage }}</span>
+        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
+          {{ t('actions.retry') }}
+        </button>
+      </div>
+    </tx-message>
+  } @else {
+    <div class="contact-activity__skeleton">
+      @for (row of skeletonRows; track row) {
+        <div class="contact-activity__skeleton-row">
+          <tx-skeleton shape="circle" size="2rem" />
+          <tx-skeleton [lines]="2" />
+        </div>
+      }
+    </div>
+  }
+</ng-container>

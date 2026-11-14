@@ -1,0 +1,47 @@
+<div *transloco="let t; prefix: 'mossContactDetail'" class="contact-deals">
+  @if (error() && !deals()) {
+    <tx-message severity="danger" icon="exclamation-circle">
+      <div class="contact-deals__error">
+        <span>{{ error() | mossErrorMessage }}</span>
+        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
+          {{ t('actions.retry') }}
+        </button>
+      </div>
+    </tx-message>
+  } @else if (deals() && !deals()?.length) {
+    <tx-empty-state
+      size="compact"
+      icon="briefcase"
+      [title]="t('deals.empty')"
+      [text]="t('deals.emptyText')"
+    />
+  } @else {
+    <tx-table
+      dataKey="id"
+      [ariaLabel]="t('tabs.deals')"
+      [value]="deals() ?? []"
+      [columns]="columns()"
+      [loading]="loading()"
+    >
+      <ng-template txTableCell="stage" let-deal>
+        <tx-pill
+          size="small"
+          [tone]="deal | mossContactDealTone"
+          [value]="t('deals.stages.' + deal.stage)"
+        />
+      </ng-template>
+      <ng-template txTableCell="amount" let-deal>
+        <tx-amount [amount]="deal.amount" [currency]="deal.currency" />
+      </ng-template>
+      <ng-template txTableCell="closeDate" let-deal>
+        {{ deal.closeDate | mossDate }}
+      </ng-template>
+    </tx-table>
+    @if (deals()?.length) {
+      <p class="contact-deals__total">
+        {{ t('deals.total') }}
+        <tx-amount strong [amount]="total()" [currency]="deals()?.[0]?.currency" />
+      </p>
+    }
+  }
+</div>
