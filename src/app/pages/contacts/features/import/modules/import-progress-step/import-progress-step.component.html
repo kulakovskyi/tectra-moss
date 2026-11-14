@@ -1,0 +1,33 @@
+<section *transloco="let t; prefix: 'mossContactsImport.progress'" class="import-progress-step">
+  @if (done()) {
+    <tx-confetti />
+    <tx-wizard-step-head
+      icon="check-circle"
+      [title]="t('doneTitle.' + (created() | txPluralForm), { count: created() })"
+      [lead]="
+        skipped()
+          ? t('doneSkipped.' + (skipped() | txPluralForm), { count: skipped() })
+          : t('doneLead')
+      "
+    />
+    <div class="import-progress-step__actions">
+      <a txButton icon="address-book" routerLink="/contacts">{{ t('open') }}</a>
+      <button
+        txButton
+        type="button"
+        outlined
+        severity="secondary"
+        icon="upload"
+        (click)="restarted.emit()"
+      >
+        {{ t('another') }}
+      </button>
+    </div>
+  } @else {
+    <tx-wizard-step-head icon="user-plus" [title]="t('title')" [lead]="t('lead')" />
+    <tx-progress-bar [value]="percent()" [ariaLabel]="t('title')" />
+    <p class="import-progress-step__status" aria-live="polite">
+      {{ t('status', { processed: job()?.processed ?? 0, total: job()?.total ?? 0 }) }}
+    </p>
+  }
+</section>

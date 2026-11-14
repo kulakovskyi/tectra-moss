@@ -25,6 +25,7 @@
       "@moss-pages/maintenance/shell": ["./src/app/pages/maintenance/shell/index.ts"],
       "@moss-pages/not-found/shell": ["./src/app/pages/not-found/shell/index.ts"],
       "@moss-pages/contacts/detail": ["./src/app/pages/contacts/features/detail/index.ts"],
+      "@moss-pages/contacts/import": ["./src/app/pages/contacts/features/import/index.ts"],
       "@moss-pages/contacts/form": ["./src/app/pages/contacts/features/form/index.ts"],
       "@moss-pages/contacts/list": ["./src/app/pages/contacts/features/list/index.ts"],
       "@moss-pages/contacts/shared/contact-status": [

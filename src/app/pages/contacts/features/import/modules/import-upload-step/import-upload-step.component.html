@@ -1,0 +1,29 @@
+<section *transloco="let t; prefix: 'mossContactsImport.upload'" class="import-upload-step">
+  <tx-wizard-step-head icon="upload" [title]="t('title')" [lead]="t('lead')" />
+  <tx-file-upload
+    accept=".csv,text/csv"
+    [showUploadButton]="false"
+    [showCancelButton]="false"
+    [chooseLabel]="t('choose')"
+    [description]="t('hint')"
+    [ariaLabel]="t('title')"
+    (selected)="selectFile($event)"
+    (removed)="cleared.emit()"
+  />
+  @if (fileName() && rowCount()) {
+    <tx-message
+      severity="success"
+      icon="check-circle"
+      [text]="t('read', { name: fileName(), count: rowCount() })"
+    />
+  }
+  @if (error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="t('errors.' + error)" />
+  }
+  <div class="import-upload-step__sample">
+    <span>{{ t('sample') }}</span>
+    <a txButton link size="small" icon="download" [href]="sampleUrl" download>
+      {{ t('sampleLink') }}
+    </a>
+  </div>
+</section>

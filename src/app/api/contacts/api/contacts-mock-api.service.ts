@@ -17,7 +17,11 @@ import {
   ContactsBulkUpdate,
   ContactsQuery,
 } from '../dto/contact.dto';
-import { CONTACT_OWNERS, createContactsFixtures } from '../data/contacts-fixtures.data';
+import {
+  CONTACT_OWNERS,
+  CONTACTS_IMPORT_ROWS_PER_SECOND,
+  createContactsFixtures,
+} from '../data/contacts-fixtures.data';
 import {
   createContactActivityFixtures,
   createContactDealFixtures,
@@ -32,6 +36,10 @@ import {
   ContactNoteDraft,
 } from '../dto/contact-details.dto';
 import { ContactActivityKind } from '../dto/contact-activity-kind.enum';
+import { ContactsImportJob, ContactsImportRow } from '../dto/contacts-import.dto';
+import { ContactsImportStatus } from '../dto/contacts-import-status.enum';
+import { ContactStatus } from '../dto/contact-status.enum';
+import { MS_IN_SECOND } from '@tectra-ng/utils/date';
 
 @Injectable({ providedIn: 'root' })
 export class ContactsMockApiService extends ContactsApiService {
@@ -42,6 +50,10 @@ export class ContactsMockApiService extends ContactsApiService {
   private readonly deals = signal<ContactDeal[]>(createContactDealFixtures());
   private readonly notes = signal<ContactNote[]>(createContactNoteFixtures());
   private readonly files = signal<ContactFile[]>(createContactFileFixtures());
+  private readonly imports = new Map<
+    string,
+    { rows: ContactsImportRow[]; startedAt: number; job: ContactsImportJob }
+  >();
 
   listContacts(query: ContactsQuery): Observable<ListPage<Contact>> {
     return this.mockBackendService.respond(() => this.queryContacts(query));
@@ -212,6 +224,77 @@ export class ContactsMockApiService extends ContactsApiService {
       }
       this.files.update((files) => files.filter((file) => file.id !== fileId));
     });
+  }
+
+  startContactsImport(rows: ContactsImportRow[]): Observable<ContactsImportJob> {
+    return this.mockBackendService.respond(() => {
+      if (!rows.length) {
+        throw validationError({ rows: 'required' });
+      }
+      const job: ContactsImportJob = {
+        id: this.mockBackendService.nextId('import'),
+        status: ContactsImportStatus.Running,
+        total: rows.length,
+        processed: 0,
+        created: 0,
+        skipped: 0,
+      };
+      this.imports.set(job.id, { rows, startedAt: Date.now(), job });
+      return job;
+    });
+  }
+
+  getContactsImport(id: string): Observable<ContactsImportJob> {
+    return this.mockBackendService.respond(() => {
+      const entry = this.imports.get(id);
+      if (!entry) {
+        throw notFoundError();
+      }
+      if (entry.job.status === ContactsImportStatus.Done) {
+        return entry.job;
+      }
+      const elapsed = (Date.now() - entry.startedAt) / MS_IN_SECOND;
+      const processed = Math.min(
+        entry.job.total,
+        Math.floor(elapsed * CONTACTS_IMPORT_ROWS_PER_SECOND),
+      );
+      entry.job = { ...entry.job, processed };
+      if (processed === entry.job.total) {
+        entry.job = {
+          ...entry.job,
+          ...this.importRows(entry.rows),
+          status: ContactsImportStatus.Done,
+        };
+      }
+      return entry.job;
+    });
+  }
+
+  private importRows(rows: ContactsImportRow[]): Pick<ContactsImportJob, 'created' | 'skipped'> {
+    const owner = this.currentOwner();
+    const emails = new Set(this.contacts().map((contact) => contact.email));
+    const created: Contact[] = [];
+    rows.forEach((row) => {
+      const email = row.email.trim().toLowerCase();
+      if (!row.name.trim() || !email.includes('@') || emails.has(email)) {
+        return;
+      }
+      emails.add(email);
+      created.push({
+        id: this.mockBackendService.nextId('contact'),
+        name: row.name.trim(),
+        email,
+        phone: row.phone.trim(),
+        company: row.company.trim(),
+        jobTitle: row.jobTitle.trim(),
+        status: row.status ?? ContactStatus.Lead,
+        owner,
+        lastActivityAt: null,
+        createdAt: this.mockBackendService.now(),
+      });
+    });
+    this.contacts.update((contacts) => [...created, ...contacts]);
+    return { created: created.length, skipped: rows.length - created.length };
   }
 
   private currentOwner(): ContactOwner {

@@ -1,0 +1,38 @@
+<section *transloco="let t; prefix: 'mossContactsImport.preview'" class="import-preview-step">
+  <tx-wizard-step-head
+    icon="eye"
+    [title]="t('title')"
+    [lead]="
+      problemCount()
+        ? t('leadProblems', { valid: validCount(), problems: problemCount() })
+        : t('lead', { valid: validCount() })
+    "
+  />
+  <tx-table
+    paginator
+    dataKey="line"
+    [rows]="5"
+    [ariaLabel]="t('title')"
+    [value]="rows()"
+    [columns]="columns()"
+  >
+    <ng-template txTableCell="name" let-row>
+      <div class="import-preview-step__person">
+        <span class="import-preview-step__name">{{ row.name || t('problems.name') }}</span>
+        <span class="import-preview-step__email">{{ row.email || t('noEmail') }}</span>
+      </div>
+    </ng-template>
+    <ng-template txTableCell="problem" let-row>
+      @if (row.problem) {
+        <tx-pill
+          size="small"
+          tone="danger"
+          icon="exclamation-circle"
+          [value]="t('problems.' + row.problem)"
+        />
+      } @else {
+        <tx-pill size="small" tone="success" icon="check" [value]="t('ready')" />
+      }
+    </ng-template>
+  </tx-table>
+</section>

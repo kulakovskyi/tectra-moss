@@ -1,0 +1,24 @@
+<section *transloco="let t; prefix: 'mossContactsImport.mapping'" class="import-mapping-step">
+  <tx-wizard-step-head icon="sliders-h" [title]="t('title')" [lead]="t('lead')" />
+  @if (hasMissing()) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="t('missing')" />
+  }
+  <div class="import-mapping-step__fields">
+    @for (row of rows(); track row.field) {
+      <tx-field
+        [label]="t('fields.' + row.field)"
+        [required]="row.required"
+        [hint]="row.example ? t('example', { value: row.example }) : t('noExample')"
+      >
+        <tx-select
+          fluid
+          [options]="options()"
+          [placeholder]="t('placeholder')"
+          [invalid]="row.missing"
+          [ngModel]="row.column"
+          (ngModelChange)="fieldMapped.emit({ field: row.field, column: $event })"
+        />
+      </tx-field>
+    }
+  </div>
+</section>

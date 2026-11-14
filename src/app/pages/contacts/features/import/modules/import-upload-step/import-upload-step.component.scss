@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.import-upload-step {
+  @apply grid gap-5;
+}
+
+.import-upload-step__sample {
+  @apply flex flex-wrap items-center gap-1 text-sm text-muted;
+}

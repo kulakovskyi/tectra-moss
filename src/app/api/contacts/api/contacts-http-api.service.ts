@@ -11,6 +11,7 @@ import {
   ContactNote,
   ContactNoteDraft,
 } from '../dto/contact-details.dto';
+import { ContactsImportJob, ContactsImportRow } from '../dto/contacts-import.dto';
 import {
   Contact,
   ContactDraft,
@@ -106,5 +107,13 @@ export class ContactsHttpApiService extends ContactsApiService {
 
   deleteContactFile(contactId: string, fileId: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.route}/${contactId}/files/${fileId}`);
+  }
+
+  startContactsImport(rows: ContactsImportRow[]): Observable<ContactsImportJob> {
+    return this.httpClient.post<ContactsImportJob>(`${this.route}/imports`, { rows });
+  }
+
+  getContactsImport(id: string): Observable<ContactsImportJob> {
+    return this.httpClient.get<ContactsImportJob>(`${this.route}/imports/${id}`);
   }
 }

@@ -7,6 +7,7 @@ import {
   ContactNote,
   ContactNoteDraft,
 } from '../dto/contact-details.dto';
+import { ContactsImportJob, ContactsImportRow } from '../dto/contacts-import.dto';
 import {
   Contact,
   ContactDraft,
@@ -33,4 +34,6 @@ export abstract class ContactsApiService {
   abstract listContactFiles(contactId: string): Observable<ContactFile[]>;
   abstract uploadContactFiles(contactId: string, files: File[]): Observable<ContactFile[]>;
   abstract deleteContactFile(contactId: string, fileId: string): Observable<void>;
+  abstract startContactsImport(rows: ContactsImportRow[]): Observable<ContactsImportJob>;
+  abstract getContactsImport(id: string): Observable<ContactsImportJob>;
 }

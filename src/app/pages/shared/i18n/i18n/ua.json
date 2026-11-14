@@ -29,5 +29,6 @@
   "notFound": "Сторінку не знайдено",
   "maintenance": "Технічні роботи",
   "forbidden": "Немає доступу",
-  "systemNotices": "З’єднання та cookies"
+  "systemNotices": "З’єднання та cookies",
+  "importContacts": "Імпорт контактів"
 }

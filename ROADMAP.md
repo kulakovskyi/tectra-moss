@@ -50,7 +50,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] List: `tx-table` with sorting, paging, filters kept in the URL, bulk actions, export
 - [x] Form: create and edit with validation, unsaved-changes guard, delete with `tx-confirm`
 - [x] Detail page: summary, activity `timeline`, related deals, notes with `mention-textarea`, attachments with `file-upload` and an `image` / `galleria` preview
-- [ ] Import contacts: a `wizard` (upload a CSV with `file-upload`, map columns with `select`, preview in `table`, confirm) ending with `confetti`; the import progress comes from `polling`
+- [x] Import contacts: a `wizard` (upload a CSV with `file-upload`, map columns with `select`, preview in `table`, confirm) ending with `confetti`; the import progress comes from `polling`
 - [ ] Empty, loading and error states on every page
 
 ## Stage 4 — dashboards and reports

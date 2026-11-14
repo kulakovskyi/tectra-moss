@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.import-progress-step {
+  @apply grid gap-5;
+}
+
+.import-progress-step__status {
+  @apply m-0 text-sm text-muted;
+}
+
+.import-progress-step__actions {
+  @apply flex flex-wrap gap-2;
+}

@@ -9,3 +9,5 @@ export * from './data/contact-details-fixtures.data';
 export * from './dto/contact-activity-kind.enum';
 export * from './dto/contact-deal-stage.enum';
 export * from './dto/contact-details.dto';
+export * from './dto/contacts-import-status.enum';
+export * from './dto/contacts-import.dto';

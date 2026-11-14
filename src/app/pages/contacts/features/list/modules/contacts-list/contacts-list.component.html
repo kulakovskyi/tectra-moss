@@ -16,6 +16,9 @@
           [fetchData]="exportAll"
         />
       }
+      <a txButton outlined severity="secondary" icon="upload" routerLink="/contacts/import">
+        {{ t('actions.import') }}
+      </a>
       <a txButton icon="plus" routerLink="/contacts/new">{{ t('actions.create') }}</a>
     </div>
   </tx-page-header>

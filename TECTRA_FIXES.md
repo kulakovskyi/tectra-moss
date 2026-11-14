@@ -538,15 +538,41 @@ The same holds for `packages/ui/data-view` (`TxDataViewGrid`, `TxDataViewList`: 
 
 ---
 
-## 36. `tx-data-view` logs `NG0956` every time the layout changes
+## 36. `tx-data-view` and `tx-wizard-stage` log `NG0956` on every change
 
 **Where:** found while trying a card view of the Moss contacts list. Each press of the grid / list switch (`tx-data-view-layout`) prints in the console: "NG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 1".
 
 **Cause:** `packages/ui/data-view` remounts its content on a layout change with `@for (mode of layoutKey(); track mode)` over a one-item array. When the key changes, Angular re-creates the whole collection and warns about it in development; the trick works, but every app that uses the switch gets a console warning.
 
-**Fix:** remount with control flow instead of a one-item loop: `@switch (layout()) { @case ('grid') { … } @case ('list') { … } }`, or `@if` per layout, each holding the content block.
+`packages/blocks/wizard` does the same for the stage caption: `@for (current of [text]; track current)` re-creates the caption so it rises in again. On the Moss contacts import (`/contacts/import`) every step change prints the same `NG0956` warning.
 
-**Moss today:** Moss does not use `tx-data-view`. **Moss drops after the release:** nothing.
+**Fix:** remount with control flow instead of a one-item loop: `@switch (layout()) { @case ('grid') { … } @case ('list') { … } }`, or `@if` per layout, each holding the content block; for the wizard caption, replay the rise with the Web Animations API (or a class toggled in `afterRenderEffect`) when `caption` changes instead of re-creating the element.
+
+**Moss today:** the import wizard shows the warning in development on each step; Moss does not use `tx-data-view`. **Moss drops after the release:** nothing.
+
+---
+
+## 37. `tx-wizard-progress` sets its label in capitals, which breaks Ukrainian
+
+**Where:** the Moss contacts import (`/contacts/import`) in Ukrainian. The label "Крок 4 з 4" is drawn as "КРОК 4 З 4", where the capital "З" looks like the digit 3, so it reads "step 4 3 4". Moss writes "із" to avoid it.
+
+**Cause:** `packages/blocks/wizard` styles `.tx-wizard-progress__label` with `text-transform: uppercase` and letter spacing, so any text passed in `label` is capitalised by CSS, whatever the language.
+
+**Fix:** drop the forced `text-transform` (keep the small size and the muted colour), or move it to a token (`progress.labelTransform`, default `none`) so a design that wants capitals can opt in.
+
+**Moss today:** the Ukrainian label uses "із" instead of "з". **Moss drops after the release:** nothing; the text can go back to "з".
+
+---
+
+## 38. The `tx-wizard-layout` stage ends before a tall step does
+
+**Where:** the Moss contacts import, wide layout. When a step is taller than the layout's `minHeight` (the column mapping, the preview table), the illustrated stage on the right stops at `minHeight` and an empty strip of the layout background shows under it.
+
+**Cause:** `packages/blocks/wizard` `wizard-layout.component.scss` gives `.tx-wizard-layout__visual` `position: sticky` and a fixed `height: var(--tx-wizard-layout-min-height)` in the wide layout. That fits a full-screen wizard that scrolls the window; in a layout embedded in a page the panel can grow past it and the stage does not follow.
+
+**Fix:** let the stage fill the row when the panel is taller: `align-self: stretch` with `min-height: var(--tx-wizard-layout-min-height)` instead of a fixed `height`, and keep the inner stage `sticky` so it still stays in view while a long step scrolls.
+
+**Moss today:** `CONTACTS_IMPORT_WIZARD_DT` sets `minHeight: '46rem'`, tall enough for the tallest step. **Moss drops after the release:** the larger `minHeight`.
 
 ---
 
