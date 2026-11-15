@@ -42,13 +42,17 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
     items: [
       { key: 'users', icon: 'users', route: '/users' },
       { key: 'orgChart', icon: 'sitemap', route: '/org-chart' },
+      { key: 'developers', icon: 'code', route: '/developers' },
+      { key: 'auditLog', icon: 'history', route: '/audit-log' },
       {
         key: 'settings',
         icon: 'cog',
         children: [
           { key: 'settingsWorkspace', icon: 'sliders-h', route: '/settings/workspace' },
+          { key: 'settingsAppearance', icon: 'palette', route: '/settings/appearance' },
           { key: 'settingsNotifications', icon: 'bell', route: '/settings/notifications' },
           { key: 'settingsIntegrations', icon: 'link', route: '/settings/integrations' },
+          { key: 'settingsBilling', icon: 'credit-card', route: '/settings/billing' },
         ],
       },
     ],

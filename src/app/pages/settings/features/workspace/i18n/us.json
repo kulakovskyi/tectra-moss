@@ -1,0 +1,74 @@
+{
+  "title": "Workspace",
+  "subtitle": "Your company name, logo and regional defaults for everyone on the team.",
+  "brand": {
+    "title": "Brand",
+    "subtitle": "Shown in the sidebar, on invoices and in emails to customers."
+  },
+  "letterhead": {
+    "title": "Letterhead preview",
+    "subtitle": "How invoices and emails look with these settings.",
+    "untitled": "Your workspace",
+    "invoice": "Invoice",
+    "item": "Growth plan, 1 month",
+    "total": "Total due",
+    "localTime": "Sent at {{ time }} workspace time"
+  },
+  "company": {
+    "legend": "Company details"
+  },
+  "regional": {
+    "legend": "Regional settings"
+  },
+  "fields": {
+    "name": "Workspace name",
+    "logo": "Logo",
+    "brandColor": "Brand colour",
+    "legalName": "Legal name",
+    "website": "Website",
+    "supportEmail": "Support email",
+    "timeZone": "Time zone",
+    "currency": "Default currency",
+    "dateFormat": "Date format"
+  },
+  "placeholders": {
+    "name": "Fernway Studio",
+    "brandColor": "#047857",
+    "legalName": "Fernway Studio LLC",
+    "website": "https://fernway.example.com",
+    "supportEmail": "support@fernway.example.com",
+    "timeZone": "Pick a time zone",
+    "timeZoneSearch": "City or region",
+    "currency": "Pick a currency",
+    "dateFormat": "Pick a date format"
+  },
+  "hints": {
+    "logo": "PNG, JPG, SVG or WebP up to 512 KB. A square image works best.",
+    "brandColor": "The top line of invoices and emails uses this colour.",
+    "legalName": "Printed on invoices and contracts.",
+    "supportEmail": "Customers reply to this address.",
+    "currency": "New deals, products and invoices start in this currency."
+  },
+  "dateFormats": {
+    "dayFirst": "31.12.2026, day first",
+    "monthFirst": "12/31/2026, month first",
+    "iso": "2026-12-31, year first"
+  },
+  "logoAlt": "{{ name }} logo",
+  "lastSaved": "Last saved {{ time }}",
+  "actions": {
+    "uploadLogo": "Upload logo",
+    "removeLogo": "Remove",
+    "discard": "Discard changes",
+    "save": "Save changes",
+    "retry": "Try again"
+  },
+  "serverErrors": {
+    "tooShort": "Use at least two characters."
+  },
+  "toasts": {
+    "saved": "Workspace settings saved.",
+    "logoTooLarge": "The logo is larger than 512 KB. Choose a smaller file.",
+    "logoFailed": "The logo could not be read. Try another file."
+  }
+}

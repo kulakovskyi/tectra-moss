@@ -1,0 +1,132 @@
+<section *transloco="let t; prefix: 'mossAuditLog'" class="audit-log-page">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      total() ? t('subtitle.' + (total() | txPluralForm), { count: total() | txNumber }) : undefined
+    "
+  >
+    <tx-export
+      severity="secondary"
+      variant="outlined"
+      filename="audit-log"
+      [label]="t('export.label')"
+      [title]="t('export.title')"
+      [formats]="exportFormats"
+      [fields]="exportFields()"
+      [fetchData]="exportAll"
+      [disabled]="!total()"
+    />
+  </tx-page-header>
+
+  <moss-audit-log-filters />
+
+  @if (!entriesPage() && entries.isLoading()) {
+    <moss-audit-log-skeleton />
+  } @else if (entries.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadEntries()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="audit-log-page__table">
+      <tx-table
+        lazy
+        paginator
+        showTotal
+        dataKey="id"
+        stateKey="moss.auditLog.table"
+        [lazyLoadOnInit]="false"
+        [rowsPerPageOptions]="pageSizes"
+        [ariaLabel]="t('title')"
+        [value]="rows()"
+        [columns]="columns()"
+        [loading]="entries.isLoading()"
+        [totalRecords]="total()"
+        [first]="first()"
+        [rows]="filters.value().limit"
+        [sortField]="filters.value().sortField"
+        [sortOrder]="filters.value().sortOrder"
+        [expandableRows]="hasChanges"
+        (lazyLoad)="changePage($event)"
+      >
+        <ng-template txTableCell="createdAt" [txTableCellOf]="rows()" let-entry>
+          <div class="audit-log-page__stack">
+            <span>{{ entry.createdAt | txDate: TX_DATE_STYLES.dateTime }}</span>
+            <span class="audit-log-page__muted">{{ entry.createdAt | txRelativeTime }}</span>
+          </div>
+        </ng-template>
+        <ng-template txTableCell="actor" [txTableCellOf]="rows()" let-entry>
+          <div class="audit-log-page__person">
+            <tx-avatar size="small" tooltip="none" [name]="entry.actor.name" />
+            <tx-highlight-text
+              class="audit-log-page__name"
+              [text]="entry.actor.name"
+              [highlight]="filters.value().search"
+            />
+          </div>
+        </ng-template>
+        <ng-template txTableCell="action" [txTableCellOf]="rows()" let-entry>
+          <tx-tag
+            rounded
+            size="small"
+            [severity]="actionSeverity[entry.action]"
+            [value]="t('auditActions.' + entry.action)"
+          />
+        </ng-template>
+        <ng-template txTableCell="recordName" [txTableCellOf]="rows()" let-entry>
+          <div class="audit-log-page__record">
+            <span class="audit-log-page__entity-icon">
+              <tx-icon [name]="entityIcons[entry.entity]" />
+            </span>
+            <div class="audit-log-page__stack">
+              <tx-highlight-text
+                class="audit-log-page__name"
+                [text]="entry.recordName"
+                [highlight]="filters.value().search"
+              />
+              <span class="audit-log-page__muted">{{ t('entities.' + entry.entity) }}</span>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template txTableCell="changes" [txTableCellOf]="rows()" let-entry>
+          @if (entry.changes.length) {
+            {{
+              t('changes.' + (entry.changes.length | txPluralForm), { count: entry.changes.length })
+            }}
+          } @else {
+            <span class="audit-log-page__muted">{{ t('changes.none') }}</span>
+          }
+        </ng-template>
+        <ng-template txTableExpansion [txTableExpansionOf]="rows()" let-entry>
+          <moss-audit-change-tree [changes]="entry.changes" [ip]="entry.ip" />
+        </ng-template>
+        <ng-template txTableEmpty>
+          @if (filters.isInitial()) {
+            <tx-empty-state icon="history" [title]="t('empty.title')" [text]="t('empty.text')">
+              <a txButton outlined severity="secondary" icon="users" routerLink="/contacts">
+                {{ t('empty.action') }}
+              </a>
+            </tx-empty-state>
+          } @else {
+            <tx-empty-state
+              icon="filter-slash"
+              [title]="t('filtered.title')"
+              [text]="t('filtered.text')"
+            >
+              <button
+                txButton
+                outlined
+                severity="secondary"
+                icon="filter-slash"
+                (click)="resetFilters()"
+              >
+                {{ t('filters.reset') }}
+              </button>
+            </tx-empty-state>
+          }
+        </ng-template>
+      </tx-table>
+    </div>
+  }
+</section>

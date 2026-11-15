@@ -1,0 +1,12 @@
+<div *transloco="let t; prefix: 'mossProfileSessions'" class="session-device">
+  <span class="session-device__icon"><tx-icon [name]="icon()" /></span>
+  <div class="session-device__text">
+    <span class="session-device__name">
+      {{ session().deviceName }}
+      @if (session().current) {
+        <tx-pill size="small" tone="success" [value]="t('thisDevice')" />
+      }
+    </span>
+    <span class="session-device__os">{{ session().os }}</span>
+  </div>
+</div>

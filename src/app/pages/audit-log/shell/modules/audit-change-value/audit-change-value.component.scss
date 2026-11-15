@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.audit-change-value {
+  @apply inline-flex items-center rounded-md bg-primary-soft px-2 py-0.5 text-sm text-primary-soft-text;
+}
+
+.audit-change-value--removed {
+  @apply bg-hover text-muted line-through;
+}
+
+.audit-change-value--empty {
+  @apply bg-transparent text-muted italic no-underline;
+}

@@ -1,0 +1,16 @@
+<div *transloco="let t; prefix: 'mossDevelopers'" class="api-key-expiry">
+  @switch (state()) {
+    @case ('none') {
+      <span class="api-key-expiry__muted">{{ t('keys.noExpiry') }}</span>
+    }
+    @case ('expired') {
+      <tx-tag severity="danger" size="small" rounded [value]="t('keys.expired')" />
+    }
+    @default {
+      <span>{{ expiresAt() | txDate }}</span>
+      @if (state() === 'soon') {
+        <tx-tag severity="warn" size="small" rounded [value]="t('keys.expiresSoon')" />
+      }
+    }
+  }
+</div>

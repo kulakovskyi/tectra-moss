@@ -1,0 +1,67 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.billing-plans {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.billing-plans__plan {
+  @apply flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-6;
+
+  transition:
+    border-color var(--tx-motion-duration) var(--tx-motion-easing),
+    box-shadow var(--tx-motion-duration) var(--tx-motion-easing);
+}
+
+.billing-plans__plan--current {
+  @apply border-primary bg-primary-soft shadow-overlay;
+}
+
+.billing-plans__head {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.billing-plans__name {
+  @apply m-0 text-lg font-semibold;
+}
+
+.billing-plans__tagline {
+  @apply m-0 text-sm text-muted;
+}
+
+.billing-plans__price {
+  @apply mt-2 flex items-baseline gap-1.5;
+}
+
+.billing-plans__amount {
+  @apply text-3xl tabular-nums;
+}
+
+.billing-plans__period {
+  @apply text-sm text-muted;
+}
+
+.billing-plans__note {
+  @apply text-xs text-muted;
+}
+
+.billing-plans__limits {
+  @apply my-2 flex flex-1 flex-col gap-2 border-t border-border pt-4;
+}
+
+.billing-plans__limit {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.billing-plans__limit-icon {
+  @apply shrink-0 text-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billing-plans__plan {
+    transition: none;
+  }
+}

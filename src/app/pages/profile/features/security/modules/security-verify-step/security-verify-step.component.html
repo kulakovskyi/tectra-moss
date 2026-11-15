@@ -1,0 +1,17 @@
+<div *transloco="let t; prefix: 'mossProfileSecurity.verify'" class="security-verify-step">
+  <p class="security-verify-step__lead">{{ t('lead') }}</p>
+  @if (previewCode(); as previewCode) {
+    <tx-message severity="info" icon="info-circle" [text]="t('demoHint', { code: previewCode })" />
+  }
+  <tx-field [label]="t('label')" required [control]="code()">
+    <tx-input-otp
+      [formControl]="code()"
+      [length]="codeLength"
+      [integerOnly]="true"
+      [groupSize]="3"
+      autoFocus
+      [ariaLabel]="t('label')"
+      (completed)="confirmed.emit()"
+    />
+  </tx-field>
+</div>

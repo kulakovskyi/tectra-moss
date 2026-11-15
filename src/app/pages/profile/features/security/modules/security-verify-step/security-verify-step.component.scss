@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.security-verify-step {
+  @apply flex flex-col gap-5;
+}
+
+.security-verify-step__lead {
+  @apply m-0 text-sm text-muted;
+}

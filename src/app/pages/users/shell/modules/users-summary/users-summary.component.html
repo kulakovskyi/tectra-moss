@@ -1,0 +1,35 @@
+<tx-stat-tiles
+  *transloco="let t; prefix: 'mossUsers.summary'"
+  compact
+  minWidth="10rem"
+  [ariaLabel]="t('label')"
+>
+  <tx-stat-tile
+    icon="users"
+    tone="success"
+    [label]="t('active')"
+    [value]="summary().active | txNumber"
+    [meta]="t('activeMeta')"
+  />
+  <tx-stat-tile
+    icon="envelope"
+    tone="warn"
+    [label]="t('invited')"
+    [value]="summary().invited | txNumber"
+    [meta]="t('invitedMeta')"
+  />
+  <tx-stat-tile
+    icon="crown"
+    tone="primary"
+    [label]="t('admins')"
+    [value]="summary().admins | txNumber"
+    [meta]="t('adminsMeta')"
+  />
+  <tx-stat-tile
+    icon="ban"
+    tone="neutral"
+    [label]="t('deactivated')"
+    [value]="summary().deactivated | txNumber"
+    [meta]="t('deactivatedMeta')"
+  />
+</tx-stat-tiles>

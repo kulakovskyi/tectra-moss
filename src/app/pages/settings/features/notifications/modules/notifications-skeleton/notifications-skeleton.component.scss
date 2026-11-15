@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.notifications-skeleton {
+  @apply grid gap-1 rounded-xl border border-border bg-card p-6;
+}
+
+.notifications-skeleton__intro {
+  @apply mb-4 grid gap-2;
+}
+
+.notifications-skeleton__row {
+  @apply grid items-center gap-x-2 border-b border-border py-3 last:border-b-0 sm:gap-x-4;
+
+  grid-template-columns: minmax(0, 1fr) repeat(3, --spacing(16));
+}
+
+.notifications-skeleton__event {
+  @apply flex items-center gap-3;
+}
+
+.notifications-skeleton__text {
+  @apply grid gap-1.5;
+}
+
+.notifications-skeleton__cell {
+  @apply flex justify-center;
+}
+
+@media (width >= 40rem) {
+  .notifications-skeleton__row {
+    grid-template-columns: minmax(0, 1fr) repeat(3, --spacing(24));
+  }
+}

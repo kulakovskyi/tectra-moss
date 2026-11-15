@@ -45,5 +45,11 @@
   "deal": "Угода",
   "product": "Продукт",
   "newQuote": "Нова пропозиція",
-  "invoice": "Рахунок"
+  "invoice": "Рахунок",
+  "settingsAppearance": "Вигляд",
+  "settingsBilling": "Оплата",
+  "developers": "API-ключі",
+  "auditLog": "Журнал змін",
+  "profileSecurity": "Двоетапний вхід",
+  "profileSessions": "Активні сеанси"
 }

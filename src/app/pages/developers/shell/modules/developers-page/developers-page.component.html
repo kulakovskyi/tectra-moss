@@ -1,0 +1,153 @@
+<section *transloco="let t; prefix: 'mossDevelopers'" class="developers-page">
+  <tx-console-layout
+    class="developers-page__console"
+    responsive="container"
+    title="Moss"
+    titleMuted="API"
+    logo="/moss-logo.svg"
+    [crumbs]="crumbs()"
+    [railItems]="railItems()"
+    [railLabel]="t('console.rail')"
+    [dt]="consoleTokens"
+  >
+    @switch (section()) {
+      @case (DevelopersSection.Requests) {
+        <div class="developers-page__section">
+          <tx-page-header
+            [title]="t('requests.title')"
+            [subtitle]="
+              requestCount()
+                ? t('requests.subtitle.' + (requestCount() | txPluralForm), {
+                    count: requestCount() | txNumber,
+                  })
+                : undefined
+            "
+          />
+          <tx-tabs
+            class="developers-page__status"
+            variant="segmented"
+            [ariaLabel]="t('requests.filter')"
+            [tabs]="statusTabs()"
+            [value]="status()"
+            (valueChange)="changeStatus($event)"
+          />
+          @if (requests.error(); as error) {
+            <tx-message
+              severity="danger"
+              icon="exclamation-circle"
+              [text]="error | mossErrorMessage"
+            >
+              <button txButton txMessageActions text icon="refresh" (click)="reloadRequests()">
+                {{ t('actions.retry') }}
+              </button>
+            </tx-message>
+          } @else if (requestRows(); as rows) {
+            @if (rows.length) {
+              <moss-api-request-log [requests]="rows" />
+            } @else if (status() === 'all') {
+              <tx-empty-state
+                variant="framed"
+                icon="server"
+                [title]="t('requests.empty.title')"
+                [text]="t('requests.empty.text')"
+              />
+            } @else {
+              <tx-empty-state
+                variant="framed"
+                icon="filter-slash"
+                [title]="t('requests.empty.title')"
+                [text]="t('requests.empty.filtered')"
+              >
+                <button
+                  txButton
+                  outlined
+                  severity="secondary"
+                  icon="filter-slash"
+                  (click)="showAllRequests()"
+                >
+                  {{ t('requests.empty.action') }}
+                </button>
+              </tx-empty-state>
+            }
+          } @else {
+            <moss-api-request-log-skeleton />
+          }
+        </div>
+      }
+      @case (DevelopersSection.Webhooks) {
+        <div class="developers-page__section">
+          <tx-page-header [title]="t('webhooks.title')" [subtitle]="t('webhooks.subtitle')" />
+          @if (webhookSigning.error(); as error) {
+            <tx-message
+              severity="danger"
+              icon="exclamation-circle"
+              [text]="error | mossErrorMessage"
+            >
+              <button
+                txButton
+                txMessageActions
+                text
+                icon="refresh"
+                (click)="reloadWebhookSigning()"
+              >
+                {{ t('actions.retry') }}
+              </button>
+            </tx-message>
+          } @else if (webhookSigning.hasValue()) {
+            <moss-signing-secret
+              [signing]="webhookSigning.value()"
+              [isSaving]="isRotating()"
+              [errorKey]="fieldErrors()['secret']"
+              (saved)="rotateSecret($event)"
+            />
+          } @else {
+            <tx-skeleton height="26rem" />
+          }
+        </div>
+      }
+      @default {
+        <div class="developers-page__section">
+          <tx-page-header [title]="t('keys.title')" [subtitle]="t('keys.subtitle')">
+            <button txButton icon="plus" (click)="openCreateDialog()">
+              {{ t('keys.create') }}
+            </button>
+          </tx-page-header>
+          @if (apiKeys.error(); as error) {
+            <tx-message
+              severity="danger"
+              icon="exclamation-circle"
+              [text]="error | mossErrorMessage"
+            >
+              <button txButton txMessageActions text icon="refresh" (click)="reloadApiKeys()">
+                {{ t('actions.retry') }}
+              </button>
+            </tx-message>
+          } @else if (apiKeys.hasValue()) {
+            @if (apiKeys.value().length) {
+              <moss-api-keys-table
+                [keys]="apiKeys.value()"
+                [loading]="apiKeys.isLoading()"
+                [revokingId]="revokingId()"
+                (revoked)="confirmRevoke($event)"
+              />
+            } @else {
+              <tx-empty-state
+                variant="framed"
+                icon="key"
+                [title]="t('keys.empty.title')"
+                [text]="t('keys.empty.text')"
+              >
+                <button txButton icon="plus" (click)="openCreateDialog()">
+                  {{ t('keys.create') }}
+                </button>
+              </tx-empty-state>
+            }
+            <moss-api-quickstart [baseUrl]="baseUrl" [keyPrefix]="keyPrefix()" />
+          } @else {
+            <moss-developers-skeleton />
+          }
+        </div>
+      }
+    }
+  </tx-console-layout>
+</section>

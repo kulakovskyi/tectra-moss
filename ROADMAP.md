@@ -79,18 +79,18 @@ Every chart of `@tectra-ng/charts` appears at least once, on a page where it mea
 - [x] Help center: categories in a `tree`, articles in an `accordion`, `truncate-text` previews, search with `highlight-text`, "Was this helpful?" with `rating`
 - [x] Onboarding: a checklist on `progress-bar` and `stepper`, the mascot as a guide, `confetti` when everything is done
 
-## Stage 6 — account and administration
+## Stage 6 — account and administration ✅
 
 - [x] Profile: personal data, avatar, email and password
-- [ ] Profile: active sessions in a `table`, two-factor setup with `qr-code`, `input-otp` and backup codes copied with `clipboard`
-- [ ] Settings, workspace: name and logo with `file-upload` + `image`, brand colour with `color-picker`, `fieldset` groups, time zone `select`
-- [ ] Settings, appearance: `switch-theme`, style switch, `switch-language`, density with `radio-button`
-- [ ] Settings, notifications: a matrix of `toggle-switch` per channel and event
-- [ ] Settings, integrations: cards with brand icons, connect / disconnect with `toggle-switch` and `confirm`
-- [ ] Settings, billing: plan cards, usage on `progress-bar` and `knob`, invoices `table` with `export`
-- [ ] API keys: the `console-layout` block, keys with `clipboard`, `password-generator` for secrets, request log in a `virtual-scroller`
-- [ ] Users: list with `avatar`s and status, invite in a `dialog` with `chips-input` and `email-suggestion`, deactivate with `confirm`
-- [ ] Audit log: `table` with `filters-panel`, date range, `tree` of changed fields in the row details
+- [x] Profile: active sessions in a `table`, two-factor setup with `qr-code`, `input-otp` and backup codes copied with `clipboard`
+- [x] Settings, workspace: name and logo with `file-upload` + `image`, brand colour with `color-picker`, `fieldset` groups, time zone `select`
+- [x] Settings, appearance: `switch-theme`, style switch, `switch-language`, density with `radio-button`
+- [x] Settings, notifications: a matrix of `toggle-switch` per channel and event
+- [x] Settings, integrations: cards with brand icons, connect / disconnect with `toggle-switch` and `confirm`
+- [x] Settings, billing: plan cards, usage on `progress-bar` and `knob`, invoices `table` with `export`
+- [x] API keys: the `console-layout` block, keys with `clipboard`, `password-generator` for secrets, request log in a `virtual-scroller`
+- [x] Users: list with `avatar`s and status, invite in a `dialog` with `chips-input` and `email-suggestion`, deactivate with `confirm`
+- [x] Audit log: `table` with `filters-panel`, date range, `tree` of changed fields in the row details
 
 ## Stage 7 — the kit gallery
 

@@ -1,0 +1,82 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.workspace-letterhead {
+  @apply grid gap-5 rounded-lg border border-t-4 border-border bg-ground p-5;
+
+  border-top-color: var(--workspace-letterhead-brand, var(--tx-primary-base));
+  transition: border-color var(--tx-motion-duration) var(--tx-motion-easing);
+}
+
+.workspace-letterhead__head {
+  @apply flex flex-wrap items-start justify-between gap-4;
+}
+
+.workspace-letterhead__identity {
+  @apply flex min-w-0 items-center gap-3;
+}
+
+.workspace-letterhead__logo {
+  @apply shrink-0;
+}
+
+.workspace-letterhead__names {
+  @apply flex min-w-0 flex-col;
+}
+
+.workspace-letterhead__name {
+  @apply truncate text-base font-semibold;
+}
+
+.workspace-letterhead__legal {
+  @apply truncate text-xs text-muted;
+}
+
+.workspace-letterhead__document {
+  @apply ml-auto flex flex-col items-end;
+}
+
+.workspace-letterhead__document-title {
+  @apply text-sm font-semibold;
+}
+
+.workspace-letterhead__document-date {
+  @apply text-xs text-muted tabular-nums;
+}
+
+.workspace-letterhead__lines {
+  @apply grid gap-2;
+}
+
+.workspace-letterhead__line {
+  @apply flex items-center justify-between gap-3 border-b border-border pb-2 text-sm;
+}
+
+.workspace-letterhead__line--total {
+  @apply border-b-0 pb-0;
+}
+
+.workspace-letterhead__item {
+  @apply text-muted;
+}
+
+.workspace-letterhead__foot {
+  @apply flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted;
+}
+
+.workspace-letterhead__contact {
+  @apply truncate;
+}
+
+.workspace-letterhead__time {
+  @apply tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-letterhead {
+    transition: none;
+  }
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.users-invite-dialog {
+  @apply contents;
+}
+
+.users-invite-dialog__fields {
+  @apply grid gap-4;
+}
+
+.users-invite-dialog__emails {
+  @apply grid gap-1;
+}

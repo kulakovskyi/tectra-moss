@@ -1,0 +1,151 @@
+<section *transloco="let t; prefix: 'mossProfileSecurity'" class="profile-security">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (twoFactor.isLoading() && !twoFactor.hasValue()) {
+    <moss-security-skeleton />
+  } @else if (twoFactor.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadTwoFactor()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (status(); as status) {
+    <moss-profile-section [heading]="t('status.title')" [description]="t('status.description')">
+      <moss-security-status
+        [status]="status"
+        [showActions]="!step()"
+        [isStarting]="isStartingSetup()"
+        [isRegenerating]="isRegeneratingCodes()"
+        [isDisabling]="isDisabling()"
+        (setupRequested)="startSetup()"
+        (regenerateRequested)="confirmRegenerate()"
+        (disableRequested)="confirmDisable()"
+      />
+    </moss-profile-section>
+
+    @if (step(); as step) {
+      <moss-profile-section [heading]="t('setup.title')" [description]="t('setup.description')">
+        <tx-steps variant="track" readonly [items]="steps()" [activeIndex]="stepIndex()" />
+
+        <div class="profile-security__layout" [class.profile-security__layout--visual]="!!setup()">
+          <div class="profile-security__content">
+            @switch (step) {
+              @case (ProfileSecurityStep.Codes) {
+                @if (backupCodes(); as codes) {
+                  <div class="profile-security__step" animate.enter="profile-security__step--enter">
+                    <moss-security-backup-codes [codes]="codes" [email]="email()" />
+                    <div class="profile-security__actions profile-security__actions--split">
+                      <tx-checkbox
+                        [formControl]="codesSaved"
+                        [label]="t('codes.saved')"
+                        inputId="security-codes-saved"
+                      />
+                      <button
+                        txButton
+                        icon="check"
+                        [disabled]="!codesSavedValue()"
+                        (click)="finishBackupCodes()"
+                      >
+                        {{ t('codes.done') }}
+                      </button>
+                    </div>
+                  </div>
+                }
+              }
+              @case (ProfileSecurityStep.Verify) {
+                <form
+                  class="profile-security__step"
+                  animate.enter="profile-security__step--enter"
+                  (ngSubmit)="confirmSetup()"
+                >
+                  <moss-security-verify-step
+                    [code]="code"
+                    [previewCode]="setup()?.previewCode ?? null"
+                    (confirmed)="confirmSetup()"
+                  />
+                  @if (errorKey(); as errorKey) {
+                    <tx-message
+                      class="profile-security__error"
+                      severity="danger"
+                      icon="exclamation-circle"
+                      [text]="t('errors.' + errorKey)"
+                    />
+                  }
+                  <div class="profile-security__actions">
+                    <button
+                      txButton
+                      type="button"
+                      outlined
+                      severity="secondary"
+                      icon="arrow-left"
+                      [disabled]="isConfirmingSetup()"
+                      (click)="showStep(ProfileSecurityStep.Scan)"
+                    >
+                      {{ t('setup.back') }}
+                    </button>
+                    <button txButton type="submit" icon="check" [loading]="isConfirmingSetup()">
+                      {{ t('setup.turnOn') }}
+                    </button>
+                  </div>
+                </form>
+              }
+              @default {
+                @if (setup(); as setup) {
+                  <div class="profile-security__step" animate.enter="profile-security__step--enter">
+                    <moss-security-scan-step [setup]="setup" />
+                    <div class="profile-security__actions">
+                      <button txButton text severity="secondary" (click)="cancelSetup()">
+                        {{ t('setup.cancel') }}
+                      </button>
+                      <button
+                        txButton
+                        icon="arrow-right"
+                        iconPos="right"
+                        (click)="showStep(ProfileSecurityStep.Verify)"
+                      >
+                        {{ t('setup.next') }}
+                      </button>
+                    </div>
+                  </div>
+                }
+              }
+            }
+          </div>
+          @if (setup(); as setup) {
+            <div class="profile-security__visual">
+              <moss-security-qr-panel [uri]="setup.otpauthUri" />
+            </div>
+          }
+        </div>
+      </moss-profile-section>
+    } @else if (!status.enabled) {
+      <moss-profile-section [heading]="t('intro.title')" [description]="t('intro.description')">
+        <moss-security-intro />
+      </moss-profile-section>
+    } @else if (backupCodes(); as codes) {
+      <moss-profile-section
+        [heading]="t('newCodes.title')"
+        [description]="t('newCodes.description')"
+      >
+        <div class="profile-security__step" animate.enter="profile-security__step--enter">
+          <moss-security-backup-codes [codes]="codes" [email]="email()" />
+          <div class="profile-security__actions profile-security__actions--split">
+            <tx-checkbox
+              [formControl]="codesSaved"
+              [label]="t('codes.saved')"
+              inputId="security-new-codes-saved"
+            />
+            <button
+              txButton
+              icon="check"
+              [disabled]="!codesSavedValue()"
+              (click)="finishBackupCodes()"
+            >
+              {{ t('codes.done') }}
+            </button>
+          </div>
+        </div>
+      </moss-profile-section>
+    }
+  }
+</section>

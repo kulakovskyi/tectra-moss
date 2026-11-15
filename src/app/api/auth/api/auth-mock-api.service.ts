@@ -8,6 +8,11 @@ import {
   validationError,
   MockBackendService,
 } from '@moss-api/shared/http';
+import {
+  MOCK_ENABLED_TWO_FACTOR_CODE,
+  MOCK_TWO_FACTOR_STORAGE_KEY,
+  MockTwoFactorRecord,
+} from '@moss-api/account';
 import { MossRole } from '../dto/moss-role.enum';
 import { AuthApiService } from './auth-api.service';
 import {
@@ -56,7 +61,7 @@ export class AuthMockApiService extends AuthApiService {
       if (!user || user.password !== credentials.password) {
         throw unauthorizedError('invalidCredentials');
       }
-      if (user.twoFactorCode) {
+      if (this.twoFactorCodeOf(user)) {
         const challengeId = this.mockBackendService.nextId('challenge');
         this.challenges.set(challengeId, user.id);
         return { kind: 'twoFactor', challenge: { challengeId, email: user.email } };
@@ -72,7 +77,7 @@ export class AuthMockApiService extends AuthApiService {
       if (!user) {
         throw validationError({ code: 'expired' });
       }
-      if (user.twoFactorCode !== verification.code) {
+      if (this.twoFactorCodeOf(user) !== verification.code) {
         throw validationError({ code: 'invalidCode' });
       }
       this.challenges.delete(verification.challengeId);
@@ -131,7 +136,7 @@ export class AuthMockApiService extends AuthApiService {
   }
 
   getCurrentUser(): Observable<SessionUser> {
-    return this.mockBackendService.respondEssential(() => toSessionUser(this.findCurrentUser()));
+    return this.mockBackendService.respondEssential(() => this.sessionUser(this.findCurrentUser()));
   }
 
   updateProfile(draft: ProfileDraft): Observable<SessionUser> {
@@ -141,14 +146,14 @@ export class AuthMockApiService extends AuthApiService {
       if (!name) {
         throw validationError({ name: 'required' });
       }
-      return toSessionUser(this.updateUser(user.id, { name, company: draft.company.trim() }));
+      return this.sessionUser(this.updateUser(user.id, { name, company: draft.company.trim() }));
     });
   }
 
   updateAvatar(draft: AvatarDraft): Observable<SessionUser> {
     return this.mockBackendService.respond(() => {
       const user = this.findCurrentUser();
-      return toSessionUser(this.updateUser(user.id, { avatar: draft.image }));
+      return this.sessionUser(this.updateUser(user.id, { avatar: draft.image }));
     });
   }
 
@@ -219,7 +224,7 @@ export class AuthMockApiService extends AuthApiService {
         throw validationError({ email: 'taken' });
       }
       this.emailChanges.delete(user.id);
-      return toSessionUser(
+      return this.sessionUser(
         this.updateUser(user.id, {
           email: change.email,
           emailVerifiedAt: this.mockBackendService.now(),
@@ -235,17 +240,17 @@ export class AuthMockApiService extends AuthApiService {
   demoAccounts(): DemoAccount[] {
     return this.users()
       .filter((user) => user.demo)
-      .map(({ name, email, password, role, twoFactorCode }) => ({
-        name,
-        email,
-        password,
-        role,
-        twoFactorCode,
+      .map((user) => ({
+        name: user.name,
+        email: user.email,
+        password: user.password,
+        role: user.role,
+        twoFactorCode: this.twoFactorCodeOf(user),
       }));
   }
 
   private createSession(user: MockAuthUser): AuthSession {
-    return { token: `mock.${user.id}`, user: toSessionUser(user) };
+    return { token: `mock.${user.id}`, user: this.sessionUser(user) };
   }
 
   private findCurrentUser(): MockAuthUser {
@@ -288,9 +293,30 @@ export class AuthMockApiService extends AuthApiService {
     this.users.set(users);
     this.storage.setItem(MOCK_AUTH_USERS_STORAGE_KEY, JSON.stringify(users));
   }
+
+  private sessionUser(user: MockAuthUser): SessionUser {
+    return toSessionUser(user, this.twoFactorCodeOf(user));
+  }
+
+  private twoFactorCodeOf(user: MockAuthUser): string | null {
+    const record = this.readAccountTwoFactor()[user.id];
+    if (!record) {
+      return user.twoFactorCode;
+    }
+    return record.enabled ? (user.twoFactorCode ?? MOCK_ENABLED_TWO_FACTOR_CODE) : null;
+  }
+
+  private readAccountTwoFactor(): Record<string, MockTwoFactorRecord> {
+    try {
+      const stored = this.storage.getItem(MOCK_TWO_FACTOR_STORAGE_KEY);
+      return stored ? (JSON.parse(stored) as Record<string, MockTwoFactorRecord>) : {};
+    } catch {
+      return {};
+    }
+  }
 }
 
-function toSessionUser(user: MockAuthUser): SessionUser {
+function toSessionUser(user: MockAuthUser, twoFactorCode: string | null): SessionUser {
   const { id, name, email, company, role, avatar, passwordChangedAt, emailVerifiedAt } = user;
   return {
     id,
@@ -299,7 +325,7 @@ function toSessionUser(user: MockAuthUser): SessionUser {
     company,
     role,
     avatar,
-    twoFactorEnabled: user.twoFactorCode !== null,
+    twoFactorEnabled: twoFactorCode !== null,
     passwordChangedAt,
     emailVerifiedAt,
   };

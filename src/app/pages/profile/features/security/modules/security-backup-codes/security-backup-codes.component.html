@@ -1,0 +1,28 @@
+<div *transloco="let t; prefix: 'mossProfileSecurity.codes'" class="security-backup-codes">
+  <tx-message severity="warn" icon="exclamation-triangle" [text]="t('warning')" />
+  <div class="security-backup-codes__grid" role="list" [attr.aria-label]="t('label')">
+    @for (code of codes(); track code; let index = $index) {
+      <span
+        class="security-backup-codes__code"
+        role="listitem"
+        [style.animation-delay.ms]="index * 40"
+        >{{ code }}</span
+      >
+    }
+  </div>
+  <div class="security-backup-codes__tools">
+    <button
+      txButton
+      outlined
+      severity="secondary"
+      icon="copy"
+      [txCopy]="allCodes()"
+      [copyMessage]="t('copied')"
+    >
+      {{ t('copyAll') }}
+    </button>
+    <button txButton outlined severity="secondary" icon="download" (click)="downloadCodes()">
+      {{ t('download') }}
+    </button>
+  </div>
+</div>

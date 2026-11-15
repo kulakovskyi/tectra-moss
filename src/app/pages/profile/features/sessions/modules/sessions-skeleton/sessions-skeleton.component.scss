@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.sessions-skeleton {
+  @apply grid gap-6;
+}
+
+.sessions-skeleton__section {
+  @apply grid gap-5 rounded-xl border border-border bg-card p-6;
+}
+
+.sessions-skeleton__intro {
+  @apply grid gap-2;
+}
+
+.sessions-skeleton__hero {
+  @apply flex items-center gap-4 rounded-lg bg-ground p-4;
+}
+
+.sessions-skeleton__lines {
+  @apply grid gap-2;
+}
+
+.sessions-skeleton__facts {
+  @apply grid gap-2 sm:grid-cols-2;
+}

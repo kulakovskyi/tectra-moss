@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-6;
+}
+
+.billing-skeleton__plans {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.billing-skeleton__row {
+  @apply grid gap-4 xl:grid-cols-5;
+}
+
+.billing-skeleton__usage {
+  @apply xl:col-span-3;
+}
+
+.billing-skeleton__payment {
+  @apply xl:col-span-2;
+}
+
+.billing-skeleton__table {
+  @apply grid gap-4 rounded-xl border border-border bg-card p-6;
+}

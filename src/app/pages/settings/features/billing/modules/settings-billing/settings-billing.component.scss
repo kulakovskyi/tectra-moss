@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.settings-billing {
+  @apply grid gap-6;
+}
+
+.settings-billing__row {
+  @apply grid gap-4 xl:grid-cols-5;
+}
+
+.settings-billing__usage {
+  @apply min-w-0 xl:col-span-3;
+}
+
+.settings-billing__payment {
+  @apply min-w-0 xl:col-span-2;
+}

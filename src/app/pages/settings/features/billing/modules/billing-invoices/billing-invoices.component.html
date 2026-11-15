@@ -1,0 +1,69 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSettingsBilling.invoices'"
+  class="billing-invoices"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  @if (error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="retry.emit()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="billing-invoices__toolbar">
+      <span class="billing-invoices__count">
+        {{ t('count.' + (total() | txPluralForm), { count: total() }) }}
+      </span>
+      <tx-export
+        size="small"
+        variant="outlined"
+        severity="secondary"
+        filename="invoices"
+        [label]="t('export')"
+        [title]="t('title')"
+        [formats]="exportFormats"
+        [options]="exportOptions"
+        [fields]="exportFields()"
+        [fetchData]="fetchAll()"
+        [disabled]="!total()"
+      />
+    </div>
+    <tx-table
+      lazy
+      paginator
+      dataKey="id"
+      stateKey="moss.settings-billing.invoices-table"
+      [lazyLoadOnInit]="false"
+      [ariaLabel]="t('title')"
+      [value]="page()?.items ?? []"
+      [columns]="columns()"
+      [loading]="loading()"
+      [totalRecords]="total()"
+      [first]="first()"
+      [rows]="query().limit"
+      [sortField]="query().sortField"
+      [sortOrder]="query().sortOrder"
+      (lazyLoad)="lazyLoad.emit($event)"
+    >
+      <ng-template txTableCell="number" let-invoice>
+        <span class="billing-invoices__number">{{ invoice.number }}</span>
+      </ng-template>
+      <ng-template txTableCell="issuedAt" let-invoice>
+        {{ invoice.issuedAt | txDate }}
+      </ng-template>
+      <ng-template txTableCell="plan" let-invoice>
+        {{ t('plan.' + invoice.plan) }}
+      </ng-template>
+      <ng-template txTableCell="amount" let-invoice>
+        <tx-amount [amount]="invoice.amount" [currency]="invoice.currency" />
+      </ng-template>
+      <ng-template txTableCell="status" let-invoice>
+        <moss-billing-invoice-status [status]="invoice.status" />
+      </ng-template>
+      <ng-template txTableEmpty>
+        <tx-empty-state icon="receipt" [title]="t('empty.title')" [text]="t('empty.text')" />
+      </ng-template>
+    </tx-table>
+  }
+</tx-card>

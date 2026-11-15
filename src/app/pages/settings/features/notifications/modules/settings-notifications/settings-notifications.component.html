@@ -1,0 +1,65 @@
+<section *transloco="let t; prefix: 'mossSettingsNotifications'" class="settings-notifications">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (preferences.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadPreferences()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="bell-slash"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <button txButton type="button" icon="refresh" (click)="reloadPreferences()">
+        {{ t('empty.action') }}
+      </button>
+    </tx-empty-state>
+  } @else if (preferences.hasValue()) {
+    @let current = preferences.value();
+    <form class="settings-notifications__form" [formGroup]="form" (ngSubmit)="savePreferences()">
+      <tx-card
+        [title]="t('matrix.title')"
+        [subtitle]="t('matrix.subtitle', { enabled: enabledCount(), total: totalCount() })"
+      >
+        <moss-notifications-matrix
+          [form]="form"
+          [events]="events()"
+          [channelState]="channelState()"
+          (channelToggled)="toggleChannel($event)"
+        />
+        <div txCardFooter class="settings-notifications__actions">
+          <span class="settings-notifications__saved">
+            {{ t('lastSaved', { time: current.updatedAt | txRelativeTime }) }}
+          </span>
+          <div class="settings-notifications__buttons">
+            <button
+              txButton
+              type="button"
+              text
+              severity="secondary"
+              [disabled]="!changes.changed() || isSaving()"
+              (click)="discardChanges()"
+            >
+              {{ t('actions.discard') }}
+            </button>
+            <button
+              txButton
+              type="submit"
+              icon="check"
+              [loading]="isSaving()"
+              [disabled]="!changes.changed() || isSaving()"
+            >
+              {{ t('actions.save') }}
+            </button>
+          </div>
+        </div>
+      </tx-card>
+    </form>
+  } @else {
+    <moss-notifications-skeleton />
+  }
+</section>

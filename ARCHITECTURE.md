@@ -29,7 +29,7 @@ src/app/
     shared/<capability>/                            app-wide capabilities  @moss-pages/shared/<capability>
                                                     auth, auth-flow, config, guards, i18n, theme, tokens
     <page>/                                         one folder per page: welcome, sign-in, sign-up, forgot-password,
-                                                    reset-password, two-factor, dashboard, coming-soon, …
+                                                    reset-password, two-factor, dashboard, contacts, deals, …
       shell/                                        @moss-pages/<page>/shell — <page>.routes.ts (+ the page itself for a simple page)
       features/<feature>/                           @moss-pages/<page>/<feature> — a bigger page (welcome/features/landing)
       shared/<capability>/                          @moss-pages/<page>/shared/<capability> — used by 2+ features of the page

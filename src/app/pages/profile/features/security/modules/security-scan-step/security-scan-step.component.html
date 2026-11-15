@@ -1,0 +1,31 @@
+<div *transloco="let t; prefix: 'mossProfileSecurity.scan'" class="security-scan-step">
+  <div class="security-scan-step__guide" role="list">
+    @for (key of guide; track key; let index = $index) {
+      <div class="security-scan-step__item" role="listitem">
+        <span class="security-scan-step__number">{{ index + 1 }}</span>
+        <span class="security-scan-step__text">{{ t('guide.' + key) }}</span>
+      </div>
+    }
+  </div>
+  <tx-field [label]="t('keyLabel')" [hint]="t('keyHint')">
+    <tx-input-group fluid>
+      <input
+        txInput
+        readonly
+        autocomplete="off"
+        [value]="formattedSecret()"
+        [placeholder]="t('keyPlaceholder')"
+        [attr.aria-label]="t('keyLabel')"
+      />
+      <button
+        txButton
+        severity="secondary"
+        icon="copy"
+        [txCopy]="setup().secret"
+        [copyMessage]="t('copied')"
+        [attr.aria-label]="t('copy')"
+        [txTooltip]="t('copy')"
+      ></button>
+    </tx-input-group>
+  </tx-field>
+</div>

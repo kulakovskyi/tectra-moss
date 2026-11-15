@@ -1,0 +1,22 @@
+<div class="notifications-skeleton">
+  <div class="notifications-skeleton__intro">
+    <tx-skeleton width="10rem" height="1.25rem" />
+    <tx-skeleton width="16rem" height="0.875rem" />
+  </div>
+  @for (row of rows; track row) {
+    <div class="notifications-skeleton__row">
+      <div class="notifications-skeleton__event">
+        <tx-skeleton shape="circle" size="2.25rem" />
+        <div class="notifications-skeleton__text">
+          <tx-skeleton width="8rem" height="0.875rem" />
+          <tx-skeleton width="12rem" height="0.75rem" />
+        </div>
+      </div>
+      @for (channel of channels; track channel) {
+        <div class="notifications-skeleton__cell">
+          <tx-skeleton width="2.5rem" height="1.5rem" borderRadius="1rem" />
+        </div>
+      }
+    </div>
+  }
+</div>

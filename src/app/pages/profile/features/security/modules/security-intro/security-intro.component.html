@@ -1,0 +1,11 @@
+<div *transloco="let t; prefix: 'mossProfileSecurity.intro'" class="security-intro" role="list">
+  @for (point of points; track point.key) {
+    <div class="security-intro__point" role="listitem">
+      <span class="security-intro__icon"><tx-icon [name]="point.icon" /></span>
+      <span class="security-intro__text">
+        <span class="security-intro__title">{{ t(point.key + '.title') }}</span>
+        <span class="security-intro__hint">{{ t(point.key + '.hint') }}</span>
+      </span>
+    </div>
+  }
+</div>

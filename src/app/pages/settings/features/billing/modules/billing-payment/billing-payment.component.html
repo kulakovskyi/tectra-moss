@@ -1,0 +1,33 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSettingsBilling.payment'"
+  class="billing-payment"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="billing-payment__body">
+    <div
+      class="billing-payment__card"
+      role="img"
+      [attr.aria-label]="
+        t('cardLabel', { brand: t('brands.' + method().brand), last4: method().last4 })
+      "
+    >
+      <div class="billing-payment__card-top">
+        <span class="billing-payment__brand">{{ t('brands.' + method().brand) }}</span>
+        <tx-icon class="billing-payment__chip" name="credit-card" />
+      </div>
+      <span class="billing-payment__number">•••• •••• •••• {{ method().last4 }}</span>
+      <div class="billing-payment__card-bottom">
+        <span class="billing-payment__holder">{{ method().holder }}</span>
+        <span class="billing-payment__expiry">{{ expiry() }}</span>
+      </div>
+    </div>
+    <div class="billing-payment__next">
+      <span class="billing-payment__next-label">{{ t('nextCharge') }}</span>
+      <span class="billing-payment__next-value">
+        <tx-amount strong [amount]="nextCharge()" [currency]="currency()" />
+        <span class="billing-payment__next-date">{{ t('on', { date: renewsAt() | txDate }) }}</span>
+      </span>
+    </div>
+  </div>
+</tx-card>

@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.api-key-dialog {
+  @apply contents;
+}
+
+.api-key-dialog__fields {
+  @apply grid gap-4;
+}

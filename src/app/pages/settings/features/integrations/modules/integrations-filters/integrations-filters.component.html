@@ -1,0 +1,64 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossSettingsIntegrations'"
+  stateKey="moss.settings-integrations.filters-panel"
+  [ariaLabel]="t('filters.label')"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="integrations-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="integrations-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="category"
+    [filterLabel]="t('filters.category')"
+    [filterActive]="filters.value().category | hasFilterValue"
+  >
+    <tx-label subtle for="integrations-category">{{ t('filters.category') }}</tx-label>
+    <tx-select
+      inputId="integrations-category"
+      showClear
+      [placeholder]="t('placeholders.category')"
+      [options]="categoryOptions()"
+      [ngModel]="filters.value().category"
+      (ngModelChange)="changeCategory($event)"
+    />
+  </div>
+  <div
+    txFilterField="connection"
+    [filterLabel]="t('filters.connection')"
+    [filterActive]="filters.value().connection | hasFilterValue"
+  >
+    <tx-label subtle for="integrations-connection">{{ t('filters.connection') }}</tx-label>
+    <tx-select
+      inputId="integrations-connection"
+      showClear
+      [placeholder]="t('placeholders.connection')"
+      [options]="connectionOptions()"
+      [ngModel]="filters.value().connection"
+      (ngModelChange)="changeConnection($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="filters.isInitial()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

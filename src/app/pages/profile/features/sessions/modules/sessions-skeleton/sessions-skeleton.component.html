@@ -1,0 +1,27 @@
+<div class="sessions-skeleton">
+  <div class="sessions-skeleton__section">
+    <div class="sessions-skeleton__intro">
+      <tx-skeleton width="8rem" height="1.25rem" />
+      <tx-skeleton width="14rem" height="0.875rem" />
+    </div>
+    <div class="sessions-skeleton__hero">
+      <tx-skeleton width="3.5rem" height="3.5rem" borderRadius="0.75rem" />
+      <div class="sessions-skeleton__lines">
+        <tx-skeleton width="9rem" height="1rem" />
+        <tx-skeleton width="6rem" height="0.875rem" />
+      </div>
+    </div>
+    <div class="sessions-skeleton__facts">
+      @for (fact of facts; track fact) {
+        <tx-skeleton height="3.5rem" borderRadius="0.5rem" />
+      }
+    </div>
+  </div>
+  <div class="sessions-skeleton__section">
+    <div class="sessions-skeleton__intro">
+      <tx-skeleton width="11rem" height="1.25rem" />
+      <tx-skeleton width="18rem" height="0.875rem" />
+    </div>
+    <tx-skeleton-table header [rows]="rows" [columns]="columns" />
+  </div>
+</div>

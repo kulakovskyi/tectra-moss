@@ -1,0 +1,64 @@
+<div
+  *transloco="let t; prefix: 'mossProfileSecurity.status'"
+  class="security-status"
+  [class.security-status--on]="status().enabled"
+>
+  <span class="security-status__icon">
+    <tx-icon [name]="status().enabled ? 'shield' : 'lock-open'" />
+  </span>
+  <div class="security-status__text">
+    <span class="security-status__headline">{{ status().enabled ? t('on') : t('off') }}</span>
+    <span class="security-status__detail">
+      @if (status().enabled && status().enabledAt) {
+        {{ t('since', { date: status().enabledAt | txDate }) }}
+      } @else {
+        {{ t('offText') }}
+      }
+    </span>
+    @if (status().enabled) {
+      <span class="security-status__pills">
+        <tx-pill size="small" tone="primary" icon="mobile" [value]="t('method')" />
+        <tx-pill
+          size="small"
+          icon="key"
+          [tone]="isLow() ? 'warn' : 'neutral'"
+          [value]="
+            t('codesLeft', { left: status().backupCodesLeft, total: status().backupCodesTotal })
+          "
+        />
+      </span>
+    }
+  </div>
+  @if (showActions()) {
+    <div class="security-status__actions">
+      @if (status().enabled) {
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="refresh"
+          [loading]="isRegenerating()"
+          [disabled]="isDisabling()"
+          (click)="regenerateRequested.emit()"
+        >
+          {{ t('regenerate') }}
+        </button>
+        <button
+          txButton
+          text
+          severity="danger"
+          icon="power-off"
+          [loading]="isDisabling()"
+          [disabled]="isRegenerating()"
+          (click)="disableRequested.emit()"
+        >
+          {{ t('disable') }}
+        </button>
+      } @else {
+        <button txButton icon="shield" [loading]="isStarting()" (click)="setupRequested.emit()">
+          {{ t('setUp') }}
+        </button>
+      }
+    </div>
+  }
+</div>

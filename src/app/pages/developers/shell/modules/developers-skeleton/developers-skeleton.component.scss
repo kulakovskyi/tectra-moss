@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.developers-skeleton {
+  @apply grid gap-6;
+}
+
+.developers-skeleton__table {
+  @apply rounded-lg bg-card p-4 ring-1 ring-border;
+}
+
+.developers-skeleton__card {
+  @apply grid gap-3 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.developers-skeleton__fields {
+  @apply mt-2 grid gap-4 md:grid-cols-2;
+}
+
+.developers-skeleton__wide {
+  @apply md:col-span-2;
+}

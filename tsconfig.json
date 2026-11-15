@@ -71,10 +71,32 @@
       "@moss-api/inbox": ["./src/app/api/inbox/index.ts"],
       "@moss-api/help-center": ["./src/app/api/help-center/index.ts"],
       "@moss-api/onboarding": ["./src/app/api/onboarding/index.ts"],
+      "@moss-pages/profile/sessions": ["./src/app/pages/profile/features/sessions/index.ts"],
+      "@moss-pages/profile/security": ["./src/app/pages/profile/features/security/index.ts"],
+      "@moss-pages/settings/workspace": ["./src/app/pages/settings/features/workspace/index.ts"],
+      "@moss-pages/settings/appearance": ["./src/app/pages/settings/features/appearance/index.ts"],
+      "@moss-pages/settings/notifications": [
+        "./src/app/pages/settings/features/notifications/index.ts"
+      ],
+      "@moss-pages/settings/integrations": [
+        "./src/app/pages/settings/features/integrations/index.ts"
+      ],
+      "@moss-pages/settings/billing": ["./src/app/pages/settings/features/billing/index.ts"],
+      "@moss-pages/settings/shell": ["./src/app/pages/settings/shell/index.ts"],
+      "@moss-pages/settings/shared/settings-state": [
+        "./src/app/pages/settings/shared/settings-state/index.ts"
+      ],
+      "@moss-pages/users/shell": ["./src/app/pages/users/shell/index.ts"],
+      "@moss-pages/developers/shell": ["./src/app/pages/developers/shell/index.ts"],
+      "@moss-pages/audit-log/shell": ["./src/app/pages/audit-log/shell/index.ts"],
+      "@moss-api/account": ["./src/app/api/account/index.ts"],
+      "@moss-api/settings": ["./src/app/api/settings/index.ts"],
+      "@moss-api/api-keys": ["./src/app/api/api-keys/index.ts"],
+      "@moss-api/users": ["./src/app/api/users/index.ts"],
+      "@moss-api/audit-log": ["./src/app/api/audit-log/index.ts"],
       "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],
-      "@moss-pages/coming-soon/shell": ["./src/app/pages/coming-soon/shell/index.ts"],
       "@moss-pages/forbidden/shell": ["./src/app/pages/forbidden/shell/index.ts"],
       "@moss-pages/maintenance/shell": ["./src/app/pages/maintenance/shell/index.ts"],
       "@moss-pages/not-found/shell": ["./src/app/pages/not-found/shell/index.ts"],

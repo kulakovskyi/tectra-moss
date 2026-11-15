@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.security-scan-step {
+  @apply flex flex-col gap-5;
+}
+
+.security-scan-step__guide {
+  @apply flex flex-col gap-3;
+}
+
+.security-scan-step__item {
+  @apply flex items-start gap-3 text-sm;
+}
+
+.security-scan-step__number {
+  @apply flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary-soft-text;
+}
+
+.security-scan-step__text {
+  @apply pt-0.5;
+}

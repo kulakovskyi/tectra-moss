@@ -38,7 +38,11 @@
       "products": "Продукти",
       "invoices": "Пропозиції й рахунки",
       "help": "Довідка",
-      "onboarding": "Перші кроки"
+      "onboarding": "Перші кроки",
+      "settingsAppearance": "Вигляд",
+      "settingsBilling": "Оплата",
+      "developers": "API-ключі",
+      "auditLog": "Журнал змін"
     }
   },
   "topBar": {

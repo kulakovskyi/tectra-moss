@@ -1,0 +1,19 @@
+<div *transloco="let t; prefix: 'mossProfileSecurity.qr'" class="security-qr-panel">
+  <div class="security-qr-panel__frame">
+    <tx-qr-code
+      class="security-qr-panel__code"
+      dotStyle="rounded"
+      eyeFrameStyle="rounded"
+      eyeBallStyle="rounded"
+      [data]="uri()"
+      [size]="size"
+      [ariaLabel]="t('label')"
+    />
+    <span class="security-qr-panel__corner security-qr-panel__corner--top-start"></span>
+    <span class="security-qr-panel__corner security-qr-panel__corner--top-end"></span>
+    <span class="security-qr-panel__corner security-qr-panel__corner--bottom-start"></span>
+    <span class="security-qr-panel__corner security-qr-panel__corner--bottom-end"></span>
+    <span class="security-qr-panel__scan" aria-hidden="true"></span>
+  </div>
+  <span class="security-qr-panel__caption">{{ t('caption') }}</span>
+</div>

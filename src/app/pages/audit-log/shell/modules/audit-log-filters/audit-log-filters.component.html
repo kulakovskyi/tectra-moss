@@ -1,0 +1,85 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossAuditLog'"
+  stateKey="moss.auditLog.filters-panel"
+  [ariaLabel]="t('filters.label')"
+  [busy]="entries.isLoading()"
+  [defaultVisible]="4"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="audit-log-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="audit-log-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="actor"
+    [filterLabel]="t('filters.actor')"
+    [filterActive]="filters.value().actorId | hasFilterValue"
+  >
+    <tx-label subtle for="audit-log-actor">{{ t('filters.actor') }}</tx-label>
+    <tx-select
+      inputId="audit-log-actor"
+      showClear
+      optionLabel="label"
+      optionValue="value"
+      [placeholder]="t('placeholders.actor')"
+      [options]="actorOptions()"
+      [ngModel]="filters.value().actorId"
+      (ngModelChange)="changeActor($event)"
+    />
+  </div>
+  <div
+    txFilterField="action"
+    [filterLabel]="t('filters.action')"
+    [filterActive]="filters.value().action | hasFilterValue"
+  >
+    <tx-label subtle for="audit-log-action">{{ t('filters.action') }}</tx-label>
+    <tx-multiselect
+      inputId="audit-log-action"
+      display="chip"
+      optionLabel="label"
+      optionValue="value"
+      [selectedItemsLabel]="t('filters.actionCount')"
+      [placeholder]="t('placeholders.action')"
+      [options]="actionOptions()"
+      [ngModel]="filters.value().action"
+      (ngModelChange)="changeAction($event)"
+    />
+  </div>
+  <div txFilterField="period" [filterLabel]="t('filters.period')" [filterActive]="hasPeriod()">
+    <tx-label subtle for="audit-log-period">{{ t('filters.period') }}</tx-label>
+    <tx-datepicker
+      inputId="audit-log-period"
+      selectionMode="range"
+      showIcon
+      showClear
+      readonlyInput
+      fluid
+      [placeholder]="t('placeholders.period')"
+      [ngModel]="period()"
+      (ngModelChange)="changePeriod($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="filters.isInitial()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

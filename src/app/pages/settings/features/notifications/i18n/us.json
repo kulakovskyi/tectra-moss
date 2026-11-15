@@ -1,0 +1,57 @@
+{
+  "title": "Notifications",
+  "subtitle": "Pick what Moss tells you about and where: by email, inside the app or on your phone.",
+  "matrix": {
+    "title": "Notify me about",
+    "subtitle": "{{ enabled }} of {{ total }} notifications are on.",
+    "event": "Event",
+    "allEvents": "All events",
+    "all": "All {{ channel }} notifications",
+    "toggle": "{{ event }} by {{ channel }}"
+  },
+  "channels": {
+    "email": "Email",
+    "inApp": "In-app",
+    "push": "Push"
+  },
+  "events": {
+    "dealWon": {
+      "label": "Deal won",
+      "description": "A deal you own or follow moves to Won."
+    },
+    "mention": {
+      "label": "Mentions",
+      "description": "A teammate mentions you in a note or comment."
+    },
+    "taskDue": {
+      "label": "Task due",
+      "description": "One of your tasks is due today or overdue."
+    },
+    "invoicePaid": {
+      "label": "Invoice paid",
+      "description": "A customer pays an invoice you sent."
+    },
+    "importDone": {
+      "label": "Import finished",
+      "description": "A contacts or products import completes."
+    },
+    "weeklyDigest": {
+      "label": "Weekly digest",
+      "description": "A Monday summary of your pipeline and tasks."
+    }
+  },
+  "empty": {
+    "title": "No notification events yet",
+    "text": "Events appear here once the workspace has something to tell you about. Load them again to check.",
+    "action": "Load again"
+  },
+  "lastSaved": "Last saved {{ time }}",
+  "actions": {
+    "discard": "Discard changes",
+    "save": "Save preferences",
+    "retry": "Try again"
+  },
+  "toasts": {
+    "saved": "Notification preferences saved."
+  }
+}

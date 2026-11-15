@@ -1,0 +1,93 @@
+<section *transloco="let t; prefix: 'mossProfileSessions'" class="profile-sessions">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (sessions.isLoading() && !sessions.hasValue()) {
+    <moss-sessions-skeleton />
+  } @else if (sessions.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadSessions()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (!sessionsList().length) {
+    <moss-profile-section [heading]="t('list.title')" [description]="t('list.description')">
+      <tx-empty-state icon="desktop" [title]="t('empty.title')" [text]="t('empty.text')">
+        <button txButton outlined severity="secondary" icon="refresh" (click)="reloadSessions()">
+          {{ t('actions.reload') }}
+        </button>
+      </tx-empty-state>
+    </moss-profile-section>
+  } @else {
+    @if (currentSession(); as current) {
+      <moss-profile-section [heading]="t('current.title')" [description]="t('current.description')">
+        <moss-sessions-current [session]="current" />
+      </moss-profile-section>
+    }
+
+    <moss-profile-section [heading]="t('list.title')" [description]="t('list.description')">
+      <tx-table
+        dataKey="id"
+        [ariaLabel]="t('list.title')"
+        [value]="sessionsList()"
+        [columns]="columns()"
+        [loading]="sessions.isLoading()"
+        [actionsHeader]="t('columns.actions')"
+        [actionsInlineCount]="inlineActions"
+      >
+        <ng-template txTableCell="deviceName" let-session>
+          <moss-session-device [session]="session" />
+        </ng-template>
+        <ng-template txTableCell="city" let-session>
+          <span class="profile-sessions__location">
+            <tx-country size="small" [showName]="false" [country]="session.country" />
+            <span>{{ session.city }}</span>
+          </span>
+        </ng-template>
+        <ng-template txTableCell="ip" let-session>
+          <span class="profile-sessions__ip">{{ session.ip }}</span>
+        </ng-template>
+        <ng-template txTableCell="lastActiveAt" let-session>
+          @if (session.current) {
+            <span class="profile-sessions__now">{{ t('activeNow') }}</span>
+          } @else {
+            {{ session.lastActiveAt | txRelativeTime }}
+          }
+        </ng-template>
+        <ng-template txTableActions let-session>
+          <tx-table-actions>
+            <button
+              txButton
+              severity="danger"
+              size="small"
+              icon="sign-out"
+              *txTableAction="{ id: 'signOut', label: t('actions.signOut') }"
+              [attr.aria-label]="t('actions.signOut')"
+              [txTooltip]="session.current ? t('actions.currentHint') : t('actions.signOut')"
+              [disabled]="session.current"
+              [loading]="signingOutId() === session.id"
+              (click)="confirmSignOut(session)"
+            ></button>
+          </tx-table-actions>
+        </ng-template>
+      </tx-table>
+
+      <div class="profile-sessions__actions">
+        <span class="profile-sessions__hint">
+          <tx-icon name="info-circle" />
+          <span>{{ t('list.hint') }}</span>
+        </span>
+        <button
+          txButton
+          outlined
+          severity="danger"
+          icon="sign-out"
+          [loading]="isSigningOutOthers()"
+          [disabled]="!otherSessionsCount()"
+          (click)="confirmSignOutOthers()"
+        >
+          {{ t('list.signOutOthers') }}
+        </button>
+      </div>
+    </moss-profile-section>
+  }
+</section>

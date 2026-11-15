@@ -1,0 +1,74 @@
+<form
+  *transloco="let t; prefix: 'mossUsers'"
+  class="users-invite-dialog"
+  [formGroup]="form"
+  txScrollToInvalid
+  (validSubmit)="inviteUsers()"
+>
+  <tx-dialog-header [title]="t('invite.title')" [subtitle]="t('invite.subtitle')" />
+  <tx-dialog-content>
+    <div class="users-invite-dialog__fields">
+      <div class="users-invite-dialog__emails">
+        <tx-field
+          [label]="t('invite.emails')"
+          required
+          [hint]="t('invite.emailsHint', { limit: inviteLimit })"
+          [messages]="{
+            required: t('invite.emailsRequired'),
+            invalidEmails: t('invite.emailsInvalid'),
+          }"
+          [errorText]="
+            inviteErrors()['emails'] ? t('inviteErrors.' + inviteErrors()['emails']) : undefined
+          "
+        >
+          <tx-chips-input
+            formControlName="emails"
+            inputId="users-invite-emails"
+            showClear
+            [separator]="separator"
+            [max]="inviteLimit"
+            [placeholder]="t('placeholders.emails')"
+          />
+        </tx-field>
+        @if (suggestionSource(); as source) {
+          <tx-email-suggestion
+            [value]="source"
+            [domain]="domains"
+            (applied)="replaceEmail(source, $event)"
+          />
+        }
+      </div>
+      <tx-field [label]="t('invite.role')" required [hint]="t('roleHints.' + roleValue())">
+        <tx-select
+          fluid
+          inputId="users-invite-role"
+          formControlName="role"
+          [options]="roleOptions()"
+          [placeholder]="t('placeholders.inviteRole')"
+        />
+      </tx-field>
+      <tx-field [label]="t('invite.message')" [hint]="t('invite.messageHint')">
+        <textarea
+          txTextarea
+          fluid
+          autoResize
+          rows="3"
+          formControlName="message"
+          [placeholder]="t('placeholders.message')"
+        ></textarea>
+      </tx-field>
+    </div>
+  </tx-dialog-content>
+  <tx-dialog-footer>
+    <button txButton type="button" severity="secondary" txDialogClose>
+      {{ t('invite.cancel') }}
+    </button>
+    <button txButton type="submit" icon="send" [loading]="isInviting()">
+      @if (emailsCount()) {
+        {{ t('invite.send.' + (emailsCount() | txPluralForm), { count: emailsCount() }) }}
+      } @else {
+        {{ t('invite.sendEmpty') }}
+      }
+    </button>
+  </tx-dialog-footer>
+</form>

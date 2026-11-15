@@ -1,0 +1,55 @@
+{
+  "title": "Active sessions",
+  "subtitle": "Devices signed in to your account. Sign out of any you don't recognize.",
+  "current": {
+    "title": "This device",
+    "description": "The browser you are using right now.",
+    "activeNow": "Active now",
+    "browser": "Browser",
+    "location": "Location",
+    "ip": "IP address",
+    "signedIn": "Signed in"
+  },
+  "list": {
+    "title": "Where you're signed in",
+    "description": "A session stays active until you sign out of it or change your password.",
+    "hint": "You stay signed in on this device.",
+    "signOutOthers": "Sign out of other sessions"
+  },
+  "columns": {
+    "deviceName": "Device",
+    "browser": "Browser",
+    "city": "Location",
+    "ip": "IP address",
+    "lastActiveAt": "Last active",
+    "actions": "Actions"
+  },
+  "thisDevice": "This device",
+  "activeNow": "Active now",
+  "actions": {
+    "signOut": "Sign out",
+    "currentHint": "This is the device you are using",
+    "retry": "Try again",
+    "reload": "Reload"
+  },
+  "confirmSignOut": {
+    "title": "Sign out of {{ device }}?",
+    "message": "The session in {{ city }} on {{ browser }} ends right away. Anyone using that device has to sign in again.",
+    "accept": "Sign out",
+    "reject": "Cancel"
+  },
+  "confirmSignOutOthers": {
+    "title": "Sign out of other sessions?",
+    "message": "Every device except this one is signed out. You stay signed in here.",
+    "accept": "Sign out of all",
+    "reject": "Cancel"
+  },
+  "empty": {
+    "title": "No sessions to show",
+    "text": "Sessions appear here after you sign in on a device. Reload to check again."
+  },
+  "toasts": {
+    "signedOut": "Session signed out.",
+    "othersSignedOut": "Other sessions signed out."
+  }
+}

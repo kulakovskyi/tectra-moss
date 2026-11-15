@@ -1,0 +1,57 @@
+@reference "#moss-tailwind";
+
+.settings-workspace {
+  @apply grid gap-6;
+}
+
+.settings-workspace__form {
+  @apply grid gap-4;
+}
+
+.settings-workspace__top {
+  @apply grid gap-4 xl:grid-cols-5;
+}
+
+.settings-workspace__brand {
+  @apply min-w-0 xl:col-span-3;
+}
+
+.settings-workspace__preview {
+  @apply min-w-0 xl:col-span-2;
+}
+
+.settings-workspace__fields {
+  @apply grid gap-5;
+}
+
+.settings-workspace__logo {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.settings-workspace__logo-frame {
+  @apply flex shrink-0 overflow-hidden rounded-lg border border-border bg-ground p-1;
+}
+
+.settings-workspace__logo-actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.settings-workspace__groups {
+  @apply grid gap-4 xl:grid-cols-2;
+}
+
+.settings-workspace__group {
+  @apply min-w-0;
+}
+
+.settings-workspace__actions {
+  @apply flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4;
+}
+
+.settings-workspace__saved {
+  @apply text-sm text-muted;
+}
+
+.settings-workspace__buttons {
+  @apply flex flex-wrap items-center gap-2;
+}

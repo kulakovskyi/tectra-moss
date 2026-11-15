@@ -1,0 +1,25 @@
+<figure
+  *transloco="let t; prefix: 'mossSettingsAppearance.density.preview'"
+  class="appearance-density-preview"
+  [class.appearance-density-preview--compact]="isCompact()"
+>
+  <figcaption class="appearance-density-preview__caption">{{ t('caption') }}</figcaption>
+  <div class="appearance-density-preview__sheet" aria-hidden="true">
+    <div class="appearance-density-preview__head">
+      <span class="appearance-density-preview__head-cell">{{ t('name') }}</span>
+      <span class="appearance-density-preview__head-cell">{{ t('status') }}</span>
+    </div>
+    @for (row of rows; track row.id) {
+      <div class="appearance-density-preview__row">
+        <div class="appearance-density-preview__person">
+          <tx-avatar tooltip="none" [size]="isCompact() ? 'small' : 'medium'" [name]="row.name" />
+          <div class="appearance-density-preview__identity">
+            <span class="appearance-density-preview__name">{{ row.name }}</span>
+            <span class="appearance-density-preview__company">{{ row.company }}</span>
+          </div>
+        </div>
+        <tx-pill size="small" [tone]="tones[row.status]" [value]="t('statuses.' + row.status)" />
+      </div>
+    }
+  </div>
+</figure>

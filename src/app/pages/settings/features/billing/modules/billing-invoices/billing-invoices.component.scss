@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.billing-invoices__toolbar {
+  @apply mb-3 flex flex-wrap items-center justify-between gap-3;
+}
+
+.billing-invoices__count {
+  @apply text-sm text-muted;
+}
+
+.billing-invoices__number {
+  @apply font-medium tabular-nums;
+}

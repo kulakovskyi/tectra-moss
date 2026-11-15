@@ -1,0 +1,149 @@
+{
+  "title": "Users and roles",
+  "lead": "Everyone who can sign in to your workspace.",
+  "subtitle": {
+    "one": "{{ count }} person can sign in to your workspace or has an open invitation.",
+    "few": "{{ count }} people can sign in to your workspace or have an open invitation.",
+    "many": "{{ count }} people can sign in to your workspace or have an open invitation."
+  },
+  "actions": {
+    "invite": "Invite people",
+    "retry": "Try again",
+    "changeRole": "Change role",
+    "resendInvite": "Send the invitation again",
+    "cancelInvite": "Cancel invitation",
+    "deactivate": "Deactivate",
+    "selfHint": "You cannot deactivate yourself",
+    "reactivate": "Reactivate"
+  },
+  "columns": {
+    "name": "Person",
+    "role": "Role",
+    "status": "Status",
+    "lastActiveAt": "Last active",
+    "joinedAt": "Joined",
+    "actions": "Actions"
+  },
+  "invitedAt": "Invited {{ time }}",
+  "notJoined": "Not joined yet",
+  "you": "You",
+  "awaitingSignUp": "Has not accepted the invitation yet",
+  "roles": {
+    "admin": "Administrator",
+    "manager": "Manager",
+    "agent": "Agent",
+    "viewer": "Viewer"
+  },
+  "roleHints": {
+    "admin": "Manages people, billing and workspace settings.",
+    "manager": "Leads a team, assigns deals and sees team reports.",
+    "agent": "Works with their own contacts, deals and tasks.",
+    "viewer": "Reads records and reports without changing them."
+  },
+  "statuses": {
+    "active": "Active",
+    "invited": "Invited",
+    "deactivated": "Deactivated"
+  },
+  "summary": {
+    "label": "Workspace members",
+    "active": "Active",
+    "activeMeta": "Can sign in now",
+    "invited": "Invited",
+    "invitedMeta": "Waiting for a reply",
+    "admins": "Administrators",
+    "adminsMeta": "Manage the workspace",
+    "deactivated": "Deactivated",
+    "deactivatedMeta": "Cannot sign in"
+  },
+  "filters": {
+    "label": "Filter people",
+    "search": "Search",
+    "role": "Role",
+    "status": "Status",
+    "reset": "Reset filters"
+  },
+  "placeholders": {
+    "search": "Name, email or job title",
+    "role": "Any role",
+    "status": "Any status",
+    "emails": "anna@example.com, mark@example.com",
+    "inviteRole": "Agent",
+    "message": "Welcome aboard! Your pipeline is ready for you."
+  },
+  "empty": {
+    "title": "No one here yet",
+    "text": "Invite your teammates so they can work on deals and contacts with you."
+  },
+  "filtered": {
+    "title": "No one matches these filters",
+    "text": "Try another name or role, or reset the filters."
+  },
+  "invite": {
+    "title": "Invite people",
+    "subtitle": "They get an email with a link to join your workspace.",
+    "emails": "Email addresses",
+    "emailsHint": "Press Enter or a comma after each address. Up to {{ limit }} at a time.",
+    "emailsRequired": "Add at least one email address.",
+    "emailsInvalid": "One of the addresses is not a valid email.",
+    "role": "Role",
+    "message": "Personal note",
+    "messageHint": "Optional. Added to the invitation email.",
+    "cancel": "Cancel",
+    "send": {
+      "one": "Send {{ count }} invitation",
+      "few": "Send {{ count }} invitations",
+      "many": "Send {{ count }} invitations"
+    },
+    "sendEmpty": "Send invitations"
+  },
+  "inviteErrors": {
+    "required": "Add at least one email address.",
+    "tooMany": "Invite up to 20 people at a time.",
+    "invalid": "One of the addresses is not a valid email.",
+    "taken": "One of these people is already in your workspace or invited."
+  },
+  "roleDialog": {
+    "title": "Change role for {{ name }}",
+    "subtitle": "Roles are labels that show what each person does.",
+    "label": "Role",
+    "cancel": "Cancel",
+    "save": "Save role"
+  },
+  "serverErrors": {
+    "lastAdmin": "The workspace needs at least one active administrator.",
+    "self": "You cannot deactivate yourself.",
+    "notInvited": "This person has already accepted the invitation.",
+    "notDeactivated": "This person is already active."
+  },
+  "confirmCancelInvite": {
+    "title": "Cancel the invitation for {{ email }}?",
+    "message": "The link in their email stops working. You can invite them again later.",
+    "accept": "Cancel invitation",
+    "reject": "Keep it"
+  },
+  "confirmDeactivate": {
+    "title": "Deactivate {{ name }}?",
+    "message": "{{ name }} is signed out and cannot sign in. Their deals, contacts and notes stay in the workspace.",
+    "accept": "Deactivate",
+    "reject": "Cancel"
+  },
+  "confirmReactivate": {
+    "title": "Reactivate {{ name }}?",
+    "message": "{{ name }} can sign in again with the same role and sees their records as before.",
+    "accept": "Reactivate",
+    "reject": "Cancel"
+  },
+  "toasts": {
+    "roleChanged": "Role changed.",
+    "deactivated": "Person deactivated.",
+    "reactivated": "Person reactivated.",
+    "inviteResent": "Invitation sent again.",
+    "inviteCancelled": "Invitation cancelled.",
+    "invited": {
+      "one": "{{ count }} invitation sent.",
+      "few": "{{ count }} invitations sent.",
+      "many": "{{ count }} invitations sent."
+    }
+  }
+}

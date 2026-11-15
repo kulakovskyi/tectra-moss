@@ -1,0 +1,29 @@
+<div *transloco="let t; prefix: 'mossAuditLog'" class="audit-change-tree">
+  <tx-tree [ariaLabel]="t('tree.label')" [value]="nodes()">
+    <ng-template txTreeNode="change" [txTreeNodeOf]="nodes()" let-node>
+      <div class="audit-change-tree__change">
+        <span class="audit-change-tree__field">{{ node.label }}</span>
+        @if (node.data; as change) {
+          <span class="audit-change-tree__values">
+            <moss-audit-change-value
+              removed
+              [value]="change.before"
+              [kind]="change.kind"
+              [label]="t('tree.before')"
+            />
+            <tx-icon class="audit-change-tree__arrow" name="arrow-right" aria-hidden="true" />
+            <moss-audit-change-value
+              [value]="change.after"
+              [kind]="change.kind"
+              [label]="t('tree.after')"
+            />
+          </span>
+        }
+      </div>
+    </ng-template>
+    <ng-template txTreeNode [txTreeNodeOf]="nodes()" let-node>
+      <span class="audit-change-tree__group">{{ node.label }}</span>
+    </ng-template>
+  </tx-tree>
+  <span class="audit-change-tree__meta">{{ t('tree.ip', { ip: ip() }) }}</span>
+</div>

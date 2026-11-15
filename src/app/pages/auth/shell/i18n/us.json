@@ -38,7 +38,11 @@
       "products": "Products",
       "invoices": "Quotes and invoices",
       "help": "Help center",
-      "onboarding": "Getting started"
+      "onboarding": "Getting started",
+      "settingsAppearance": "Appearance",
+      "settingsBilling": "Billing",
+      "developers": "API keys",
+      "auditLog": "Audit log"
     }
   },
   "topBar": {

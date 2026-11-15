@@ -108,31 +108,22 @@ export const AUTH_ROUTES: Routes = [
       {
         path: 'users',
         title: 'users',
-        data: { section: 'users' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
-      },
-      { path: 'settings', pathMatch: 'full', redirectTo: 'settings/workspace' },
-      {
-        path: 'settings/workspace',
-        title: 'settingsWorkspace',
-        data: { section: 'settingsWorkspace' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        loadChildren: () => import('@moss-pages/users/shell').then((m) => m.USERS_ROUTES),
       },
       {
-        path: 'settings/notifications',
-        title: 'settingsNotifications',
-        data: { section: 'settingsNotifications' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        path: 'settings',
+        title: 'settings',
+        loadChildren: () => import('@moss-pages/settings/shell').then((m) => m.SETTINGS_ROUTES),
       },
       {
-        path: 'settings/integrations',
-        title: 'settingsIntegrations',
-        data: { section: 'settingsIntegrations' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        path: 'developers',
+        title: 'developers',
+        loadChildren: () => import('@moss-pages/developers/shell').then((m) => m.DEVELOPERS_ROUTES),
+      },
+      {
+        path: 'audit-log',
+        title: 'auditLog',
+        loadChildren: () => import('@moss-pages/audit-log/shell').then((m) => m.AUDIT_LOG_ROUTES),
       },
       {
         path: 'system-notices',

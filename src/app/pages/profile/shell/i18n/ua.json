@@ -3,6 +3,8 @@
   "nav": {
     "general": "Загальне",
     "email": "Пошта",
-    "password": "Пароль"
+    "password": "Пароль",
+    "security": "Двоетапний вхід",
+    "sessions": "Активні сеанси"
   }
 }

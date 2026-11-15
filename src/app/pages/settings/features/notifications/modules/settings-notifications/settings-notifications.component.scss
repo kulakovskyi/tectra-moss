@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.settings-notifications {
+  @apply grid gap-6;
+}
+
+.settings-notifications__form {
+  @apply grid;
+}
+
+.settings-notifications__actions {
+  @apply flex w-full flex-wrap items-center justify-between gap-3;
+}
+
+.settings-notifications__saved {
+  @apply text-sm text-muted;
+}
+
+.settings-notifications__buttons {
+  @apply flex flex-wrap items-center gap-2;
+}
