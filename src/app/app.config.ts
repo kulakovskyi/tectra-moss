@@ -14,6 +14,14 @@ import {
 } from '@angular/router';
 import { provideAuthApi } from '@moss-api/auth';
 import { provideContactsApi } from '@moss-api/contacts';
+import { provideDashboardApi } from '@moss-api/dashboard';
+import { provideSalesReportApi } from '@moss-api/sales-report';
+import { providePipelineReportApi } from '@moss-api/pipeline-report';
+import { provideTeamReportApi } from '@moss-api/team-report';
+import { provideFinanceReportApi } from '@moss-api/finance-report';
+import { provideReportBuilderApi } from '@moss-api/report-builder';
+import { provideProjectsApi } from '@moss-api/projects';
+import { provideOrgChartApi } from '@moss-api/org-chart';
 import { provideNotificationsApi } from '@moss-api/notifications';
 import { provideMockBackend } from '@moss-api/shared/http';
 import { provideMossAuth } from '@moss-pages/shared/auth';
@@ -23,6 +31,7 @@ import { provideMossI18n, provideMossTitle } from '@moss-pages/shared/i18n';
 import {
   MOSS_DEFAULT_RIPPLE,
   MOSS_PRESET,
+  MOSS_PRESET_OVERRIDES,
   MOSS_STYLES,
   MOSS_THEME_STORAGE_KEY,
   MossThemeService,
@@ -56,6 +65,7 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       ),
       provideTectra({
         preset: MOSS_PRESET,
+        presetOverrides: MOSS_PRESET_OVERRIDES,
         ripple: MOSS_DEFAULT_RIPPLE,
         storageKey: MOSS_THEME_STORAGE_KEY,
         styles: MOSS_STYLES,
@@ -68,6 +78,14 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       provideAuthApi(config.api.mode),
       provideContactsApi(config.api.mode),
       provideNotificationsApi(config.api.mode),
+      provideDashboardApi(config.api.mode),
+      provideSalesReportApi(config.api.mode),
+      providePipelineReportApi(config.api.mode),
+      provideTeamReportApi(config.api.mode),
+      provideFinanceReportApi(config.api.mode),
+      provideReportBuilderApi(config.api.mode),
+      provideProjectsApi(config.api.mode),
+      provideOrgChartApi(config.api.mode),
       ...provideMossI18n(),
       provideMossAuth(),
       ...provideMossTitle(),

@@ -1,0 +1,69 @@
+{
+  "title": "Projects",
+  "subtitle": "Customer onboarding, from the kick-off call to go-live.",
+  "retry": "Try again",
+  "health": {
+    "label": "Project health",
+    "all": "All projects",
+    "onTrack": "On track",
+    "atRisk": "At risk"
+  },
+  "summary": {
+    "label": "Onboarding in numbers",
+    "active": "Active projects",
+    "activeMeta": "Customers in onboarding",
+    "onTrack": "On track",
+    "onTrackMeta": "Tasks keep to the plan",
+    "atRisk": "At risk",
+    "atRiskMeta": "Tasks run behind",
+    "goLivesSoon": "Go-lives in 30 days",
+    "goLivesSoonMeta": "Customers about to launch"
+  },
+  "gantt": {
+    "title": "Onboarding plan",
+    "subtitle": "Every customer's tasks from kick-off to go-live. Click a bar to see who owns it.",
+    "layout": "Plan layout",
+    "layouts": {
+      "tasks": "A row per task",
+      "timeline": "A row per customer"
+    }
+  },
+  "kinds": {
+    "kickoff": "Kick-off call",
+    "discovery": "Discovery workshop",
+    "migration": "Data migration",
+    "integrations": "Integrations setup",
+    "training": "Team training",
+    "goLive": "Go-live"
+  },
+  "table": {
+    "title": "Customers in onboarding",
+    "subtitle": "Who leads each project, how far it got and when it goes live.",
+    "progress": "Progress of {{ customer }}",
+    "columns": {
+      "customer": "Customer",
+      "owner": "Project lead",
+      "progress": "Progress",
+      "goLive": "Go-live",
+      "health": "Health"
+    }
+  },
+  "task": {
+    "title": "Task details",
+    "subtitle": "The task you picked on the plan.",
+    "owner": "Owner",
+    "dates": "Dates",
+    "milestone": "Milestone date",
+    "range": "{{ start }} to {{ end }}",
+    "progress": "Progress",
+    "hint": "Click another bar or diamond on the plan to see its details here."
+  },
+  "empty": {
+    "title": "No onboarding projects yet",
+    "text": "A project starts here when a deal is won. Open your deals to close the next one.",
+    "action": "Open deals",
+    "filteredTitle": "No projects in this state",
+    "filteredText": "Every project is in another state right now.",
+    "showAll": "Show all projects"
+  }
+}

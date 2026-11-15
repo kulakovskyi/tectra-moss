@@ -1,0 +1,16 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDashboard.shortcuts'"
+  class="dashboard-shortcuts"
+  [title]="t('title')"
+>
+  <div class="dashboard-shortcuts__list">
+    @for (shortcut of shortcuts; track shortcut.key) {
+      <tx-action-tile
+        [icon]="shortcut.icon"
+        [title]="t(shortcut.key + '.title')"
+        [text]="t(shortcut.key + '.text')"
+        (tileClick)="openShortcut(shortcut.route)"
+      />
+    }
+  </div>
+</tx-card>

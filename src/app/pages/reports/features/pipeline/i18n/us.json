@@ -1,0 +1,88 @@
+{
+  "title": "Pipeline",
+  "subtitle": "Where deals come from, how far they get and what they are worth",
+  "retry": "Try again",
+  "owner": {
+    "label": "Deal owner"
+  },
+  "placeholders": {
+    "owner": "All owners"
+  },
+  "empty": {
+    "title": "No deals in the pipeline yet",
+    "text": "Flows, stages and sources show up here once deals are added. Add your contacts and open the first deal.",
+    "action": "Open contacts"
+  },
+  "flows": {
+    "title": "From lead source to outcome",
+    "subtitle": "Where each deal came from, how far it got and how it ended",
+    "nodes": {
+      "website": "Website",
+      "referral": "Referral",
+      "events": "Events",
+      "outbound": "Outbound",
+      "partners": "Partners",
+      "discovery": "Discovery",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost",
+      "open": "Still open"
+    }
+  },
+  "funnel": {
+    "title": "Stage conversion",
+    "subtitle": "How many deals reach each stage and how many move on",
+    "stages": {
+      "lead": "Leads",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won"
+    }
+  },
+  "regions": {
+    "title": "Open pipeline by region",
+    "subtitle": "Value of open deals by region and product. Click a region to zoom in",
+    "total": "Open pipeline",
+    "names": {
+      "northAmerica": "North America",
+      "europe": "Europe",
+      "asiaPacific": "Asia Pacific",
+      "latinAmerica": "Latin America"
+    },
+    "products": {
+      "starter": "Starter",
+      "growth": "Growth",
+      "enterprise": "Enterprise",
+      "services": "Services"
+    }
+  },
+  "sources": {
+    "title": "Won revenue by source",
+    "subtitle": "Which lead sources bring the revenue we win",
+    "total": "Won",
+    "names": {
+      "website": "Website",
+      "referral": "Referral",
+      "events": "Events",
+      "outbound": "Outbound",
+      "partners": "Partners"
+    }
+  },
+  "dealMix": {
+    "title": "Open deals by size",
+    "subtitle": "How the open pipeline splits between small and big deals",
+    "total": {
+      "one": "{{ count }} open deal",
+      "few": "{{ count }} open deals",
+      "many": "{{ count }} open deals"
+    },
+    "sizes": {
+      "small": "Under $10K",
+      "medium": "$10K to $50K",
+      "large": "$50K to $150K",
+      "enterprise": "Over $150K"
+    }
+  }
+}

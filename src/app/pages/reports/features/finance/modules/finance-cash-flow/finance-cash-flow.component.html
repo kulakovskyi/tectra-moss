@@ -1,0 +1,17 @@
+<tx-card
+  *transloco="let t; prefix: 'mossFinanceReport.cashFlow'"
+  class="finance-cash-flow"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-waterfall-chart
+    dataLabels
+    connectors
+    labelMode="auto"
+    [height]="height"
+    [items]="items()"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

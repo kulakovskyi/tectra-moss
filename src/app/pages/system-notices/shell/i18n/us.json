@@ -51,7 +51,7 @@
     },
     "empty": {
       "title": "Empty workspace",
-      "text": "Contacts and notifications come back empty, so you see the screens a new team starts with.",
+      "text": "Contacts, reports, projects and notifications come back empty, so you see the screens a new team starts with.",
       "toggle": "Return empty lists"
     },
     "down": {

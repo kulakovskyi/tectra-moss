@@ -1,0 +1,63 @@
+@let report = result();
+<tx-card
+  *transloco="let t; prefix: 'mossReportBuilder'"
+  class="report-builder-chart"
+  [title]="
+    t('chart.title', { metric: t('metrics.' + report.metric), by: t('by.' + report.breakdown) })
+  "
+  [subtitle]="
+    t('chart.subtitle', {
+      scope: scopeLabel(),
+      from: query().from | txDate: dayFormat : 'UTC',
+      to: query().to | txDate: dayFormat : 'UTC',
+    })
+  "
+>
+  @switch (chart()) {
+    @case (ReportChartType.Column) {
+      <tx-column-chart
+        toolbar
+        legendPosition="top"
+        legendAlign="end"
+        [height]="height"
+        [series]="series()"
+        [categories]="categories()"
+        [valueFormat]="valueFormat()"
+        [loading]="loading()"
+        [ariaLabel]="t('metrics.' + report.metric)"
+      />
+    }
+    @case (ReportChartType.Pie) {
+      <tx-pie-chart
+        toolbar
+        legendValues
+        legendPosition="right"
+        donutSize="64%"
+        chartWidth="100%"
+        [chartHeight]="height"
+        [pieData]="pieData()"
+        [valueFormat]="valueFormat()"
+        [totalLabel]="t('chart.total')"
+        [loading]="loading()"
+        [ariaLabel]="t('metrics.' + report.metric)"
+      />
+    }
+    @default {
+      <tx-line-chart
+        toolbar
+        markers
+        curve="smooth"
+        [area]="false"
+        [yMin]="0"
+        legendPosition="top"
+        legendAlign="end"
+        [height]="height"
+        [series]="series()"
+        [categories]="categories()"
+        [valueFormat]="valueFormat()"
+        [loading]="loading()"
+        [ariaLabel]="t('metrics.' + report.metric)"
+      />
+    }
+  }
+</tx-card>

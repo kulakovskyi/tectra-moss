@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.sales-report-skeleton__wide {
+  @apply lg:col-span-3;
+}
+
+.sales-report-skeleton__double {
+  @apply lg:col-span-2;
+}

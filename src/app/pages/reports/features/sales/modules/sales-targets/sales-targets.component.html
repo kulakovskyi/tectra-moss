@@ -1,0 +1,14 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSalesReport.targets'"
+  class="sales-targets"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-bullet-chart
+    [height]="height"
+    [items]="items()"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

@@ -1,0 +1,19 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTeamReport.ranking'"
+  class="team-ranking"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-rank-chart
+    showLegend
+    legendPosition="top"
+    legendAlign="end"
+    legendVariant="pill"
+    [height]="height"
+    [maxRank]="maxRank()"
+    [rankLabel]="t('rank')"
+    [series]="series()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

@@ -1,29 +1,74 @@
 {
   "title": "Hello, {{ name }}",
-  "subtitle": "{{ company }} · {{ role }}",
-  "roles": {
-    "admin": "Admin",
-    "manager": "Manager",
-    "agent": "Agent",
-    "viewer": "Viewer"
+  "subtitle": "How {{ company }} is doing this year",
+  "retry": "Try again",
+  "empty": {
+    "title": "No numbers yet",
+    "text": "Revenue, deals and activity show up here once the first contacts and deals are in.",
+    "action": "Import contacts"
   },
-  "welcome": {
-    "title": "Your workspace is ready",
-    "text": "Contacts, deals and tasks arrive here stage by stage. The menu on the left already shows where everything will live."
+  "kpis": {
+    "label": "Key numbers",
+    "meta": "vs last month",
+    "trend": "{{ name }} over the last two weeks",
+    "revenue": "Revenue",
+    "newDeals": "New deals",
+    "winRate": "Win rate",
+    "newContacts": "New contacts"
+  },
+  "revenue": {
+    "title": "Revenue",
+    "subtitle": "Won deals by month against the plan",
+    "actual": "Revenue",
+    "target": "Plan"
+  },
+  "quota": {
+    "title": "Team quota",
+    "subtitle": "This year",
+    "label": "Won so far",
+    "left": "Left to win:"
+  },
+  "stages": {
+    "title": "Deals by stage",
+    "subtitle": "This quarter against the last one",
+    "thisQuarter": "This quarter",
+    "lastQuarter": "Last quarter",
+    "names": {
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost"
+    }
+  },
+  "sellers": {
+    "title": "Top sellers",
+    "subtitle": "Revenue won this year"
+  },
+  "activity": {
+    "title": "Recent activity",
+    "kinds": {
+      "dealWon": "{{ actor }} won {{ subject }}",
+      "dealMoved": "{{ actor }} moved {{ subject }} to negotiation",
+      "call": "{{ actor }} called about {{ subject }}",
+      "meeting": "{{ actor }} met about {{ subject }}",
+      "contactAdded": "{{ actor }} added {{ subject }}",
+      "invoicePaid": "{{ actor }} paid {{ subject }}"
+    }
   },
   "shortcuts": {
-    "title": "Start here",
+    "title": "Quick actions",
     "contacts": {
-      "title": "Add your first contacts",
-      "text": "People and companies you work with"
+      "title": "Add a contact",
+      "text": "A person or a company you work with"
     },
-    "deals": {
-      "title": "Shape the pipeline",
-      "text": "Stages your team already uses"
+    "import": {
+      "title": "Import contacts",
+      "text": "Bring a spreadsheet in four steps"
     },
-    "tasks": {
-      "title": "Plan the week",
-      "text": "Calls and follow-ups with due dates"
+    "reports": {
+      "title": "Open reports",
+      "text": "Sales, pipeline, team and finance"
     }
   }
 }

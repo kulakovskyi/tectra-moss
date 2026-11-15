@@ -1,0 +1,18 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTeamReport.cycles'"
+  class="team-cycles"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-boxplot-chart
+    legendPosition="top"
+    legendAlign="end"
+    valueFormat="integer"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [yAxisTitle]="t('days')"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

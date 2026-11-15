@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.pipeline-deal-mix {
+  @apply h-full;
+}
+
+.pipeline-deal-mix__total {
+  @apply text-sm font-semibold tabular-nums;
+}

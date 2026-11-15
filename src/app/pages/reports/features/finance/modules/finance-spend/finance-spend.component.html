@@ -1,0 +1,15 @@
+<tx-card
+  *transloco="let t; prefix: 'mossFinanceReport.spend'"
+  class="finance-spend"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-treemap
+    showValues
+    [height]="height"
+    [items]="items()"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

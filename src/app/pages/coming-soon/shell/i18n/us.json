@@ -32,24 +32,6 @@
     "text": "Invite people, give them roles and decide what each role can do.",
     "stage": "6"
   },
-  "reportsRevenue": {
-    "title": "Revenue",
-    "subtitle": "Money won by month and by owner",
-    "text": "Revenue by month, the forecast from open deals and the split by owner and source.",
-    "stage": "5"
-  },
-  "reportsPipeline": {
-    "title": "Pipeline",
-    "subtitle": "Deals by stage and how fast they move",
-    "text": "The value in each stage, conversion between stages and deals that got stuck.",
-    "stage": "5"
-  },
-  "reportsActivity": {
-    "title": "Team activity",
-    "subtitle": "Calls, meetings and tasks done",
-    "text": "What each teammate did this week: calls, meetings, emails and closed tasks.",
-    "stage": "5"
-  },
   "settingsWorkspace": {
     "title": "Workspace",
     "subtitle": "Name, currency and working hours",

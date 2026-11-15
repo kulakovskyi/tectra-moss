@@ -1,0 +1,86 @@
+<section *transloco="let t; prefix: 'mossSalesReport'" class="sales-report">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <tx-tabs
+      size="small"
+      [tabs]="periodTabs()"
+      [value]="filters.value().period"
+      [ariaLabel]="t('period.label')"
+      (valueChange)="changePeriod($event)"
+    />
+  </tx-page-header>
+
+  @if (report.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadSalesReport()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="chart-line"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <a txButton icon="address-book" routerLink="/contacts">{{ t('empty.action') }}</a>
+    </tx-empty-state>
+  } @else if (salesReport(); as data) {
+    <div class="sales-report__grid">
+      <div class="sales-report__cell sales-report__cell--wide">
+        @defer (on viewport) {
+          <moss-sales-plan
+            [points]="data.plan"
+            [granularity]="data.granularity"
+            [today]="data.today"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="30rem" />
+        }
+      </div>
+      <div class="sales-report__cell sales-report__cell--double">
+        @defer (on viewport) {
+          <moss-sales-targets
+            [reps]="data.reps"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="sales-report__cell">
+        @defer (on viewport) {
+          <moss-sales-win-rate [winRates]="data.winRates" [loading]="report.isLoading()" />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="sales-report__cell sales-report__cell--double">
+        @defer (on viewport) {
+          <moss-sales-bridge
+            [bridge]="data.bridge"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="sales-report__cell">
+        @defer (on viewport) {
+          <moss-sales-forecast
+            [points]="data.forecast"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+    </div>
+  } @else {
+    <moss-sales-report-skeleton />
+  }
+</section>

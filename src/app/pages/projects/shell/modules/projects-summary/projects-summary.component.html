@@ -1,0 +1,30 @@
+<tx-stat-tiles *transloco="let t; prefix: 'mossProjects.summary'" [ariaLabel]="t('label')">
+  <tx-stat-tile
+    icon="briefcase"
+    [label]="t('active')"
+    [value]="summary().active"
+    [meta]="t('activeMeta')"
+  />
+  <tx-stat-tile
+    icon="check-circle"
+    tone="success"
+    [label]="t('onTrack')"
+    [value]="summary().onTrack"
+    [meta]="t('onTrackMeta')"
+    [share]="onTrackShare()"
+  />
+  <tx-stat-tile
+    icon="exclamation-triangle"
+    tone="warn"
+    [label]="t('atRisk')"
+    [value]="summary().atRisk"
+    [meta]="t('atRiskMeta')"
+    [share]="atRiskShare()"
+  />
+  <tx-stat-tile
+    icon="calendar-clock"
+    [label]="t('goLivesSoon')"
+    [value]="summary().goLivesSoon"
+    [meta]="t('goLivesSoonMeta')"
+  />
+</tx-stat-tiles>

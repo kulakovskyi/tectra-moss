@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.finance-regions {
+  @apply h-full;
+}
+
+.finance-regions__toolbar {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-2;
+}
+
+.finance-regions__tree-actions {
+  @apply flex flex-wrap gap-2;
+}
+
+.finance-regions__name {
+  @apply truncate;
+}
+
+.finance-regions__name--group {
+  @apply font-semibold;
+}

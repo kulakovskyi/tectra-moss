@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-4;
+}
+
+.dashboard-skeleton__tiles {
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+}
+
+.dashboard-skeleton__grid {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.dashboard-skeleton__wide {
+  @apply lg:col-span-2;
+}

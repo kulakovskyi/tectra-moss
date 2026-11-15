@@ -2,7 +2,251 @@
 
 Kit issues found while building Moss, to be fixed in the tectra repository. Moss runs on `@tectra-ng/*` 0.4.2. Each item lists where it shows, the cause, the proposed fix and what Moss drops once the fix is released.
 
-How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style from the Moss preset, light and dark theme.
+How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style from the Moss preset, light and dark theme. Kit paths are relative to the tectra repository.
+
+---
+
+## 1. Pagination helpers pull the paginator and `tx-select` into the initial bundle
+
+**Where:** any app that converts a table `lazyLoad` event into a page outside a lazy route. In Moss `toListQuery()` (`@moss-api/shared/http`, reached from `app.config.ts`) imported `firstToPage` from `@tectra-ng/ui/paginator`.
+
+**Cause:** `firstToPage` / `pageToFirst` are pure functions, but they live in the `@tectra-ng/ui/paginator` entry next to the component. Importing them keeps the paginator and `tx-select` in the bundle: about 86 kB in the Moss initial bundle, which pushed it over the 1 MB budget.
+
+**Fix:** move the pagination math to a light entry (for example `@tectra-ng/utils/pagination` or `@tectra-ng/utils/http`) and re-export it from the paginator for compatibility.
+
+**Moss today:** `toListQuery()` computes `Math.floor(first / rows) + 1` itself. **Moss drops after the release:** that line, back to the kit helper.
+
+---
+
+## 2. The second chart series colour clashes with green primaries
+
+**Where:** every chart with two or more series, Moss preset (emerald primary): Dashboard "Revenue" (revenue vs plan), "Deals by stage". The two series are hard to tell apart.
+
+**Cause:** `packages/themes/src/components/chart.tokens.ts` sets `series.color1` to `primary-400` and `series.color2` to a fixed mint `#5ccfb6`. With an emerald, green or teal primary both are green. `rankLine.color2` is a fixed teal `#1f9d90` with the same problem.
+
+**Fix:** pick the series palette so that colour 2 always contrasts with the primary (for example a hue rotated from the primary, or a fixed blue when the primary is green or teal); keep `rankLine` colours on the series palette.
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets `chart.series.color2` and `chart.rankLine.color2` to `var(--tx-blue-400)`. **Moss drops after the release:** those two overrides.
+
+---
+
+## 3. `tx-column-chart` stacks series by default
+
+**Where:** Dashboard "Deals by stage" — two series (this quarter, last quarter) were drawn as one stacked column.
+
+**Cause:** `packages/charts/column` declares `stacked = input(true)`. The README lists "stacked, 100% and grouped" as options, and a chart of two comparable series reads as grouped first.
+
+**Fix:** default `stacked` to `false` (stacking is a choice), or document the default in the overview with the grouped example first.
+
+**Moss today:** `[stacked]="false"` on the column charts. **Moss drops after the release:** nothing has to go.
+
+---
+
+## 4. Charts have no currency value format
+
+**Where:** every money chart in Moss (dashboard, sales, finance, report builder).
+
+**Cause:** `TxChartValueFormat` offers `number`, `integer`, `compact`, `percent` or a function. Money needs a function per chart that knows the locale and the currency and follows the language switch.
+
+**Fix:** a `currency` format (with a `currency` input or `{ style: 'currency', currency }` options) formatted on the active tectra locale, compact on axes and full in tooltips.
+
+**Moss today:** `chartMoneyFormat(intl, currency)` in `@moss-pages/shared/charts`, used in a `computed` on `TxLocaleService.locale()`. **Moss drops after the release:** that helper.
+
+---
+
+## 5. `tx-gauge` shrinks its arc for long labels and the value overlaps it
+
+**Where:** Dashboard "Team quota" in Ukrainian: tick labels "200 тис. USD" made the arc about half its size and the centre value "586,2 тис. USD" was drawn over the arc.
+
+**Cause:** the gauge reserves room for the widest tick label on both sides and scales the arc down; the centre value is not fitted to the inner radius.
+
+**Fix:** keep a minimum arc size (move or drop ticks that do not fit), and scale the centre value down to the inner radius.
+
+**Moss today:** `[showTicks]="false"` and money with `currencyDisplay: 'narrowSymbol'`. **Moss drops after the release:** `showTicks` can come back.
+
+---
+
+## 6. The `soft` style rounds cards but not stat tiles
+
+**Where:** Dashboard, Projects, Org chart, Report builder — `tx-stat-tiles` above `tx-card`s. The tiles have smaller corners and no shadow, so they read as a different surface.
+
+**Cause:** `packages/themes/src/styles/soft` overrides `card.root.borderRadius` (22px) and `card.root.shadow`, but not `statTile`. `statTile` has no shadow token at all.
+
+**Fix:** give `statTile` a `shadow` token and let the `soft` style set the tile radius and shadow like the card (or default the tile to the card tokens).
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets `statTile.root.borderRadius` to `var(--tx-card-border-radius)`; the shadow cannot be set. **Moss drops after the release:** that override.
+
+---
+
+## 7. A long stat tile label wraps next to the aside pill
+
+**Where:** Dashboard key numbers at about 1300px: "New contacts" wraps to two lines because of the change pill, so its value sits lower than the other tiles; the meta line is cut to "vs last mo…".
+
+**Cause:** the tile head puts the label and `txStatTileAside` in one row with the label allowed to wrap.
+
+**Fix:** truncate the label to one line with a tooltip, or move the aside under the label when the row is narrow; keep values on one baseline across tiles.
+
+**Moss today:** nothing. **Moss drops after the release:** nothing.
+
+---
+
+## 8. `tx-rank-chart` shows a single rank label at the wrong place
+
+**Where:** Team report "Leaderboard" (4 reps): the y axis shows only "1", drawn above the real rank-1 line.
+
+**Cause:** `rankTickStep()` in `packages/charts/rank-line/src/rank-line-layout.ts` returns 5 for any `maxRank` up to 20, so `tickCount = ceil(4 / 5) = 1`, and the label format turns position 0 into "1".
+
+**Fix:** step 1 for small `maxRank`, ticks only from 1 to `maxRank`.
+
+**Moss today:** nothing. **Moss drops after the release:** nothing.
+
+---
+
+## 9. `tx-rank-chart` tooltip always shows a time of day
+
+**Where:** Team report "Leaderboard": monthly points read "Jan 1, 2026, 1:00 AM".
+
+**Cause:** the tooltip formats dates with date and time; there is no input for the date format.
+
+**Fix:** a `dateFormat` input (or pick the format from the time step of the data, like the line chart axis).
+
+**Moss today:** nothing. **Moss drops after the release:** nothing.
+
+---
+
+## 10. `tx-candlestick-chart` repeats month labels on weekly candles
+
+**Where:** Finance "Weekly pipeline value" with Date categories: "May, May, Jun, Jun…".
+
+**Cause:** `candleLabels()` in `packages/charts/candlestick/src/candlestick-layout.ts` picks a monthly tick format for the range and then applies it to every candle.
+
+**Fix:** format each candle by day for weekly data, or blank out repeated labels.
+
+**Moss today:** passes week labels as text categories ("Aug 17"). **Moss drops after the release:** the text labels, back to dates.
+
+---
+
+## 11. `tx-waterfall-chart` has no start value and labels collide
+
+**Where:** Sales "Revenue bridge" and Finance "Cash flow".
+
+**Cause:**
+
+- There is no "start" bar kind: `total: true` ignores its value, so the opening value has to be an increase and its label reads "+$36.4K" (`packages/charts/waterfall/src/waterfall-chart.component.ts`, the sign of every non-total bar).
+- `waterfall.totalColor` defaults to `primary-base`, which is nearly the same green as `upColor` with an emerald primary.
+- Data labels collide at phone width; nothing skips them.
+
+**Fix:** a `start` kind (or let a total take a value), a neutral or info default for `totalColor`, and collision handling for data labels.
+
+**Moss today:** the opening bar gets the total colour through its `color`; `MOSS_PRESET_OVERRIDES` sets `chart.waterfall.totalColor` to `var(--tx-chart-series-color6)`; Sales turns `dataLabels` off on phones. **Moss drops after the release:** the colour override and the phone switch.
+
+---
+
+## 12. `tx-sankey-chart` labels overlap on narrow screens
+
+**Where:** Pipeline "From lead source to outcome" at 390px: "Discovery 148" is drawn over "Lost 160".
+
+**Cause:** the middle column's labels sit on the right of their nodes with no check against the next column.
+
+**Fix:** flip labels to the side with room, or hide them when the gap between columns is too small.
+
+**Moss today:** the chart sits in a scrolling canvas with `min-width: 36rem`. **Moss drops after the release:** the canvas wrapper.
+
+---
+
+## 13. `tx-sunburst-chart` labels spill out of their arcs
+
+**Where:** Pipeline "Open pipeline by region" at about 370px: "North America" runs into the centre total.
+
+**Cause:** labels are drawn without checking that they fit their arc.
+
+**Fix:** draw a label only when it fits the arc length and ring width.
+
+**Moss today:** `[showLabels]="false"`; names show in tooltips only. **Moss drops after the release:** the input.
+
+---
+
+## 14. `tx-pie-chart` is 200px wide by default and its legend cuts labels
+
+**Where:** Pipeline "Won revenue by source", Report builder pie.
+
+**Cause:** `chartWidth` defaults to a fixed 200px, so the donut does not fill its card and the toolbar sits off centre; the pie also uses `chartWidth` / `chartHeight` where the other charts use `height`. With `legendValues` and the legend at the bottom, labels are cut ("Рек…") while space is left.
+
+**Fix:** default `chartWidth` to `100%` (the size is measured anyway), align the size inputs with the other charts, and let legend labels use the free width.
+
+**Moss today:** `chartWidth="100%"`, `legendValues` off on Pipeline. **Moss drops after the release:** `chartWidth`.
+
+---
+
+## 15. Whole-number axes repeat tick labels for small values
+
+**Where:** Sales combo second axis (`y2ValueFormat="integer"`: 0, 3, 5, 8, 10, 13, 15) and the Report builder column chart for one country and one week (0, 1, 1, 2, 2, 3, 3).
+
+**Cause:** automatic ticks pick fractional steps and the integer format then rounds them.
+
+**Fix:** with `integer` format never step below 1 and use whole-number steps.
+
+**Moss today:** Sales sets `y2Max` to a multiple of 5. **Moss drops after the release:** `y2Max`.
+
+---
+
+## 16. `tx-funnel-chart` label column cuts Ukrainian labels
+
+**Where:** Pipeline "Stage conversion" at one third of the page: "Кваліфіковано" is cut.
+
+**Cause:** the label column is fixed at 30% of the width.
+
+**Fix:** size the label column to the longest label within limits, or wrap labels.
+
+**Moss today:** `[dt]` with `funnel.labelWidth: '0.4'`. **Moss drops after the release:** the `dt`.
+
+---
+
+## 17. Smaller chart gaps
+
+- `tx-range-area-chart` has no `annotations` input (the combo and line charts have one), so a forecast cannot mark "today". Sales: no today marker on the forecast.
+- `tx-segmented-bar` has no `loading` input, unlike the other charts.
+- There is no `tx-select-button` (segmented single choice); the Report builder chart type uses `tx-tabs` in its segmented style.
+
+**Moss drops after the release:** nothing.
+
+---
+
+## 18. `tx-gantt-chart` layout gaps
+
+**Where:** Projects "Onboarding plan".
+
+- A short range does not fill the card: the chart ends before the card edge and the last month and year labels are cut ("2027" → "2"). Cause: `width` in `packages/charts/gantt/src/gantt-chart.component.ts` is the range times the day width; ticks past the range end are clipped.
+- After the scroll to today, the top tick label and bar labels at the left edge are cut ("зтень 2026 р.", "ata migration"). Fix: sticky labels at the left edge.
+- In the one-row-per-group layout, overlapping tasks are drawn over each other (`ganttRows` in `gantt-layout.ts` puts a group on one lane without packing). Fix: pack overlapping tasks into sub-rows.
+- No task dependencies.
+
+**Moss today:** the customer layout shows one bar per project. **Moss drops after the release:** that mapping can go back to tasks.
+
+---
+
+## 19. `tx-org-chart` cards and phone fit
+
+**Where:** Org chart.
+
+- The default card (196px) cuts the second pill ("North Ame…") and long Ukrainian roles.
+- On a phone, fit to screen shrinks the tree to about 25%, so no card can be read.
+
+**Fix:** let card pills wrap or widen the default card; a minimum zoom when fitting, or start on the root when the canvas is narrow.
+
+**Moss today:** `[dt]` with `orgChart.cardWidth: '232px'`. **Moss drops after the release:** the `dt`.
+
+---
+
+## 20. Table and tree-table gaps
+
+**Where:** Finance "Revenue by region" (`tx-tree-table`), Report builder (`tx-tree-select`).
+
+- Headers of columns with `align: 'end'` or `'center'` stay on the left: `.tx-table__header-content` is a flex box with no rule for `data-align` (`packages/ui/table/src/table.component.scss`). Fix: `justify-content: flex-end` / `center` by `data-align`.
+- `txTableCellOf` in a tree table types the row as the tree node, but the cell gets the node's `data`, so the row stays untyped.
+- `tx-tree-select` ignores `expanded: true` on a node; only `expandedKeys` opens rows (`packages/ui/tree-select/src/tree-select.component.ts`).
+
+**Moss today:** untyped tree-table rows; `[expandedKeys]` on the tree select. **Moss drops after the release:** `expandedKeys`.
 
 ---
 

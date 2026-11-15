@@ -1,0 +1,61 @@
+{
+  "title": "Team",
+  "subtitle": "Who leads, how each rep sells and when the team gets its work done",
+  "periodLabel": "Report period",
+  "periods": {
+    "quarter": "Quarter",
+    "halfYear": "6 months",
+    "year": "12 months"
+  },
+  "retry": "Try again",
+  "empty": {
+    "title": "No team results yet",
+    "text": "Rankings, deal sizes and activity show up here once your teammates log their first deals and calls.",
+    "action": "Invite teammates"
+  },
+  "ranking": {
+    "title": "Leaderboard",
+    "subtitle": "Each rep's place by won revenue over the period. Hover a point to see the deal that moved them.",
+    "rank": "Place",
+    "note": "Won {{ company }}"
+  },
+  "deals": {
+    "title": "Deal size and sales cycle",
+    "subtitle": "Every won deal: longer cycles bring bigger deals, bubble size shows the meetings it took",
+    "cycle": "Sales cycle, days",
+    "amount": "Deal size",
+    "meetings": "Meetings",
+    "average": "Team average"
+  },
+  "skills": {
+    "title": "Sales profile",
+    "subtitle": "Score out of 100 for each step of the sale",
+    "names": {
+      "prospecting": "Prospecting",
+      "discovery": "Discovery",
+      "demos": "Demos",
+      "negotiation": "Negotiation",
+      "followUp": "Follow-up",
+      "closing": "Closing"
+    }
+  },
+  "cycles": {
+    "title": "Sales cycle by rep",
+    "subtitle": "Days from first call to signature, against the previous period",
+    "days": "Days",
+    "current": "This period",
+    "previous": "Previous period"
+  },
+  "activity": {
+    "title": "When the team works",
+    "subtitle": "Calls, emails and meetings logged by weekday and hour",
+    "day": "Day",
+    "none": "No activity",
+    "tooltip": "Activities on {{ day }} at {{ hour }}: {{ count }}",
+    "bands": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "evening": "Evening"
+    }
+  }
+}

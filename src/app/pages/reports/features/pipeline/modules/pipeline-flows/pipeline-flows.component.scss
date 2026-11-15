@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.pipeline-flows {
+  @apply h-full;
+}
+
+.pipeline-flows__canvas {
+  @apply overflow-x-auto;
+}
+
+.pipeline-flows__chart {
+  @apply block min-w-xl;
+}

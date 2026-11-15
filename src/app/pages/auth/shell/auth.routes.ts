@@ -66,27 +66,20 @@ export const AUTH_ROUTES: Routes = [
         loadChildren: () =>
           import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
       },
-      { path: 'reports', pathMatch: 'full', redirectTo: 'reports/revenue' },
       {
-        path: 'reports/revenue',
-        title: 'reportsRevenue',
-        data: { section: 'reportsRevenue' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        path: 'projects',
+        title: 'projects',
+        loadChildren: () => import('@moss-pages/projects/shell').then((m) => m.PROJECTS_ROUTES),
       },
       {
-        path: 'reports/pipeline',
-        title: 'reportsPipeline',
-        data: { section: 'reportsPipeline' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        path: 'reports',
+        title: 'reports',
+        loadChildren: () => import('@moss-pages/reports/shell').then((m) => m.REPORTS_ROUTES),
       },
       {
-        path: 'reports/activity',
-        title: 'reportsActivity',
-        data: { section: 'reportsActivity' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        path: 'org-chart',
+        title: 'orgChart',
+        loadChildren: () => import('@moss-pages/org-chart/shell').then((m) => m.ORG_CHART_ROUTES),
       },
       {
         path: 'users',

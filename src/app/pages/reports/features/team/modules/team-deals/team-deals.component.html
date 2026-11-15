@@ -1,0 +1,23 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTeamReport.deals'"
+  class="team-deals"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-scatter-chart
+    toolbar
+    legendPosition="top"
+    legendAlign="end"
+    xValueFormat="integer"
+    sizeFormat="integer"
+    [height]="height"
+    [series]="series()"
+    [annotations]="annotations()"
+    [valueFormat]="valueFormat()"
+    [xAxisTitle]="t('cycle')"
+    [yAxisTitle]="t('amount')"
+    [sizeLabel]="t('meetings')"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

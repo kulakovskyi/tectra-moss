@@ -1,0 +1,89 @@
+<tx-card
+  *transloco="let t; prefix: 'mossReportBuilder'"
+  class="report-builder-controls"
+  [title]="t('controls.title')"
+  [subtitle]="t('controls.subtitle')"
+>
+  <div class="report-builder-controls__fields">
+    <tx-field [label]="t('controls.metric')">
+      <tx-listbox
+        optionLabel="label"
+        optionValue="value"
+        scrollHeight="18rem"
+        [options]="metricOptions()"
+        [ariaLabel]="t('controls.metric')"
+        [ngModel]="filters.value().metric"
+        (ngModelChange)="changeMetric($event)"
+      >
+        <ng-template txSelectOption [txSelectOptionOf]="metricOptions()" let-option>
+          <span class="report-builder-controls__option">
+            <tx-icon class="report-builder-controls__option-icon" [name]="option.icon" />
+            {{ option.label }}
+          </span>
+        </ng-template>
+      </tx-listbox>
+    </tx-field>
+
+    <tx-field [label]="t('controls.breakdown')">
+      <tx-tree-select
+        [options]="breakdownTree()"
+        [expandedKeys]="breakdownGroupKeys"
+        [placeholder]="t('placeholders.breakdown')"
+        [ariaLabel]="t('controls.breakdown')"
+        [ngModel]="filters.value().breakdown"
+        (ngModelChange)="changeBreakdown($event)"
+      />
+    </tx-field>
+
+    <tx-field [label]="t('controls.scope')" [hint]="t('controls.scopeHint')">
+      <tx-cascade-select
+        optionLabel="label"
+        optionValue="code"
+        optionGroupLabel="name"
+        optionGroupChildren="places"
+        showPath
+        showClear
+        [options]="scopeOptions()"
+        [placeholder]="t('placeholders.scope')"
+        [ariaLabel]="t('controls.scope')"
+        [ngModel]="filters.value().scope"
+        (ngModelChange)="changeScope($event)"
+      />
+    </tx-field>
+
+    <tx-field [label]="t('controls.period')">
+      <tx-datepicker
+        selectionMode="range"
+        showIcon
+        fluid
+        readonlyInput
+        [placeholder]="t('placeholders.period')"
+        [ariaLabel]="t('controls.period')"
+        [ngModel]="period()"
+        (ngModelChange)="changePeriod($event)"
+      />
+    </tx-field>
+
+    <tx-field [label]="t('controls.chart')">
+      <tx-tabs
+        variant="segmented"
+        [tabs]="chartTabs()"
+        [value]="filters.value().chart"
+        [ariaLabel]="t('controls.chart')"
+        (valueChange)="changeChart($event)"
+      />
+    </tx-field>
+
+    <button
+      txButton
+      outlined
+      severity="secondary"
+      icon="refresh"
+      class="report-builder-controls__reset"
+      [disabled]="filters.isInitial()"
+      (click)="resetReport()"
+    >
+      {{ t('controls.reset') }}
+    </button>
+  </div>
+</tx-card>

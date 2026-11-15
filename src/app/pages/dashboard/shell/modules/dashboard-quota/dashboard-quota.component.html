@@ -1,0 +1,22 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDashboard.quota'"
+  class="dashboard-quota"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="dashboard-quota__body">
+    <tx-gauge
+      tone="success"
+      [showTicks]="false"
+      [value]="quota().achieved"
+      [max]="quota().target"
+      [label]="t('label')"
+      [valueFormat]="valueFormat()"
+      [ariaLabel]="t('title')"
+    />
+    <p class="dashboard-quota__note">
+      {{ t('left') }}
+      <tx-amount strong [amount]="left()" [currency]="currency()" />
+    </p>
+  </div>
+</tx-card>

@@ -1,0 +1,88 @@
+<tx-card
+  *transloco="let t; prefix: 'mossFinanceReport.regions'"
+  class="finance-regions"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="finance-regions__toolbar">
+    <div class="finance-regions__tree-actions">
+      <button
+        txButton
+        type="button"
+        severity="secondary"
+        outlined
+        size="small"
+        icon="plus"
+        (click)="table.expandAll()"
+      >
+        {{ t('expandAll') }}
+      </button>
+      <button
+        txButton
+        type="button"
+        severity="secondary"
+        outlined
+        size="small"
+        icon="minus"
+        (click)="table.collapseAll()"
+      >
+        {{ t('collapseAll') }}
+      </button>
+    </div>
+    <tx-export
+      size="small"
+      [label]="t('export')"
+      [formats]="exportFormats"
+      [filename]="exportFilename()"
+      [title]="t('title')"
+      [options]="exportOptions()"
+      [data]="exportRows()"
+      [fields]="exportFields()"
+    />
+  </div>
+  <tx-tree-table
+    #table
+    dataKey="id"
+    [ariaLabel]="t('title')"
+    [value]="nodes()"
+    [columns]="columns()"
+    [expandedKeys]="initialExpanded"
+    [loading]="loading()"
+  >
+    <ng-template txTableCell="name" let-row>
+      <span
+        class="finance-regions__name"
+        [class.finance-regions__name--group]="row.level !== FinanceRowLevel.Seller"
+      >
+        {{ row.name }}
+      </span>
+    </ng-template>
+    <ng-template txTableCell="revenue" let-row>
+      <tx-amount
+        format="1.0-0"
+        currencyDisplay="narrowSymbol"
+        [amount]="row.revenue"
+        [currency]="currency()"
+        [strong]="row.level === FinanceRowLevel.Region"
+      />
+    </ng-template>
+    <ng-template txTableCell="target" let-row>
+      <tx-amount
+        format="1.0-0"
+        currencyDisplay="narrowSymbol"
+        [amount]="row.target"
+        [currency]="currency()"
+      />
+    </ng-template>
+    <ng-template txTableCell="attainment" let-row>
+      <tx-pill
+        size="small"
+        [tone]="row.tone"
+        [value]="row.attainment | txNumber: attainmentFormat"
+      />
+    </ng-template>
+    <ng-template txTableCell="deals" let-row>
+      {{ row.deals | txNumber }}
+    </ng-template>
+  </tx-tree-table>
+</tx-card>

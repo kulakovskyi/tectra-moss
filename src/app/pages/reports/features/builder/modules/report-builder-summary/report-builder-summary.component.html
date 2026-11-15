@@ -1,0 +1,29 @@
+<tx-stat-tiles *transloco="let t; prefix: 'mossReportBuilder'" [ariaLabel]="t('summary.label')">
+  <tx-stat-tile
+    [icon]="icon()"
+    [label]="t('summary.total')"
+    [value]="total() | txNumber: format()"
+    [meta]="t('metrics.' + result().metric)"
+  />
+  @if (top(); as top) {
+    <tx-stat-tile
+      icon="trophy"
+      tone="success"
+      textValue
+      [label]="t('summary.top')"
+      [value]="top.label"
+      [meta]="t('summary.topMeta', { share: topShare() | txNumber: shareFormat })"
+      [share]="topShare() * 100"
+    />
+  }
+  <tx-stat-tile
+    icon="chart-line"
+    [label]="t('summary.average.' + result().granularity)"
+    [value]="average() | txNumber: format()"
+    [meta]="
+      t('summary.averageMeta.' + (result().periods.length | txPluralForm), {
+        count: result().periods.length,
+      })
+    "
+  />
+</tx-stat-tiles>

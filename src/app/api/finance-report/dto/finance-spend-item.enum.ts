@@ -1,0 +1,15 @@
+export enum FinanceSpendItem {
+  Sales = 'sales',
+  Support = 'support',
+  Success = 'success',
+  Ads = 'ads',
+  Events = 'events',
+  Content = 'content',
+  Crm = 'crm',
+  Email = 'email',
+  Analytics = 'analytics',
+  Flights = 'flights',
+  Hotels = 'hotels',
+  Rent = 'rent',
+  Equipment = 'equipment',
+}

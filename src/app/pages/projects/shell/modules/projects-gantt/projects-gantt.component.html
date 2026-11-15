@@ -1,0 +1,30 @@
+<tx-card
+  *transloco="let t; prefix: 'mossProjects.gantt'"
+  class="projects-gantt"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="projects-gantt__body">
+    <tx-tabs
+      class="projects-gantt__layout"
+      size="small"
+      [tabs]="layoutTabs()"
+      [value]="layout()"
+      [ariaLabel]="t('layout')"
+      (valueChange)="changeLayout($event)"
+    />
+    <tx-gantt-chart
+      class="projects-gantt__chart"
+      [tasks]="tasks()"
+      [layout]="layout()"
+      [zoom]="zoom()"
+      [today]="today()"
+      [padding]="5"
+      [maxHeight]="maxHeight"
+      [loading]="loading()"
+      [ariaLabel]="t('title')"
+      (zoomChange)="zoomChange.emit($event)"
+      (taskClick)="selectTask($event)"
+    />
+  </div>
+</tx-card>

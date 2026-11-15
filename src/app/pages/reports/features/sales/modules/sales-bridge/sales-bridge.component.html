@@ -1,0 +1,15 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSalesReport.bridge'"
+  class="sales-bridge"
+  [title]="t('title')"
+  [subtitle]="t('subtitle', { range: range() })"
+>
+  <tx-waterfall-chart
+    [dataLabels]="!isMobile()"
+    [height]="height"
+    [items]="items()"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

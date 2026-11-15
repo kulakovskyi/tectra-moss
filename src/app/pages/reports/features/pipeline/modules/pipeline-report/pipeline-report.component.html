@@ -1,0 +1,78 @@
+<section *transloco="let t; prefix: 'mossPipelineReport'" class="pipeline-report">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <tx-select
+      class="pipeline-report__owner"
+      showClear
+      [ariaLabel]="t('owner.label')"
+      [placeholder]="t('placeholders.owner')"
+      [options]="ownerOptions()"
+      [ngModel]="filters.value().ownerId"
+      (ngModelChange)="changeOwner($event)"
+    />
+  </tx-page-header>
+
+  @if (report.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadPipelineReport()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="filter"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <a txButton icon="address-book" routerLink="/contacts">{{ t('empty.action') }}</a>
+    </tx-empty-state>
+  } @else if (pipelineReport(); as data) {
+    <div class="pipeline-report__grid">
+      <div class="pipeline-report__cell pipeline-report__cell--wide">
+        @defer (on viewport) {
+          <moss-pipeline-flows [flows]="data.flows" [loading]="report.isLoading()" />
+        } @placeholder {
+          <tx-skeleton height="34rem" />
+        }
+      </div>
+      <div class="pipeline-report__cell">
+        @defer (on viewport) {
+          <moss-pipeline-funnel [stages]="data.stages" [loading]="report.isLoading()" />
+        } @placeholder {
+          <tx-skeleton height="25rem" />
+        }
+      </div>
+      <div class="pipeline-report__cell">
+        @defer (on viewport) {
+          <moss-pipeline-regions
+            [regions]="data.regions"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="25rem" />
+        }
+      </div>
+      <div class="pipeline-report__cell">
+        @defer (on viewport) {
+          <moss-pipeline-sources
+            [sources]="data.wonBySource"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="25rem" />
+        }
+      </div>
+      <div class="pipeline-report__cell pipeline-report__cell--wide">
+        @defer (on viewport) {
+          <moss-pipeline-deal-mix [dealSizes]="data.dealSizes" />
+        } @placeholder {
+          <tx-skeleton height="10rem" />
+        }
+      </div>
+    </div>
+  } @else {
+    <moss-pipeline-report-skeleton />
+  }
+</section>

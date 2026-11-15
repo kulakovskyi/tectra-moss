@@ -1,0 +1,18 @@
+<tx-card
+  *transloco="let t; prefix: 'mossFinanceReport.dealFlow'"
+  class="finance-deal-flow"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-candlestick-chart
+    showVolume
+    toolbar
+    volumeFormat="integer"
+    [height]="height"
+    [data]="candles()"
+    [valueFormat]="valueFormat()"
+    [yAxisTitle]="t('axis')"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

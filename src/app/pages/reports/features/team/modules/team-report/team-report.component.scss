@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.team-report {
+  @apply grid gap-6;
+}
+
+.team-report__grid {
+  @apply grid gap-4 lg:grid-cols-2;
+}
+
+.team-report__cell {
+  @apply min-w-0;
+}
+
+.team-report__cell--full {
+  @apply lg:col-span-2;
+}

@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.finance-report {
+  @apply grid gap-6;
+}
+
+.finance-report__grid {
+  @apply grid gap-4 lg:grid-cols-5;
+}
+
+.finance-report__cell {
+  @apply min-w-0;
+}
+
+.finance-report__cell--wide {
+  @apply lg:col-span-3;
+}
+
+.finance-report__cell--narrow {
+  @apply lg:col-span-2;
+}
+
+.finance-report__cell--full {
+  @apply lg:col-span-5;
+}

@@ -5,25 +5,13 @@
 }
 
 .dashboard-page__grid {
-  @apply grid gap-4;
+  @apply grid gap-4 lg:grid-cols-3;
 }
 
-.dashboard-page__welcome-body {
-  @apply flex flex-col items-start gap-5 sm:flex-row sm:items-center;
+.dashboard-page__cell {
+  @apply min-w-0;
 }
 
-.dashboard-page__welcome-text {
-  @apply grid gap-2;
-}
-
-.dashboard-page__welcome-title {
-  @apply m-0 text-xl font-semibold;
-}
-
-.dashboard-page__welcome-description {
-  @apply m-0 text-muted;
-}
-
-.dashboard-page__shortcut-list {
-  @apply grid gap-3 md:grid-cols-3;
+.dashboard-page__cell--wide {
+  @apply lg:col-span-2;
 }

@@ -1,0 +1,48 @@
+{
+  "title": "Sales team",
+  "subtitle": "Who leads each region and who reports to whom.",
+  "regionLabel": "Region",
+  "retry": "Try again",
+  "regionTabs": {
+    "all": "Everyone",
+    "northAmerica": "North America",
+    "europe": "Europe",
+    "asiaPacific": "Asia Pacific"
+  },
+  "summary": {
+    "label": "Team in numbers",
+    "headcount": "People",
+    "headcountMeta": "On the sales team",
+    "leads": "Managers",
+    "leadsMeta": "Lead at least one person",
+    "reps": "Sellers",
+    "repsMeta": "Account executives and SDRs",
+    "openRoles": "Open roles",
+    "openRolesMeta": "Hiring now"
+  },
+  "tree": {
+    "title": "Reporting lines",
+    "subtitle": "Each card shows the person's region and quota attainment this quarter. Search a name, drag to move, fold a team to tidy up.",
+    "search": "Find a person or a role",
+    "openRole": "Open role",
+    "hiring": "Hiring"
+  },
+  "roles": {
+    "vpSales": "VP of Sales",
+    "regionalHead": "Head of sales",
+    "teamLead": "Team lead",
+    "accountExecutive": "Account executive",
+    "salesDevelopment": "Sales development rep"
+  },
+  "regions": {
+    "global": "Global",
+    "northAmerica": "North America",
+    "europe": "Europe",
+    "asiaPacific": "Asia Pacific"
+  },
+  "empty": {
+    "title": "Your sales team is not set up yet",
+    "text": "Invite people and pick who they report to. The chart builds itself from that.",
+    "action": "Open users"
+  }
+}
