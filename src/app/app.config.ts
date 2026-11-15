@@ -14,6 +14,11 @@ import {
 } from '@angular/router';
 import { provideAuthApi } from '@moss-api/auth';
 import { provideContactsApi } from '@moss-api/contacts';
+import { provideAccountApi } from '@moss-api/account';
+import { provideSettingsApi } from '@moss-api/settings';
+import { provideApiKeysApi } from '@moss-api/api-keys';
+import { provideUsersApi } from '@moss-api/users';
+import { provideAuditLogApi } from '@moss-api/audit-log';
 import { provideCompaniesApi } from '@moss-api/companies';
 import { provideDealsApi } from '@moss-api/deals';
 import { provideProductsApi } from '@moss-api/products';
@@ -87,6 +92,11 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       provideAuthApi(config.api.mode),
       provideContactsApi(config.api.mode),
       provideNotificationsApi(config.api.mode),
+      provideAccountApi(config.api.mode),
+      provideSettingsApi(config.api.mode),
+      provideApiKeysApi(config.api.mode),
+      provideUsersApi(config.api.mode),
+      provideAuditLogApi(config.api.mode),
       provideCompaniesApi(config.api.mode),
       provideDealsApi(config.api.mode),
       provideProductsApi(config.api.mode),

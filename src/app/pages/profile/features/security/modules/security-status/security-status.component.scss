@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.security-status {
+  @apply flex flex-wrap items-center gap-4 rounded-lg bg-ground p-4;
+}
+
+.security-status__icon {
+  @apply flex size-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-lg text-muted transition-colors duration-300;
+}
+
+.security-status--on .security-status__icon {
+  @apply border-transparent text-primary-contrast;
+
+  background-color: var(--tx-success-base);
+}
+
+.security-status__text {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.security-status__headline {
+  @apply text-base font-semibold;
+}
+
+.security-status__detail {
+  @apply text-sm text-muted;
+}
+
+.security-status__pills {
+  @apply mt-1 flex flex-wrap gap-2;
+}
+
+.security-status__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-status__icon {
+    @apply transition-none;
+  }
+}

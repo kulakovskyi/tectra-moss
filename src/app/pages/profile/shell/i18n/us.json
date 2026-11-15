@@ -3,6 +3,8 @@
   "nav": {
     "general": "General",
     "email": "Email",
-    "password": "Password"
+    "password": "Password",
+    "security": "Two-step sign-in",
+    "sessions": "Active sessions"
   }
 }

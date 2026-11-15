@@ -1,0 +1,86 @@
+@reference "#moss-tailwind";
+
+.sessions-current {
+  @apply flex flex-col gap-4;
+}
+
+.sessions-current__hero {
+  @apply flex flex-wrap items-center gap-4 rounded-lg bg-ground p-4;
+}
+
+.sessions-current__device {
+  @apply relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary text-2xl text-primary-contrast;
+}
+
+.sessions-current__pulse {
+  @apply absolute -top-1 -right-1 size-3.5 rounded-full ring-2 ring-ground;
+
+  background-color: var(--tx-success-base);
+
+  &::after {
+    @apply absolute inset-0 rounded-full;
+
+    content: '';
+    background-color: var(--tx-success-base);
+    animation: sessions-current-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+}
+
+.sessions-current__identity {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.sessions-current__name {
+  @apply text-base font-semibold;
+}
+
+.sessions-current__os {
+  @apply text-sm text-muted;
+}
+
+.sessions-current__status {
+  @apply shrink-0;
+}
+
+.sessions-current__facts {
+  @apply grid gap-2 sm:grid-cols-2;
+}
+
+.sessions-current__fact {
+  @apply flex items-center gap-3 rounded-lg border border-border p-3;
+}
+
+.sessions-current__fact-icon {
+  @apply flex size-8 shrink-0 items-center justify-center rounded-md bg-ground text-sm text-muted;
+}
+
+.sessions-current__fact-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.sessions-current__fact-label {
+  @apply text-xs text-muted;
+}
+
+.sessions-current__fact-value {
+  @apply flex items-center gap-2 text-sm font-medium;
+}
+
+@keyframes sessions-current-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sessions-current__pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}

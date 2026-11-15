@@ -1,0 +1,16 @@
+<nav class="settings-aside" [attr.aria-label]="heading()">
+  <span class="settings-aside__heading">{{ heading() }}</span>
+  <div class="settings-aside__list">
+    @for (link of links(); track link.route) {
+      <a
+        class="settings-aside__item"
+        routerLinkActive="settings-aside__item--active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="link.route"
+      >
+        <span class="settings-aside__icon"><tx-icon [name]="link.icon" /></span>
+        <span class="settings-aside__label">{{ link.label }}</span>
+      </a>
+    }
+  </div>
+</nav>

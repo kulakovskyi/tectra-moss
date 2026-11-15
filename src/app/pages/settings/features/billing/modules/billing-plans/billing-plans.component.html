@@ -1,0 +1,83 @@
+<div *transloco="let t; prefix: 'mossSettingsBilling'" class="billing-plans">
+  @for (card of cards(); track card.plan.key) {
+    <article
+      class="billing-plans__plan"
+      [class.billing-plans__plan--current]="card.isCurrent"
+      [attr.aria-current]="card.isCurrent ? 'true' : null"
+    >
+      <div class="billing-plans__head">
+        <h3 class="billing-plans__name">{{ t('plans.' + card.plan.key + '.name') }}</h3>
+        @if (card.isCurrent) {
+          <tx-pill size="small" tone="primary" icon="check" [value]="t('currentPlan')" />
+        }
+      </div>
+      <p class="billing-plans__tagline">{{ t('plans.' + card.plan.key + '.tagline') }}</p>
+
+      <div class="billing-plans__price">
+        <span class="billing-plans__amount">
+          <tx-amount strong [amount]="card.price" [currency]="currency()" format="1.0-0" />
+        </span>
+        <span class="billing-plans__period">{{ t('per.' + cycle()) }}</span>
+      </div>
+      <span class="billing-plans__note">
+        {{ cycle() === BillingCycle.Yearly ? t('yearlyNote') : t('monthlyNote') }}
+      </span>
+
+      <div class="billing-plans__limits">
+        <span class="billing-plans__limit">
+          <tx-icon class="billing-plans__limit-icon" name="users" />
+          {{ t('limits.seats', { count: card.plan.seats | txNumber }) }}
+        </span>
+        <span class="billing-plans__limit">
+          <tx-icon class="billing-plans__limit-icon" name="address-book" />
+          {{ t('limits.contacts', { count: card.plan.contacts | txNumber }) }}
+        </span>
+        <span class="billing-plans__limit">
+          <tx-icon class="billing-plans__limit-icon" name="database" />
+          {{ t('limits.storage', { count: card.plan.storageGb | txNumber }) }}
+        </span>
+        <span class="billing-plans__limit">
+          <tx-icon class="billing-plans__limit-icon" name="code" />
+          {{ t('limits.apiCalls', { count: card.plan.apiCalls | txNumber }) }}
+        </span>
+      </div>
+
+      @switch (card.action) {
+        @case (BillingPlanAction.Current) {
+          <button txButton type="button" outlined severity="secondary" disabled fluid>
+            {{ t('actions.current') }}
+          </button>
+        }
+        @case (BillingPlanAction.Upgrade) {
+          <button
+            txButton
+            type="button"
+            fluid
+            icon="arrow-up"
+            [disabled]="busy()"
+            (click)="planSelected.emit(card)"
+          >
+            {{ t('actions.upgrade', { plan: t('plans.' + card.plan.key + '.name') }) }}
+          </button>
+        }
+        @default {
+          <button
+            txButton
+            type="button"
+            outlined
+            severity="secondary"
+            fluid
+            [disabled]="busy()"
+            (click)="planSelected.emit(card)"
+          >
+            {{
+              card.action === BillingPlanAction.SwitchCycle
+                ? t('actions.switchCycle.' + cycle())
+                : t('actions.downgrade', { plan: t('plans.' + card.plan.key + '.name') })
+            }}
+          </button>
+        }
+      }
+    </article>
+  }
+</div>

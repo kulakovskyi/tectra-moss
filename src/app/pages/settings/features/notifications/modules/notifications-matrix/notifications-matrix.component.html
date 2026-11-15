@@ -1,0 +1,65 @@
+<div
+  *transloco="let t; prefix: 'mossSettingsNotifications'"
+  class="notifications-matrix"
+  role="table"
+  [attr.aria-label]="t('matrix.title')"
+>
+  <div class="notifications-matrix__row notifications-matrix__row--head" role="row">
+    <span class="notifications-matrix__event-head" role="columnheader">
+      {{ t('matrix.event') }}
+    </span>
+    @for (channel of channels; track channel) {
+      <span class="notifications-matrix__channel" role="columnheader">
+        <tx-icon class="notifications-matrix__channel-icon" [name]="channelIcons[channel]" />
+        <span class="notifications-matrix__channel-label">{{ t('channels.' + channel) }}</span>
+      </span>
+    }
+  </div>
+
+  <div class="notifications-matrix__row notifications-matrix__row--all" role="row">
+    <span class="notifications-matrix__all" role="rowheader">{{ t('matrix.allEvents') }}</span>
+    @for (channel of channels; track channel) {
+      <div class="notifications-matrix__cell" role="cell">
+        <tx-toggle-switch
+          [ariaLabel]="t('matrix.all', { channel: t('channels.' + channel) })"
+          [ngModel]="channelState()[channel]"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="toggleChannel(channel, $event)"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="notifications-matrix__body" role="rowgroup" [formGroup]="form()">
+    @for (event of events(); track event) {
+      <div class="notifications-matrix__row" role="row" [formGroupName]="event">
+        <div class="notifications-matrix__event" role="rowheader">
+          <span class="notifications-matrix__event-icon">
+            <tx-icon [name]="eventIcons[event]" />
+          </span>
+          <span class="notifications-matrix__event-text">
+            <span class="notifications-matrix__event-label">
+              {{ t('events.' + event + '.label') }}
+            </span>
+            <span class="notifications-matrix__event-description">
+              {{ t('events.' + event + '.description') }}
+            </span>
+          </span>
+        </div>
+        @for (channel of channels; track channel) {
+          <div class="notifications-matrix__cell" role="cell">
+            <tx-toggle-switch
+              [formControlName]="channel"
+              [ariaLabel]="
+                t('matrix.toggle', {
+                  event: t('events.' + event + '.label'),
+                  channel: t('channels.' + channel),
+                })
+              "
+            />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

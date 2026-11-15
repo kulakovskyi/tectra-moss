@@ -1,0 +1,56 @@
+<div *transloco="let t; prefix: 'mossDevelopers'" class="api-keys-table">
+  <tx-table
+    dataKey="id"
+    [ariaLabel]="t('keys.label')"
+    [value]="keys()"
+    [columns]="columns()"
+    [loading]="loading()"
+    [actionsHeader]="t('keys.columns.actions')"
+    [actionsInlineCount]="1"
+  >
+    <ng-template txTableCell="name" [txTableCellOf]="keys()" let-key>
+      <div class="api-keys-table__name">
+        <span class="api-keys-table__title">{{ key.name }}</span>
+        <tx-tag severity="secondary" size="small" copyable [value]="key.prefix" />
+      </div>
+    </ng-template>
+    <ng-template txTableCell="scopes" [txTableCellOf]="keys()" let-key>
+      <div class="api-keys-table__scopes">
+        @for (scope of key.scopes; track scope) {
+          <tx-tag severity="info" size="small" [value]="t('scopes.' + scope)" />
+        }
+      </div>
+    </ng-template>
+    <ng-template txTableCell="createdAt" [txTableCellOf]="keys()" let-key>
+      <div class="api-keys-table__stack">
+        <span>{{ key.createdAt | txDate }}</span>
+        <span class="api-keys-table__muted">{{ key.createdBy }}</span>
+      </div>
+    </ng-template>
+    <ng-template txTableCell="lastUsedAt" [txTableCellOf]="keys()" let-key>
+      @if (key.lastUsedAt) {
+        {{ key.lastUsedAt | txRelativeTime }}
+      } @else {
+        <span class="api-keys-table__muted">{{ t('keys.never') }}</span>
+      }
+    </ng-template>
+    <ng-template txTableCell="expiresAt" [txTableCellOf]="keys()" let-key>
+      <moss-api-key-expiry [expiresAt]="key.expiresAt" />
+    </ng-template>
+    <ng-template txTableActions [txTableActionsOf]="keys()" let-key>
+      <tx-table-actions>
+        <button
+          txButton
+          severity="danger"
+          size="small"
+          icon="trash"
+          *txTableAction="{ id: 'revoke', label: t('actions.revoke') }"
+          [attr.aria-label]="t('actions.revoke')"
+          [txTooltip]="t('actions.revoke')"
+          [loading]="revokingId() === key.id"
+          (click)="revoked.emit(key)"
+        ></button>
+      </tx-table-actions>
+    </ng-template>
+  </tx-table>
+</div>

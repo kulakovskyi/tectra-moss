@@ -1,0 +1,22 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.developers-page {
+  @apply grid;
+}
+
+.developers-page__console {
+  @apply min-w-0 rounded-xl border border-border;
+  overflow: clip;
+}
+
+.developers-page__section {
+  @apply grid min-w-0 gap-6;
+}
+
+.developers-page__status {
+  @apply justify-self-start;
+}

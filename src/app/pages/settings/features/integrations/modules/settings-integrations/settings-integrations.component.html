@@ -1,0 +1,62 @@
+<section *transloco="let t; prefix: 'mossSettingsIntegrations'" class="settings-integrations">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      integrations.hasValue() && totalCount()
+        ? t('subtitleCount', { connected: connectedCount(), total: totalCount() })
+        : t('subtitle')
+    "
+  />
+
+  @if (integrations.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadIntegrations()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (integrations.hasValue()) {
+    @if (!totalCount()) {
+      <tx-empty-state
+        variant="framed"
+        icon="link"
+        [title]="t('empty.title')"
+        [text]="t('empty.text')"
+      >
+        <button txButton type="button" icon="refresh" (click)="reloadIntegrations()">
+          {{ t('empty.action') }}
+        </button>
+      </tx-empty-state>
+    } @else {
+      <moss-integrations-filters />
+      <div class="settings-integrations__grid">
+        @for (integration of visibleIntegrations(); track integration.id) {
+          <moss-integration-card
+            [integration]="integration"
+            [busy]="busyId() === integration.id"
+            (connectionChange)="changeConnection(integration, $event)"
+          />
+        } @empty {
+          <tx-empty-state
+            class="settings-integrations__no-match"
+            icon="search"
+            [title]="t('noMatch.title')"
+            [text]="t('noMatch.text')"
+          >
+            <button
+              txButton
+              type="button"
+              outlined
+              severity="secondary"
+              icon="filter-slash"
+              (click)="resetFilters()"
+            >
+              {{ t('noMatch.action') }}
+            </button>
+          </tx-empty-state>
+        }
+      </div>
+    }
+  } @else {
+    <moss-integrations-skeleton />
+  }
+</section>

@@ -1,0 +1,31 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.profile-sessions {
+  @apply grid gap-6;
+}
+
+.profile-sessions__location {
+  @apply inline-flex items-center gap-2;
+}
+
+.profile-sessions__ip {
+  @apply text-muted tabular-nums;
+}
+
+.profile-sessions__now {
+  @apply font-medium;
+
+  color: var(--tx-success-base);
+}
+
+.profile-sessions__actions {
+  @apply flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5;
+}
+
+.profile-sessions__hint {
+  @apply flex items-center gap-2 text-sm text-muted;
+}

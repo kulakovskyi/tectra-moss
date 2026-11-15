@@ -125,6 +125,16 @@ Lists use the same query and answer as contacts (`page`, `limit`, `sortField`, `
 | Help center         | `GET help-center/categories`, `GET help-center/articles`, `POST help-center/articles/:id/feedback`; both reads take `locale`                                                                                                     |
 | Getting started     | `GET onboarding`, `PATCH onboarding/steps/:id`, `POST onboarding/reset`                                                                                                                                                          |
 
+### Account and administration
+
+| Resource        | Endpoints                                                                                                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Account         | `GET account/sessions`, `DELETE account/sessions/:id`, `DELETE account/sessions` (all other sessions), `GET account/two-factor`, `POST account/two-factor/setup`, `POST account/two-factor/confirm`, `POST account/two-factor/backup-codes`, `DELETE account/two-factor`             |
+| Users and roles | `GET users` (list query + `role`, `status`), `GET users/summary`, `POST users/invites`, `POST users/:id/invite` (resend), `DELETE users/:id` (cancel an invite), `PATCH users/:id/role`, `POST users/:id/deactivate`, `POST users/:id/reactivate`                                    |
+| Settings        | `GET` / `PUT settings/workspace`, `GET` / `PUT settings/appearance`, `GET` / `PUT settings/notifications`, `GET settings/integrations`, `POST` / `DELETE settings/integrations/:id/connection`, `GET settings/billing`, `PUT settings/billing/plan`, `GET settings/billing/invoices` |
+| API keys        | `GET api-keys`, `POST api-keys` (answers the full secret once), `DELETE api-keys/:id`, `GET api-keys/requests`, `GET` / `PUT api-keys/webhook-signing`                                                                                                                               |
+| Audit log       | `GET audit-log` (list query + `actorId`, `action`, `from`, `to`), `GET audit-log/actors`, `GET audit-log/export`                                                                                                                                                                     |
+
 ## Project structure
 
 ```

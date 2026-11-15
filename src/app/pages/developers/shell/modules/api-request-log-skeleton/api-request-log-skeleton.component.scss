@@ -1,0 +1,10 @@
+@reference "#moss-tailwind";
+
+.api-request-log-skeleton {
+  @apply grid gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.api-request-log-skeleton__row {
+  @apply grid items-center gap-4;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}

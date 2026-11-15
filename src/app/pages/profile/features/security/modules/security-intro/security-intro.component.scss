@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.security-intro {
+  @apply grid gap-2 md:grid-cols-3;
+}
+
+.security-intro__point {
+  @apply flex items-start gap-3 rounded-lg border border-border p-4;
+}
+
+.security-intro__icon {
+  @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-text;
+}
+
+.security-intro__text {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.security-intro__title {
+  @apply text-sm font-semibold;
+}
+
+.security-intro__hint {
+  @apply text-xs leading-relaxed text-muted;
+}

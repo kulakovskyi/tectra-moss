@@ -1,0 +1,13 @@
+<div class="billing-skeleton__plans">
+  @for (plan of plans; track plan) {
+    <tx-skeleton height="24rem" />
+  }
+</div>
+<div class="billing-skeleton__row">
+  <tx-skeleton class="billing-skeleton__usage" height="15rem" />
+  <tx-skeleton class="billing-skeleton__payment" height="15rem" />
+</div>
+<div class="billing-skeleton__table">
+  <tx-skeleton width="10rem" height="1.25rem" />
+  <tx-skeleton-table [rows]="5" [columns]="5" />
+</div>

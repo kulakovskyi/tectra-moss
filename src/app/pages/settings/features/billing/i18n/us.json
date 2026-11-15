@@ -1,0 +1,122 @@
+{
+  "title": "Billing",
+  "subtitle": "Your plan, what the team uses and the invoices we sent you.",
+  "subtitlePlan": "You are on the {{ plan }} plan. It renews on {{ date }}.",
+  "cycleLabel": "Billing period",
+  "cycles": {
+    "monthly": "Monthly",
+    "yearly": "Yearly"
+  },
+  "currentPlan": "Current plan",
+  "per": {
+    "monthly": "per month",
+    "yearly": "per year"
+  },
+  "monthlyNote": "Billed every month, cancel at any time.",
+  "yearlyNote": "Billed once a year, two months free.",
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "tagline": "For a small team getting its first pipeline in order."
+    },
+    "growth": {
+      "name": "Growth",
+      "tagline": "For sales teams that run several pipelines at once."
+    },
+    "scale": {
+      "name": "Scale",
+      "tagline": "For larger teams with heavy imports and integrations."
+    }
+  },
+  "limits": {
+    "seats": "{{ count }} seats",
+    "contacts": "{{ count }} contacts",
+    "storage": "{{ count }} GB file storage",
+    "apiCalls": "{{ count }} API calls a month"
+  },
+  "actions": {
+    "current": "Your current plan",
+    "upgrade": "Upgrade to {{ plan }}",
+    "downgrade": "Switch to {{ plan }}",
+    "switchCycle": {
+      "monthly": "Pay monthly instead",
+      "yearly": "Pay yearly instead"
+    },
+    "retry": "Try again"
+  },
+  "confirmChange": {
+    "title": {
+      "upgrade": "Upgrade to {{ plan }}?",
+      "downgrade": "Switch to {{ plan }}?",
+      "switchCycle": "Change the billing period of {{ plan }}?"
+    },
+    "message": {
+      "monthly": "From the next invoice you pay {{ price }} per month for {{ plan }}. The new limits apply right away.",
+      "yearly": "From the next invoice you pay {{ price }} per year for {{ plan }}. The new limits apply right away."
+    },
+    "accept": "Change plan",
+    "reject": "Keep current plan"
+  },
+  "usage": {
+    "title": "Usage this period",
+    "subtitle": "How much of the plan your team uses. Bars turn amber at 80%.",
+    "meters": {
+      "seats": "Seats",
+      "contacts": "Contacts",
+      "storageGb": "File storage",
+      "apiCalls": "API calls"
+    },
+    "of": {
+      "seats": "{{ used }} of {{ limit }}",
+      "contacts": "{{ used }} of {{ limit }}",
+      "storageGb": "{{ used }} of {{ limit }} GB",
+      "apiCalls": "{{ used }} of {{ limit }} calls"
+    }
+  },
+  "payment": {
+    "title": "Payment method",
+    "subtitle": "Invoices are charged to this card.",
+    "cardLabel": "{{ brand }} card ending in {{ last4 }}",
+    "brands": {
+      "visa": "VISA",
+      "mastercard": "Mastercard"
+    },
+    "nextCharge": "Next charge",
+    "on": "on {{ date }}"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Every invoice for this workspace. Export them for your accountant.",
+    "export": "Export",
+    "retry": "Try again",
+    "count": {
+      "one": "{{ count }} invoice",
+      "few": "{{ count }} invoices",
+      "many": "{{ count }} invoices"
+    },
+    "columns": {
+      "number": "Invoice",
+      "issuedAt": "Issued",
+      "plan": "Plan",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "plan": {
+      "starter": "Starter",
+      "growth": "Growth",
+      "scale": "Scale"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "open": "Due",
+      "refunded": "Refunded"
+    },
+    "empty": {
+      "title": "No invoices yet",
+      "text": "Your first invoice appears here after the first billing period ends."
+    }
+  },
+  "toasts": {
+    "planChanged": "Plan changed. The new limits apply right away."
+  }
+}

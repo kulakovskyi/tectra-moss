@@ -1,0 +1,67 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.appearance-density-preview {
+  @apply m-0 grid gap-2;
+}
+
+.appearance-density-preview__caption {
+  @apply text-sm text-muted;
+}
+
+.appearance-density-preview__sheet {
+  @apply overflow-hidden rounded-lg border border-border bg-ground;
+}
+
+.appearance-density-preview__head {
+  @apply flex items-center justify-between gap-3 border-b border-border px-4 py-2 text-xs font-medium text-muted;
+}
+
+.appearance-density-preview__head-cell {
+  @apply truncate;
+}
+
+.appearance-density-preview__row {
+  @apply flex items-center justify-between gap-3 border-b border-border bg-card px-4 py-4 last:border-b-0;
+
+  transition: padding var(--tx-motion-duration) var(--tx-motion-easing);
+}
+
+.appearance-density-preview__person {
+  @apply flex min-w-0 items-center gap-3;
+}
+
+.appearance-density-preview__identity {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.appearance-density-preview__name {
+  @apply truncate text-sm font-medium;
+}
+
+.appearance-density-preview__company {
+  @apply truncate text-xs text-muted;
+}
+
+.appearance-density-preview--compact {
+  .appearance-density-preview__row {
+    @apply py-1.5;
+  }
+
+  .appearance-density-preview__person {
+    @apply gap-2;
+  }
+
+  .appearance-density-preview__identity {
+    @apply flex-row items-baseline gap-2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearance-density-preview__row {
+    transition: none;
+  }
+}

@@ -19,6 +19,18 @@ export const PROFILE_ROUTES: Routes = [
           import('@moss-pages/profile/email').then((m) => m.ProfileEmailComponent),
       },
       {
+        path: 'security',
+        title: 'profileSecurity',
+        loadComponent: () =>
+          import('@moss-pages/profile/security').then((m) => m.ProfileSecurityComponent),
+      },
+      {
+        path: 'sessions',
+        title: 'profileSessions',
+        loadComponent: () =>
+          import('@moss-pages/profile/sessions').then((m) => m.ProfileSessionsComponent),
+      },
+      {
         path: 'password',
         title: 'profilePassword',
         loadComponent: () =>

@@ -1,0 +1,94 @@
+{
+  "title": "Appearance",
+  "subtitle": "Choose how Moss looks for you: light or dark, colours, language and row spacing.",
+  "mode": {
+    "title": "Theme",
+    "subtitle": "Switch between light and dark at any time.",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "hint": "Moss follows your system until you pick one."
+  },
+  "language": {
+    "title": "Language",
+    "subtitle": "Menus, buttons, dates and numbers follow this language.",
+    "label": "Interface language",
+    "hint": "Your choice is saved in this browser.",
+    "names": {
+      "us": "English",
+      "ua": "Ukrainian"
+    }
+  },
+  "palette": {
+    "title": "Style and colours",
+    "subtitle": "The corner shape, the accent colour and the background tint of every screen.",
+    "reset": "Reset to default",
+    "styles": {
+      "soft": "Soft",
+      "tectra": "Classic",
+      "edge": "Edge",
+      "paper": "Paper"
+    },
+    "primaries": {
+      "noir": "Noir",
+      "emerald": "Emerald",
+      "green": "Green",
+      "lime": "Lime",
+      "orange": "Orange",
+      "amber": "Amber",
+      "yellow": "Yellow",
+      "teal": "Teal",
+      "cyan": "Cyan",
+      "sky": "Sky",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "purple": "Purple",
+      "fuchsia": "Fuchsia",
+      "pink": "Pink",
+      "rose": "Rose"
+    },
+    "surfaces": {
+      "ink": "Ink",
+      "slate": "Slate",
+      "gray": "Gray",
+      "zinc": "Zinc",
+      "neutral": "Neutral",
+      "stone": "Stone",
+      "soho": "Soho",
+      "viva": "Viva",
+      "ocean": "Ocean",
+      "mauve": "Mauve",
+      "olive": "Olive",
+      "mist": "Mist",
+      "taupe": "Taupe"
+    }
+  },
+  "density": {
+    "title": "Row spacing",
+    "subtitle": "How much room lists and tables give each row.",
+    "retry": "Try again",
+    "options": {
+      "comfortable": {
+        "label": "Comfortable",
+        "description": "More room around each row, easier to scan."
+      },
+      "compact": {
+        "label": "Compact",
+        "description": "Smaller rows, more records on one screen."
+      }
+    },
+    "preview": {
+      "caption": "A contacts list with this spacing",
+      "name": "Contact",
+      "status": "Status",
+      "statuses": {
+        "customer": "Customer",
+        "lead": "Lead",
+        "trial": "Trial"
+      }
+    }
+  },
+  "toasts": {
+    "densitySaved": "Row spacing saved."
+  }
+}

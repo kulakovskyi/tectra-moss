@@ -335,6 +335,52 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style f
 
 ---
 
+## 28. `tx-table` card view has no row expansion
+
+**Where:** Audit log at phone width: the change tree in `txTableExpansion` cannot be opened, there is no toggle on the cards.
+
+**Cause:** the card markup in `packages/ui/table/src/table.component.html` (around lines 354–410) never renders the expansion template.
+
+**Fix:** an expand toggle and the expansion content inside each card.
+
+**Moss today:** cards show the "N fields" count only. **Moss drops after the release:** nothing.
+
+---
+
+## 29. `tx-input-otp` cannot clear a filled cell and repeats `completed`
+
+**Where:** Profile → Two-step sign-in and the guest two-factor page.
+
+**Cause:** `onInput` in `packages/ui/input-otp/src/input-otp.component.ts` writes the old character back when the typed value is empty, so Backspace only works on an empty cell; and `completed` fires on every edit once all cells are filled, so retyping sends several codes.
+
+**Fix:** `setChars(index, [''])` for an empty value; emit `completed` only when the value turns complete.
+
+**Moss today:** the security page cancels the previous confirmation when a new one starts. **Moss drops after the release:** that cancel.
+
+---
+
+## 30. The sidebar marks the next page active while a leave confirm is open
+
+**Where:** Settings → Workspace with unsaved changes, click Appearance: while the "Leave without saving?" confirm is open, the sidebar already shows Appearance as active, and after Cancel the highlight may stay there.
+
+**Cause:** the optimistic active item of `tx-panel-menu` (added in 0.4.2 against the flashing link) is set on click, before guards run.
+
+**Fix:** clear the pending item on `NavigationCancel` (a `canDeactivate` that returns false cancels the navigation), or set it on `GuardsCheckEnd` with a positive result.
+
+**Moss today:** nothing. **Moss drops after the release:** nothing.
+
+---
+
+## 31. Smaller gaps found on the account and admin pages
+
+- `TxHttpStatusTone` includes `secondary`, which `TxPillTone` does not have (`neutral`), so `txHttpStatusTone` cannot drive a `tx-pill`. Moss uses `tx-tag rounded` in the request log.
+- `tx-chips-input` has no public way to add a chip or clear the typed text; setting its `text` signal does not update the field. The invite dialog fixes typos only on chips already added.
+- Table cell, actions and expansion templates are `any` unless the matching `…Of` input is set (`txTableCellOf`, `txTableActionsOf`, `txTableExpansionOf`); infer the row type from `value`, or show the `Of` inputs in the table docs first.
+
+**Moss drops after the release:** nothing.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

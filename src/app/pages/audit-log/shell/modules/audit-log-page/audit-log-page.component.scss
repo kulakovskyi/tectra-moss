@@ -1,0 +1,34 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.audit-log-page {
+  @apply grid gap-6;
+}
+
+.audit-log-page__table {
+  @apply min-w-0 lg:rounded-lg lg:bg-card lg:p-4.5 lg:ring-1 lg:ring-border;
+}
+
+.audit-log-page__stack {
+  @apply flex min-w-0 flex-col;
+}
+
+.audit-log-page__muted {
+  @apply text-xs text-muted;
+}
+
+.audit-log-page__person,
+.audit-log-page__record {
+  @apply flex min-w-0 items-center gap-3;
+}
+
+.audit-log-page__name {
+  @apply truncate font-medium;
+}
+
+.audit-log-page__entity-icon {
+  @apply flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-sm text-primary-soft-text;
+}

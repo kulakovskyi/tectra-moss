@@ -1,0 +1,66 @@
+<div
+  *transloco="let t; prefix: 'mossSettingsWorkspace.letterhead'"
+  class="workspace-letterhead"
+  [style.--workspace-letterhead-brand]="brandColor() || null"
+>
+  <div class="workspace-letterhead__head">
+    <div class="workspace-letterhead__identity">
+      @if (logo(); as logo) {
+        <tx-image
+          class="workspace-letterhead__logo"
+          [src]="logo"
+          [alt]="name()"
+          [width]="logoSize"
+          [height]="logoSize"
+        />
+      } @else {
+        <tx-avatar
+          class="workspace-letterhead__logo"
+          shape="square"
+          tooltip="none"
+          [size]="logoSize"
+          [name]="name()"
+        />
+      }
+      <div class="workspace-letterhead__names">
+        <span class="workspace-letterhead__name">{{ name() || t('untitled') }}</span>
+        @if (legalName()) {
+          <span class="workspace-letterhead__legal">{{ legalName() }}</span>
+        }
+      </div>
+    </div>
+    <div class="workspace-letterhead__document">
+      <span class="workspace-letterhead__document-title">{{ t('invoice') }}</span>
+      <span class="workspace-letterhead__document-date">
+        {{ date() | txDate: dateFormat() : timeZone() || undefined }}
+      </span>
+    </div>
+  </div>
+
+  <div class="workspace-letterhead__lines">
+    <div class="workspace-letterhead__line">
+      <span class="workspace-letterhead__item">{{ t('item') }}</span>
+      <tx-amount [amount]="amount" [currency]="currency()" />
+    </div>
+    <div class="workspace-letterhead__line workspace-letterhead__line--total">
+      <span class="workspace-letterhead__item">{{ t('total') }}</span>
+      <tx-amount strong [amount]="amount" [currency]="currency()" />
+    </div>
+  </div>
+
+  <div class="workspace-letterhead__foot">
+    @if (website()) {
+      <span class="workspace-letterhead__contact">{{ website() }}</span>
+    }
+    @if (supportEmail()) {
+      <span class="workspace-letterhead__contact">{{ supportEmail() }}</span>
+    }
+    <span class="workspace-letterhead__time">
+      {{
+        t('localTime', {
+          time: date() | txDate: TX_DATE_FORMATS.timeShort : timeZone() || undefined,
+        })
+      }}
+    </span>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<tx-card *transloco="let t; prefix: 'mossSettingsIntegrations'" class="integration-card">
+  <div class="integration-card__body">
+    <div class="integration-card__head">
+      <span class="integration-card__logo" [style.--integration-brand]="brandColor()">
+        <tx-icon [name]="integration().app" />
+      </span>
+      <div class="integration-card__title">
+        <span class="integration-card__name">{{ title() }}</span>
+        <tx-pill size="small" tone="neutral" [value]="t('categories.' + integration().category)" />
+      </div>
+      <tx-toggle-switch
+        class="integration-card__switch"
+        [ariaLabel]="t('connectLabel', { app: title() })"
+        [disabled]="busy()"
+        [ngModel]="connected()"
+        (ngModelChange)="changeConnection($event)"
+      />
+    </div>
+    <p class="integration-card__description">{{ t('apps.' + integration().app) }}</p>
+    <div class="integration-card__status">
+      @if (integration().connected && integration().connectedAt; as connectedAt) {
+        <tx-icon class="integration-card__status-icon" name="check-circle" />
+        <span>
+          {{
+            t('connectedSince', {
+              time: connectedAt | txRelativeTime,
+              name: integration().connectedBy ?? '',
+            })
+          }}
+        </span>
+      } @else {
+        <tx-icon class="integration-card__status-icon--idle" name="link" />
+        <span>{{ t('notConnected') }}</span>
+      }
+    </div>
+  </div>
+</tx-card>

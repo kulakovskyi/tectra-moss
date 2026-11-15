@@ -1,0 +1,116 @@
+{
+  "title": "Audit log",
+  "subtitle": {
+    "one": "{{ count }} recorded change. Open a row to see which fields changed.",
+    "few": "{{ count }} recorded changes. Open a row to see which fields changed.",
+    "many": "{{ count }} recorded changes. Open a row to see which fields changed."
+  },
+  "columns": {
+    "createdAt": "When",
+    "actor": "Who",
+    "action": "What",
+    "recordName": "Record",
+    "changes": "Changes"
+  },
+  "auditActions": {
+    "created": "Created",
+    "updated": "Updated",
+    "deleted": "Deleted",
+    "exported": "Exported",
+    "signedIn": "Signed in",
+    "invited": "Invited"
+  },
+  "entities": {
+    "contact": "Contact",
+    "company": "Company",
+    "deal": "Deal",
+    "invoice": "Invoice",
+    "user": "Team member",
+    "apiKey": "API key",
+    "workspace": "Workspace"
+  },
+  "changes": {
+    "one": "{{ count }} field",
+    "few": "{{ count }} fields",
+    "many": "{{ count }} fields",
+    "none": "No field changes"
+  },
+  "fields": {
+    "owner": "Owner",
+    "jobTitle": "Job title",
+    "phone": "Phone",
+    "address": "Address",
+    "city": "City",
+    "street": "Street",
+    "country": "Country",
+    "newsletter": "Gets the newsletter",
+    "amount": "Amount",
+    "closeDate": "Close date",
+    "probability": "Win chance, %",
+    "employees": "Employees",
+    "dueDate": "Due date",
+    "paid": "Paid",
+    "twoFactor": "Two-step sign-in",
+    "notifications": "Notifications",
+    "email": "Email",
+    "weeklyDigest": "Weekly digest",
+    "scopes": "Scopes",
+    "expiresAt": "Expires",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "billing": "Billing",
+    "seats": "Seats",
+    "plan": "Plan"
+  },
+  "values": {
+    "empty": "Empty",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "tree": {
+    "label": "Changed fields",
+    "before": "Before",
+    "after": "After",
+    "ip": "Made from {{ ip }}"
+  },
+  "filters": {
+    "label": "Audit log filters",
+    "search": "Search",
+    "actor": "Who",
+    "action": "What",
+    "actionCount": "{count} actions",
+    "period": "When",
+    "reset": "Reset filters"
+  },
+  "placeholders": {
+    "search": "Globex or Priya",
+    "actor": "Anyone",
+    "action": "Any action",
+    "period": "Nov 1 – Nov 15"
+  },
+  "export": {
+    "label": "Export",
+    "title": "Audit log"
+  },
+  "exportFields": {
+    "createdAt": "When",
+    "actor": "Who",
+    "action": "What",
+    "entity": "Record type",
+    "record": "Record",
+    "changes": "Changed fields",
+    "ip": "IP address"
+  },
+  "empty": {
+    "title": "Nothing recorded yet",
+    "text": "Every change your team makes to contacts, deals and settings shows up here.",
+    "action": "Open contacts"
+  },
+  "filtered": {
+    "title": "No changes match these filters",
+    "text": "Try another period or clear the filters."
+  },
+  "actions": {
+    "retry": "Try again"
+  }
+}

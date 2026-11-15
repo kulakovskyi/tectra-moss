@@ -1,0 +1,148 @@
+{
+  "title": "API keys",
+  "console": {
+    "environment": "Production",
+    "rail": "Developer sections"
+  },
+  "sections": {
+    "keys": "Keys",
+    "requests": "Requests",
+    "webhooks": "Webhooks"
+  },
+  "keys": {
+    "title": "API keys",
+    "subtitle": "Keys let your apps read and change Moss data. Give each app its own key with only the scopes it needs.",
+    "create": "Create key",
+    "label": "API keys",
+    "never": "Never used",
+    "noExpiry": "No expiry",
+    "expiresSoon": "Expires soon",
+    "expired": "Expired",
+    "columns": {
+      "name": "Name",
+      "scopes": "Scopes",
+      "createdAt": "Created",
+      "lastUsedAt": "Last used",
+      "expiresAt": "Expires",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "No API keys yet",
+      "text": "Create a key to connect your website, a sync tool or your own scripts to Moss."
+    }
+  },
+  "quickstart": {
+    "title": "Make your first request",
+    "subtitle": "Send the key in the Authorization header. Every answer is JSON.",
+    "baseUrl": "Base URL",
+    "header": "Authorization header",
+    "request": "List contacts",
+    "headerHint": "Use the full key you copied when you created it."
+  },
+  "requests": {
+    "title": "Request log",
+    "subtitle": {
+      "one": "{{ count }} request in the last 24 hours, newest first",
+      "few": "{{ count }} requests in the last 24 hours, newest first",
+      "many": "{{ count }} requests in the last 24 hours, newest first"
+    },
+    "filter": "Response status",
+    "label": "Requests made with your API keys",
+    "latency": "{{ value }} ms",
+    "columns": {
+      "time": "Time",
+      "method": "Method",
+      "path": "Path",
+      "status": "Status",
+      "latency": "Latency",
+      "key": "Key"
+    },
+    "status": {
+      "all": "All",
+      "success": "Success",
+      "redirect": "Redirects",
+      "clientError": "Client errors",
+      "serverError": "Server errors"
+    },
+    "empty": {
+      "title": "No requests yet",
+      "text": "Requests show up here a few seconds after an app calls the API with one of your keys.",
+      "filtered": "No requests with this status in the last 24 hours.",
+      "action": "Show all requests"
+    }
+  },
+  "webhooks": {
+    "title": "Webhook signing",
+    "subtitle": "Moss signs every webhook with a secret, so your server can check that the call came from us.",
+    "endpointTitle": "Webhook endpoint",
+    "endpoint": "Address",
+    "current": "Current secret",
+    "currentValue": "Ends with {{ hint }}",
+    "rotated": "Changed",
+    "generator": "New signing secret",
+    "generatorText": "Generate a secret, store it on your server, then switch Moss to it.",
+    "length": "Length: {{ length }}",
+    "symbols": "Add symbols",
+    "generate": "Generate secret",
+    "use": "Switch to this secret",
+    "secret": "Generated secret",
+    "warning": "Webhooks signed with the old secret stop passing your check as soon as you switch."
+  },
+  "dialog": {
+    "title": "Create API key",
+    "createdTitle": "Your new API key",
+    "name": "Name",
+    "nameHint": "Name it after the app that will use it.",
+    "scopes": "Scopes",
+    "scopesHint": "Pick only what the app needs.",
+    "expiry": "Expires",
+    "secret": "Secret key",
+    "warning": "Copy this key now and keep it somewhere safe. You will not see it again."
+  },
+  "scopes": {
+    "contacts:read": "Read contacts",
+    "contacts:write": "Change contacts",
+    "deals:read": "Read deals",
+    "deals:write": "Change deals",
+    "invoices:read": "Read invoices",
+    "webhooks:manage": "Manage webhooks"
+  },
+  "expiry": {
+    "month": "In 30 days",
+    "quarter": "In 90 days",
+    "year": "In a year",
+    "never": "Never"
+  },
+  "placeholders": {
+    "name": "Zapier sync",
+    "scopes": "Read contacts, Read deals",
+    "expiry": "In 90 days",
+    "secret": "Generate a secret first",
+    "baseUrl": "https://api.moss.example.com/v1",
+    "header": "Authorization: Bearer mk_live_…",
+    "request": "curl https://api.moss.example.com/v1/contacts"
+  },
+  "serverErrors": {
+    "required": "Fill in this field.",
+    "taken": "A key with this name already exists.",
+    "tooShort": "Use at least 24 characters."
+  },
+  "confirmRevoke": {
+    "title": "Revoke {{ name }}?",
+    "message": "Apps that use this key stop working right away. You cannot undo this.",
+    "accept": "Revoke key",
+    "reject": "Keep key"
+  },
+  "toasts": {
+    "created": "API key created",
+    "revoked": "API key revoked",
+    "rotated": "Signing secret switched"
+  },
+  "actions": {
+    "retry": "Try again",
+    "revoke": "Revoke",
+    "cancel": "Cancel",
+    "create": "Create key",
+    "done": "Done"
+  }
+}

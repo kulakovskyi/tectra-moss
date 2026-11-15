@@ -1,0 +1,57 @@
+@reference "#moss-tailwind";
+
+.api-request-log__frame {
+  @apply grid gap-2;
+}
+
+.api-request-log__head {
+  @apply hidden gap-x-4 border-b border-border px-3 pb-2 text-xs font-medium text-muted sm:grid;
+  grid-template-columns: 5.5rem 4.5rem minmax(0, 1fr) 9.5rem 5rem 7rem;
+}
+
+.api-request-log__end {
+  @apply text-end;
+}
+
+.api-request-log__row {
+  @apply grid h-full content-center items-center gap-x-3 gap-y-1 border-b border-border px-3 text-sm sm:gap-x-4;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'method path path'
+    'status time latency';
+
+  @variant sm {
+    grid-template-columns: 5.5rem 4.5rem minmax(0, 1fr) 9.5rem 5rem 7rem;
+    grid-template-areas: 'time method path status latency key';
+  }
+}
+
+.api-request-log__time {
+  @apply text-muted tabular-nums;
+  grid-area: time;
+}
+
+.api-request-log__method {
+  @apply justify-self-start;
+  grid-area: method;
+}
+
+.api-request-log__path {
+  @apply truncate;
+  grid-area: path;
+}
+
+.api-request-log__status {
+  @apply justify-self-start;
+  grid-area: status;
+}
+
+.api-request-log__latency {
+  @apply text-end text-muted tabular-nums;
+  grid-area: latency;
+}
+
+.api-request-log__key {
+  @apply hidden truncate text-xs text-muted sm:block;
+  grid-area: key;
+}

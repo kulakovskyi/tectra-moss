@@ -1,0 +1,61 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex;
+}
+
+.billing-payment {
+  @apply flex-1;
+}
+
+.billing-payment__body {
+  @apply grid gap-5;
+}
+
+.billing-payment__card {
+  @apply grid max-w-sm gap-5 rounded-xl border border-border bg-ground p-5;
+}
+
+.billing-payment__card-top {
+  @apply flex items-center justify-between;
+}
+
+.billing-payment__brand {
+  @apply text-base font-bold italic;
+}
+
+.billing-payment__chip {
+  @apply text-xl text-muted;
+}
+
+.billing-payment__number {
+  @apply text-lg tracking-widest tabular-nums;
+}
+
+.billing-payment__card-bottom {
+  @apply flex items-center justify-between gap-3 text-xs text-muted;
+}
+
+.billing-payment__holder {
+  @apply truncate;
+}
+
+.billing-payment__expiry {
+  @apply tabular-nums;
+}
+
+.billing-payment__next {
+  @apply flex flex-col gap-1;
+}
+
+.billing-payment__next-label {
+  @apply text-sm text-muted;
+}
+
+.billing-payment__next-value {
+  @apply flex flex-wrap items-baseline gap-2 text-lg;
+}
+
+.billing-payment__next-date {
+  @apply text-sm text-muted;
+}

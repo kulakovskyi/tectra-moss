@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.user-identity {
+  @apply flex min-w-0 items-center gap-3;
+}
+
+.user-identity__text {
+  @apply flex min-w-0 flex-col;
+}
+
+.user-identity__name {
+  @apply flex min-w-0 flex-wrap items-center gap-2 font-medium;
+}
+
+.user-identity__email {
+  @apply truncate text-xs text-muted;
+}

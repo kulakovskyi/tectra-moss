@@ -1,0 +1,178 @@
+<section *transloco="let t; prefix: 'mossUsers'" class="users-page">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      members() !== null
+        ? t('subtitle.' + (members() ?? 0 | txPluralForm), { count: members() ?? 0 | txNumber })
+        : t('lead')
+    "
+  >
+    <button txButton icon="user-plus" (click)="openInviteDialog()">
+      {{ t('actions.invite') }}
+    </button>
+  </tx-page-header>
+
+  @if (summary(); as summary) {
+    <moss-users-summary [summary]="summary" />
+  }
+
+  <moss-users-filters />
+
+  @if (!usersPage() && users.isLoading()) {
+    <moss-users-skeleton />
+  } @else if (users.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadUsers()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="users-page__table">
+      <tx-table
+        lazy
+        paginator
+        showTotal
+        columnSettings
+        stateStorage="local"
+        stateKey="moss.users.table"
+        dataKey="id"
+        [rowsPerPageOptions]="pageSizes"
+        [actionsInlineCount]="inlineActions"
+        [actionsHeader]="t('columns.actions')"
+        [lazyLoadOnInit]="false"
+        [ariaLabel]="t('title')"
+        [value]="usersPage()?.items ?? []"
+        [columns]="columns()"
+        [loading]="users.isLoading()"
+        [totalRecords]="total()"
+        [first]="first()"
+        [rows]="filters.value().limit"
+        [sortField]="filters.value().sortField"
+        [sortOrder]="filters.value().sortOrder"
+        (lazyLoad)="changePage($event)"
+      >
+        <ng-template txTableCell="name" let-user>
+          <moss-user-identity
+            [user]="user"
+            [search]="filters.value().search"
+            [currentUserId]="currentUserId()"
+          />
+        </ng-template>
+        <ng-template txTableCell="role" let-user>
+          <moss-user-role-pill [role]="user.role" />
+        </ng-template>
+        <ng-template txTableCell="status" let-user>
+          <moss-user-status-pill [status]="user.status" />
+        </ng-template>
+        <ng-template txTableCell="lastActiveAt" let-user>
+          @if (user.lastActiveAt) {
+            {{ user.lastActiveAt | txRelativeTime }}
+          } @else if (user.invitedAt) {
+            <span class="users-page__muted">
+              {{ t('invitedAt', { time: user.invitedAt | txRelativeTime }) }}
+            </span>
+          }
+        </ng-template>
+        <ng-template txTableCell="joinedAt" let-user>
+          @if (user.joinedAt) {
+            {{ user.joinedAt | txDate }}
+          } @else {
+            <span class="users-page__muted">{{ t('notJoined') }}</span>
+          }
+        </ng-template>
+        <ng-template txTableActions let-user>
+          <tx-table-actions>
+            <button
+              txButton
+              severity="secondary"
+              size="small"
+              icon="user-edit"
+              *txTableAction="{ id: 'role', label: t('actions.changeRole') }"
+              [attr.aria-label]="t('actions.changeRole')"
+              [txTooltip]="t('actions.changeRole')"
+              [disabled]="busyId() === user.id"
+              (click)="openRoleDialog(user)"
+            ></button>
+            @if (user.status === UserStatus.Invited) {
+              <button
+                txButton
+                severity="info"
+                size="small"
+                icon="send"
+                *txTableAction="{ id: 'resend', label: t('actions.resendInvite') }"
+                [attr.aria-label]="t('actions.resendInvite')"
+                [txTooltip]="t('actions.resendInvite')"
+                [loading]="busyId() === user.id"
+                (click)="resendInvite(user)"
+              ></button>
+              <button
+                txButton
+                severity="danger"
+                size="small"
+                icon="times"
+                *txTableAction="{ id: 'cancel', label: t('actions.cancelInvite') }"
+                [attr.aria-label]="t('actions.cancelInvite')"
+                [txTooltip]="t('actions.cancelInvite')"
+                [disabled]="busyId() === user.id"
+                (click)="confirmCancelInvite(user)"
+              ></button>
+            }
+            @if (user.status === UserStatus.Active) {
+              <button
+                txButton
+                severity="danger"
+                size="small"
+                icon="ban"
+                *txTableAction="{ id: 'deactivate', label: t('actions.deactivate') }"
+                [attr.aria-label]="t('actions.deactivate')"
+                [txTooltip]="
+                  user.id === currentUserId() ? t('actions.selfHint') : t('actions.deactivate')
+                "
+                [disabled]="user.id === currentUserId() || busyId() === user.id"
+                (click)="confirmDeactivate(user)"
+              ></button>
+            }
+            @if (user.status === UserStatus.Deactivated) {
+              <button
+                txButton
+                severity="success"
+                size="small"
+                icon="refresh"
+                *txTableAction="{ id: 'reactivate', label: t('actions.reactivate') }"
+                [attr.aria-label]="t('actions.reactivate')"
+                [txTooltip]="t('actions.reactivate')"
+                [loading]="busyId() === user.id"
+                (click)="confirmReactivate(user)"
+              ></button>
+            }
+          </tx-table-actions>
+        </ng-template>
+        <ng-template txTableEmpty>
+          @if (filters.isInitial()) {
+            <tx-empty-state icon="users" [title]="t('empty.title')" [text]="t('empty.text')">
+              <button txButton icon="user-plus" (click)="openInviteDialog()">
+                {{ t('actions.invite') }}
+              </button>
+            </tx-empty-state>
+          } @else {
+            <tx-empty-state
+              icon="filter-slash"
+              [title]="t('filtered.title')"
+              [text]="t('filtered.text')"
+            >
+              <button
+                txButton
+                outlined
+                severity="secondary"
+                icon="filter-slash"
+                (click)="resetFilters()"
+              >
+                {{ t('filters.reset') }}
+              </button>
+            </tx-empty-state>
+          }
+        </ng-template>
+      </tx-table>
+    </div>
+  }
+</section>

@@ -1,0 +1,53 @@
+<div *transloco="let t; prefix: 'mossProfileSessions.current'" class="sessions-current">
+  <div class="sessions-current__hero">
+    <span class="sessions-current__device">
+      <tx-icon [name]="icon()" />
+      <span class="sessions-current__pulse" aria-hidden="true"></span>
+    </span>
+    <div class="sessions-current__identity">
+      <span class="sessions-current__name">{{ session().deviceName }}</span>
+      <span class="sessions-current__os">{{ session().os }}</span>
+    </div>
+    <tx-pill
+      class="sessions-current__status"
+      tone="success"
+      size="small"
+      [value]="t('activeNow')"
+    />
+  </div>
+  <div class="sessions-current__facts" role="list">
+    <div class="sessions-current__fact" role="listitem">
+      <span class="sessions-current__fact-icon"><tx-icon name="globe" /></span>
+      <span class="sessions-current__fact-text">
+        <span class="sessions-current__fact-label">{{ t('browser') }}</span>
+        <span class="sessions-current__fact-value">{{ session().browser }}</span>
+      </span>
+    </div>
+    <div class="sessions-current__fact" role="listitem">
+      <span class="sessions-current__fact-icon"><tx-icon name="map-marker" /></span>
+      <span class="sessions-current__fact-text">
+        <span class="sessions-current__fact-label">{{ t('location') }}</span>
+        <span class="sessions-current__fact-value">
+          <tx-country size="small" [showName]="false" [country]="session().country" />
+          {{ session().city }}
+        </span>
+      </span>
+    </div>
+    <div class="sessions-current__fact" role="listitem">
+      <span class="sessions-current__fact-icon"><tx-icon name="server" /></span>
+      <span class="sessions-current__fact-text">
+        <span class="sessions-current__fact-label">{{ t('ip') }}</span>
+        <span class="sessions-current__fact-value">{{ session().ip }}</span>
+      </span>
+    </div>
+    <div class="sessions-current__fact" role="listitem">
+      <span class="sessions-current__fact-icon"><tx-icon name="sign-in" /></span>
+      <span class="sessions-current__fact-text">
+        <span class="sessions-current__fact-label">{{ t('signedIn') }}</span>
+        <span class="sessions-current__fact-value">{{
+          session().signedInAt | txRelativeTime
+        }}</span>
+      </span>
+    </div>
+  </div>
+</div>

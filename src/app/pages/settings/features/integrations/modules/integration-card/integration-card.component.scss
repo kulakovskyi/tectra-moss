@@ -1,0 +1,51 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex min-w-0;
+}
+
+.integration-card {
+  @apply flex-1;
+}
+
+.integration-card__body {
+  @apply flex h-full flex-col gap-3;
+}
+
+.integration-card__head {
+  @apply flex items-center gap-3;
+}
+
+.integration-card__logo {
+  @apply flex size-11 shrink-0 items-center justify-center rounded-lg text-xl text-surface-0 ring-1 ring-border;
+
+  background-color: var(--integration-brand);
+}
+
+.integration-card__title {
+  @apply flex min-w-0 flex-1 flex-col items-start gap-1;
+}
+
+.integration-card__name {
+  @apply truncate text-base font-semibold;
+}
+
+.integration-card__switch {
+  @apply shrink-0;
+}
+
+.integration-card__description {
+  @apply m-0 flex-1 text-sm text-muted;
+}
+
+.integration-card__status {
+  @apply flex items-center gap-2 border-t border-border pt-3 text-xs text-muted;
+}
+
+.integration-card__status-icon {
+  @apply shrink-0 text-primary;
+}
+
+.integration-card__status-icon--idle {
+  @apply shrink-0;
+}

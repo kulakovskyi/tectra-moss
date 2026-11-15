@@ -1,0 +1,23 @@
+<span
+  *transloco="let t; prefix: 'mossAuditLog'"
+  class="audit-change-value"
+  [class.audit-change-value--removed]="removed()"
+  [class.audit-change-value--empty]="value() === null"
+>
+  @let current = value();
+  @if (current === null) {
+    {{ t('values.empty') }}
+  } @else if (typeof current === 'boolean') {
+    {{ current ? t('values.yes') : t('values.no') }}
+  } @else if (typeof current === 'number') {
+    @if (kind() === AuditValueKind.Money) {
+      <tx-amount [amount]="current" [currency]="currency" />
+    } @else {
+      {{ current | txNumber }}
+    }
+  } @else if (kind() === AuditValueKind.Date) {
+    {{ current | txDate }}
+  } @else {
+    {{ current }}
+  }
+</span>

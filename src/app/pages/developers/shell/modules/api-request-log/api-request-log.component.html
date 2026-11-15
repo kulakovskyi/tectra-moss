@@ -1,0 +1,45 @@
+<tx-card *transloco="let t; prefix: 'mossDevelopers'" class="api-request-log">
+  <div class="api-request-log__frame">
+    <div class="api-request-log__head" aria-hidden="true">
+      <span>{{ t('requests.columns.time') }}</span>
+      <span>{{ t('requests.columns.method') }}</span>
+      <span>{{ t('requests.columns.path') }}</span>
+      <span>{{ t('requests.columns.status') }}</span>
+      <span class="api-request-log__end">{{ t('requests.columns.latency') }}</span>
+      <span>{{ t('requests.columns.key') }}</span>
+    </div>
+    <tx-virtual-scroller
+      [ariaLabel]="t('requests.label')"
+      [items]="requests()"
+      [itemSize]="rowSize()"
+      [scrollHeight]="height"
+      [trackBy]="trackRequest"
+    >
+      <ng-template txVirtualScrollerItem [txVirtualScrollerItemOf]="requests()" let-request>
+        <div class="api-request-log__row">
+          <span class="api-request-log__time">
+            {{ request.at | txDate: TX_DATE_FORMATS.time }}
+          </span>
+          <tx-tag
+            class="api-request-log__method"
+            size="small"
+            [severity]="methodSeverity[request.method]"
+            [value]="request.method"
+          />
+          <span class="api-request-log__path">{{ request.path }}</span>
+          <tx-tag
+            class="api-request-log__status"
+            rounded
+            size="small"
+            [severity]="request.status | txHttpStatusTone"
+            [value]="request.status + ' ' + (request.status | txHttpStatusLabel)"
+          />
+          <span class="api-request-log__latency">
+            {{ t('requests.latency', { value: request.latencyMs | txNumber }) }}
+          </span>
+          <span class="api-request-log__key">{{ request.keyPrefix }}</span>
+        </div>
+      </ng-template>
+    </tx-virtual-scroller>
+  </div>
+</tx-card>

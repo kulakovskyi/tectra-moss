@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+.settings-appearance {
+  @apply grid gap-6;
+}
+
+.settings-appearance__grid {
+  @apply grid items-start gap-4 xl:grid-cols-2;
+}
+
+.settings-appearance__column {
+  @apply grid min-w-0 gap-4;
+}
+
+.settings-appearance__row {
+  @apply flex flex-wrap items-center justify-between gap-4;
+}
+
+.settings-appearance__row-text {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.settings-appearance__row-label {
+  @apply text-sm font-semibold;
+}
+
+.settings-appearance__row-hint {
+  @apply text-sm text-muted;
+}
+
+.settings-appearance__configurator {
+  @apply block max-w-md;
+}
+
+.settings-appearance__footer {
+  @apply flex w-full justify-end;
+}
+
+.settings-appearance__density {
+  @apply min-w-0 xl:sticky xl:top-6;
+}
+
+.settings-appearance__density-body {
+  @apply grid gap-5;
+}
+
+.settings-appearance__tiles {
+  @apply flex flex-wrap gap-3;
+}
+
+.settings-appearance__tile {
+  @apply min-w-40 flex-1;
+}

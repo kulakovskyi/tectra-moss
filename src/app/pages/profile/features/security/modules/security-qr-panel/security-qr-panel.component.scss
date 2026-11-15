@@ -1,0 +1,86 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block h-full;
+}
+
+.security-qr-panel {
+  @apply flex h-full flex-col items-center justify-center gap-5 p-6;
+}
+
+.security-qr-panel__frame {
+  @apply relative rounded-2xl bg-card p-4 shadow-overlay;
+
+  animation: security-qr-panel-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.security-qr-panel__code {
+  @apply block;
+}
+
+.security-qr-panel__corner {
+  @apply absolute size-7 border-solid border-primary;
+
+  border-width: 0;
+}
+
+.security-qr-panel__corner--top-start {
+  @apply -top-2 -left-2 rounded-tl-xl border-t-4 border-l-4;
+}
+
+.security-qr-panel__corner--top-end {
+  @apply -top-2 -right-2 rounded-tr-xl border-t-4 border-r-4;
+}
+
+.security-qr-panel__corner--bottom-start {
+  @apply -bottom-2 -left-2 rounded-bl-xl border-b-4 border-l-4;
+}
+
+.security-qr-panel__corner--bottom-end {
+  @apply -right-2 -bottom-2 rounded-br-xl border-r-4 border-b-4;
+}
+
+.security-qr-panel__scan {
+  @apply pointer-events-none absolute inset-x-3 top-3 h-1 rounded-full opacity-0;
+
+  background-color: color-mix(in srgb, var(--tx-primary-base) 70%, transparent);
+  animation: security-qr-panel-scan 1.6s cubic-bezier(0.65, 0, 0.35, 1) 500ms 2 both;
+}
+
+.security-qr-panel__caption {
+  @apply max-w-56 text-center text-sm text-muted;
+}
+
+@keyframes security-qr-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes security-qr-panel-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(--spacing(52));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-qr-panel__frame {
+    animation: none;
+  }
+
+  .security-qr-panel__scan {
+    @apply hidden;
+  }
+}

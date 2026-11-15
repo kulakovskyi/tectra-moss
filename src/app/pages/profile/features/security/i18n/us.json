@@ -1,0 +1,107 @@
+{
+  "title": "Two-step sign-in",
+  "subtitle": "Ask for a code from your phone after the password, so a stolen password is not enough.",
+  "status": {
+    "title": "Status",
+    "description": "How sign-in to your account is protected right now.",
+    "on": "Two-step sign-in is on",
+    "off": "Two-step sign-in is off",
+    "since": "Turned on {{ date }}",
+    "offText": "Anyone who knows your password can sign in.",
+    "method": "Authenticator app",
+    "codesLeft": "{{ left }} of {{ total }} backup codes left",
+    "setUp": "Set up two-step sign-in",
+    "regenerate": "New backup codes",
+    "disable": "Turn off"
+  },
+  "intro": {
+    "title": "How it works",
+    "description": "What changes when two-step sign-in is on.",
+    "phone": {
+      "title": "A code from your phone",
+      "hint": "After the password, Moss asks for a 6-digit code from an authenticator app."
+    },
+    "codes": {
+      "title": "Backup codes",
+      "hint": "Ten one-time codes let you in if your phone is lost or out of battery."
+    },
+    "time": {
+      "title": "Two minutes to set up",
+      "hint": "Scan a QR code, type one code, and save your backup codes."
+    }
+  },
+  "setup": {
+    "title": "Set up two-step sign-in",
+    "description": "Takes about two minutes. Keep your phone at hand.",
+    "steps": {
+      "scan": "Scan the code",
+      "verify": "Enter the code",
+      "codes": "Save backup codes"
+    },
+    "cancel": "Cancel",
+    "next": "I scanned the code",
+    "back": "Back",
+    "turnOn": "Turn on"
+  },
+  "scan": {
+    "guide": {
+      "open": "Open an authenticator app on your phone.",
+      "scan": "Add an account and scan the QR code. No camera? Type the setup key instead.",
+      "enter": "The app shows a 6-digit code that changes every 30 seconds. You need it in the next step."
+    },
+    "keyLabel": "Setup key",
+    "keyHint": "Enter it as a time-based key if the app asks.",
+    "keyPlaceholder": "ABCD EFGH IJKL MNOP",
+    "copy": "Copy setup key",
+    "copied": "Setup key copied."
+  },
+  "qr": {
+    "label": "QR code for your authenticator app",
+    "caption": "Point your authenticator app at this code."
+  },
+  "verify": {
+    "lead": "Enter the 6-digit code your authenticator app shows for Moss.",
+    "label": "Code from the app",
+    "demoHint": "Demo mode: the code is {{ code }}."
+  },
+  "codes": {
+    "warning": "Save these codes now. Each one signs you in once if you lose your phone, and you will not see them again.",
+    "label": "Backup codes",
+    "copyAll": "Copy all",
+    "download": "Download",
+    "copied": "Backup codes copied.",
+    "fileTitle": "Moss backup codes for {{ email }}",
+    "saved": "I saved my backup codes",
+    "done": "Done"
+  },
+  "newCodes": {
+    "title": "New backup codes",
+    "description": "Your earlier codes no longer work."
+  },
+  "confirmRegenerate": {
+    "title": "Create new backup codes?",
+    "message": "Your current backup codes stop working right away. Save the new ones before you leave this page.",
+    "accept": "Create new codes",
+    "reject": "Cancel"
+  },
+  "confirmDisable": {
+    "title": "Turn off two-step sign-in?",
+    "message": "Your account will be protected by the password alone, and your backup codes stop working.",
+    "accept": "Turn off",
+    "reject": "Cancel"
+  },
+  "actions": {
+    "retry": "Try again"
+  },
+  "errors": {
+    "invalidCode": "The code is not correct. Check the app and try again.",
+    "codeExpired": "The setup has expired. Cancel and start again.",
+    "offline": "No connection to the server. Check your network and try again.",
+    "generic": "Something went wrong. Try again in a moment."
+  },
+  "toasts": {
+    "enabled": "Two-step sign-in turned on.",
+    "disabled": "Two-step sign-in turned off.",
+    "regenerated": "New backup codes created."
+  }
+}

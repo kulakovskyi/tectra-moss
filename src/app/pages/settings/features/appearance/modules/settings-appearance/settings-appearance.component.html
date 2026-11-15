@@ -1,0 +1,104 @@
+<section class="settings-appearance">
+  <tx-page-header
+    *transloco="let t; prefix: 'mossSettingsAppearance'"
+    [title]="t('title')"
+    [subtitle]="t('subtitle')"
+  />
+
+  <div class="settings-appearance__grid">
+    <div class="settings-appearance__column">
+      <tx-card
+        *transloco="let t; prefix: 'mossSettingsAppearance.mode'"
+        [title]="t('title')"
+        [subtitle]="t('subtitle')"
+      >
+        <div class="settings-appearance__row">
+          <div class="settings-appearance__row-text">
+            <span class="settings-appearance__row-label">{{ t(mode()) }}</span>
+            <span class="settings-appearance__row-hint">{{ t('hint') }}</span>
+          </div>
+          <tx-switch-theme />
+        </div>
+      </tx-card>
+
+      <tx-card [title]="languageTitle()" [subtitle]="languageSubtitle()">
+        <div class="settings-appearance__row">
+          <div class="settings-appearance__row-text">
+            <span class="settings-appearance__row-label">{{ languageName() }}</span>
+            <span class="settings-appearance__row-hint">{{ languageHint() }}</span>
+          </div>
+          <tx-switch-language
+            [value]="currentLanguage()"
+            [syncLocale]="false"
+            [ariaLabel]="languageLabel()"
+            (valueChange)="changeLanguage($event)"
+          />
+        </div>
+      </tx-card>
+
+      <tx-card
+        *transloco="let t; prefix: 'mossSettingsAppearance.palette'"
+        [title]="t('title')"
+        [subtitle]="t('subtitle')"
+      >
+        <tx-theme-configurator
+          class="settings-appearance__configurator"
+          [styles]="styles()"
+          [primaries]="primaries()"
+          [surfaces]="surfaces()"
+        />
+        <div txCardFooter class="settings-appearance__footer">
+          <button
+            txButton
+            type="button"
+            text
+            severity="secondary"
+            icon="undo"
+            (click)="resetTheme()"
+          >
+            {{ t('reset') }}
+          </button>
+        </div>
+      </tx-card>
+    </div>
+
+    <tx-card
+      *transloco="let t; prefix: 'mossSettingsAppearance.density'"
+      class="settings-appearance__density"
+      [title]="t('title')"
+      [subtitle]="t('subtitle')"
+    >
+      @if (appearance.error(); as error) {
+        <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+          <button txButton txMessageActions text icon="refresh" (click)="reloadAppearance()">
+            {{ t('retry') }}
+          </button>
+        </tx-message>
+      } @else if (appearance.hasValue()) {
+        <div class="settings-appearance__density-body">
+          <tx-radio-group
+            class="settings-appearance__tiles"
+            orientation="horizontal"
+            [ariaLabel]="t('title')"
+            [disabled]="isSavingDensity()"
+            [ngModel]="density()"
+            (ngModelChange)="changeDensity($event)"
+          >
+            @for (option of densities; track option) {
+              <tx-radio-button
+                class="settings-appearance__tile"
+                tile
+                [value]="option"
+                [label]="t('options.' + option + '.label')"
+                [description]="t('options.' + option + '.description')"
+              />
+            }
+          </tx-radio-group>
+          <moss-appearance-density-preview [density]="density()" />
+        </div>
+      } @else {
+        <moss-appearance-skeleton />
+      }
+    </tx-card>
+  </div>
+</section>

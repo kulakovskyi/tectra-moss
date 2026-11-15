@@ -1,0 +1,214 @@
+<section *transloco="let t; prefix: 'mossSettingsWorkspace'" class="settings-workspace">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (workspace.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadWorkspace()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (workspace.hasValue()) {
+    @let current = workspace.value();
+    <form
+      class="settings-workspace__form"
+      [formGroup]="form"
+      txScrollToInvalid
+      (validSubmit)="saveWorkspace()"
+    >
+      <div class="settings-workspace__top">
+        <tx-card
+          class="settings-workspace__brand"
+          [title]="t('brand.title')"
+          [subtitle]="t('brand.subtitle')"
+        >
+          <div class="settings-workspace__fields">
+            <tx-field
+              [label]="t('fields.name')"
+              required
+              [errorText]="
+                fieldErrors()['name'] ? t('serverErrors.' + fieldErrors()['name']) : undefined
+              "
+            >
+              <input
+                txInput
+                fluid
+                formControlName="name"
+                autocomplete="organization"
+                [placeholder]="t('placeholders.name')"
+              />
+            </tx-field>
+
+            <tx-field [label]="t('fields.logo')" [hint]="t('hints.logo')">
+              <div class="settings-workspace__logo">
+                @if (preview().logo; as logo) {
+                  <span class="settings-workspace__logo-frame">
+                    <tx-image
+                      preview
+                      [src]="logo"
+                      [alt]="t('logoAlt', { name: preview().name })"
+                      [width]="logoSize"
+                      [height]="logoSize"
+                    />
+                  </span>
+                } @else {
+                  <tx-avatar
+                    shape="square"
+                    [size]="logoSize"
+                    tooltip="none"
+                    [name]="preview().name || current.name"
+                  />
+                }
+                <div class="settings-workspace__logo-actions">
+                  <tx-file-upload
+                    mode="basic"
+                    chooseIcon="image"
+                    [accept]="logoAccept"
+                    [maxFileSize]="logoMaxBytes"
+                    [chooseLabel]="t('actions.uploadLogo')"
+                    [ariaLabel]="t('actions.uploadLogo')"
+                    (selected)="pickLogo($event)"
+                  />
+                  @if (preview().logo) {
+                    <button
+                      txButton
+                      type="button"
+                      text
+                      severity="danger"
+                      icon="trash"
+                      (click)="removeLogo()"
+                    >
+                      {{ t('actions.removeLogo') }}
+                    </button>
+                  }
+                </div>
+              </div>
+            </tx-field>
+
+            <tx-field [label]="t('fields.brandColor')" required [hint]="t('hints.brandColor')">
+              <tx-color-picker
+                field
+                formControlName="brandColor"
+                [placeholder]="t('placeholders.brandColor')"
+                [ariaLabel]="t('fields.brandColor')"
+              />
+            </tx-field>
+          </div>
+        </tx-card>
+
+        <tx-card
+          class="settings-workspace__preview"
+          [title]="t('letterhead.title')"
+          [subtitle]="t('letterhead.subtitle')"
+        >
+          <moss-workspace-letterhead
+            [name]="preview().name"
+            [legalName]="preview().legalName"
+            [logo]="preview().logo"
+            [brandColor]="preview().brandColor"
+            [website]="preview().website"
+            [supportEmail]="preview().supportEmail"
+            [timeZone]="preview().timeZone"
+            [currency]="preview().currency"
+            [dateFormat]="preview().dateFormat"
+            [date]="sampleDate"
+          />
+        </tx-card>
+      </div>
+
+      <div class="settings-workspace__groups">
+        <tx-fieldset class="settings-workspace__group" [legend]="t('company.legend')">
+          <div class="settings-workspace__fields">
+            <tx-field [label]="t('fields.legalName')" [hint]="t('hints.legalName')">
+              <input
+                txInput
+                fluid
+                formControlName="legalName"
+                [placeholder]="t('placeholders.legalName')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.website')">
+              <input
+                txInput
+                fluid
+                type="url"
+                formControlName="website"
+                autocomplete="url"
+                [placeholder]="t('placeholders.website')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.supportEmail')" required [hint]="t('hints.supportEmail')">
+              <input
+                txInput
+                fluid
+                type="email"
+                formControlName="supportEmail"
+                autocomplete="email"
+                [placeholder]="t('placeholders.supportEmail')"
+              />
+            </tx-field>
+          </div>
+        </tx-fieldset>
+
+        <tx-fieldset class="settings-workspace__group" [legend]="t('regional.legend')">
+          <div class="settings-workspace__fields">
+            <tx-field [label]="t('fields.timeZone')" required>
+              <tx-select
+                filter
+                fluid
+                formControlName="timeZone"
+                [options]="timeZoneOptions()"
+                [placeholder]="t('placeholders.timeZone')"
+                [filterPlaceholder]="t('placeholders.timeZoneSearch')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.currency')" required [hint]="t('hints.currency')">
+              <tx-select
+                fluid
+                formControlName="currency"
+                [options]="currencyOptions()"
+                [placeholder]="t('placeholders.currency')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.dateFormat')">
+              <tx-select
+                fluid
+                formControlName="dateFormat"
+                [options]="dateFormatOptions()"
+                [placeholder]="t('placeholders.dateFormat')"
+              />
+            </tx-field>
+          </div>
+        </tx-fieldset>
+      </div>
+
+      <div class="settings-workspace__actions">
+        <span class="settings-workspace__saved">
+          {{ t('lastSaved', { time: current.updatedAt | txRelativeTime }) }}
+        </span>
+        <div class="settings-workspace__buttons">
+          <button
+            txButton
+            type="button"
+            severity="secondary"
+            text
+            [disabled]="!changes.changed() || isSaving()"
+            (click)="discardChanges()"
+          >
+            {{ t('actions.discard') }}
+          </button>
+          <button
+            txButton
+            type="submit"
+            icon="check"
+            [loading]="isSaving()"
+            [disabled]="!changes.changed() || isSaving()"
+          >
+            {{ t('actions.save') }}
+          </button>
+        </div>
+      </div>
+    </form>
+  } @else {
+    <moss-workspace-skeleton />
+  }
+</section>

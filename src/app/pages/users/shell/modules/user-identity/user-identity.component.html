@@ -1,0 +1,24 @@
+<div *transloco="let t; prefix: 'mossUsers'" class="user-identity">
+  @if (user().name; as name) {
+    <tx-avatar size="small" tooltip="none" [name]="name" [image]="user().avatar" />
+  } @else {
+    <tx-avatar size="small" tooltip="none" icon="envelope" [ariaLabel]="user().email" />
+  }
+  <div class="user-identity__text">
+    <span class="user-identity__name">
+      <tx-highlight-text [text]="user().name ?? user().email" [highlight]="search()" />
+      @if (isYou()) {
+        <tx-pill size="small" tone="primary" [value]="t('you')" />
+      }
+    </span>
+    @if (user().name) {
+      <tx-highlight-text
+        class="user-identity__email"
+        [text]="user().email"
+        [highlight]="search()"
+      />
+    } @else {
+      <span class="user-identity__email">{{ t('awaitingSignUp') }}</span>
+    }
+  </div>
+</div>

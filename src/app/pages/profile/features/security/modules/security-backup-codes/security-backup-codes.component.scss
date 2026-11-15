@@ -1,0 +1,32 @@
+@reference "#moss-tailwind";
+
+.security-backup-codes {
+  @apply flex flex-col gap-4;
+}
+
+.security-backup-codes__grid {
+  @apply grid grid-cols-2 gap-2 rounded-lg bg-ground p-3 sm:grid-cols-3 lg:grid-cols-5;
+}
+
+.security-backup-codes__code {
+  @apply rounded-md border border-border bg-card px-3 py-2 text-center font-mono text-sm font-medium tracking-wide select-all;
+
+  animation: security-backup-codes-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.security-backup-codes__tools {
+  @apply flex flex-wrap gap-2;
+}
+
+@keyframes security-backup-codes-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-backup-codes__code {
+    animation: none;
+  }
+}

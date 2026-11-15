@@ -1,0 +1,68 @@
+{
+  "title": "Integrations",
+  "subtitle": "Connect the apps your team already uses so their data shows up in Moss.",
+  "subtitleCount": "{{ connected }} of {{ total }} apps connected. Turn an app on to start syncing.",
+  "filters": {
+    "label": "Filter apps",
+    "search": "Search",
+    "category": "Category",
+    "connection": "Status",
+    "reset": "Reset filters"
+  },
+  "placeholders": {
+    "search": "GitHub or calendar",
+    "category": "Any category",
+    "connection": "Any status"
+  },
+  "categories": {
+    "productivity": "Productivity",
+    "messaging": "Messaging",
+    "marketing": "Marketing",
+    "payments": "Payments",
+    "developer": "Developer"
+  },
+  "connections": {
+    "connected": "Connected",
+    "available": "Not connected"
+  },
+  "apps": {
+    "google": "Sync Gmail threads and Calendar meetings with contacts and deals.",
+    "github": "Link commits and pull requests to tasks and customer projects.",
+    "discord": "Post won deals and new leads to a team channel.",
+    "telegram": "Get deal and task alerts in a Telegram chat.",
+    "whatsapp": "Reply to customers and log every conversation on the contact.",
+    "paypal": "Mark invoices as paid as soon as the payment arrives.",
+    "apple": "Show meetings from Apple Calendar next to your tasks.",
+    "facebook": "Turn lead form answers into new contacts automatically.",
+    "instagram": "Collect direct message leads into the inbox.",
+    "x": "Track mentions of your brand and reply from the inbox.",
+    "youtube": "See which video brought each new lead.",
+    "pinterest": "Measure which pins bring visitors to your shop."
+  },
+  "connectLabel": "Connect {{ app }}",
+  "connectedSince": "Connected {{ time }} by {{ name }}",
+  "notConnected": "Not connected yet",
+  "confirmDisconnect": {
+    "title": "Disconnect {{ app }}?",
+    "message": "Moss stops syncing with {{ app }}. Data already synced stays in Moss, and you can connect again at any time.",
+    "accept": "Disconnect",
+    "reject": "Keep connected"
+  },
+  "empty": {
+    "title": "No apps to connect yet",
+    "text": "The app catalog is empty right now. Load it again to see the apps your workspace can connect.",
+    "action": "Load again"
+  },
+  "noMatch": {
+    "title": "No apps match these filters",
+    "text": "Try another name or clear the category and status filters.",
+    "action": "Reset filters"
+  },
+  "actions": {
+    "retry": "Try again"
+  },
+  "toasts": {
+    "connected": "{{ app }} connected.",
+    "disconnected": "{{ app }} disconnected."
+  }
+}

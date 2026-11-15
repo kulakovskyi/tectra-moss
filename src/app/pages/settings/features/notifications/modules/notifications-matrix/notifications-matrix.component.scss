@@ -1,0 +1,81 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.notifications-matrix {
+  @apply grid;
+}
+
+.notifications-matrix__row {
+  @apply grid items-center gap-x-2 border-b border-border py-3 sm:gap-x-4;
+
+  grid-template-columns: minmax(0, 1fr) repeat(3, --spacing(16));
+
+  &:last-child {
+    @apply border-b-0;
+  }
+}
+
+.notifications-matrix__row--head {
+  @apply items-end pt-0 pb-3;
+}
+
+.notifications-matrix__row--all {
+  @apply rounded-lg border-b-0 bg-ground;
+}
+
+.notifications-matrix__all {
+  @apply px-3 text-sm font-medium;
+}
+
+.notifications-matrix__event-head {
+  @apply text-sm font-medium text-muted;
+}
+
+.notifications-matrix__channel {
+  @apply flex flex-col items-center gap-1 text-center text-xs font-medium sm:text-sm;
+}
+
+.notifications-matrix__channel-icon {
+  @apply text-muted;
+}
+
+.notifications-matrix__channel-label {
+  @apply leading-tight;
+}
+
+.notifications-matrix__body {
+  @apply grid;
+}
+
+.notifications-matrix__event {
+  @apply flex min-w-0 items-center gap-3;
+}
+
+.notifications-matrix__event-icon {
+  @apply hidden size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-soft-text sm:flex;
+}
+
+.notifications-matrix__event-text {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.notifications-matrix__event-label {
+  @apply text-sm font-medium;
+}
+
+.notifications-matrix__event-description {
+  @apply text-xs text-muted;
+}
+
+.notifications-matrix__cell {
+  @apply flex justify-center;
+}
+
+@media (width >= 40rem) {
+  .notifications-matrix__row {
+    grid-template-columns: minmax(0, 1fr) repeat(3, --spacing(24));
+  }
+}

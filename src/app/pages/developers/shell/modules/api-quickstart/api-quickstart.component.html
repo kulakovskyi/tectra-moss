@@ -1,0 +1,47 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDevelopers'"
+  [title]="t('quickstart.title')"
+  [subtitle]="t('quickstart.subtitle')"
+>
+  <div class="api-quickstart">
+    <tx-field [label]="t('quickstart.baseUrl')">
+      <tx-icon-field fluid>
+        <input
+          txInput
+          fluid
+          readonly
+          [value]="baseUrl()"
+          [placeholder]="t('placeholders.baseUrl')"
+          [attr.aria-label]="t('quickstart.baseUrl')"
+        />
+        <tx-input-copy />
+      </tx-icon-field>
+    </tx-field>
+    <tx-field [label]="t('quickstart.header')" [hint]="t('quickstart.headerHint')">
+      <tx-icon-field fluid>
+        <input
+          txInput
+          fluid
+          readonly
+          [value]="header()"
+          [placeholder]="t('placeholders.header')"
+          [attr.aria-label]="t('quickstart.header')"
+        />
+        <tx-input-copy />
+      </tx-icon-field>
+    </tx-field>
+    <tx-field class="api-quickstart__wide" [label]="t('quickstart.request')">
+      <tx-icon-field fluid>
+        <input
+          txInput
+          fluid
+          readonly
+          [value]="request()"
+          [placeholder]="t('placeholders.request')"
+          [attr.aria-label]="t('quickstart.request')"
+        />
+        <tx-input-copy />
+      </tx-icon-field>
+    </tx-field>
+  </div>
+</tx-card>

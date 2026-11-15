@@ -1,0 +1,67 @@
+<section *transloco="let t; prefix: 'mossSettingsBilling'" class="settings-billing">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      overview()
+        ? t('subtitlePlan', {
+            plan: t('plans.' + overview()?.plan + '.name'),
+            date: overview()?.renewsAt | txDate,
+          })
+        : t('subtitle')
+    "
+  >
+    <tx-tabs
+      variant="segmented"
+      size="small"
+      [tabs]="cycleTabs()"
+      [value]="filters.value().cycle"
+      [ariaLabel]="t('cycleLabel')"
+      (valueChange)="changeCycle($event)"
+    />
+  </tx-page-header>
+
+  @if (billing.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadBilling()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (overview(); as current) {
+    <moss-billing-plans
+      [cards]="planCards()"
+      [cycle]="filters.value().cycle"
+      [currency]="current.currency"
+      [busy]="isChangingPlan()"
+      (planSelected)="confirmPlanChange($event)"
+    />
+
+    <div class="settings-billing__row">
+      <moss-billing-usage
+        class="settings-billing__usage"
+        [meters]="meters()"
+        [apiCalls]="current.usage.apiCalls"
+        [apiCallsPercent]="apiCallsPercent()"
+      />
+      <moss-billing-payment
+        class="settings-billing__payment"
+        [method]="current.paymentMethod"
+        [nextCharge]="nextCharge()"
+        [currency]="current.currency"
+        [renewsAt]="current.renewsAt"
+      />
+    </div>
+
+    <moss-billing-invoices
+      [page]="invoicesPage()"
+      [error]="invoices.error()"
+      [loading]="invoices.isLoading()"
+      [first]="invoicesFirst()"
+      [query]="invoicesQuery.value()"
+      [fetchAll]="exportInvoices"
+      (lazyLoad)="changeInvoicesPage($event)"
+      (retry)="reloadInvoices()"
+    />
+  } @else {
+    <moss-billing-skeleton />
+  }
+</section>

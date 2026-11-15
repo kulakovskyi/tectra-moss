@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.security-skeleton {
+  @apply grid gap-5 rounded-xl border border-border bg-card p-6;
+}
+
+.security-skeleton__intro {
+  @apply grid gap-2;
+}
+
+.security-skeleton__status {
+  @apply flex flex-wrap items-center gap-4 rounded-lg bg-ground p-4;
+}
+
+.security-skeleton__lines {
+  @apply grid flex-1 gap-2;
+}

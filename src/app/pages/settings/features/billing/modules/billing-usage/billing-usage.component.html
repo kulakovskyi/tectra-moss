@@ -1,0 +1,54 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSettingsBilling.usage'"
+  class="billing-usage"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="billing-usage__body">
+    <div class="billing-usage__meters">
+      @for (meter of meters(); track meter.key) {
+        <div class="billing-usage__meter">
+          <div class="billing-usage__meter-head">
+            <span class="billing-usage__meter-name" [id]="'billing-meter-' + meter.key">
+              {{ t('meters.' + meter.key) }}
+            </span>
+            <span class="billing-usage__meter-value">
+              {{
+                t('of.' + meter.key, {
+                  used: meter.used | txNumber,
+                  limit: meter.limit | txNumber,
+                })
+              }}
+            </span>
+          </div>
+          <tx-progress-bar
+            size="small"
+            [value]="meter.used"
+            [max]="meter.limit"
+            [severity]="meter.severity"
+            [ariaLabelledBy]="'billing-meter-' + meter.key"
+          />
+        </div>
+      }
+    </div>
+    <div class="billing-usage__api">
+      <tx-knob
+        readonly
+        valueTemplate="{value}%"
+        [size]="knobSize"
+        [max]="100"
+        [ngModel]="apiCallsPercent()"
+        [ariaLabel]="t('meters.apiCalls')"
+      />
+      <span class="billing-usage__api-name">{{ t('meters.apiCalls') }}</span>
+      <span class="billing-usage__api-value">
+        {{
+          t('of.apiCalls', {
+            used: apiCalls().used | txNumber,
+            limit: apiCalls().limit | txNumber,
+          })
+        }}
+      </span>
+    </div>
+  </div>
+</tx-card>

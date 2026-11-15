@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.api-key-expiry {
+  @apply flex flex-col items-start gap-1;
+}
+
+.api-key-expiry__muted {
+  @apply text-muted;
+}

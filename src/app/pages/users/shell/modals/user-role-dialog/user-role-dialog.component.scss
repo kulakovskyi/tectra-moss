@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.user-role-dialog {
+  @apply contents;
+}
+
+.user-role-dialog__body {
+  @apply grid gap-4;
+}
+
+.user-role-dialog__options {
+  @apply grid gap-2;
+}

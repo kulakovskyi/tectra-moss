@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-4;
+}
+
+.workspace-skeleton__top {
+  @apply grid gap-4 xl:grid-cols-5;
+}
+
+.workspace-skeleton__brand {
+  @apply xl:col-span-3;
+}
+
+.workspace-skeleton__preview {
+  @apply xl:col-span-2;
+}
+
+.workspace-skeleton__groups {
+  @apply grid gap-4 xl:grid-cols-2;
+}
+
+.workspace-skeleton__actions {
+  @apply flex items-center justify-between gap-3 border-t border-border pt-4;
+}

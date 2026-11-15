@@ -45,5 +45,11 @@
   "deal": "Deal",
   "product": "Product",
   "newQuote": "New quote",
-  "invoice": "Invoice"
+  "invoice": "Invoice",
+  "settingsAppearance": "Appearance",
+  "settingsBilling": "Billing",
+  "developers": "API keys",
+  "auditLog": "Audit log",
+  "profileSecurity": "Two-step sign-in",
+  "profileSessions": "Active sessions"
 }
