@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxCookieNotice } from '@tectra-ng/blocks/cookie-notice';
+import { TxNetworkService } from '@tectra-ng/blocks/network-status';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxCard } from '@tectra-ng/ui/card';
 import { TxPill } from '@tectra-ng/ui/pill';
 import { MockFailures, MockSpeed } from '@moss-api/shared/http';
-import { MossNetworkService } from '@moss-pages/shared/network';
-import { COOKIE_PREVIEW_NAME, NETWORK_STATE_TONES } from '../../data/system-notices.data';
+import { NETWORK_STATE_TONES } from '../../data/system-notices.data';
 import { provideSystemNoticesScope } from '../../providers/transloco.provider';
 import { DemoStatesService } from '../../services/demo-states.service';
 import { DemoApiStatesComponent } from '../demo-api-states/demo-api-states.component';
@@ -29,11 +29,10 @@ import { DemoApiStatesComponent } from '../demo-api-states/demo-api-states.compo
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SystemNoticesPageComponent {
-  private mossNetworkService = inject(MossNetworkService);
+  private txNetworkService = inject(TxNetworkService);
   private demoStatesService = inject(DemoStatesService);
 
-  protected readonly cookiePreviewName = COOKIE_PREVIEW_NAME;
-  protected readonly networkState = this.mossNetworkService.status;
+  protected readonly networkState = this.txNetworkService.status;
   protected readonly networkTone = computed(() => NETWORK_STATE_TONES[this.networkState()]);
   protected readonly isOffline = computed(() => this.networkState() === 'offline');
   protected readonly isCookieNoticeShown = signal(false);
@@ -65,11 +64,11 @@ export class SystemNoticesPageComponent {
   }
 
   simulateOffline(): void {
-    this.mossNetworkService.simulateOffline();
+    this.txNetworkService.markOffline();
   }
 
   simulateOnline(): void {
-    this.mossNetworkService.simulateOnline();
+    this.txNetworkService.markOnline();
   }
 
   showCookieNotice(): void {

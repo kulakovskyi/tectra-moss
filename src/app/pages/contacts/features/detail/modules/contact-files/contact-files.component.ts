@@ -6,7 +6,7 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxFileUpload, TxFileUploadHandlerEvent } from '@tectra-ng/ui/file-upload';
 import { TxGalleria, TxGalleriaImage } from '@tectra-ng/ui/galleria';
 import { TxImage } from '@tectra-ng/ui/image';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxFileSizePipe } from '@tectra-ng/utils/file';
 import { TxRelativeTimePipe } from '@tectra-ng/utils/relative-time';
@@ -31,6 +31,7 @@ import { toFileTiles } from '../../functions/to-file-tiles';
     TxGalleria,
     TxImage,
     TxMessage,
+    TxMessageActions,
     TxSkeleton,
     TxFileSizePipe,
     TxRelativeTimePipe,

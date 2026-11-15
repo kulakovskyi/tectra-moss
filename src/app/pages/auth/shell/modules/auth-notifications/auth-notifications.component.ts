@@ -5,12 +5,13 @@ import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
 import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxIcon } from '@tectra-ng/icons';
 import { TxButton } from '@tectra-ng/ui/button';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxOverlayBadge } from '@tectra-ng/ui/overlay-badge';
 import {
   TxPopover,
   TxPopoverContent,
   TxPopoverFooter,
+  TxPopoverHeader,
   TxPopoverTrigger,
 } from '@tectra-ng/ui/popover';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
@@ -21,15 +22,10 @@ import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { AUTH_SCOPE } from '../../data/auth-scope.data';
 import {
   NOTIFICATIONS_FILTERS,
-  NOTIFICATIONS_TIMELINE_PT,
+  NOTIFICATION_KIND_ICONS,
   NOTIFICATIONS_UNREAD_MAX,
 } from '../../data/notifications.data';
-import {
-  TOP_BAR_BADGE_DT,
-  TOP_BAR_ICON_BUTTON_DT,
-  TOP_BAR_POPOVER_DT,
-} from '../../data/top-bar.data';
-import { NotificationIconPipe } from '../../pipes/notification-icon.pipe';
+import { TOP_BAR_BADGE_DT, TOP_BAR_ICON_BUTTON_DT } from '../../data/top-bar.data';
 import { toNotificationsFilter } from '../../functions/to-notifications-filter';
 import { NotificationsService } from '../../services/notifications.service';
 import { AuthNotificationItemComponent } from '../auth-notification-item/auth-notification-item.component';
@@ -43,10 +39,12 @@ import { AuthNotificationItemComponent } from '../auth-notification-item/auth-no
     TxIcon,
     TxButton,
     TxMessage,
+    TxMessageActions,
     TxOverlayBadge,
     TxPopover,
     TxPopoverContent,
     TxPopoverFooter,
+    TxPopoverHeader,
     TxPopoverTrigger,
     TxSkeleton,
     TxTabs,
@@ -54,7 +52,6 @@ import { AuthNotificationItemComponent } from '../auth-notification-item/auth-no
     TxTimelineContent,
     TxTimelineMarker,
     ErrorMessagePipe,
-    NotificationIconPipe,
     AuthNotificationItemComponent,
   ],
   templateUrl: './auth-notifications.component.html',
@@ -67,10 +64,9 @@ export class AuthNotificationsComponent {
 
   private tabTexts = translateObjectSignal('notifications.tabs', {}, AUTH_SCOPE);
 
-  protected readonly popoverDt = TOP_BAR_POPOVER_DT;
   protected readonly buttonDt = TOP_BAR_ICON_BUTTON_DT;
   protected readonly badgeDt = TOP_BAR_BADGE_DT;
-  protected readonly timelinePt = NOTIFICATIONS_TIMELINE_PT;
+  protected readonly kindIcons = NOTIFICATION_KIND_ICONS;
   protected readonly unreadMax = NOTIFICATIONS_UNREAD_MAX;
   protected readonly skeletonRows = [1, 2, 3, 4];
   protected readonly filter = this.notificationsService.filter;

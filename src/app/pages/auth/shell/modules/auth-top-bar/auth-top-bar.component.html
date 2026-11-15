@@ -23,7 +23,7 @@
     >
       <tx-avatar shape="square" [name]="user.name" [image]="user.avatar" />
     </button>
-    <tx-popover #accountPopover placement="bottom-end" [dt]="popoverDt" [ariaLabel]="t('account')">
+    <tx-popover #accountPopover placement="bottom-end" [ariaLabel]="t('account')">
       <moss-auth-account-menu
         [user]="user"
         [preferences]="isCompact()"

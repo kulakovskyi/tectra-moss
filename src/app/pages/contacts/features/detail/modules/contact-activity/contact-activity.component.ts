@@ -3,13 +3,15 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxIcon } from '@tectra-ng/icons';
 import { TxButton } from '@tectra-ng/ui/button';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxTimeline, TxTimelineContent, TxTimelineMarker } from '@tectra-ng/ui/timeline';
 import { ContactActivity } from '@moss-api/contacts';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
-import { CONTACT_DETAIL_SKELETON_ROWS, CONTACT_TIMELINE_PT } from '../../data/contact-detail.data';
-import { ContactActivityIconPipe } from '../../pipes/contact-activity-icon.pipe';
+import {
+  CONTACT_ACTIVITY_ICONS,
+  CONTACT_DETAIL_SKELETON_ROWS,
+} from '../../data/contact-detail.data';
 import { ContactActivityItemComponent } from '../contact-activity-item/contact-activity-item.component';
 
 @Component({
@@ -20,12 +22,12 @@ import { ContactActivityItemComponent } from '../contact-activity-item/contact-a
     TxIcon,
     TxButton,
     TxMessage,
+    TxMessageActions,
     TxSkeleton,
     TxTimeline,
     TxTimelineContent,
     TxTimelineMarker,
     ErrorMessagePipe,
-    ContactActivityIconPipe,
     ContactActivityItemComponent,
   ],
   templateUrl: './contact-activity.component.html',
@@ -34,7 +36,7 @@ import { ContactActivityItemComponent } from '../contact-activity-item/contact-a
 })
 export class ContactActivityComponent {
   protected readonly skeletonRows = CONTACT_DETAIL_SKELETON_ROWS;
-  protected readonly timelinePt = CONTACT_TIMELINE_PT;
+  protected readonly activityIcons = CONTACT_ACTIVITY_ICONS;
 
   readonly activity = input<ContactActivity[]>();
   readonly error = input<unknown>();

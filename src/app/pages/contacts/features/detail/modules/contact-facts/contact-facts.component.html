@@ -32,7 +32,7 @@
       <span class="contact-facts__icon"><tx-icon name="user" /></span>
       <span class="contact-facts__label">{{ t('facts.owner') }}</span>
       <span class="contact-facts__value contact-facts__value--owner">
-        <tx-avatar size="small" [name]="contact().owner.name" />
+        <tx-avatar size="small" tooltip="none" [name]="contact().owner.name" />
         {{ contact().owner.name }}
       </span>
     </div>
@@ -50,7 +50,7 @@
     <div class="contact-facts__row" role="listitem">
       <span class="contact-facts__icon"><tx-icon name="calendar" /></span>
       <span class="contact-facts__label">{{ t('facts.added') }}</span>
-      <span class="contact-facts__value">{{ contact().createdAt | mossDate }}</span>
+      <span class="contact-facts__value">{{ contact().createdAt | txDate }}</span>
     </div>
   </div>
 </section>

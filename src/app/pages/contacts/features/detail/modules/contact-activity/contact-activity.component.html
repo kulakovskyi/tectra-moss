@@ -1,13 +1,13 @@
 <ng-container *transloco="let t; prefix: 'mossContactDetail'">
   @if (activity(); as activity) {
     @if (activity.length) {
-      <tx-timeline [value]="activity" [pt]="timelinePt" [ariaLabel]="t('tabs.activity')">
-        <ng-template txTimelineMarker let-item>
+      <tx-timeline [value]="activity" [ariaLabel]="t('tabs.activity')">
+        <ng-template txTimelineMarker [txTimelineMarkerOf]="activity" let-item>
           <span class="contact-activity__marker">
-            <tx-icon [name]="item | mossContactActivityIcon" />
+            <tx-icon [name]="activityIcons[item.kind]" />
           </span>
         </ng-template>
-        <ng-template txTimelineContent let-item>
+        <ng-template txTimelineContent [txTimelineContentOf]="activity" let-item>
           <moss-contact-activity-item [activity]="item" />
         </ng-template>
       </tx-timeline>
@@ -20,13 +20,18 @@
       />
     }
   } @else if (error()) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contact-activity__error">
-        <span>{{ error() | mossErrorMessage }}</span>
-        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else {
     <div class="contact-activity__skeleton">

@@ -1,6 +1,6 @@
 <div *transloco="let t; prefix: 'mossAuth.accountMenu'" class="auth-account-menu">
   <div class="auth-account-menu__user">
-    <tx-avatar size="large" [name]="user().name" [image]="user().avatar" />
+    <tx-avatar size="large" tooltip="none" [name]="user().name" [image]="user().avatar" />
     <div class="auth-account-menu__identity">
       <span class="auth-account-menu__name">{{ user().name }}</span>
       <span class="auth-account-menu__email">{{ user().email }}</span>

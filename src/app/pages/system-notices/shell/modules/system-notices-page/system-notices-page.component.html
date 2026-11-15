@@ -78,15 +78,13 @@
       </tx-card>
     </div>
   </section>
-  @if (isCookieNoticeShown()) {
-    <tx-cookie-notice
-      [cookieName]="cookiePreviewName"
-      [maxAgeDays]="0"
-      [title]="t('cookies.notice.title')"
-      [text]="t('cookies.notice.text')"
-      [acceptLabel]="t('cookies.notice.accept')"
-      [label]="t('cookies.notice.label')"
-      (dismissed)="hideCookieNotice()"
-    />
-  }
+  <tx-cookie-notice
+    [autoShow]="false"
+    [preview]="isCookieNoticeShown()"
+    [title]="t('cookies.notice.title')"
+    [text]="t('cookies.notice.text')"
+    [acceptLabel]="t('cookies.notice.accept')"
+    [label]="t('cookies.notice.label')"
+    (dismissed)="hideCookieNotice()"
+  />
 </section>

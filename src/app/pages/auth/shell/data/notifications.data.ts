@@ -1,6 +1,4 @@
 import { TxIconName } from '@tectra-ng/icons';
-import { TxTimelinePart } from '@tectra-ng/ui/timeline';
-import { TxPassThroughPart } from '@tectra-ng/core/config';
 import { NotificationKind, NotificationsFilter, NotificationsQuery } from '@moss-api/notifications';
 
 export const NOTIFICATIONS_PAGE_QUERY: Omit<NotificationsQuery, 'filter'> = {
@@ -29,7 +27,3 @@ export const NOTIFICATION_KIND_ICONS: Record<NotificationKind, TxIconName> = {
 };
 
 export const NOTIFICATIONS_UNREAD_MAX = 9;
-
-export const NOTIFICATIONS_TIMELINE_PT: Partial<Record<TxTimelinePart, TxPassThroughPart>> = {
-  eventOpposite: { style: { flex: '0', padding: '0' } },
-};

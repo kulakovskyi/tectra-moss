@@ -3,7 +3,7 @@
     [title]="t('title')"
     [subtitle]="
       contactsPage()
-        ? t('subtitle.' + (total() | txPluralForm), { count: total() | mossNumber })
+        ? t('subtitle.' + (total() | txPluralForm), { count: total() | txNumber })
         : undefined
     "
   >
@@ -32,13 +32,10 @@
   @if (!contactsPage() && contacts.isLoading()) {
     <moss-contacts-skeleton />
   } @else if (contacts.error(); as error) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contacts-list__message">
-        <span>{{ error | mossErrorMessage }}</span>
-        <button txButton text icon="refresh" (click)="reloadContacts()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadContacts()">
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else {
     <div class="contacts-list__table">
@@ -90,7 +87,7 @@
       >
         <ng-template txTableCell="name" let-contact>
           <div class="contacts-list__person">
-            <tx-avatar size="small" [name]="contact.name" />
+            <tx-avatar size="small" tooltip="none" [name]="contact.name" />
             <div class="contacts-list__identity">
               <a class="contacts-list__link" [routerLink]="['/contacts', contact.id]">
                 <tx-highlight-text
@@ -127,7 +124,7 @@
           }
         </ng-template>
         <ng-template txTableCell="createdAt" let-contact>
-          {{ contact.createdAt | mossDate }}
+          {{ contact.createdAt | txDate }}
         </ng-template>
         <ng-template txTableActions let-contact>
           <tx-table-actions>

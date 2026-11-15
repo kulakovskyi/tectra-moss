@@ -26,11 +26,11 @@
 
   @if (notes(); as notes) {
     @if (notes.length) {
-      <tx-timeline [value]="notes" [pt]="timelinePt" [ariaLabel]="t('tabs.notes')">
-        <ng-template txTimelineMarker let-item>
+      <tx-timeline [value]="notes" [ariaLabel]="t('tabs.notes')">
+        <ng-template txTimelineMarker [txTimelineMarkerOf]="notes" let-item>
           <tx-avatar size="small" [name]="item.author.name" />
         </ng-template>
-        <ng-template txTimelineContent let-item>
+        <ng-template txTimelineContent [txTimelineContentOf]="notes" let-item>
           <moss-contact-note-item
             [note]="item"
             [people]="peopleNames()"
@@ -49,13 +49,18 @@
       />
     }
   } @else if (error()) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contact-notes__error">
-        <span>{{ error() | mossErrorMessage }}</span>
-        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else {
     <div class="contact-notes__skeleton">

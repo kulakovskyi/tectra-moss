@@ -80,5 +80,5 @@
     },
     "noEmail": "Немає пошти"
   },
-  "stepOf": "Крок {{ current }} із {{ total }}"
+  "stepOf": "Крок {{ current }} з {{ total }}"
 }

@@ -94,10 +94,6 @@
   "palette": {
     "open": "Theme settings",
     "title": "Theme",
-    "primary": "Accent",
-    "surface": "Neutral tone",
-    "style": "Style",
-    "ripple": "Click ripple",
     "styles": {
       "soft": "Soft",
       "tectra": "Classic",
@@ -138,12 +134,6 @@
       "mist": "Mist",
       "taupe": "Taupe"
     },
-    "reset": "Reset to default",
-    "styleHints": {
-      "soft": "Pill buttons, filled fields",
-      "tectra": "The base look",
-      "edge": "Sharp corners, strong borders",
-      "paper": "Underlined fields, shadows"
-    }
+    "reset": "Reset to default"
   }
 }

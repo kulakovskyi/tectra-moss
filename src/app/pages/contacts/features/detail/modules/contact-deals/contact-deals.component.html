@@ -1,12 +1,17 @@
 <div *transloco="let t; prefix: 'mossContactDetail'" class="contact-deals">
   @if (error() && !deals()) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contact-deals__error">
-        <span>{{ error() | mossErrorMessage }}</span>
-        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else if (deals() && !deals()?.length) {
     <tx-empty-state
@@ -23,10 +28,10 @@
       [columns]="columns()"
       [loading]="loading()"
     >
-      <ng-template txTableCell="stage" let-deal>
+      <ng-template txTableCell="stage" [txTableCellOf]="deals()" let-deal>
         <tx-pill
           size="small"
-          [tone]="deal | mossContactDealTone"
+          [tone]="stageTones[deal.stage]"
           [value]="t('deals.stages.' + deal.stage)"
         />
       </ng-template>
@@ -34,7 +39,7 @@
         <tx-amount [amount]="deal.amount" [currency]="deal.currency" />
       </ng-template>
       <ng-template txTableCell="closeDate" let-deal>
-        {{ deal.closeDate | mossDate }}
+        {{ deal.closeDate | txDate }}
       </ng-template>
     </tx-table>
     @if (deals()?.length) {

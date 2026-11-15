@@ -8,7 +8,7 @@ import { TxAvatar } from '@tectra-ng/ui/avatar';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxHighlightText } from '@tectra-ng/ui/highlight-text';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import {
   TxTable,
   TxTableAction,
@@ -24,6 +24,8 @@ import { TxExport, TxExportField } from '@tectra-ng/ui/export';
 import { TxClipboard } from '@tectra-ng/utils/clipboard';
 import { TxPluralFormPipe } from '@tectra-ng/utils/plural';
 import { TxRelativeTimePipe } from '@tectra-ng/utils/relative-time';
+import { TxDatePipe } from '@tectra-ng/utils/date';
+import { TxNumberPipe } from '@tectra-ng/utils/number';
 import { firstValueFrom } from 'rxjs';
 import { Contact, ContactStatus } from '@moss-api/contacts';
 import { CONTACTS_PAGE_SIZES, ContactsService } from '@moss-pages/contacts/shared/contacts-state';
@@ -46,13 +48,12 @@ import { ContactsFiltersComponent } from '../contacts-filters/contacts-filters.c
 import { ContactsSkeletonComponent } from '../contacts-skeleton/contacts-skeleton.component';
 import { ContactsBulkBarComponent } from '../contacts-bulk-bar/contacts-bulk-bar.component';
 import { MossFeaturesService } from '@moss-pages/shared/config';
-import { MossDatePipe, MossNumberPipe } from '@moss-pages/shared/i18n';
 
 @Component({
   selector: 'moss-contacts-list',
   imports: [
-    MossDatePipe,
-    MossNumberPipe,
+    TxDatePipe,
+    TxNumberPipe,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -61,6 +62,7 @@ import { MossDatePipe, MossNumberPipe } from '@moss-pages/shared/i18n';
     TxButton,
     TxHighlightText,
     TxMessage,
+    TxMessageActions,
     TxTable,
     TxTableAction,
     TxTableActions,
