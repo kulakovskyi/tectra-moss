@@ -29,8 +29,7 @@
     <tx-label subtle for="contacts-status">{{ t('filters.status') }}</tx-label>
     <tx-multiselect
       inputId="contacts-status"
-      display="comma"
-      [maxSelectedLabels]="2"
+      display="chip"
       [selectedItemsLabel]="t('filters.statusCount')"
       [placeholder]="t('placeholders.status')"
       [options]="statusOptions()"

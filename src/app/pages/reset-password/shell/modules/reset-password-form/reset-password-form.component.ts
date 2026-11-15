@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxField } from '@tectra-ng/ui/field';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxPassword } from '@tectra-ng/ui/password';
 import { TxScrollToInvalid } from '@tectra-ng/utils/form-validation';
 import { TxValidators } from '@tectra-ng/utils/validators';
@@ -27,6 +27,7 @@ import { provideResetPasswordScope } from '../../providers/transloco.provider';
     TxButton,
     TxField,
     TxMessage,
+    TxMessageActions,
     TxPassword,
     TxScrollToInvalid,
     AuthFrameComponent,

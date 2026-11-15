@@ -16,15 +16,21 @@ import { provideAuthApi } from '@moss-api/auth';
 import { provideContactsApi } from '@moss-api/contacts';
 import { provideNotificationsApi } from '@moss-api/notifications';
 import { provideMockBackend } from '@moss-api/shared/http';
-import { provideMossScrolling } from '@moss-pages/shared/scrolling';
 import { provideMossAuth } from '@moss-pages/shared/auth';
 import { redirectToErrorPage } from '@moss-pages/shared/errors';
 import { MOSS_HEADER_OFFSET, MossConfig } from '@moss-pages/shared/config';
 import { provideMossI18n, provideMossTitle } from '@moss-pages/shared/i18n';
-import { MOSS_PRESET, MossThemeService } from '@moss-pages/shared/theme';
+import {
+  MOSS_DEFAULT_RIPPLE,
+  MOSS_PRESET,
+  MOSS_STYLES,
+  MOSS_THEME_STORAGE_KEY,
+  MossThemeService,
+} from '@moss-pages/shared/theme';
 import { MOSS_CONFIG } from '@moss-pages/shared/tokens';
 import { provideTectra } from '@tectra-ng/core/config';
 import { provideTxIcons, TX_ICONS } from '@tectra-ng/icons';
+import { provideTxScrolling } from '@tectra-ng/utils/scrolling';
 import { routes } from './app.routes';
 import { apiErrorInterceptor } from './interceptors/api-error.interceptor';
 import { baseUrlInterceptor } from './interceptors/base-url.interceptor';
@@ -48,7 +54,12 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
         withFetch(),
         withInterceptors([baseUrlInterceptor, tokenInterceptor, apiErrorInterceptor]),
       ),
-      provideTectra({ preset: MOSS_PRESET, ripple: true }),
+      provideTectra({
+        preset: MOSS_PRESET,
+        ripple: MOSS_DEFAULT_RIPPLE,
+        storageKey: MOSS_THEME_STORAGE_KEY,
+        styles: MOSS_STYLES,
+      }),
       provideTxIcons(TX_ICONS),
       provideMockBackend({
         latencyMs: config.api.mockLatencyMs,
@@ -60,9 +71,9 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       ...provideMossI18n(),
       provideMossAuth(),
       ...provideMossTitle(),
-      provideAppInitializer(() => inject(MossThemeService).restoreTheme()),
+      provideAppInitializer(() => inject(MossThemeService).restoreSystemMode()),
       provideAppInitializer(() => inject(ViewportScroller).setOffset([0, MOSS_HEADER_OFFSET])),
-      provideMossScrolling(),
+      provideTxScrolling(),
     ],
   };
 }

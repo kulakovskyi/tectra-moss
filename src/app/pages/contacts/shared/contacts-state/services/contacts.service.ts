@@ -46,10 +46,8 @@ export class ContactsService {
     url: true,
   });
 
-  private readonly query = computed(() => this.filters.value(), { equal: isSameValue });
-
   readonly contacts = rxResource({
-    params: () => this.query(),
+    params: () => this.filters.value(),
     stream: ({ params }) =>
       this.contactsApiService
         .listContacts(params)
@@ -66,7 +64,8 @@ export class ContactsService {
     const loaded = this.lastLoad()?.query;
     return (
       this.contacts.isLoading() &&
-      (!loaded || !isSameValue(contactsFilterPart(loaded), contactsFilterPart(this.query())))
+      (!loaded ||
+        !isSameValue(contactsFilterPart(loaded), contactsFilterPart(this.filters.value())))
     );
   });
 
@@ -113,7 +112,7 @@ export class ContactsService {
   }
 
   exportContacts(): Promise<Contact[]> {
-    return firstValueFrom(this.contactsApiService.exportContacts(this.query()));
+    return firstValueFrom(this.contactsApiService.exportContacts(this.filters.value()));
   }
 
   updateSelectedContacts(patch: ContactsBulkPatch): Observable<Contact[]> {

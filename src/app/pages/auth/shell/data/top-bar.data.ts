@@ -1,13 +1,4 @@
-import {
-  TectraButtonTokens,
-  TectraDeepPartial,
-  TectraOverlayBadgeTokens,
-  TectraPopoverTokens,
-} from '@tectra-ng/themes';
-
-export const TOP_BAR_POPOVER_DT: TectraDeepPartial<TectraPopoverTokens> = {
-  root: { borderRadius: 'var(--tx-radius-md)' },
-};
+import { TectraButtonTokens, TectraDeepPartial, TectraOverlayBadgeTokens } from '@tectra-ng/themes';
 
 export const TOP_BAR_ICON_BUTTON_DT: TectraDeepPartial<TectraButtonTokens> = {
   root: {

@@ -16,7 +16,6 @@ import { TxPanelMenuItem } from '@tectra-ng/ui/panel-menu';
 import { TxPopover, TxPopoverTrigger } from '@tectra-ng/ui/popover';
 import { TxBreakpoints } from '@tectra-ng/utils/breakpoint';
 import { MOSS_SIGN_IN_ROUTE, MossSessionService } from '@moss-pages/shared/auth';
-import { TOP_BAR_POPOVER_DT } from '../../data/top-bar.data';
 import { AuthAccountMenuComponent } from '../auth-account-menu/auth-account-menu.component';
 import { AuthNotificationsComponent } from '../auth-notifications/auth-notifications.component';
 import { AuthThemePaletteComponent } from '../auth-theme-palette/auth-theme-palette.component';
@@ -48,7 +47,6 @@ export class AuthTopBarComponent {
 
   readonly menu = input.required<TxPanelMenuItem[]>();
 
-  protected readonly popoverDt = TOP_BAR_POPOVER_DT;
   protected readonly features = this.mossFeaturesService.features;
   protected readonly user = this.mossSessionService.user;
   protected readonly isCompact = this.txBreakpoints.isTablet;

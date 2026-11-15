@@ -19,8 +19,6 @@ import { AuthTopBarComponent } from '../auth-top-bar/auth-top-bar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthLayoutComponent {
-  protected readonly brandName = 'Moss';
-
   private menuTexts = translateObjectSignal('menu', {}, AUTH_SCOPE);
 
   protected readonly menuLabel = computed(() => this.menuTexts()?.['label'] ?? '');

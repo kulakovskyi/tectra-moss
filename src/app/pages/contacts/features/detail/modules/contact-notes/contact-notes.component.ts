@@ -5,12 +5,12 @@ import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxAvatar } from '@tectra-ng/ui/avatar';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxMentionItem, TxMentionTextarea } from '@tectra-ng/ui/mention-textarea';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxTimeline, TxTimelineContent, TxTimelineMarker } from '@tectra-ng/ui/timeline';
 import { ContactNote } from '@moss-api/contacts';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
-import { CONTACT_DETAIL_SKELETON_ROWS, CONTACT_TIMELINE_PT } from '../../data/contact-detail.data';
+import { CONTACT_DETAIL_SKELETON_ROWS } from '../../data/contact-detail.data';
 import { ContactNoteItemComponent } from '../contact-note-item/contact-note-item.component';
 
 @Component({
@@ -23,6 +23,7 @@ import { ContactNoteItemComponent } from '../contact-note-item/contact-note-item
     TxButton,
     TxMentionTextarea,
     TxMessage,
+    TxMessageActions,
     TxSkeleton,
     TxTimeline,
     TxTimelineContent,
@@ -36,7 +37,6 @@ import { ContactNoteItemComponent } from '../contact-note-item/contact-note-item
 })
 export class ContactNotesComponent {
   protected readonly skeletonRows = CONTACT_DETAIL_SKELETON_ROWS;
-  protected readonly timelinePt = CONTACT_TIMELINE_PT;
 
   readonly notes = input<ContactNote[]>();
   readonly error = input<unknown>();

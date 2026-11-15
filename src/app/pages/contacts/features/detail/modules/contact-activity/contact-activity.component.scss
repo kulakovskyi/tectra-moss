@@ -4,10 +4,6 @@
   @apply grid size-8 place-items-center rounded-full bg-primary-soft text-sm text-primary-soft-text;
 }
 
-.contact-activity__error {
-  @apply flex flex-wrap items-center justify-between gap-2;
-}
-
 .contact-activity__skeleton {
   @apply grid gap-5;
 }

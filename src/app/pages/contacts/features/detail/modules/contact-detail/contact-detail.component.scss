@@ -27,7 +27,3 @@
 .contact-detail__missing {
   @apply rounded-lg bg-card p-6 ring-1 ring-border;
 }
-
-.contact-detail__message {
-  @apply flex flex-wrap items-center justify-between gap-2;
-}

@@ -1,4 +1,4 @@
-import { createMossPreset } from '../functions/create-moss-preset';
+import { createTectraPreset } from '@tectra-ng/themes';
 import { MOSS_DEFAULT_THEME } from './moss-theme.data';
 
-export const MOSS_PRESET = createMossPreset(MOSS_DEFAULT_THEME);
+export const MOSS_PRESET = createTectraPreset(MOSS_DEFAULT_THEME);

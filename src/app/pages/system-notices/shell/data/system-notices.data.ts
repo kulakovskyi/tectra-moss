@@ -8,8 +8,6 @@ export const NETWORK_STATE_TONES: Record<TxNetworkState, TxPillTone> = {
   restored: 'info',
 };
 
-export const COOKIE_PREVIEW_NAME = 'moss.cookies-preview';
-
 export const DEMO_SPEEDS: readonly MockSpeed[] = ['normal', 'slow'];
 
 export const DEMO_FAILURES: readonly MockFailures[] = ['none', 'sometimes', 'always'];

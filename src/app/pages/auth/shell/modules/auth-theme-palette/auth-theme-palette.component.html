@@ -10,81 +10,17 @@
     [attr.aria-label]="t('open')"
     [txPopoverTrigger]="panel"
   ></button>
-  <tx-popover #panel placement="bottom-end" [header]="t('title')" [dt]="popoverDt">
-    <div class="auth-theme-palette">
-      <div class="auth-theme-palette__section">
-        <div class="auth-theme-palette__heading">
-          <span class="auth-theme-palette__label">{{ t('primary') }}</span>
-          <span class="auth-theme-palette__value">{{ t('primaries.' + theme().primary) }}</span>
-        </div>
-        <tx-radio-group
-          orientation="horizontal"
-          [pt]="swatchesPt"
-          [formControl]="primaryControl"
-          [ariaLabel]="t('primary')"
-          (changed)="selectPrimary()"
-        >
-          @for (swatch of primarySwatches; track swatch.value) {
-            <tx-radio-button
-              size="large"
-              [value]="swatch.value"
-              [dt]="swatch.dt"
-              [pt]="swatchPt"
-              [ariaLabel]="t('primaries.' + swatch.value)"
-            />
-          }
-        </tx-radio-group>
-      </div>
-
-      <div class="auth-theme-palette__section">
-        <div class="auth-theme-palette__heading">
-          <span class="auth-theme-palette__label">{{ t('surface') }}</span>
-          <span class="auth-theme-palette__value">{{ t('surfaces.' + theme().surface) }}</span>
-        </div>
-        <tx-radio-group
-          orientation="horizontal"
-          [pt]="swatchesPt"
-          [formControl]="surfaceControl"
-          [ariaLabel]="t('surface')"
-          (changed)="selectSurface()"
-        >
-          @for (swatch of surfaceSwatches; track swatch.value) {
-            <tx-radio-button
-              size="large"
-              [value]="swatch.value"
-              [dt]="swatch.dt"
-              [pt]="swatchPt"
-              [ariaLabel]="t('surfaces.' + swatch.value)"
-            />
-          }
-        </tx-radio-group>
-      </div>
-
-      <div class="auth-theme-palette__section">
-        <div class="auth-theme-palette__heading">
-          <span class="auth-theme-palette__label">{{ t('style') }}</span>
-          <span class="auth-theme-palette__value">{{ t('styleHints.' + theme().style) }}</span>
-        </div>
-        <tx-tabs
-          size="small"
-          [tabs]="styleTabs()"
-          [value]="theme().style"
-          [ariaLabel]="t('style')"
-          (valueChange)="selectStyle($event)"
-        />
-      </div>
-
-      <div class="auth-theme-palette__footer">
-        <tx-toggle-switch
-          size="small"
-          [label]="t('ripple')"
-          [formControl]="rippleControl"
-          (changed)="changeRipple()"
-        />
-        <button txButton type="button" link size="small" (click)="resetTheme()">
-          {{ t('reset') }}
-        </button>
-      </div>
+  <tx-popover #panel placement="bottom-end" [header]="t('title')">
+    <tx-theme-configurator
+      class="auth-theme-palette"
+      [styles]="styles()"
+      [primaries]="primaries()"
+      [surfaces]="surfaces()"
+    />
+    <div txPopoverFooter class="auth-theme-palette__footer">
+      <button txButton type="button" link size="small" (click)="resetTheme()">
+        {{ t('reset') }}
+      </button>
     </div>
   </tx-popover>
 </ng-container>

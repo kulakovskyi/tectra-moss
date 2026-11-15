@@ -10,13 +10,10 @@
       </tx-empty-state>
     </div>
   } @else if (contact.error(); as error) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contact-detail__message">
-        <span>{{ error | mossErrorMessage }}</span>
-        <button txButton text icon="refresh" (click)="reloadContact()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadContact()">
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else if (contact.value(); as contact) {
     <tx-page-header [title]="contact.name" [subtitle]="contact.jobTitle + ' · ' + contact.company">
@@ -47,7 +44,6 @@
           <tx-tabs
             variant="line"
             lazy
-            scrollable
             [tabs]="tabs()"
             [value]="tab()"
             [ariaLabel]="t('tabs.label')"

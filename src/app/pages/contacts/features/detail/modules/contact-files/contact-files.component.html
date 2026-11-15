@@ -3,6 +3,7 @@
     multiple
     auto
     customUpload
+    [keepUploaded]="false"
     [accept]="accept"
     [maxFileSize]="maxFileSize"
     [description]="t('files.hint')"
@@ -99,13 +100,18 @@
       />
     }
   } @else if (error()) {
-    <tx-message severity="danger" icon="exclamation-circle">
-      <div class="contact-files__error">
-        <span>{{ error() | mossErrorMessage }}</span>
-        <button txButton type="button" text size="small" icon="refresh" (click)="retried.emit()">
-          {{ t('actions.retry') }}
-        </button>
-      </div>
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
     </tx-message>
   } @else {
     <div class="contact-files__grid">

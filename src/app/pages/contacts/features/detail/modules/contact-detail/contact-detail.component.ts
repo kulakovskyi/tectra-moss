@@ -18,7 +18,7 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxCard } from '@tectra-ng/ui/card';
 import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxFileUploadHandlerEvent } from '@tectra-ng/ui/file-upload';
-import { TxMessage } from '@tectra-ng/ui/message';
+import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import {
   TxTabItem,
   TxTabPanel,
@@ -58,6 +58,7 @@ import { ContactSummaryComponent } from '../contact-summary/contact-summary.comp
     TxPageHeader,
     TxButton,
     TxMessage,
+    TxMessageActions,
     TxGoBack,
     ErrorMessagePipe,
     ContactDetailSkeletonComponent,
@@ -131,7 +132,9 @@ export class ContactDetailComponent {
 
   constructor() {
     effect(() => {
-      this.txTitle.setPage(this.contact.hasValue() ? this.contact.value()?.name : undefined);
+      this.txTitle.setPage(this.contact.hasValue() ? this.contact.value()?.name : undefined, {
+        translate: false,
+      });
     });
   }
 

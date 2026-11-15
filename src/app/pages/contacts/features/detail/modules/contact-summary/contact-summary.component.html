@@ -1,5 +1,5 @@
 <section *transloco="let t; prefix: 'mossContactDetail'" class="contact-summary">
-  <tx-avatar size="xlarge" [name]="contact().name" />
+  <tx-avatar size="xlarge" tooltip="none" [name]="contact().name" />
   <div class="contact-summary__identity">
     <h2 class="contact-summary__name">{{ contact().name }}</h2>
     <span class="contact-summary__role">{{ contact().jobTitle }} · {{ contact().company }}</span>

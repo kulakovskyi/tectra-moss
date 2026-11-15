@@ -7,7 +7,7 @@
         <tx-pill tone="success" size="small" icon="verified" [value]="t('verified')" />
         @if (verifiedAt(); as verifiedAt) {
           <span class="email-current__since">
-            {{ t('since', { date: verifiedAt | mossDate }) }}
+            {{ t('since', { date: verifiedAt | txDate }) }}
           </span>
         }
       </span>

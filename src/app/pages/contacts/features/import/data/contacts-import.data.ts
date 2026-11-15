@@ -69,5 +69,5 @@ export const CONTACTS_IMPORT_SAMPLE_URL = '/demo/contacts-sample.csv';
 export const CONTACTS_IMPORT_POLL_DELAY = MS_IN_SECOND / 2;
 
 export const CONTACTS_IMPORT_WIZARD_DT: TectraDeepPartial<TectraWizardTokens> = {
-  layout: { minHeight: '46rem' },
+  layout: { minHeight: '34rem' },
 };

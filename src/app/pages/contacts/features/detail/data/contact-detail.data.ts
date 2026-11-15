@@ -3,7 +3,6 @@ import { TxIconName } from '@tectra-ng/icons';
 import { TxImagePart } from '@tectra-ng/ui/image';
 import { TxPillTone } from '@tectra-ng/ui/pill';
 import { TxTableColumn } from '@tectra-ng/ui/table';
-import { TxTimelinePart } from '@tectra-ng/ui/timeline';
 import { ContactActivityKind, ContactDealStage } from '@moss-api/contacts';
 import { ContactDetailTab } from '../types/contact-detail-tab.enum';
 
@@ -49,10 +48,6 @@ export const BYTES_IN_MEGABYTE = 1024 * 1024;
 export const CONTACT_FILE_MAX_SIZE = 10 * BYTES_IN_MEGABYTE;
 
 export const CONTACT_FILE_ACCEPT = 'image/*,.pdf,.csv,.xlsx,.docx';
-
-export const CONTACT_TIMELINE_PT: Partial<Record<TxTimelinePart, TxPassThroughPart>> = {
-  eventOpposite: { style: { flex: '0', padding: '0' } },
-};
 
 export const CONTACT_FILE_IMAGE_PT: Partial<Record<TxImagePart, TxPassThroughPart>> = {
   root: { style: { display: 'block', width: '100%', height: '100%' } },
