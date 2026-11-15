@@ -1,0 +1,21 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDashboard.activity'"
+  class="dashboard-activity"
+  [title]="t('title')"
+>
+  <tx-timeline [value]="activity()" [ariaLabel]="t('title')">
+    <ng-template txTimelineMarker [txTimelineMarkerOf]="activity()" let-item>
+      <span class="dashboard-activity__marker">
+        <tx-icon [name]="icons[item.kind]" />
+      </span>
+    </ng-template>
+    <ng-template txTimelineContent [txTimelineContentOf]="activity()" let-item>
+      <div class="dashboard-activity__item">
+        <span class="dashboard-activity__text">
+          {{ t('kinds.' + item.kind, { actor: item.actor, subject: item.subject }) }}
+        </span>
+        <span class="dashboard-activity__time">{{ item.at | txRelativeTime }}</span>
+      </div>
+    </ng-template>
+  </tx-timeline>
+</tx-card>

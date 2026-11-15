@@ -1,0 +1,20 @@
+<tx-card
+  *transloco="let t; prefix: 'mossOrgChart.tree'"
+  class="org-chart-tree"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-org-chart
+    [nodes]="nodes()"
+    [highlightIds]="matches()"
+    [focusId]="matches()[0] ?? null"
+    [labels]="labels()"
+    [height]="height"
+    [dt]="tokens"
+    [busy]="loading()"
+    (nodeToggle)="toggleNode($event)"
+    (expandAll)="expandAll(true)"
+    (collapseAll)="expandAll(false)"
+    (searchChange)="search($event)"
+  />
+</tx-card>

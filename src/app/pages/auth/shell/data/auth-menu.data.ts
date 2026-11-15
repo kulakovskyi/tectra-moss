@@ -9,6 +9,7 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
       { key: 'companies', icon: 'building', route: '/companies' },
       { key: 'deals', icon: 'objects-column', route: '/deals' },
       { key: 'tasks', icon: 'list-check', route: '/tasks', badge: 3 },
+      { key: 'projects', icon: 'calendar-clock', route: '/projects' },
     ],
   },
   {
@@ -18,9 +19,11 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
         key: 'reports',
         icon: 'chart-line',
         children: [
-          { key: 'reportsRevenue', icon: 'dollar', route: '/reports/revenue' },
+          { key: 'reportsSales', icon: 'chart-line', route: '/reports/sales' },
           { key: 'reportsPipeline', icon: 'filter', route: '/reports/pipeline' },
-          { key: 'reportsActivity', icon: 'chart-bar', route: '/reports/activity' },
+          { key: 'reportsTeam', icon: 'chart-bar', route: '/reports/team' },
+          { key: 'reportsFinance', icon: 'wallet', route: '/reports/finance' },
+          { key: 'reportsBuilder', icon: 'sliders-h', route: '/reports/builder' },
         ],
       },
     ],
@@ -29,6 +32,7 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
     key: 'team',
     items: [
       { key: 'users', icon: 'users', route: '/users' },
+      { key: 'orgChart', icon: 'sitemap', route: '/org-chart' },
       {
         key: 'settings',
         icon: 'cog',

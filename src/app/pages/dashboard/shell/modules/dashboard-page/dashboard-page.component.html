@@ -2,30 +2,64 @@
   @if (user(); as user) {
     <tx-page-header
       [title]="t('title', { name: user.name })"
-      [subtitle]="t('subtitle', { company: user.company, role: t('roles.' + user.role) })"
+      [subtitle]="t('subtitle', { company: user.company })"
     />
+  }
+
+  @if (dashboard.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadDashboard()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="chart-line"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <a txButton icon="upload" routerLink="/contacts/import">{{ t('empty.action') }}</a>
+    </tx-empty-state>
+  } @else if (dashboard.value(); as data) {
+    <moss-dashboard-kpis [kpis]="data.kpis" [currency]="data.currency" />
     <div class="dashboard-page__grid">
-      <tx-card>
-        <div class="dashboard-page__welcome-body">
-          <tx-mascot size="72px" state="happy" />
-          <div class="dashboard-page__welcome-text">
-            <h2 class="dashboard-page__welcome-title">{{ t('welcome.title') }}</h2>
-            <p class="dashboard-page__welcome-description">{{ t('welcome.text') }}</p>
-          </div>
-        </div>
-      </tx-card>
-      <tx-card [title]="t('shortcuts.title')">
-        <div class="dashboard-page__shortcut-list">
-          @for (shortcut of shortcuts; track shortcut.key) {
-            <tx-action-tile
-              [icon]="shortcut.icon"
-              [title]="t('shortcuts.' + shortcut.key + '.title')"
-              [text]="t('shortcuts.' + shortcut.key + '.text')"
-              (tileClick)="openShortcut(shortcut.route)"
-            />
-          }
-        </div>
-      </tx-card>
+      <div class="dashboard-page__cell dashboard-page__cell--wide">
+        @defer (on viewport) {
+          <moss-dashboard-revenue [months]="data.revenue" [currency]="data.currency" />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="dashboard-page__cell">
+        @defer (on viewport) {
+          <moss-dashboard-quota [quota]="data.quota" [currency]="data.currency" />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="dashboard-page__cell dashboard-page__cell--wide">
+        @defer (on viewport) {
+          <moss-dashboard-stages [stages]="data.stages" />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="dashboard-page__cell">
+        @defer (on viewport) {
+          <moss-dashboard-sellers [sellers]="data.sellers" [currency]="data.currency" />
+        } @placeholder {
+          <tx-skeleton height="24rem" />
+        }
+      </div>
+      <div class="dashboard-page__cell dashboard-page__cell--wide">
+        <moss-dashboard-activity [activity]="data.activity" />
+      </div>
+      <div class="dashboard-page__cell">
+        <moss-dashboard-shortcuts />
+      </div>
     </div>
+  } @else {
+    <moss-dashboard-skeleton />
   }
 </section>

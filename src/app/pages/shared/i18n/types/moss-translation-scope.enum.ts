@@ -29,4 +29,11 @@ export enum MossTranslationScope {
   ProfileEmail = 'mossProfileEmail',
   ProfilePassword = 'mossProfilePassword',
   SystemNotices = 'mossSystemNotices',
+  SalesReport = 'mossSalesReport',
+  PipelineReport = 'mossPipelineReport',
+  TeamReport = 'mossTeamReport',
+  FinanceReport = 'mossFinanceReport',
+  ReportBuilder = 'mossReportBuilder',
+  ProjectsTimeline = 'mossProjects',
+  OrgChartPage = 'mossOrgChart',
 }

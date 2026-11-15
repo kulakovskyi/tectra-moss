@@ -1,0 +1,19 @@
+<tx-card
+  *transloco="let t; prefix: 'mossPipelineReport.flows'"
+  class="pipeline-flows"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <div class="pipeline-flows__canvas">
+    <tx-sankey-chart
+      class="pipeline-flows__chart"
+      showValues
+      valueFormat="integer"
+      [height]="height"
+      [nodes]="nodes()"
+      [links]="links()"
+      [loading]="loading()"
+      [ariaLabel]="t('title')"
+    />
+  </div>
+</tx-card>

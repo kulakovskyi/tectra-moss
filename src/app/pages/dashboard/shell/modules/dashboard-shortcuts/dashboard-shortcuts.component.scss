@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.dashboard-shortcuts {
+  @apply h-full;
+}
+
+.dashboard-shortcuts__list {
+  @apply grid gap-3;
+}

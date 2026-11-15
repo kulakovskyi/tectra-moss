@@ -1,0 +1,123 @@
+{
+  "title": "Конструктор звітів",
+  "subtitle": "Оберіть показник, розріз і період. Графік оновлюється з кожною зміною.",
+  "retry": "Спробувати ще раз",
+  "controls": {
+    "title": "Ваш звіт",
+    "subtitle": "Що рахувати і як розбити.",
+    "metric": "Показник",
+    "breakdown": "Розбити за",
+    "scope": "Де",
+    "scopeHint": "Залиште порожнім, щоб бачити всі країни.",
+    "period": "Період",
+    "chart": "Графік",
+    "reset": "Скинути звіт"
+  },
+  "placeholders": {
+    "breakdown": "Команда",
+    "scope": "Увесь світ",
+    "period": "01.12.2025 – 30.11.2026"
+  },
+  "metrics": {
+    "revenue": "Виручка",
+    "newDeals": "Нові угоди",
+    "meetings": "Призначені зустрічі",
+    "calls": "Дзвінки",
+    "newContacts": "Нові контакти"
+  },
+  "breakdownGroups": {
+    "people": "Люди",
+    "customers": "Клієнти",
+    "deals": "Угоди"
+  },
+  "breakdowns": {
+    "seller": "Продавець",
+    "team": "Команда",
+    "industry": "Галузь",
+    "companySize": "Розмір компанії",
+    "source": "Джерело ліда",
+    "plan": "Тариф"
+  },
+  "by": {
+    "seller": "за продавцями",
+    "team": "за командами",
+    "industry": "за галузями",
+    "companySize": "за розміром компаній",
+    "source": "за джерелами лідів",
+    "plan": "за тарифами"
+  },
+  "regions": {
+    "northAmerica": "Північна Америка",
+    "europe": "Європа",
+    "asiaPacific": "Азія й Океанія"
+  },
+  "wholeRegions": {
+    "northAmerica": "Уся Північна Америка",
+    "europe": "Уся Європа",
+    "asiaPacific": "Уся Азія й Океанія"
+  },
+  "charts": {
+    "line": "Лінія",
+    "column": "Стовпці",
+    "pie": "Кругова"
+  },
+  "segments": {
+    "team": {
+      "inbound": "Вхідні",
+      "outbound": "Вихідні",
+      "partners": "Партнери",
+      "enterprise": "Великі клієнти"
+    },
+    "industry": {
+      "software": "Програмне забезпечення",
+      "retail": "Роздріб",
+      "healthcare": "Медицина",
+      "finance": "Фінанси",
+      "manufacturing": "Виробництво"
+    },
+    "companySize": {
+      "small": "Малий бізнес",
+      "midMarket": "Середній бізнес",
+      "enterprise": "Великий бізнес"
+    },
+    "source": {
+      "website": "Сайт",
+      "referral": "Рекомендації",
+      "events": "Події",
+      "outbound": "Холодні контакти",
+      "partners": "Партнери"
+    },
+    "plan": {
+      "starter": "Starter",
+      "growth": "Growth",
+      "scale": "Scale"
+    }
+  },
+  "summary": {
+    "label": "Підсумки звіту",
+    "total": "Усього",
+    "top": "Найбільша частка",
+    "topMeta": "{{ share }} від загального",
+    "average": {
+      "month": "За місяць",
+      "week": "За тиждень"
+    },
+    "averageMeta": {
+      "one": "Середнє за {{ count }} період",
+      "few": "Середнє за {{ count }} періоди",
+      "many": "Середнє за {{ count }} періодів"
+    }
+  },
+  "chart": {
+    "title": "{{ metric }} {{ by }}",
+    "subtitle": "{{ scope }}, з {{ from }} до {{ to }}",
+    "worldwide": "Увесь світ",
+    "total": "Усього"
+  },
+  "empty": {
+    "title": "Для цього звіту немає даних",
+    "text": "За цими налаштуваннями нічого не записано. Спробуйте інший період або почніть зі звіту про продажі.",
+    "action": "Скинути звіт",
+    "salesAction": "Відкрити звіт про продажі"
+  }
+}

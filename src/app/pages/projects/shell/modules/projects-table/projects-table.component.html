@@ -1,0 +1,39 @@
+<tx-card
+  *transloco="let t; prefix: 'mossProjects'"
+  class="projects-table"
+  [title]="t('table.title')"
+  [subtitle]="t('table.subtitle')"
+>
+  <tx-table dataKey="id" [value]="projects()" [columns]="columns()">
+    <ng-template txTableCell="customer" [txTableCellOf]="projects()" let-project>
+      <span class="projects-table__customer">{{ project.customer }}</span>
+    </ng-template>
+    <ng-template txTableCell="owner" [txTableCellOf]="projects()" let-project>
+      <span class="projects-table__owner">
+        <tx-avatar size="small" [name]="project.ownerName" />
+        {{ project.ownerName }}
+      </span>
+    </ng-template>
+    <ng-template txTableCell="progress" [txTableCellOf]="projects()" let-project>
+      <tx-progress-bar
+        class="projects-table__progress"
+        size="small"
+        showValue
+        [value]="project.progress"
+        [severity]="healthProgress[project.health]"
+        [ariaLabel]="t('table.progress', { customer: project.customer })"
+      />
+    </ng-template>
+    <ng-template txTableCell="goLive" [txTableCellOf]="projects()" let-project>
+      {{ project.goLive | txDate: dayFormat : dateZone }}
+    </ng-template>
+    <ng-template txTableCell="health" [txTableCellOf]="projects()" let-project>
+      <tx-pill
+        size="small"
+        [tone]="healthTones[project.health]"
+        [icon]="healthIcons[project.health]"
+        [value]="t('health.' + project.health)"
+      />
+    </ng-template>
+  </tx-table>
+</tx-card>

@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.report-builder-controls__fields {
+  @apply grid gap-5;
+}
+
+.report-builder-controls__option {
+  @apply inline-flex items-center gap-2;
+}
+
+.report-builder-controls__option-icon {
+  @apply text-muted;
+}
+
+.report-builder-controls__reset {
+  @apply justify-self-start;
+}

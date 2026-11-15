@@ -1,0 +1,16 @@
+<tx-card
+  *transloco="let t; prefix: 'mossPipelineReport.funnel'"
+  class="pipeline-funnel"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-funnel-chart
+    showConversion
+    valueFormat="integer"
+    [height]="height"
+    [dt]="tokens"
+    [items]="items()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

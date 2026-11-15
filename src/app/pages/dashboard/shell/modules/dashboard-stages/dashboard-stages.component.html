@@ -1,0 +1,17 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDashboard.stages'"
+  class="dashboard-stages"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-column-chart
+    [stacked]="false"
+    legendPosition="top"
+    legendAlign="end"
+    valueFormat="integer"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

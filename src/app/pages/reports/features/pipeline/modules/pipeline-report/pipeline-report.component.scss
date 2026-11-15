@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.pipeline-report {
+  @apply grid gap-6;
+}
+
+.pipeline-report__owner {
+  @apply w-full sm:w-56;
+}
+
+.pipeline-report__grid {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.pipeline-report__cell {
+  @apply min-w-0;
+}
+
+.pipeline-report__cell--wide {
+  @apply lg:col-span-3;
+}

@@ -1,0 +1,17 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTeamReport.activity'"
+  class="team-activity"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-heatmap
+    [groups]="groups()"
+    [rows]="rows()"
+    [legend]="legend()"
+    [scaleSteps]="levels"
+    [scaleMin]="0"
+    [scaleMax]="scaleMax()"
+    [dt]="dt"
+    [labels]="{ rowHeader: t('day'), empty: t('none'), region: t('title') }"
+  />
+</tx-card>

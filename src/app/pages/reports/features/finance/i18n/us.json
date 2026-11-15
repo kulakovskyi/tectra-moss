@@ -1,0 +1,90 @@
+{
+  "title": "Finance",
+  "subtitle": "How the pipeline moved, where the cash went and which teams hit their targets",
+  "periodLabel": "Report period",
+  "periods": {
+    "quarter": "Quarter",
+    "halfYear": "6 months",
+    "year": "12 months"
+  },
+  "retry": "Try again",
+  "empty": {
+    "title": "No finance numbers yet",
+    "text": "Pipeline moves, cash flow and spend show up here once the first deals are won and invoiced.",
+    "action": "Open deals"
+  },
+  "dealFlow": {
+    "title": "Weekly pipeline value",
+    "subtitle": "Where open deal value started, peaked, dipped and ended each week. Bars below count the deals that moved.",
+    "axis": "Open pipeline"
+  },
+  "cashFlow": {
+    "title": "Cash flow",
+    "subtitle": "From opening to closing cash: what came in and what went out",
+    "steps": {
+      "openingCash": "Opening cash",
+      "newDeals": "New deals",
+      "renewals": "Renewals",
+      "refunds": "Refunds",
+      "payroll": "Payroll",
+      "marketing": "Marketing",
+      "operations": "Tools and office",
+      "closingCash": "Closing cash"
+    }
+  },
+  "spend": {
+    "title": "Spend by category",
+    "subtitle": "Bigger tiles cost more",
+    "groups": {
+      "people": "People",
+      "marketing": "Marketing",
+      "software": "Software",
+      "travel": "Travel",
+      "office": "Office"
+    },
+    "items": {
+      "sales": "Sales team",
+      "support": "Support team",
+      "success": "Customer success",
+      "ads": "Ads",
+      "events": "Events",
+      "content": "Content",
+      "crm": "CRM",
+      "email": "Email tools",
+      "analytics": "Analytics",
+      "flights": "Flights",
+      "hotels": "Hotels",
+      "rent": "Rent",
+      "equipment": "Equipment"
+    }
+  },
+  "regions": {
+    "title": "Revenue by region",
+    "subtitle": "Won revenue against target for each region, team and seller",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "export": "Export",
+    "columns": {
+      "level": "Level",
+      "name": "Region, team or seller",
+      "revenue": "Revenue",
+      "target": "Target",
+      "attainment": "Of target",
+      "deals": "Deals won"
+    },
+    "levels": {
+      "region": "Region",
+      "team": "Team",
+      "seller": "Seller"
+    },
+    "names": {
+      "northAmerica": "North America",
+      "europe": "Europe",
+      "asiaPacific": "Asia Pacific"
+    },
+    "teams": {
+      "enterprise": "Enterprise",
+      "midMarket": "Mid-market"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.dashboard-quota {
+  @apply h-full;
+}
+
+.dashboard-quota__body {
+  @apply grid gap-3;
+}
+
+.dashboard-quota__note {
+  @apply m-0 flex flex-wrap items-baseline justify-center gap-1.5 text-sm text-muted;
+}

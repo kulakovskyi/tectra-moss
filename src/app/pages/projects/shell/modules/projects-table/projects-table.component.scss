@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.projects-table {
+  @apply h-full;
+}
+
+.projects-table__customer {
+  @apply font-medium;
+}
+
+.projects-table__owner {
+  @apply inline-flex items-center gap-2;
+}
+
+.projects-table__progress {
+  @apply block w-full min-w-24;
+}

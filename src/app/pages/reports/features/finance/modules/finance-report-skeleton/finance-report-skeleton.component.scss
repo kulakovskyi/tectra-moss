@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-4 lg:grid-cols-5;
+}
+
+.finance-report-skeleton__full {
+  @apply lg:col-span-5;
+}
+
+.finance-report-skeleton__wide {
+  @apply lg:col-span-3;
+}
+
+.finance-report-skeleton__narrow {
+  @apply lg:col-span-2;
+}

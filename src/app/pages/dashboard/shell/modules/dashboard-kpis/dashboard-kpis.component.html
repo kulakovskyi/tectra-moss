@@ -1,0 +1,19 @@
+<tx-stat-tiles *transloco="let t; prefix: 'mossDashboard.kpis'" [ariaLabel]="t('label')">
+  @for (kpi of views(); track kpi.key) {
+    <tx-stat-tile
+      [label]="t(kpi.key)"
+      [icon]="kpi.icon"
+      [value]="kpi.value | txNumber: kpi.format"
+      [meta]="t('meta')"
+    >
+      <tx-pill txStatTileAside size="small" [tone]="kpi.tone" [icon]="kpi.trendIcon">
+        {{ kpi.change | txNumber: changeFormat }}
+      </tx-pill>
+      <tx-sparkline
+        [tone]="kpi.tone"
+        [values]="kpi.trend"
+        [ariaLabel]="t('trend', { name: t(kpi.key) })"
+      />
+    </tx-stat-tile>
+  }
+</tx-stat-tiles>

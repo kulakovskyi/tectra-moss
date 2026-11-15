@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.dashboard-activity {
+  @apply h-full;
+}
+
+.dashboard-activity__marker {
+  @apply grid size-8 place-items-center rounded-full bg-primary-soft text-sm text-primary;
+}
+
+.dashboard-activity__item {
+  @apply grid gap-0.5 pb-3;
+}
+
+.dashboard-activity__text {
+  @apply text-sm;
+}
+
+.dashboard-activity__time {
+  @apply text-xs text-muted;
+}

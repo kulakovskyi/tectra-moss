@@ -1,0 +1,23 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSalesReport.plan'"
+  class="sales-plan"
+  [title]="t('title')"
+  [subtitle]="t('subtitle.' + granularity())"
+>
+  <tx-combo-chart
+    toolbar
+    legendPosition="top"
+    legendAlign="end"
+    y2ValueFormat="integer"
+    [y2Min]="0"
+    [y2Max]="dealsMax()"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [annotations]="annotations()"
+    [valueFormat]="valueFormat()"
+    [y2AxisTitle]="t('dealsAxis')"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

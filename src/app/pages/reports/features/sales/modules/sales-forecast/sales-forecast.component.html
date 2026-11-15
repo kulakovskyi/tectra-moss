@@ -1,0 +1,19 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSalesReport.forecast'"
+  class="sales-forecast"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-range-area-chart
+    xType="time"
+    curve="smooth"
+    legendPosition="top"
+    legendAlign="end"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

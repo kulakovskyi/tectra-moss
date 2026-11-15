@@ -1,9 +1,6 @@
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { MossTranslationScope, scopeLoader } from '@moss-pages/shared/i18n';
+import { DASHBOARD_SCOPE } from '../data/dashboard-scope.data';
 
 export function provideDashboardScope() {
-  return provideTranslocoScope({
-    scope: MossTranslationScope.Dashboard,
-    loader: scopeLoader((language, root) => import(`../${root}/${language}.json`)),
-  });
+  return provideTranslocoScope(DASHBOARD_SCOPE);
 }

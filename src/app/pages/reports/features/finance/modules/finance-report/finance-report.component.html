@@ -1,0 +1,78 @@
+<section *transloco="let t; prefix: 'mossFinanceReport'" class="finance-report">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <tx-tabs
+      size="small"
+      [tabs]="periodTabs()"
+      [value]="period()"
+      [ariaLabel]="t('periodLabel')"
+      (valueChange)="changePeriod($event)"
+    />
+  </tx-page-header>
+
+  @if (report.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadFinanceReport()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="wallet"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <a txButton icon="briefcase" routerLink="/deals">{{ t('empty.action') }}</a>
+    </tx-empty-state>
+  } @else if (financeReport(); as data) {
+    <div class="finance-report__grid">
+      <div class="finance-report__cell finance-report__cell--full">
+        @defer (on viewport) {
+          <moss-finance-deal-flow
+            [weeks]="data.weeks"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="30rem" />
+        }
+      </div>
+      <div class="finance-report__cell finance-report__cell--wide">
+        @defer (on viewport) {
+          <moss-finance-cash-flow
+            [steps]="data.cashFlow"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="25rem" />
+        }
+      </div>
+      <div class="finance-report__cell finance-report__cell--narrow">
+        @defer (on viewport) {
+          <moss-finance-spend
+            [spend]="data.spend"
+            [currency]="data.currency"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="25rem" />
+        }
+      </div>
+      <div class="finance-report__cell finance-report__cell--full">
+        @defer (on viewport) {
+          <moss-finance-regions
+            [regions]="data.regions"
+            [currency]="data.currency"
+            [period]="data.period"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="30rem" />
+        }
+      </div>
+    </div>
+  } @else {
+    <moss-finance-report-skeleton />
+  }
+</section>

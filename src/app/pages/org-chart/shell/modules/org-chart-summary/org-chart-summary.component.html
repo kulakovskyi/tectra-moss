@@ -1,0 +1,27 @@
+<tx-stat-tiles *transloco="let t; prefix: 'mossOrgChart.summary'" [ariaLabel]="t('label')">
+  <tx-stat-tile
+    icon="users"
+    [label]="t('headcount')"
+    [value]="summary().headcount"
+    [meta]="t('headcountMeta')"
+  />
+  <tx-stat-tile
+    icon="sitemap"
+    [label]="t('leads')"
+    [value]="summary().leads"
+    [meta]="t('leadsMeta')"
+  />
+  <tx-stat-tile
+    icon="briefcase"
+    [label]="t('reps')"
+    [value]="summary().reps"
+    [meta]="t('repsMeta')"
+  />
+  <tx-stat-tile
+    icon="user-plus"
+    tone="info"
+    [label]="t('openRoles')"
+    [value]="summary().openRoles"
+    [meta]="t('openRolesMeta')"
+  />
+</tx-stat-tiles>

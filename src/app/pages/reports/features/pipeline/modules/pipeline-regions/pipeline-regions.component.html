@@ -1,0 +1,17 @@
+<tx-card
+  *transloco="let t; prefix: 'mossPipelineReport.regions'"
+  class="pipeline-regions"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-sunburst-chart
+    drill
+    [showLabels]="false"
+    [height]="height"
+    [data]="data()"
+    [totalLabel]="t('total')"
+    [valueFormat]="valueFormat()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

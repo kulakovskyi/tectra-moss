@@ -53,18 +53,18 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Import contacts: a `wizard` (upload a CSV with `file-upload`, map columns with `select`, preview in `table`, confirm) ending with `confetti`; the import progress comes from `polling`
 - [x] Empty, loading and error states on every page
 
-## Stage 4 — dashboards and reports
+## Stage 4 — dashboards and reports ✅
 
 Every chart of `@tectra-ng/charts` appears at least once, on a page where it means something.
 
-- [ ] Dashboard: `stat-tiles` with `sparkline`, revenue `line`, deals by stage `column`, top sellers `bar-list`, quota `gauge`, recent activity `timeline`, quick actions with `action-tile`
-- [ ] Sales dashboard: target vs actual `bullet`, plan vs fact `combo`, monthly change `waterfall`, forecast band `range-area`, win rate `radial-bar`
-- [ ] Pipeline report: stage conversion `funnel`, lead source to outcome `sankey`, deal mix `segmented-bar`, revenue by region and product `sunburst`, share by source `pie`
-- [ ] Team report: skills and activity `radar`, deal size vs cycle `scatter`, cycle length `boxplot`, leaderboard over time `rank-line`
-- [ ] Finance report: deal value moves `candlestick`, cash flow `waterfall`, the report table with `tree-table` (region → team → seller) and `export`
-- [ ] Projects timeline: onboarding projects on a `gantt` chart
-- [ ] Org chart: the sales team on `org-chart`
-- [ ] Report builder: pick metrics and breakdowns with `listbox`, `tree-select`, `cascade-select`, date ranges with `datepicker`, the chart updates live
+- [x] Dashboard: `stat-tiles` with `sparkline`, revenue `line`, deals by stage `column`, top sellers `bar-list`, quota `gauge`, recent activity `timeline`, quick actions with `action-tile`
+- [x] Sales dashboard: target vs actual `bullet`, plan vs fact `combo`, monthly change `waterfall`, forecast band `range-area`, win rate `radial-bar`
+- [x] Pipeline report: stage conversion `funnel`, lead source to outcome `sankey`, deal mix `segmented-bar`, revenue by region and product `sunburst`, share by source `pie`
+- [x] Team report: skills and activity `radar`, deal size vs cycle `scatter`, cycle length `boxplot`, leaderboard over time `rank-line`, activity by weekday and hour `heatmap`
+- [x] Finance report: deal value moves `candlestick`, cash flow `waterfall`, the report table with `tree-table` (region → team → seller) and `export`, spend by category `treemap`
+- [x] Projects timeline: onboarding projects on a `gantt` chart
+- [x] Org chart: the sales team on `org-chart`
+- [x] Report builder: pick metrics and breakdowns with `listbox`, `tree-select`, `cascade-select`, date ranges with `datepicker`, the chart updates live
 
 ## Stage 5 — CRM pages
 

@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.report-builder {
+  @apply grid gap-6;
+}
+
+.report-builder__layout {
+  @apply grid items-start gap-4 lg:grid-cols-3;
+}
+
+.report-builder__controls {
+  @apply min-w-0 lg:sticky lg:top-4;
+}
+
+.report-builder__result {
+  @apply grid min-w-0 gap-4 lg:col-span-2;
+}

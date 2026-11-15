@@ -1,0 +1,63 @@
+<section *transloco="let t; prefix: 'mossProjects'" class="projects-timeline">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <tx-tabs
+      size="small"
+      [tabs]="healthTabs()"
+      [value]="healthTab()"
+      [ariaLabel]="t('health.label')"
+      (valueChange)="changeHealth($event)"
+    />
+  </tx-page-header>
+
+  @if (board.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadProjects()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    @if (filters.value().health) {
+      <tx-empty-state
+        variant="framed"
+        icon="filter-slash"
+        [title]="t('empty.filteredTitle')"
+        [text]="t('empty.filteredText')"
+      >
+        <button txButton icon="list" (click)="showAllProjects()">{{ t('empty.showAll') }}</button>
+      </tx-empty-state>
+    } @else {
+      <tx-empty-state
+        variant="framed"
+        icon="calendar"
+        [title]="t('empty.title')"
+        [text]="t('empty.text')"
+      >
+        <a txButton icon="objects-column" routerLink="/deals">{{ t('empty.action') }}</a>
+      </tx-empty-state>
+    }
+  } @else if (projectsBoard(); as data) {
+    <moss-projects-summary [summary]="data.summary" />
+    @defer (on viewport) {
+      <moss-projects-gantt
+        [projects]="data.projects"
+        [today]="data.today"
+        [layout]="filters.value().layout"
+        [zoom]="filters.value().zoom"
+        [loading]="board.isLoading()"
+        (layoutChange)="changeLayout($event)"
+        (zoomChange)="changeZoom($event)"
+        (taskSelect)="selectTask($event)"
+      />
+    } @placeholder {
+      <tx-skeleton height="38rem" />
+    }
+    <div class="projects-timeline__grid">
+      <moss-projects-table class="projects-timeline__wide" [projects]="data.projects" />
+      @if (selectedTask(); as view) {
+        <moss-projects-task [view]="view" />
+      }
+    </div>
+  } @else {
+    <moss-projects-skeleton />
+  }
+</section>

@@ -1,0 +1,123 @@
+{
+  "title": "Report builder",
+  "subtitle": "Pick a metric, a breakdown and a period. The chart follows every change.",
+  "retry": "Try again",
+  "controls": {
+    "title": "Your report",
+    "subtitle": "What to count and how to slice it.",
+    "metric": "Metric",
+    "breakdown": "Break down by",
+    "scope": "Where",
+    "scopeHint": "Leave it empty to see every country.",
+    "period": "Period",
+    "chart": "Chart",
+    "reset": "Reset report"
+  },
+  "placeholders": {
+    "breakdown": "Team",
+    "scope": "Worldwide",
+    "period": "Dec 1, 2025 – Nov 30, 2026"
+  },
+  "metrics": {
+    "revenue": "Revenue",
+    "newDeals": "New deals",
+    "meetings": "Meetings booked",
+    "calls": "Calls made",
+    "newContacts": "New contacts"
+  },
+  "breakdownGroups": {
+    "people": "People",
+    "customers": "Customers",
+    "deals": "Deals"
+  },
+  "breakdowns": {
+    "seller": "Seller",
+    "team": "Team",
+    "industry": "Industry",
+    "companySize": "Company size",
+    "source": "Lead source",
+    "plan": "Plan"
+  },
+  "by": {
+    "seller": "by seller",
+    "team": "by team",
+    "industry": "by industry",
+    "companySize": "by company size",
+    "source": "by lead source",
+    "plan": "by plan"
+  },
+  "regions": {
+    "northAmerica": "North America",
+    "europe": "Europe",
+    "asiaPacific": "Asia Pacific"
+  },
+  "wholeRegions": {
+    "northAmerica": "All of North America",
+    "europe": "All of Europe",
+    "asiaPacific": "All of Asia Pacific"
+  },
+  "charts": {
+    "line": "Line",
+    "column": "Columns",
+    "pie": "Pie"
+  },
+  "segments": {
+    "team": {
+      "inbound": "Inbound",
+      "outbound": "Outbound",
+      "partners": "Partners",
+      "enterprise": "Enterprise"
+    },
+    "industry": {
+      "software": "Software",
+      "retail": "Retail",
+      "healthcare": "Healthcare",
+      "finance": "Finance",
+      "manufacturing": "Manufacturing"
+    },
+    "companySize": {
+      "small": "Small business",
+      "midMarket": "Mid-market",
+      "enterprise": "Enterprise"
+    },
+    "source": {
+      "website": "Website",
+      "referral": "Referral",
+      "events": "Events",
+      "outbound": "Outbound",
+      "partners": "Partners"
+    },
+    "plan": {
+      "starter": "Starter",
+      "growth": "Growth",
+      "scale": "Scale"
+    }
+  },
+  "summary": {
+    "label": "Report totals",
+    "total": "Total",
+    "top": "Biggest share",
+    "topMeta": "{{ share }} of the total",
+    "average": {
+      "month": "Per month",
+      "week": "Per week"
+    },
+    "averageMeta": {
+      "one": "Average over {{ count }} period",
+      "few": "Average over {{ count }} periods",
+      "many": "Average over {{ count }} periods"
+    }
+  },
+  "chart": {
+    "title": "{{ metric }} {{ by }}",
+    "subtitle": "{{ scope }}, {{ from }} to {{ to }}",
+    "worldwide": "Worldwide",
+    "total": "Total"
+  },
+  "empty": {
+    "title": "No data for this report",
+    "text": "Nothing was recorded for these settings. Try another period or start from the sales report.",
+    "action": "Reset report",
+    "salesAction": "Open sales report"
+  }
+}

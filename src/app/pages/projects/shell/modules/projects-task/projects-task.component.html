@@ -1,0 +1,62 @@
+@let project = view().project;
+@let task = view().task;
+<tx-card
+  *transloco="let t; prefix: 'mossProjects'"
+  class="projects-task"
+  [title]="t('task.title')"
+  [subtitle]="t('task.subtitle')"
+>
+  <div class="projects-task__body" aria-live="polite">
+    <div class="projects-task__head">
+      <div class="projects-task__name">
+        <span class="projects-task__kind">{{ t('kinds.' + task.kind) }}</span>
+        <span class="projects-task__customer">{{ project.customer }}</span>
+      </div>
+      <tx-pill
+        size="small"
+        [tone]="healthTones[project.health]"
+        [icon]="healthIcons[project.health]"
+        [value]="t('health.' + project.health)"
+      />
+    </div>
+
+    <div class="projects-task__row">
+      <span class="projects-task__label">{{ t('task.owner') }}</span>
+      <span class="projects-task__owner">
+        <tx-avatar size="small" [name]="task.ownerName" />
+        {{ task.ownerName }}
+      </span>
+    </div>
+
+    <div class="projects-task__row">
+      @if (task.end; as end) {
+        <span class="projects-task__label">{{ t('task.dates') }}</span>
+        <span class="projects-task__value">
+          {{
+            t('task.range', {
+              start: task.start | txDate: dayFormat : dateZone,
+              end: end | txDate: dayFormat : dateZone,
+            })
+          }}
+        </span>
+      } @else {
+        <span class="projects-task__label">{{ t('task.milestone') }}</span>
+        <span class="projects-task__value">{{ task.start | txDate: dayFormat : dateZone }}</span>
+      }
+    </div>
+
+    @if (task.progress !== null) {
+      <div class="projects-task__progress">
+        <span class="projects-task__label">{{ t('task.progress') }}</span>
+        <tx-progress-bar
+          showValue
+          [value]="task.progress"
+          [severity]="progressSeverity()"
+          [ariaLabel]="t('task.progress')"
+        />
+      </div>
+    }
+
+    <p class="projects-task__hint">{{ t('task.hint') }}</p>
+  </div>
+</tx-card>

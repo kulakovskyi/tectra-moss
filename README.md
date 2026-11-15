@@ -91,6 +91,24 @@ Lists take one query shape and answer `{ items, total }`: `page` (1-based), `lim
 
 `contact` is `{ id, name, email, phone, company, jobTitle, status, owner: { id, name }, lastActivityAt, createdAt }` with `status` one of `lead`, `prospect`, `customer`, `churned`. The mock serves 72 contacts from [`contacts-fixtures.data.ts`](src/app/api/contacts/data/contacts-fixtures.data.ts), kept in memory until the page reloads.
 
+### Dashboard, reports, projects and the org chart
+
+Read-only answers that feed the charts. Every answer carries numbers, ids, enum values and ISO dates only; names of series, stages and months are translated in the page. With the "Return empty lists" switch on the Demo states page, the mock answers with empty arrays.
+
+| Method and path               | Query                                                                                                                                                                                                             | Answer                                                                                                                  |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `GET dashboard`               | —                                                                                                                                                                                                                 | key numbers with trends, revenue by month against the plan, deals by stage, top sellers, quota, recent activity         |
+| `GET reports/sales`           | `period` (`quarter`, `year`)                                                                                                                                                                                      | plan vs won by month, targets by rep, win rate by region, the revenue bridge, the forecast band                         |
+| `GET reports/pipeline`        | `ownerId` (optional)                                                                                                                                                                                              | lead source flows, stage conversion, open pipeline by region and product, won revenue by source, deals by size          |
+| `GET reports/pipeline/owners` | —                                                                                                                                                                                                                 | `[{ id, name }]`                                                                                                        |
+| `GET reports/team`            | `period` (`quarter`, `halfYear`, `year`)                                                                                                                                                                          | ranks over time, deals with size and cycle, sales profile, cycle lengths, activity by weekday and hour                  |
+| `GET reports/finance`         | `period` (`quarter`, `halfYear`, `year`)                                                                                                                                                                          | weekly pipeline value (open, high, low, close, volume), cash flow, spend by category, revenue by region → team → seller |
+| `GET reports/builder`         | `metric` (`revenue`, `newDeals`, `meetings`, `calls`, `newContacts`), `breakdown` (`seller`, `team`, `industry`, `companySize`, `source`, `plan`), `scope` (optional region or country), `from`, `to` (ISO dates) | series by period for each segment of the breakdown                                                                      |
+| `GET projects`                | `health` (optional: `onTrack`, `atRisk`)                                                                                                                                                                          | onboarding projects with tasks, owners, progress, milestones and today's date                                           |
+| `GET org-chart`               | `region` (optional: `northAmerica`, `europe`, `asiaPacific`)                                                                                                                                                      | the sales team as a tree with role, region and quota attainment                                                         |
+
+The exact shapes are the DTOs in each library under [`src/app/api`](src/app/api); the mock fixtures sit next to them in `data/`.
+
 ## Project structure
 
 ```

@@ -1,0 +1,61 @@
+{
+  "title": "Sales",
+  "subtitle": "Won revenue against the plan, by rep and by region, and where it is heading",
+  "retry": "Try again",
+  "period": {
+    "label": "Period",
+    "options": {
+      "quarter": "This quarter",
+      "year": "This year"
+    }
+  },
+  "empty": {
+    "title": "No sales to report yet",
+    "text": "These charts fill in once the first deals are won. Add your contacts and move a deal to won to see them.",
+    "action": "Open contacts"
+  },
+  "plan": {
+    "title": "Won revenue and plan",
+    "subtitle": {
+      "week": "Revenue won each week of the quarter against the weekly plan",
+      "month": "Revenue won each month of the year against the monthly plan"
+    },
+    "won": "Won",
+    "plan": "Plan",
+    "deals": "Deals won",
+    "dealsAxis": "Deals",
+    "today": "Today"
+  },
+  "targets": {
+    "title": "Targets by rep",
+    "subtitle": "The bar is revenue won, the tick is the target, the shades mark behind, close and on track"
+  },
+  "winRate": {
+    "title": "Win rate by region",
+    "subtitle": "Deals won out of all closed deals in each region",
+    "average": "Average",
+    "regions": {
+      "northAmerica": "North America",
+      "europe": "Europe",
+      "asiaPacific": "Asia Pacific",
+      "latinAmerica": "Latin America"
+    }
+  },
+  "bridge": {
+    "title": "Revenue bridge",
+    "subtitle": "How monthly revenue changed over {{ range }}",
+    "steps": {
+      "newBusiness": "New clients",
+      "expansion": "Upsell",
+      "reactivated": "Won back",
+      "contraction": "Downgrades",
+      "churn": "Churn"
+    }
+  },
+  "forecast": {
+    "title": "Revenue forecast",
+    "subtitle": "Expected monthly revenue with its likely low and high",
+    "actual": "Won",
+    "expected": "Forecast"
+  }
+}

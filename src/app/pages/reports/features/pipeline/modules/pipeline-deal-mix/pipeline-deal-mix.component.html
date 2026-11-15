@@ -1,0 +1,18 @@
+<tx-card
+  *transloco="let t; prefix: 'mossPipelineReport.dealMix'"
+  class="pipeline-deal-mix"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-segmented-bar
+    size="large"
+    showPercent
+    valueFormat="integer"
+    [items]="items()"
+    [ariaLabel]="t('title')"
+  >
+    <span class="pipeline-deal-mix__total">
+      {{ t('total.' + (total() | txPluralForm), { count: total() | txNumber }) }}
+    </span>
+  </tx-segmented-bar>
+</tx-card>

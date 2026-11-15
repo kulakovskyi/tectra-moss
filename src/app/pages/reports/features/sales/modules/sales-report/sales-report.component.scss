@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.sales-report {
+  @apply grid gap-6;
+}
+
+.sales-report__grid {
+  @apply grid gap-4 lg:grid-cols-3;
+}
+
+.sales-report__cell {
+  @apply min-w-0;
+}
+
+.sales-report__cell--wide {
+  @apply lg:col-span-3;
+}
+
+.sales-report__cell--double {
+  @apply lg:col-span-2;
+}

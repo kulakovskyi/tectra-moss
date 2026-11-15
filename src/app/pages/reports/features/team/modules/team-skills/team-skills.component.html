@@ -1,0 +1,20 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTeamReport.skills'"
+  class="team-skills"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-radar-chart
+    legendPosition="bottom"
+    valueFormat="integer"
+    [showTicks]="false"
+    [min]="0"
+    [max]="max"
+    [rings]="4"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

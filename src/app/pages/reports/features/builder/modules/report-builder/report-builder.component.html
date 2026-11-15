@@ -1,0 +1,45 @@
+<section *transloco="let t; prefix: 'mossReportBuilder'" class="report-builder">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  <div class="report-builder__layout">
+    <moss-report-builder-controls class="report-builder__controls" />
+
+    <div class="report-builder__result">
+      @if (report.error(); as error) {
+        <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+          <button txButton txMessageActions text icon="refresh" (click)="reloadReport()">
+            {{ t('retry') }}
+          </button>
+        </tx-message>
+      } @else if (isEmpty()) {
+        <tx-empty-state
+          variant="framed"
+          icon="chart-bar"
+          [title]="t('empty.title')"
+          [text]="t('empty.text')"
+        >
+          @if (filters.isInitial()) {
+            <a txButton icon="chart-line" routerLink="/reports/sales">{{
+              t('empty.salesAction')
+            }}</a>
+          } @else {
+            <button txButton icon="refresh" (click)="resetReport()">{{ t('empty.action') }}</button>
+          }
+        </tx-empty-state>
+      } @else if (reportLoad(); as load) {
+        <moss-report-builder-summary [result]="load.result" />
+        @defer (on viewport) {
+          <moss-report-builder-chart
+            [load]="load"
+            [chart]="filters.value().chart"
+            [loading]="report.isLoading()"
+          />
+        } @placeholder {
+          <tx-skeleton height="30rem" />
+        }
+      } @else {
+        <moss-report-builder-skeleton />
+      }
+    </div>
+  </div>
+</section>

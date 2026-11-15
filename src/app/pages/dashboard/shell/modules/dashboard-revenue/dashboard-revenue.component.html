@@ -1,0 +1,18 @@
+<tx-card
+  *transloco="let t; prefix: 'mossDashboard.revenue'"
+  class="dashboard-revenue"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-line-chart
+    area
+    curve="smooth"
+    legendPosition="top"
+    legendAlign="end"
+    [height]="height"
+    [series]="series()"
+    [categories]="categories()"
+    [valueFormat]="valueFormat()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>

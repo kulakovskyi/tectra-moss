@@ -1,0 +1,17 @@
+<tx-card
+  *transloco="let t; prefix: 'mossSalesReport.winRate'"
+  class="sales-win-rate"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+>
+  <tx-radial-bar
+    legendValues
+    legendPosition="bottom"
+    valueFormat="integer"
+    [height]="height"
+    [items]="items()"
+    [totalLabel]="t('average')"
+    [loading]="loading()"
+    [ariaLabel]="t('title')"
+  />
+</tx-card>
