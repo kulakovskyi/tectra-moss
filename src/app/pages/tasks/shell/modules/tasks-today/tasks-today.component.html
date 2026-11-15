@@ -1,0 +1,34 @@
+<tx-card *transloco="let t; prefix: 'mossTasks'" class="tasks-today" [title]="t('todayCard.title')">
+  @if (summary(); as summary) {
+    <div class="tasks-today__body">
+      @if (summary.dueToday) {
+        <div class="tasks-today__progress">
+          <span class="tasks-today__value">
+            {{ t('todayCard.progress', { done: summary.doneToday, total: summary.dueToday }) }}
+          </span>
+          <tx-progress-bar
+            severity="success"
+            [value]="progress()"
+            [ariaLabel]="t('todayCard.progressLabel')"
+          />
+        </div>
+      } @else {
+        <p class="tasks-today__text">{{ t('todayCard.clear') }}</p>
+      }
+      <div class="tasks-today__overdue">
+        @if (summary.overdue) {
+          <span class="tasks-today__warning">
+            {{
+              t('todayCard.overdue.' + (summary.overdue | txPluralForm), { count: summary.overdue })
+            }}
+          </span>
+          <button txButton text size="small" severity="danger" (click)="overdueShown.emit()">
+            {{ t('todayCard.showOverdue') }}
+          </button>
+        } @else {
+          <span class="tasks-today__text">{{ t('todayCard.onTrack') }}</span>
+        }
+      </div>
+    </div>
+  }
+</tx-card>

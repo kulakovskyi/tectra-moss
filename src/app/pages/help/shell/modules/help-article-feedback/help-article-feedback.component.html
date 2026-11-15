@@ -1,0 +1,16 @@
+<div *transloco="let t; prefix: 'mossHelpCenter'" class="help-article-feedback">
+  <span class="help-article-feedback__question">{{ t('feedback.question') }}</span>
+  <tx-rating
+    [ariaLabel]="t('feedback.label')"
+    [disabled]="isSending()"
+    [ngModel]="rating()"
+    (ngModelChange)="rateArticle($event)"
+  />
+  <span class="help-article-feedback__note" aria-live="polite">
+    @if (thanked()) {
+      {{ t('feedback.thanks') }}
+    } @else if (rating(); as rating) {
+      {{ t('feedback.rated', { rating }) }}
+    }
+  </span>
+</div>

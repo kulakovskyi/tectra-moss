@@ -1,0 +1,54 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossProductsList'"
+  stateKey="moss.products.filters-panel"
+  [ariaLabel]="t('filters.label')"
+  [busy]="groups.isLoading()"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="products-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="products-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="tags"
+    [filterLabel]="t('filters.tags')"
+    [filterActive]="filters.value().tags | hasFilterValue"
+  >
+    <tx-label subtle for="products-tags">{{ t('filters.tags') }}</tx-label>
+    <tx-multiselect
+      inputId="products-tags"
+      display="chip"
+      filter
+      [loading]="tagOptions.isLoading()"
+      [selectedItemsLabel]="t('filters.tagsCount')"
+      [placeholder]="t('placeholders.tags')"
+      [filterPlaceholder]="t('placeholders.tagSearch')"
+      [options]="tagOptions.hasValue() ? tagOptions.value() : []"
+      [ngModel]="filters.value().tags"
+      (ngModelChange)="changeTags($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="filters.isInitial()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

@@ -1,0 +1,156 @@
+<article *transloco="let t; prefix: 'mossInvoiceDetail.paper'" class="invoice-paper">
+  <header class="invoice-paper__top">
+    <div class="invoice-paper__seller">
+      <span class="invoice-paper__brand">{{ invoice().seller.name }}</span>
+      <span class="invoice-paper__muted">
+        {{ invoice().seller.address }}, {{ invoice().seller.city }}
+      </span>
+      <span class="invoice-paper__muted">{{ invoice().seller.email }}</span>
+    </div>
+    <div class="invoice-paper__heading">
+      <h2 class="invoice-paper__kind">{{ t('kinds.' + invoice().kind) }}</h2>
+      <span class="invoice-paper__number">{{ invoice().number }}</span>
+      <div class="invoice-paper__tags">
+        <tx-tag
+          size="small"
+          severity="secondary"
+          icon="calendar"
+          [value]="t('termsTag', { count: invoice().paymentTerms })"
+        />
+        <tx-tag size="small" severity="secondary" icon="wallet" [value]="invoice().currency" />
+      </div>
+    </div>
+  </header>
+
+  <div class="invoice-paper__parties">
+    <div class="invoice-paper__party">
+      <span class="invoice-paper__label">{{ t('billTo.' + invoice().kind) }}</span>
+      <span class="invoice-paper__name">{{ invoice().customer.name }}</span>
+      <span class="invoice-paper__muted">{{ invoice().customer.contact }}</span>
+      <span class="invoice-paper__muted">{{ invoice().customer.email }}</span>
+      <span class="invoice-paper__muted">
+        {{ invoice().customer.address }}, {{ invoice().customer.city }}
+      </span>
+      <tx-country showName [country]="invoice().customer.country" />
+    </div>
+    <dl class="invoice-paper__dates">
+      <div class="invoice-paper__date">
+        <dt class="invoice-paper__label">{{ t('issued') }}</dt>
+        <dd class="invoice-paper__value">{{ invoice().issueDate | txDate }}</dd>
+      </div>
+      <div class="invoice-paper__date">
+        <dt class="invoice-paper__label">{{ t('due.' + invoice().kind) }}</dt>
+        <dd class="invoice-paper__value">{{ invoice().dueDate | txDate }}</dd>
+      </div>
+      <div class="invoice-paper__date">
+        <dt class="invoice-paper__label">{{ t('amountDue') }}</dt>
+        <dd class="invoice-paper__value">
+          <tx-amount
+            format="1.2-2"
+            strong
+            [amount]="totals().total"
+            [currency]="invoice().currency"
+          />
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <tx-table
+    size="small"
+    dataKey="id"
+    class="invoice-paper__lines"
+    [ariaLabel]="t('linesLabel')"
+    [value]="rows()"
+    [columns]="columns()"
+  >
+    <ng-template txTableCell="unitPrice" [txTableCellOf]="rowTypes" let-row>
+      <tx-amount format="1.2-2" [amount]="row.unitPrice" [currency]="invoice().currency" />
+    </ng-template>
+    <ng-template txTableCell="amount" [txTableCellOf]="rowTypes" let-row>
+      <tx-amount format="1.2-2" [amount]="row.amount" [currency]="invoice().currency" />
+    </ng-template>
+  </tx-table>
+
+  <dl class="invoice-paper__totals">
+    <div class="invoice-paper__total">
+      <dt class="invoice-paper__label">{{ t('subtotal') }}</dt>
+      <dd class="invoice-paper__value">
+        <tx-amount format="1.2-2" [amount]="totals().subtotal" [currency]="invoice().currency" />
+      </dd>
+    </div>
+    <div class="invoice-paper__total">
+      <dt class="invoice-paper__label">{{ t('tax', { rate: taxLabel() }) }}</dt>
+      <dd class="invoice-paper__value">
+        <tx-amount format="1.2-2" [amount]="totals().tax" [currency]="invoice().currency" />
+      </dd>
+    </div>
+    <div class="invoice-paper__total invoice-paper__total--grand">
+      <dt class="invoice-paper__grand-label">{{ t('total') }}</dt>
+      <dd class="invoice-paper__value">
+        <tx-amount
+          format="1.2-2"
+          strong
+          [amount]="totals().total"
+          [currency]="invoice().currency"
+        />
+      </dd>
+    </div>
+  </dl>
+
+  <footer class="invoice-paper__footer">
+    <div class="invoice-paper__note">
+      @if (invoice().notes) {
+        <p class="invoice-paper__muted">{{ invoice().notes }}</p>
+      }
+      @if (invoice().kind === kinds.Quote) {
+        <p class="invoice-paper__muted">
+          {{ t('validNote', { date: (invoice().dueDate | txDate) }) }}
+        </p>
+      }
+    </div>
+    @if (invoice().kind === kinds.Invoice) {
+      @if (paidAt(); as paidAt) {
+        <tx-message
+          class="invoice-paper__paid"
+          severity="success"
+          icon="check-circle"
+          [text]="t('paidOn', { date: (paidAt | txDate) })"
+        />
+      } @else {
+        <div class="invoice-paper__payment">
+          <tx-qr-code
+            dotStyle="soft"
+            class="invoice-paper__qr"
+            [data]="invoice().paymentLink"
+            [size]="qrSize"
+            [ariaLabel]="t('payment.qr')"
+          />
+          <div class="invoice-paper__pay">
+            <span class="invoice-paper__name">{{ t('payment.title') }}</span>
+            <span class="invoice-paper__muted">{{ t('payment.text') }}</span>
+            <a
+              class="invoice-paper__link"
+              target="_blank"
+              rel="noopener noreferrer"
+              [href]="invoice().paymentLink"
+            >
+              {{ invoice().paymentLink }}
+            </a>
+            <button
+              txButton
+              text
+              size="small"
+              icon="copy"
+              class="invoice-paper__copy"
+              [txCopy]="invoice().paymentLink"
+              [copyMessage]="t('payment.copied')"
+            >
+              {{ t('payment.copy') }}
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </footer>
+</article>

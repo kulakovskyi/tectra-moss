@@ -1,0 +1,74 @@
+<section *transloco="let t; prefix: 'mossHelpCenter'" class="help-center">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  @if (!categories.hasValue() && categories.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadHelpCenter()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="question-circle"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <a txButton icon="envelope" routerLink="/inbox" [queryParams]="{ to: supportEmail }">
+        {{ t('empty.action') }}
+      </a>
+    </tx-empty-state>
+  } @else {
+    <moss-help-search
+      [search]="filters.value().search"
+      [results]="results()"
+      (searched)="searchArticles($event)"
+    />
+    @if (categories.hasValue() && articles(); as articleList) {
+      <div class="help-center__grid">
+        <moss-help-categories
+          class="help-center__categories"
+          [nodes]="nodes()"
+          [selectedKey]="selectedKey()"
+          [expandedKeys]="expandedKeys()"
+          (selected)="selectCategory($event)"
+        />
+        <div class="help-center__main">
+          @if (articlesError(); as error) {
+            <tx-message
+              severity="danger"
+              icon="exclamation-circle"
+              [text]="error | mossErrorMessage"
+            >
+              <button txButton txMessageActions text icon="refresh" (click)="reloadHelpCenter()">
+                {{ t('actions.retry') }}
+              </button>
+            </tx-message>
+          }
+          <moss-help-articles
+            [articles]="articleList"
+            [heading]="heading()"
+            [search]="filters.value().search"
+            [openId]="filters.value().article"
+            [isLoading]="isArticlesLoading()"
+            [ratings]="ratings()"
+            [sendingId]="sendingFeedbackId()"
+            [thanked]="thanked()"
+            (opened)="openArticle($event)"
+            (rated)="rateArticle($event)"
+            (searchCleared)="searchArticles('')"
+          />
+        </div>
+        <moss-help-support class="help-center__support" />
+      </div>
+    } @else if (articlesError(); as error) {
+      <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+        <button txButton txMessageActions text icon="refresh" (click)="reloadHelpCenter()">
+          {{ t('actions.retry') }}
+        </button>
+      </tx-message>
+    } @else {
+      <moss-help-skeleton />
+    }
+  }
+</section>

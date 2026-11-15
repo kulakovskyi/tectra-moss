@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.company-deals {
+  @apply grid gap-4;
+}
+
+.company-deals__link {
+  @apply font-medium text-text no-underline hover:text-primary hover:underline;
+}

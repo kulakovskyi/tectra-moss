@@ -1,0 +1,174 @@
+<tx-card *transloco="let t; prefix: 'mossTasks'" class="tasks-day-plan">
+  <div class="tasks-day-plan__bar">
+    <button
+      txButton
+      text
+      rounded
+      severity="secondary"
+      icon="chevron-left"
+      [attr.aria-label]="t('actions.previousDay')"
+      (click)="dayShifted.emit(-1)"
+    ></button>
+    <h2 class="tasks-day-plan__day" aria-live="polite">{{ day() | txDate: dayFormat }}</h2>
+    <button
+      txButton
+      text
+      rounded
+      severity="secondary"
+      icon="chevron-right"
+      [attr.aria-label]="t('actions.nextDay')"
+      (click)="dayShifted.emit(1)"
+    ></button>
+    <button
+      txButton
+      outlined
+      size="small"
+      severity="secondary"
+      class="tasks-day-plan__today"
+      [disabled]="isToday()"
+      (click)="todayShown.emit()"
+    >
+      {{ t('actions.today') }}
+    </button>
+  </div>
+
+  <tx-splitter
+    class="tasks-day-plan__splitter"
+    stateKey="moss.tasks.day-plan"
+    [layout]="layout()"
+    [panelSizes]="panelSizes"
+    [minSizes]="minSizes"
+    [gutterAriaLabel]="t('day.splitter')"
+  >
+    <tx-splitter-panel>
+      <div class="tasks-day-plan__agenda">
+        <div class="tasks-day-plan__heading">
+          <h3 class="tasks-day-plan__title">{{ t('day.agenda') }}</h3>
+          <span class="tasks-day-plan__count">
+            {{ t('day.count.' + (tasks().length | txPluralForm), { count: tasks().length }) }}
+          </span>
+        </div>
+        @if (tasks().length) {
+          <tx-listbox
+            class="tasks-day-plan__list"
+            optionLabel="title"
+            optionValue="id"
+            [options]="tasks()"
+            [ariaLabel]="t('day.agenda')"
+            [ngModel]="selected()?.id"
+            (ngModelChange)="selectTask($event)"
+          >
+            <ng-template txSelectOption [txSelectOptionOf]="tasks()" let-task>
+              <span class="tasks-day-plan__item">
+                <span class="tasks-day-plan__time">{{ task.dueAt | txDate: timeFormat }}</span>
+                <span class="tasks-day-plan__name" [class.tasks-day-plan__name--done]="task.done">
+                  {{ task.title }}
+                </span>
+                <tx-pill
+                  class="tasks-day-plan__priority"
+                  dot
+                  size="small"
+                  [value]="t('priority.' + task.priority)"
+                  [tone]="priorityTones[task.priority]"
+                />
+              </span>
+            </ng-template>
+          </tx-listbox>
+        } @else {
+          <tx-empty-state icon="sun" [title]="t('day.empty.title')" [text]="t('day.empty.text')">
+            <button txButton outlined severity="secondary" icon="plus" (click)="added.emit()">
+              {{ t('actions.add') }}
+            </button>
+          </tx-empty-state>
+        }
+      </div>
+    </tx-splitter-panel>
+    <tx-splitter-panel>
+      <div class="tasks-day-plan__detail">
+        @if (selected(); as task) {
+          <div class="tasks-day-plan__head">
+            <h3 class="tasks-day-plan__task" [class.tasks-day-plan__task--done]="task.done">
+              {{ task.title }}
+            </h3>
+            <div class="tasks-day-plan__meta">
+              <tx-pill
+                dot
+                [value]="t('priority.' + task.priority)"
+                [tone]="priorityTones[task.priority]"
+              />
+              @if (task.relation; as relation) {
+                <span class="tasks-day-plan__relation">
+                  <tx-icon [name]="relationIcons[relation.kind]" />
+                  <a
+                    class="tasks-day-plan__link"
+                    [routerLink]="
+                      relation.kind === TaskRelationKind.Contact
+                        ? ['/contacts', relation.id]
+                        : ['/deals']
+                    "
+                  >
+                    {{ relation.name }}
+                  </a>
+                </span>
+              }
+            </div>
+          </div>
+          <div class="tasks-day-plan__when">
+            <tx-analog-clock
+              class="tasks-day-plan__clock"
+              [time]="selectedDueAt()"
+              [dt]="clockTokens"
+              [ariaLabel]="t('day.clock')"
+            />
+            <div class="tasks-day-plan__due">
+              <span class="tasks-day-plan__due-time">
+                {{ t('day.due', { time: task.dueAt | txDate: timeFormat }) }}
+              </span>
+              <span class="tasks-day-plan__due-relative">{{ task.dueAt | txRelativeTime }}</span>
+            </div>
+          </div>
+          <div class="tasks-day-plan__notes">
+            <h4 class="tasks-day-plan__label">{{ t('day.notes') }}</h4>
+            <p class="tasks-day-plan__text">{{ task.notes || t('day.noNotes') }}</p>
+          </div>
+          <div class="tasks-day-plan__actions">
+            <button
+              txButton
+              [outlined]="task.done"
+              [severity]="task.done ? 'secondary' : 'primary'"
+              [icon]="task.done ? 'refresh' : 'check'"
+              [loading]="completingId() === task.id"
+              (click)="completed.emit({ task, done: !task.done })"
+            >
+              {{ task.done ? t('actions.reopen') : t('actions.complete') }}
+            </button>
+            <button
+              txButton
+              outlined
+              severity="secondary"
+              icon="pencil"
+              (click)="edited.emit(task)"
+            >
+              {{ t('actions.edit') }}
+            </button>
+            <button
+              txButton
+              text
+              severity="danger"
+              icon="trash"
+              [loading]="deletingId() === task.id"
+              [attr.aria-label]="t('actions.delete')"
+              (click)="deleted.emit(task)"
+            ></button>
+          </div>
+        } @else {
+          <tx-empty-state
+            icon="list-check"
+            [title]="t('day.pick.title')"
+            [text]="t('day.pick.text')"
+          />
+        }
+      </div>
+    </tx-splitter-panel>
+  </tx-splitter>
+</tx-card>

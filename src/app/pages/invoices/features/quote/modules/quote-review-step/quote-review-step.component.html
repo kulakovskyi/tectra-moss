@@ -1,0 +1,51 @@
+<section *transloco="let t; prefix: 'mossQuoteWizard.review'" class="quote-review-step">
+  <tx-wizard-step-head icon="file-edit" [title]="t('title')" [lead]="t('lead')" />
+  <dl class="quote-review-step__facts">
+    <div class="quote-review-step__fact">
+      <dt class="quote-review-step__term">{{ t('customer') }}</dt>
+      <dd class="quote-review-step__value">{{ customer()?.name }}</dd>
+    </div>
+    <div class="quote-review-step__fact">
+      <dt class="quote-review-step__term">{{ t('issued') }}</dt>
+      <dd class="quote-review-step__value">{{ issueDate() | txDate }}</dd>
+    </div>
+    <div class="quote-review-step__fact">
+      <dt class="quote-review-step__term">{{ t('validUntil') }}</dt>
+      <dd class="quote-review-step__value">{{ dueDate() | txDate }}</dd>
+    </div>
+  </dl>
+  <tx-table
+    size="small"
+    dataKey="id"
+    [ariaLabel]="t('title')"
+    [value]="lines()"
+    [columns]="columns()"
+  >
+    <ng-template txTableCell="total" [txTableCellOf]="rowTypes" let-line>
+      <tx-amount format="1.2-2" strong [amount]="line.total" [currency]="currency()" />
+    </ng-template>
+  </tx-table>
+  <dl class="quote-review-step__totals">
+    <div class="quote-review-step__total">
+      <dt class="quote-review-step__term">{{ t('subtotal') }}</dt>
+      <dd class="quote-review-step__value">
+        <tx-amount format="1.2-2" [amount]="totals().subtotal" [currency]="currency()" />
+      </dd>
+    </div>
+    <div class="quote-review-step__total">
+      <dt class="quote-review-step__term">{{ t('tax', { rate: taxLabel() }) }}</dt>
+      <dd class="quote-review-step__value">
+        <tx-amount format="1.2-2" [amount]="totals().tax" [currency]="currency()" />
+      </dd>
+    </div>
+    <div class="quote-review-step__total quote-review-step__total--grand">
+      <dt class="quote-review-step__term">{{ t('total') }}</dt>
+      <dd class="quote-review-step__value">
+        <tx-amount format="1.2-2" strong [amount]="totals().total" [currency]="currency()" />
+      </dd>
+    </div>
+  </dl>
+  @if (notes()) {
+    <p class="quote-review-step__notes">{{ notes() }}</p>
+  }
+</section>

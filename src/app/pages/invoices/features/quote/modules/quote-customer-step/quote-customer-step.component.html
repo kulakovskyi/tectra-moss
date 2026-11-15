@@ -1,0 +1,52 @@
+<section *transloco="let t; prefix: 'mossQuoteWizard.customer'" class="quote-customer-step">
+  <tx-wizard-step-head icon="building" [title]="t('title')" [lead]="t('lead')" />
+  @if (loading() && !customers().length) {
+    <tx-skeleton width="100%" height="2.75rem" borderRadius="0.5rem" />
+  } @else if (error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="retried.emit()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (!customers().length) {
+    <tx-empty-state icon="building" [title]="t('empty.title')" [text]="t('empty.text')">
+      <a txButton outlined severity="secondary" icon="building" routerLink="/companies">
+        {{ t('empty.action') }}
+      </a>
+    </tx-empty-state>
+  } @else {
+    <div class="quote-customer-step__fields" [formGroup]="group()">
+      <tx-field [label]="t('field')" required [messages]="{ required: t('required') }">
+        <tx-select
+          fluid
+          filter
+          formControlName="customerId"
+          optionLabel="name"
+          optionValue="id"
+          filterBy="name,contact"
+          [options]="customers()"
+          [placeholder]="t('placeholder')"
+          [filterPlaceholder]="t('filterPlaceholder')"
+        />
+      </tx-field>
+      @if (customer(); as customer) {
+        <div class="quote-customer-step__card">
+          <tx-avatar [name]="customer.name" />
+          <div class="quote-customer-step__details">
+            <span class="quote-customer-step__name">{{ customer.name }}</span>
+            <span class="quote-customer-step__muted">{{ customer.contact }}</span>
+            <span class="quote-customer-step__muted">{{ customer.email }}</span>
+            <span class="quote-customer-step__muted">
+              {{ customer.address }}, {{ customer.city }}
+            </span>
+            <tx-country
+              class="quote-customer-step__country"
+              showName
+              [country]="customer.country"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

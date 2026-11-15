@@ -1,0 +1,60 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-forecast">
+  <header class="deal-forecast__head">
+    <h2 class="deal-forecast__title">{{ t('forecast.title') }}</h2>
+    <p class="deal-forecast__text">{{ t('forecast.text') }}</p>
+  </header>
+  <div class="deal-forecast__dial">
+    <tx-knob
+      arc="dial"
+      valueTemplate="{value}%"
+      [size]="knobSize"
+      [step]="step"
+      [ariaLabel]="t('forecast.probability')"
+      [ngModel]="probability()"
+      (ngModelChange)="probability.set($event)"
+    />
+  </div>
+  <tx-field [label]="t('forecast.probability')">
+    <tx-slider
+      [step]="step"
+      [marks]="marks"
+      valueTemplate="{value}%"
+      [ariaLabel]="t('forecast.probability')"
+      [ngModel]="probability()"
+      (ngModelChange)="probability.set($event)"
+    />
+  </tx-field>
+  <tx-field [label]="t('forecast.priority')" [hint]="t('forecast.priorityHint')">
+    <tx-rating
+      clearable
+      [stars]="stars"
+      [ariaLabel]="t('forecast.priority')"
+      [ngModel]="priority()"
+      (ngModelChange)="changePriority($event)"
+    />
+  </tx-field>
+  <div class="deal-forecast__actions">
+    <button
+      txButton
+      type="button"
+      class="deal-forecast__action"
+      severity="secondary"
+      outlined
+      [disabled]="!changed() || isSaving()"
+      (click)="reverted.emit()"
+    >
+      {{ t('forecast.reset') }}
+    </button>
+    <button
+      txButton
+      type="button"
+      class="deal-forecast__action"
+      icon="check"
+      [loading]="isSaving()"
+      [disabled]="!changed() || isSaving()"
+      (click)="saved.emit()"
+    >
+      {{ t('forecast.save') }}
+    </button>
+  </div>
+</section>

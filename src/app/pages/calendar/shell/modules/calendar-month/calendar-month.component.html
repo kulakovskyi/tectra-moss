@@ -1,0 +1,49 @@
+<tx-card
+  *transloco="let t; prefix: 'mossCalendar'"
+  class="calendar-month"
+  [title]="t('month.title')"
+  [subtitle]="t('month.subtitle')"
+>
+  <div class="calendar-month__bar">
+    <button
+      txButton
+      text
+      rounded
+      severity="secondary"
+      icon="chevron-left"
+      [attr.aria-label]="t('actions.previousMonth')"
+      (click)="monthShifted.emit(-1)"
+    ></button>
+    <span class="calendar-month__name" aria-live="polite">{{ month() | txDate: monthFormat }}</span>
+    <button
+      txButton
+      text
+      rounded
+      severity="secondary"
+      icon="chevron-right"
+      [attr.aria-label]="t('actions.nextMonth')"
+      (click)="monthShifted.emit(1)"
+    ></button>
+    <button
+      txButton
+      outlined
+      size="small"
+      severity="secondary"
+      class="calendar-month__today"
+      [disabled]="isCurrentMonth()"
+      (click)="todayShown.emit()"
+    >
+      {{ t('actions.today') }}
+    </button>
+  </div>
+  <tx-month-calendar
+    [month]="month()"
+    [today]="today()"
+    [selectedDate]="selectedDay()"
+    [events]="events()"
+    [labels]="labels()"
+    [maxLanes]="3"
+    (dayClick)="daySelected.emit($event)"
+    (eventClick)="openMeeting($event)"
+  />
+</tx-card>

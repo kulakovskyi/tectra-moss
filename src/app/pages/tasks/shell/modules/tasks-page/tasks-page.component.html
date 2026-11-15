@@ -1,0 +1,102 @@
+<section *transloco="let t; prefix: 'mossTasks'" class="tasks-page">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      summaryValue()
+        ? t('subtitle.' + (summaryValue()?.open ?? 0 | txPluralForm), {
+            count: summaryValue()?.open,
+            overdue: summaryValue()?.overdue,
+          })
+        : t('subtitleLoading')
+    "
+  >
+    <button txButton icon="plus" (click)="openTaskDialog()">{{ t('actions.add') }}</button>
+  </tx-page-header>
+
+  @if (error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadTasks()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="list-check"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <button txButton icon="plus" (click)="openTaskDialog()">{{ t('empty.action') }}</button>
+    </tx-empty-state>
+  } @else if (!tasks.hasValue() || !summary.hasValue()) {
+    <moss-tasks-skeleton />
+  } @else {
+    <moss-tasks-toolbar />
+    <div class="tasks-page__layout">
+      <div class="tasks-page__main">
+        @switch (mode()) {
+          @case (TasksMode.Month) {
+            @defer (on viewport) {
+              <moss-tasks-month
+                [month]="monthStart()"
+                [today]="today"
+                [tasks]="calendarTaskList()"
+                (monthShifted)="shiftMonth($event)"
+                (currentMonth)="showCurrentMonth()"
+                (dayOpened)="openDay($event)"
+                (taskOpened)="openTaskDay($event)"
+              />
+            } @placeholder {
+              <tx-skeleton height="38rem" />
+            }
+          }
+          @case (TasksMode.Day) {
+            <moss-tasks-day-plan
+              [day]="day()"
+              [today]="today"
+              [tasks]="dayTaskList()"
+              [selected]="selectedTask()"
+              [completingId]="completingId()"
+              [deletingId]="deletingId()"
+              (dayShifted)="shiftDay($event)"
+              (todayShown)="showToday()"
+              (selectedChange)="selectTask($event)"
+              (completed)="completeTask($event)"
+              (edited)="openTaskDialog($event)"
+              (deleted)="confirmDelete($event)"
+              (added)="openTaskDialog()"
+            />
+          }
+          @default {
+            <moss-tasks-list
+              [rows]="rows()"
+              [total]="total()"
+              [first]="first()"
+              [limit]="filters.value().limit"
+              [search]="filters.value().search"
+              [filtered]="!!filters.value().view || !!filters.value().search"
+              [loading]="tasks.isLoading()"
+              [completingId]="completingId()"
+              [deletingId]="deletingId()"
+              (pageChanged)="changePage($event)"
+              (completed)="completeTask($event)"
+              (edited)="openTaskDialog($event)"
+              (deleted)="confirmDelete($event)"
+              (allShown)="showAllTasks()"
+            />
+          }
+        }
+      </div>
+      <div class="tasks-page__side">
+        <moss-tasks-next-meeting
+          [meeting]="nextMeetingValue()"
+          [failed]="!!nextMeeting.error()"
+          [loading]="nextMeeting.isLoading() && !nextMeeting.hasValue()"
+          (started)="reloadNextMeeting()"
+          (retried)="reloadNextMeeting()"
+        />
+        <moss-tasks-today [summary]="summaryValue()" (overdueShown)="showOverdue()" />
+      </div>
+    </div>
+  }
+</section>

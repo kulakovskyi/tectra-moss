@@ -1,0 +1,21 @@
+<section *transloco="let t; prefix: 'mossInvoiceDetail.history'" class="invoice-history">
+  <div class="invoice-history__head">
+    <h2 class="invoice-history__title">{{ t('title') }}</h2>
+    <p class="invoice-history__text">{{ t('text') }}</p>
+  </div>
+  <tx-timeline [value]="events()" [ariaLabel]="t('title')">
+    <ng-template txTimelineMarker [txTimelineMarkerOf]="events()" let-event>
+      <span class="invoice-history__marker">
+        <tx-icon [name]="eventIcons[event.kind]" />
+      </span>
+    </ng-template>
+    <ng-template txTimelineContent [txTimelineContentOf]="events()" let-event>
+      <div class="invoice-history__event">
+        <span class="invoice-history__what">{{
+          t('events.' + event.kind, { actor: event.actor })
+        }}</span>
+        <span class="invoice-history__when">{{ event.at | txRelativeTime }}</span>
+      </div>
+    </ng-template>
+  </tx-timeline>
+</section>

@@ -1,0 +1,66 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossCompaniesList'"
+  stateKey="moss.companies.filters-panel"
+  [ariaLabel]="t('filters.label')"
+  [busy]="companies.isLoading()"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="companies-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="companies-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="industry"
+    [filterLabel]="t('filters.industry')"
+    [filterActive]="filters.value().industry | hasFilterValue"
+  >
+    <tx-label subtle for="companies-industry">{{ t('filters.industry') }}</tx-label>
+    <tx-select
+      inputId="companies-industry"
+      showClear
+      [placeholder]="t('placeholders.industry')"
+      [options]="industryOptions()"
+      [ngModel]="filters.value().industry"
+      (ngModelChange)="changeIndustry($event)"
+    />
+  </div>
+  <div
+    txFilterField="country"
+    [filterLabel]="t('filters.country')"
+    [filterActive]="filters.value().country | hasFilterValue"
+  >
+    <tx-label subtle for="companies-country">{{ t('filters.country') }}</tx-label>
+    <tx-country-select
+      inputId="companies-country"
+      filter
+      showClear
+      [options]="countries"
+      [placeholder]="t('placeholders.country')"
+      [ngModel]="filters.value().country"
+      (ngModelChange)="changeCountry($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="!hasFilters()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

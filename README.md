@@ -109,6 +109,22 @@ Read-only answers that feed the charts. Every answer carries numbers, ids, enum 
 
 The exact shapes are the DTOs in each library under [`src/app/api`](src/app/api); the mock fixtures sit next to them in `data/`.
 
+### CRM pages
+
+Lists use the same query and answer as contacts (`page`, `limit`, `sortField`, `sortOrder`, `search` plus the route's filters → `{ items, total }`); writes answer the saved record, `404` for an unknown id and `422` with `fieldErrors` for invalid input. The mock keeps every change in memory until the page reloads (onboarding progress stays in local storage).
+
+| Resource            | Endpoints                                                                                                                                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inbox               | `GET inbox/conversations`, `GET inbox/conversations/:id`, `GET inbox/summary`, `GET inbox/teammates`, `POST inbox/conversations`, `POST inbox/conversations/:id/messages`, `PATCH inbox/conversations/:id` (read, archived)      |
+| Companies           | `GET companies`, `GET companies/options`, `GET companies/:id`, `PUT companies/:id`, `GET companies/:id/notes`, `POST companies/:id/notes`, `DELETE companies/:id/notes/:noteId`                                                  |
+| Deals               | `GET deals`, `GET deals/board`, `GET deals/owners`, `GET deals/:id`, `POST deals`, `PATCH deals/:id`, `POST deals/:id/move`, `GET` / `POST deals/:id/comments`, `GET` / `POST deals/:id/files`, `DELETE deals/:id/files/:fileId` |
+| Tasks               | `GET tasks`, `GET tasks/range`, `GET tasks/summary`, `GET tasks/relations`, `POST tasks`, `PUT tasks/:id`, `PATCH tasks/:id/complete`, `DELETE tasks/:id`                                                                        |
+| Calendar            | `GET calendar/meetings`, `GET calendar/meetings/next`, `GET calendar/slots`, `GET calendar/attendees`, `POST calendar/meetings`, `POST calendar/meetings/:id/cancel`                                                             |
+| Products            | `GET products/groups`, `GET products/tags`, `GET products/:id`, `GET products/:id/related`, `PUT products/:id`                                                                                                                   |
+| Quotes and invoices | `GET invoices`, `GET invoices/summary`, `GET invoices/customers`, `GET invoices/:id`, `POST invoices`, `POST invoices/:id/send`, `POST invoices/:id/pay`, `POST invoices/:id/duplicate`                                          |
+| Help center         | `GET help-center/categories`, `GET help-center/articles`, `POST help-center/articles/:id/feedback`; both reads take `locale`                                                                                                     |
+| Getting started     | `GET onboarding`, `PATCH onboarding/steps/:id`, `POST onboarding/reset`                                                                                                                                                          |
+
 ## Project structure
 
 ```

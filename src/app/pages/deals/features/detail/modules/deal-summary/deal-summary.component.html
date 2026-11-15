@@ -1,0 +1,47 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-summary">
+  <div class="deal-summary__value">
+    <span class="deal-summary__label">{{ t('summary.value') }}</span>
+    <tx-amount
+      class="deal-summary__amount"
+      strong
+      currencyDisplay="narrowSymbol"
+      [amount]="deal().amount"
+      [currency]="deal().currency"
+    />
+    <span class="deal-summary__currency">
+      {{ t('summary.currency', { code: deal().currency }) }}
+    </span>
+  </div>
+  <div class="deal-summary__rows">
+    <div class="deal-summary__row">
+      <span class="deal-summary__label">{{ t('summary.stage') }}</span>
+      <tx-pill
+        size="small"
+        [tone]="stageTones[deal().stage]"
+        [value]="t('stages.' + deal().stage)"
+      />
+    </div>
+    <div class="deal-summary__row">
+      <span class="deal-summary__label">{{ t('summary.company') }}</span>
+      <a class="deal-summary__company" [routerLink]="['/companies', deal().company.id]">
+        <tx-avatar size="small" shape="square" tooltip="none" [name]="deal().company.name" />
+        {{ deal().company.name }}
+      </a>
+    </div>
+    <div class="deal-summary__row">
+      <span class="deal-summary__label">{{ t('summary.owner') }}</span>
+      <span class="deal-summary__owner">
+        <tx-avatar size="small" tooltip="none" [name]="deal().owner.name" />
+        {{ deal().owner.name }}
+      </span>
+    </div>
+    <div class="deal-summary__row">
+      <span class="deal-summary__label">{{ t('summary.closeDate') }}</span>
+      <span class="deal-summary__text">{{ deal().closeDate | txDate }}</span>
+    </div>
+    <div class="deal-summary__row">
+      <span class="deal-summary__label">{{ t('summary.created') }}</span>
+      <span class="deal-summary__text">{{ deal().createdAt | txRelativeTime }}</span>
+    </div>
+  </div>
+</section>

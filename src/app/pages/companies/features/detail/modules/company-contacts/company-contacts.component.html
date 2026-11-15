@@ -1,0 +1,50 @@
+<div *transloco="let t; prefix: 'mossCompanyDetail'" class="company-contacts">
+  @if (error() && !contacts()) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (contacts() && !contacts()?.length) {
+    <tx-empty-state
+      size="compact"
+      icon="address-book"
+      [title]="t('contacts.empty')"
+      [text]="t('contacts.emptyText')"
+    >
+      <a txButton outlined severity="secondary" icon="user-plus" routerLink="/contacts/new">
+        {{ t('contacts.add') }}
+      </a>
+    </tx-empty-state>
+  } @else {
+    <tx-table
+      dataKey="id"
+      [ariaLabel]="t('tabs.contacts')"
+      [value]="contacts() ?? []"
+      [columns]="columns()"
+      [loading]="loading()"
+    >
+      <ng-template txTableCell="name" [txTableCellOf]="contacts()" let-contact>
+        <span class="company-contacts__person">
+          <tx-avatar size="small" tooltip="none" [name]="contact.name" />
+          <a class="company-contacts__link" [routerLink]="['/contacts', contact.id]">
+            {{ contact.name }}
+          </a>
+        </span>
+      </ng-template>
+      <ng-template txTableCell="email" [txTableCellOf]="contacts()" let-contact>
+        <a class="company-contacts__email" [href]="'mailto:' + contact.email">
+          {{ contact.email }}
+        </a>
+      </ng-template>
+    </tx-table>
+  }
+</div>

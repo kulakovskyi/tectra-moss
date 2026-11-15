@@ -1,0 +1,28 @@
+<div *transloco="let t; prefix: 'mossQuoteWizard.preview'" class="quote-preview">
+  <div class="quote-preview__head">
+    <span class="quote-preview__kind">{{ t('kind') }}</span>
+    <span class="quote-preview__customer" [class.quote-preview__customer--empty]="!customerName()">
+      {{ customerName() || t('noCustomer') }}
+    </span>
+  </div>
+  <div class="quote-preview__lines">
+    @for (line of visibleLines(); track line.id) {
+      <div class="quote-preview__line" animate.enter="quote-preview__line--enter">
+        <span class="quote-preview__description">{{ line.description }}</span>
+        <span class="quote-preview__quantity">&times;{{ line.quantity }}</span>
+      </div>
+    } @empty {
+      <span class="quote-preview__placeholder"></span>
+      <span class="quote-preview__placeholder quote-preview__placeholder--short"></span>
+    }
+    @if (hiddenCount() > 0) {
+      <span class="quote-preview__more">
+        {{ t('more.' + (hiddenCount() | txPluralForm), { count: hiddenCount() }) }}
+      </span>
+    }
+  </div>
+  <div class="quote-preview__total">
+    <span class="quote-preview__total-label">{{ t('total') }}</span>
+    <tx-amount format="1.2-2" strong [amount]="total()" [currency]="currency()" />
+  </div>
+</div>

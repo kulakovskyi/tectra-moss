@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid items-start gap-4 xl:grid-cols-3;
+}
+
+.calendar-skeleton__month {
+  @apply xl:col-span-2;
+}
+
+.calendar-skeleton__day {
+  @apply grid gap-4 rounded-xl border border-border bg-card p-6;
+}

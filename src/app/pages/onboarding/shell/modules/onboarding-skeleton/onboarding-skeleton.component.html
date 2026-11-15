@@ -1,0 +1,18 @@
+<div class="onboarding-skeleton">
+  <div class="onboarding-skeleton__guide">
+    <tx-skeleton shape="circle" size="7rem" />
+    <div class="onboarding-skeleton__guide-body">
+      <tx-skeleton [lines]="2" />
+      <tx-skeleton height="0.75rem" />
+    </div>
+  </div>
+  <div class="onboarding-skeleton__steps">
+    <tx-skeleton width="9rem" height="1.25rem" />
+    @for (step of steps; track step) {
+      <div class="onboarding-skeleton__step">
+        <tx-skeleton shape="circle" size="2rem" />
+        <tx-skeleton class="onboarding-skeleton__line" height="1.25rem" />
+      </div>
+    }
+  </div>
+</div>

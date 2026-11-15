@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.products-list {
+  @apply grid gap-6;
+}
+
+.products-list__table {
+  @apply min-w-0 rounded-lg bg-card p-4.5 ring-1 ring-border;
+}
+
+.products-list__toolbar {
+  @apply flex flex-wrap items-center gap-1;
+}
+
+.products-list__sku {
+  @apply text-sm tabular-nums;
+}
+
+.products-list__muted {
+  @apply text-sm text-muted;
+}

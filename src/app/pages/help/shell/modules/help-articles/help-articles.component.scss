@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block min-w-0;
+}
+
+.help-articles {
+  @apply min-w-0;
+}
+
+.help-articles__progress {
+  @apply h-1;
+}
+
+.help-articles__head {
+  @apply grid min-w-0 gap-1 text-left;
+}
+
+.help-articles__title {
+  @apply font-semibold;
+}
+
+.help-articles__preview {
+  @apply block min-w-0 overflow-hidden text-sm font-normal text-muted;
+}
+
+.help-articles__body {
+  @apply grid max-w-prose gap-3;
+}
+
+.help-articles__meta {
+  @apply m-0 text-xs text-muted;
+}
+
+.help-articles__paragraph {
+  @apply m-0 leading-relaxed;
+}

@@ -5,7 +5,9 @@
       "workspace": "Workspace",
       "insights": "Insights",
       "team": "Team",
-      "system": "System pages"
+      "system": "System pages",
+      "billing": "Billing",
+      "support": "Support"
     },
     "items": {
       "dashboard": "Overview",
@@ -30,7 +32,13 @@
       "notFoundPage": "Not found page",
       "forbiddenPage": "No access page",
       "maintenancePage": "Maintenance page",
-      "systemNoticesPage": "Demo states"
+      "systemNoticesPage": "Demo states",
+      "inbox": "Inbox",
+      "calendar": "Calendar",
+      "products": "Products",
+      "invoices": "Quotes and invoices",
+      "help": "Help center",
+      "onboarding": "Getting started"
     }
   },
   "topBar": {

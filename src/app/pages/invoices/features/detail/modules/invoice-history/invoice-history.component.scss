@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.invoice-history {
+  @apply grid gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.invoice-history__head {
+  @apply grid gap-1;
+}
+
+.invoice-history__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.invoice-history__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.invoice-history__marker {
+  @apply grid size-8 place-items-center rounded-full bg-hover text-sm text-muted;
+}
+
+.invoice-history__event {
+  @apply grid gap-0.5 pb-4;
+}
+
+.invoice-history__what {
+  @apply text-sm;
+}
+
+.invoice-history__when {
+  @apply text-xs text-muted;
+}

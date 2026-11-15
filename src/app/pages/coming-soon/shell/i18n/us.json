@@ -8,24 +8,6 @@
     "text": "A list with filters, a contact card with its history and a form to add people.",
     "stage": "4"
   },
-  "companies": {
-    "title": "Companies",
-    "subtitle": "Accounts and the people in them",
-    "text": "Companies with their contacts, deals and notes in one place.",
-    "stage": "5"
-  },
-  "deals": {
-    "title": "Deals",
-    "subtitle": "Your pipeline by stage",
-    "text": "A pipeline board where deals move between stages with a drag.",
-    "stage": "5"
-  },
-  "tasks": {
-    "title": "Tasks",
-    "subtitle": "Calls, follow-ups and deadlines",
-    "text": "Your tasks for today, due dates, reminders and a calendar view.",
-    "stage": "5"
-  },
   "users": {
     "title": "Users and roles",
     "subtitle": "Who works in the workspace",

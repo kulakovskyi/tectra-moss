@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.inbox-message {
+  @apply flex items-end gap-2 pr-8 sm:pr-16;
+}
+
+.inbox-message--outgoing {
+  @apply flex-row-reverse pr-0 pl-8 sm:pl-16;
+}
+
+.inbox-message__avatar {
+  @apply shrink-0;
+}
+
+.inbox-message__body {
+  @apply grid min-w-0 gap-1 rounded-lg border border-border bg-ground px-4 py-3;
+}
+
+.inbox-message--outgoing .inbox-message__body {
+  @apply border-transparent bg-primary-soft;
+}
+
+.inbox-message__meta {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-0.5;
+}
+
+.inbox-message__author {
+  @apply text-sm font-semibold;
+}
+
+.inbox-message__time {
+  @apply text-xs text-muted;
+}
+
+.inbox-message__text {
+  @apply m-0 text-sm leading-relaxed whitespace-pre-line;
+}
+
+.inbox-message__mention {
+  @apply rounded-sm bg-highlight px-0.5 font-medium text-highlight-text;
+}

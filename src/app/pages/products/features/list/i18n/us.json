@@ -1,0 +1,67 @@
+{
+  "title": "Products",
+  "lead": "Your price list, grouped by category, with plans and variants",
+  "subtitle": {
+    "one": "Your price list: {{ count }} product grouped by category, with its plans",
+    "few": "Your price list: {{ count }} products grouped by category, with their plans",
+    "many": "Your price list: {{ count }} products grouped by category, with their plans"
+  },
+  "columns": {
+    "name": "Product",
+    "sku": "SKU",
+    "tags": "Tags",
+    "price": "Price",
+    "billing": "Billing",
+    "status": "Status",
+    "updatedAt": "Updated"
+  },
+  "categories": {
+    "software": "Software",
+    "services": "Services",
+    "hardware": "Hardware",
+    "addOns": "Add-ons",
+    "training": "Training"
+  },
+  "categoryCount": {
+    "one": "{{ count }} product",
+    "few": "{{ count }} products",
+    "many": "{{ count }} products"
+  },
+  "billing": {
+    "monthly": "Per month",
+    "yearly": "Per year",
+    "oneTime": "One-time"
+  },
+  "status": {
+    "active": "On sale",
+    "draft": "Draft",
+    "retired": "Retired"
+  },
+  "filters": {
+    "label": "Product filters",
+    "search": "Search",
+    "tags": "Tags",
+    "tagsCount": "{count} tags",
+    "reset": "Clear filters"
+  },
+  "placeholders": {
+    "search": "Name, plan or SKU, e.g. PIP-1001",
+    "tags": "Any tag",
+    "tagSearch": "Find a tag"
+  },
+  "toolbar": {
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all"
+  },
+  "actions": {
+    "retry": "Try again"
+  },
+  "empty": {
+    "title": "No products yet",
+    "text": "Products you sell show up here, grouped by category, ready to go on a quote."
+  },
+  "filtered": {
+    "title": "Nothing matches the filters",
+    "text": "Change the search or clear the filters to see the whole price list."
+  }
+}

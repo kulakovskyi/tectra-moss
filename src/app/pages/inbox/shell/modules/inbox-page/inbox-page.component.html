@@ -1,0 +1,115 @@
+<section *transloco="let t; prefix: 'mossInbox'" class="inbox-page">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <div class="inbox-page__actions">
+      <button txButton icon="pen-to-square" (click)="openCompose('')">
+        {{ t('newMessage') }}
+      </button>
+      <tx-speed-dial
+        direction="down"
+        severity="secondary"
+        [model]="quickActions()"
+        [ariaLabel]="t('quickActionsLabel')"
+        (itemSelected)="runQuickAction($event)"
+      />
+    </div>
+  </tx-page-header>
+
+  @if (!hasList() && listError(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadConversations()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (isInboxEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="inbox"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <button txButton icon="pen-to-square" (click)="openCompose('')">
+        {{ t('newMessage') }}
+      </button>
+    </tx-empty-state>
+  } @else if (!hasList()) {
+    <moss-inbox-skeleton />
+  } @else {
+    <div class="inbox-page__panes" [class.inbox-page__panes--thread]="conversationId()">
+      <div class="inbox-page__pane inbox-page__pane--list">
+        <moss-inbox-conversations
+          [conversations]="conversations()"
+          [total]="total()"
+          [selectedId]="conversationId()"
+          [search]="filters.value().search"
+          [folder]="filters.value().folder"
+          [tabs]="tabs()"
+          [isFiltering]="isFiltering()"
+          [isLoadingMore]="isLoadingMore()"
+          [loadMoreError]="listError()"
+          (searched)="changeSearch($event)"
+          (folderChanged)="changeFolder($event)"
+          (moreRequested)="loadMoreConversations()"
+          (searchCleared)="clearSearch()"
+        />
+      </div>
+      <div class="inbox-page__pane inbox-page__pane--thread">
+        @if (!conversationId()) {
+          <div class="inbox-page__pick">
+            <tx-empty-state
+              icon="comments"
+              [title]="t('thread.pickTitle')"
+              [text]="t('thread.pickText')"
+            />
+          </div>
+        } @else if (thread.value(); as current) {
+          <moss-inbox-thread
+            [thread]="current"
+            [people]="teammateNames()"
+            [isUpdating]="updatingId() === current.conversation.id"
+            (closed)="openConversation(null)"
+            (readToggled)="toggleConversationRead($event)"
+            (archiveToggled)="archiveConversation($event)"
+          />
+          <moss-inbox-reply
+            [control]="replyControl"
+            [people]="mentionPeople()"
+            [isSending]="isSendingReply()"
+            (submitted)="sendReply($event)"
+          />
+        } @else if (thread.error(); as error) {
+          <div class="inbox-page__pick">
+            <tx-message
+              severity="danger"
+              icon="exclamation-circle"
+              [text]="error | mossErrorMessage"
+            >
+              <button txButton txMessageActions text icon="refresh" (click)="reloadThread()">
+                {{ t('actions.retry') }}
+              </button>
+              <button
+                txButton
+                txMessageActions
+                text
+                icon="arrow-left"
+                (click)="openConversation(null)"
+              >
+                {{ t('thread.back') }}
+              </button>
+            </tx-message>
+          </div>
+        } @else {
+          <div
+            class="inbox-page__thread-loading"
+            [attr.aria-label]="t('thread.loading')"
+            aria-busy="true"
+          >
+            <tx-skeleton [lines]="2" />
+            <tx-skeleton height="5rem" />
+            <tx-skeleton class="inbox-page__thread-loading-out" height="4rem" />
+            <tx-skeleton height="6rem" />
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>

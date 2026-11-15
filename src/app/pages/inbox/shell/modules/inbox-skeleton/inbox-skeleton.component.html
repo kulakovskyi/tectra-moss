@@ -1,0 +1,29 @@
+<div class="inbox-skeleton">
+  <div class="inbox-skeleton__list">
+    <div class="inbox-skeleton__head">
+      <tx-skeleton height="2.5rem" />
+      <tx-skeleton height="2rem" />
+    </div>
+    @for (row of rows; track row) {
+      <div class="inbox-skeleton__row">
+        <tx-skeleton shape="circle" size="2.5rem" />
+        <tx-skeleton class="inbox-skeleton__lines" [lines]="3" />
+      </div>
+    }
+  </div>
+  <div class="inbox-skeleton__thread">
+    <div class="inbox-skeleton__row">
+      <tx-skeleton shape="circle" size="2.5rem" />
+      <tx-skeleton class="inbox-skeleton__lines" [lines]="2" />
+    </div>
+    <div class="inbox-skeleton__messages">
+      @for (message of messages; track message) {
+        <tx-skeleton
+          class="inbox-skeleton__bubble"
+          [class.inbox-skeleton__bubble--outgoing]="message % 2 === 0"
+          height="5rem"
+        />
+      }
+    </div>
+  </div>
+</div>

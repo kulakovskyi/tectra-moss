@@ -1,0 +1,24 @@
+<article
+  *transloco="let t; prefix: 'mossInbox'"
+  class="inbox-message"
+  [class.inbox-message--outgoing]="isOutgoing()"
+>
+  <tx-avatar class="inbox-message__avatar" size="small" [name]="message().author.name" />
+  <div class="inbox-message__body">
+    <div class="inbox-message__meta">
+      <span class="inbox-message__author">{{ message().author.name }}</span>
+      <time class="inbox-message__time" [attr.datetime]="message().sentAt">
+        {{ message().sentAt | txDate: TX_DATE_STYLES.dateTime }}
+      </time>
+    </div>
+    <p class="inbox-message__text">
+      @for (segment of segments(); track $index) {
+        @if (segment.mention) {
+          <span class="inbox-message__mention">{{ segment.text }}</span>
+        } @else {
+          {{ segment.text }}
+        }
+      }
+    </p>
+  </div>
+</article>

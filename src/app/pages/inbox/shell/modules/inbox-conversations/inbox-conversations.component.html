@@ -1,0 +1,100 @@
+<div *transloco="let t; prefix: 'mossInbox'" class="inbox-conversations">
+  <div class="inbox-conversations__head">
+    <tx-icon-field>
+      <tx-input-icon icon="search" />
+      <input
+        txInput
+        txDebounceInput
+        fluid
+        type="search"
+        [attr.aria-label]="t('search')"
+        [placeholder]="t('placeholders.search')"
+        [value]="search()"
+        (debounceValue)="searched.emit($event)"
+      />
+    </tx-icon-field>
+    <tx-tabs
+      variant="segmented"
+      size="small"
+      [tabs]="tabs()"
+      [value]="folder()"
+      [ariaLabel]="t('foldersLabel')"
+      (valueChange)="folderChanged.emit($event)"
+    />
+  </div>
+  <div class="inbox-conversations__progress">
+    @if (isFiltering()) {
+      <tx-progress-bar mode="indeterminate" size="small" [ariaLabel]="t('list.label')" />
+    }
+  </div>
+  <div
+    class="inbox-conversations__scroller"
+    role="region"
+    tabindex="0"
+    txScrollEnd
+    [attr.aria-label]="t('list.label')"
+    [attr.aria-busy]="isFiltering() || isLoadingMore()"
+    [currentCount]="conversations().length"
+    [maxLimit]="total()"
+    [disabled]="isLoadingMore() || isFiltering()"
+    (scrolledToBottom)="moreRequested.emit()"
+  >
+    @for (conversation of conversations(); track conversation.id) {
+      <moss-inbox-conversation-item
+        [conversation]="conversation"
+        [active]="conversation.id === selectedId()"
+        [search]="search()"
+      />
+    } @empty {
+      @if (search()) {
+        <tx-empty-state
+          size="compact"
+          icon="search"
+          [title]="t('empty.searchTitle')"
+          [text]="t('empty.searchText')"
+        >
+          <button txButton text size="small" icon="times" (click)="searchCleared.emit()">
+            {{ t('empty.reset') }}
+          </button>
+        </tx-empty-state>
+      } @else {
+        <tx-empty-state
+          size="compact"
+          icon="inbox"
+          [title]="t('empty.folderTitle.' + folder())"
+          [text]="t('empty.folderText.' + folder())"
+        />
+      }
+    }
+    @if (isLoadingMore()) {
+      <div class="inbox-conversations__more">
+        <tx-progress-spinner size="small" [ariaLabel]="t('list.loadingMore')" />
+      </div>
+    } @else if (loadMoreError()) {
+      <div class="inbox-conversations__more">
+        <tx-message severity="danger" size="small" [text]="t('list.loadMoreFailed')">
+          <button
+            txButton
+            txMessageActions
+            text
+            size="small"
+            icon="refresh"
+            (click)="moreRequested.emit()"
+          >
+            {{ t('actions.retry') }}
+          </button>
+        </tx-message>
+      </div>
+    }
+  </div>
+  @if (conversations().length) {
+    <div class="inbox-conversations__foot">
+      {{
+        t('list.loaded.' + (total() | txPluralForm), {
+          shown: conversations().length,
+          count: total(),
+        })
+      }}
+    </div>
+  }
+</div>

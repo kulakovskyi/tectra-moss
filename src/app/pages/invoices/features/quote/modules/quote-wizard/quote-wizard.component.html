@@ -1,0 +1,87 @@
+<section *transloco="let t; prefix: 'mossQuoteWizard'" class="quote-wizard">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
+    <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/invoices">
+      {{ t('actions.back') }}
+    </a>
+  </tx-page-header>
+
+  <tx-wizard-layout class="quote-wizard__wizard" responsive="container" [dt]="wizardDt">
+    <tx-wizard-progress
+      txWizardHeader
+      [total]="stepCount"
+      [current]="stepIndex()"
+      [label]="t('stepOf', { current: stepIndex() + 1, total: stepCount })"
+      [stepLabels]="stepLabels()"
+    />
+    <div txWizardBody>
+      @switch (step()) {
+        @case (steps.Customer) {
+          <moss-quote-customer-step
+            [group]="form.controls.customer"
+            [customers]="customerList()"
+            [customer]="customer()"
+            [loading]="customers.isLoading()"
+            [error]="customers.error()"
+            (retried)="reloadCustomers()"
+          />
+        }
+        @case (steps.Items) {
+          <moss-quote-items-step
+            [group]="form.controls.items"
+            [itemGroups]="itemGroups()"
+            [lineTotals]="lineTotals()"
+            [subtotal]="totals().subtotal"
+            [currency]="currency"
+            [loading]="items.isLoading()"
+            [error]="items.error()"
+            (added)="addLine()"
+            (removed)="removeLine($event)"
+            (retried)="reloadItems()"
+          />
+        }
+        @case (steps.Terms) {
+          <moss-quote-terms-step
+            [group]="form.controls.terms"
+            [termOptions]="termOptions()"
+            [taxOptions]="taxOptions()"
+          />
+        }
+        @default {
+          <moss-quote-review-step
+            [customer]="customer()"
+            [lines]="reviewLines()"
+            [totals]="totals()"
+            [currency]="currency"
+            [issueDate]="form.controls.terms.controls.issueDate.value"
+            [dueDate]="dueDate()"
+            [taxLabel]="taxLabel()"
+            [notes]="form.controls.terms.controls.notes.value"
+          />
+        }
+      }
+    </div>
+    <tx-wizard-footer
+      txWizardFooter
+      [showBack]="stepIndex() > 0"
+      [backLabel]="t('actions.backStep')"
+      [nextLabel]="step() === steps.Review ? t('actions.save') : t('actions.next')"
+      [nextIcon]="step() === steps.Review ? 'check' : 'arrow-right'"
+      [loading]="isSaving()"
+      (back)="goBack()"
+      (next)="goNext()"
+    />
+    <tx-wizard-stage
+      txWizardVisual
+      [direction]="direction()"
+      [number]="stepIndex() + 1"
+      [caption]="caption()"
+    >
+      <moss-quote-preview
+        [customerName]="customer()?.name"
+        [lines]="reviewLines()"
+        [total]="totals().total"
+        [currency]="currency"
+      />
+    </tx-wizard-stage>
+  </tx-wizard-layout>
+</section>

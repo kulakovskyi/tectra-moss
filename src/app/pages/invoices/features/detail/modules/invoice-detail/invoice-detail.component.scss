@@ -1,0 +1,44 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.invoice-detail {
+  @apply grid gap-6;
+}
+
+.invoice-detail__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.invoice-detail__grid {
+  @apply grid items-start gap-6 xl:grid-cols-3;
+}
+
+.invoice-detail__paper {
+  @apply min-w-0 xl:col-span-2;
+}
+
+.invoice-detail__aside {
+  @apply min-w-0 xl:sticky xl:top-6;
+}
+
+.invoice-detail__missing {
+  @apply rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+@media print {
+  :host {
+    @apply fixed inset-0 z-50 block overflow-visible bg-surface-0 p-8;
+  }
+
+  .invoice-detail__header,
+  .invoice-detail__aside {
+    @apply hidden;
+  }
+
+  .invoice-detail__grid {
+    @apply block;
+  }
+}

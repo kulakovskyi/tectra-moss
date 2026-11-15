@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.quote-terms-step {
+  @apply grid gap-5;
+}
+
+.quote-terms-step__fields {
+  @apply @container grid gap-4 sm:grid-cols-2;
+}
+
+.quote-terms-step__wide {
+  @apply sm:col-span-2;
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.inbox-reply {
+  @apply grid shrink-0 gap-2 border-t border-border p-4;
+}
+
+.inbox-reply__footer {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.inbox-reply__hint {
+  @apply text-xs text-muted;
+}

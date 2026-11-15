@@ -1,0 +1,88 @@
+<div *transloco="let t; prefix: 'mossCompanyDetail'" class="company-notes">
+  <div class="company-notes__composer">
+    <textarea
+      txTextarea
+      autoResize
+      class="company-notes__input"
+      rows="3"
+      [formControl]="control()"
+      [placeholder]="t('placeholders.note')"
+      [attr.aria-label]="t('notes.label')"
+    ></textarea>
+    <div class="company-notes__footer">
+      <span class="company-notes__hint">{{ t('notes.hint') }}</span>
+      <button
+        txButton
+        type="button"
+        size="small"
+        icon="check"
+        [loading]="isSaving()"
+        [disabled]="isSaving() || !control().value.trim()"
+        (click)="submitted.emit()"
+      >
+        {{ t('notes.add') }}
+      </button>
+    </div>
+  </div>
+
+  @if (notes(); as notes) {
+    @if (notes.length) {
+      <tx-timeline [value]="notes" [ariaLabel]="t('tabs.notes')">
+        <ng-template txTimelineMarker [txTimelineMarkerOf]="notes" let-note>
+          <tx-avatar size="small" [name]="note.author.name" />
+        </ng-template>
+        <ng-template txTimelineContent [txTimelineContentOf]="notes" let-note>
+          <article class="company-notes__note">
+            <header class="company-notes__head">
+              <span class="company-notes__author">{{ note.author.name }}</span>
+              <span class="company-notes__time">{{ note.createdAt | txRelativeTime }}</span>
+              @if (note.author.id === currentUserId()) {
+                <button
+                  txButton
+                  type="button"
+                  text
+                  rounded
+                  size="small"
+                  severity="secondary"
+                  icon="trash"
+                  class="company-notes__delete"
+                  [attr.aria-label]="t('notes.delete')"
+                  [loading]="deletingId() === note.id"
+                  (click)="deleted.emit(note)"
+                ></button>
+              }
+            </header>
+            <p class="company-notes__text">{{ note.text }}</p>
+          </article>
+        </ng-template>
+      </tx-timeline>
+    } @else {
+      <tx-empty-state
+        size="compact"
+        icon="note-sticky"
+        [title]="t('notes.empty')"
+        [text]="t('notes.emptyText')"
+      />
+    }
+  } @else if (error()) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="company-notes__skeleton">
+      @for (row of skeletonRows; track row) {
+        <tx-skeleton height="4rem" />
+      }
+    </div>
+  }
+</div>

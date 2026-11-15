@@ -1,0 +1,65 @@
+<div *transloco="let t; prefix: 'mossCompanyDetail'" class="company-overview">
+  <tx-stat-tiles compact [ariaLabel]="t('overview.label')">
+    <tx-stat-tile
+      icon="users"
+      [label]="t('overview.employees')"
+      [value]="company().employees | txNumber"
+      [meta]="t('sizes.' + company().size)"
+    />
+    <tx-stat-tile
+      icon="wallet"
+      [label]="t('overview.revenue')"
+      [value]="company().annualRevenue | txNumber: moneyFormat"
+      [meta]="t('overview.revenueMeta')"
+    />
+    <tx-stat-tile
+      icon="briefcase"
+      [label]="t('overview.openDeals')"
+      [value]="openDealsCount() | txNumber"
+      [meta]="t('overview.openDealsMeta')"
+    />
+    <tx-stat-tile
+      icon="chart-line"
+      [label]="t('overview.pipeline')"
+      [value]="openPipeline() | txNumber: moneyFormat"
+      [meta]="t('overview.pipelineMeta')"
+    />
+  </tx-stat-tiles>
+
+  <div class="company-overview__grid">
+    <section class="company-overview__block">
+      <h3 class="company-overview__title">{{ t('overview.people') }}</h3>
+      @if (!contacts()) {
+        <tx-skeleton width="9rem" height="2.5rem" />
+      } @else if (people().length) {
+        <tx-avatar-group [max]="avatarLimit" [ariaLabel]="t('overview.people')">
+          @for (person of people(); track person.id) {
+            <tx-avatar [name]="person.name" />
+          }
+        </tx-avatar-group>
+        <button txButton type="button" link size="small" (click)="contactsOpened.emit()">
+          {{ t('overview.allPeople', { count: people().length }) }}
+        </button>
+      } @else {
+        <p class="company-overview__muted">{{ t('overview.noPeople') }}</p>
+      }
+    </section>
+    <section class="company-overview__block">
+      <h3 class="company-overview__title">{{ t('overview.nextClose') }}</h3>
+      @if (nextDeal(); as deal) {
+        <a class="company-overview__deal" [routerLink]="['/deals', deal.id]">{{ deal.name }}</a>
+        <span class="company-overview__meta">
+          <tx-amount strong [amount]="deal.amount" [currency]="deal.currency" />
+          {{ t('overview.closes', { date: deal.closeDate | txDate }) }}
+        </span>
+      } @else {
+        <p class="company-overview__muted">{{ t('overview.noOpenDeals') }}</p>
+      }
+    </section>
+    <section class="company-overview__block">
+      <h3 class="company-overview__title">{{ t('overview.customerSince') }}</h3>
+      <span class="company-overview__value">{{ company().createdAt | txDate }}</span>
+      <span class="company-overview__meta">{{ company().createdAt | txRelativeTime }}</span>
+    </section>
+  </div>
+</div>

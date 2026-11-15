@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block border-b border-border last:border-b-0;
+}
+
+.company-row {
+  @apply relative flex items-center gap-4 px-4 py-3 transition-colors hover:bg-hover;
+}
+
+.company-row__identity {
+  @apply grid min-w-0 flex-1 gap-0.5;
+}
+
+.company-row__link {
+  @apply truncate font-semibold text-text no-underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus;
+}
+
+.company-row__website {
+  @apply truncate text-xs text-muted;
+}
+
+.company-row__industry {
+  @apply hidden w-36 shrink-0 items-center gap-1.5 text-sm text-muted md:flex;
+}
+
+.company-row__icon {
+  @apply text-xs;
+}
+
+.company-row__place {
+  @apply hidden w-40 shrink-0 items-center gap-2 truncate text-sm lg:flex;
+}
+
+.company-row__people {
+  @apply hidden w-28 shrink-0 text-sm text-muted md:block;
+}
+
+.company-row__owner {
+  @apply relative z-10;
+}

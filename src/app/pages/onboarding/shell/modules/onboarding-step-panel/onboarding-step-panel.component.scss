@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.onboarding-step-panel {
+  @apply grid max-w-prose gap-3 pb-2;
+}
+
+.onboarding-step-panel__text {
+  @apply m-0 leading-relaxed;
+}
+
+.onboarding-step-panel__meta {
+  @apply m-0 text-sm text-muted;
+}
+
+.onboarding-step-panel__actions {
+  @apply flex flex-wrap gap-2;
+}

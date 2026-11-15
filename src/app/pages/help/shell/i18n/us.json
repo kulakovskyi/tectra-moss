@@ -1,0 +1,59 @@
+{
+  "title": "Help center",
+  "subtitle": "Short answers to the questions our support team hears most.",
+  "search": {
+    "title": "What do you need help with?",
+    "label": "Search the help center",
+    "hint": "Search looks through every article, whatever category is open.",
+    "results": {
+      "one": "{{ count }} article matches",
+      "few": "{{ count }} articles match",
+      "many": "{{ count }} articles match"
+    }
+  },
+  "placeholders": {
+    "search": "Import contacts, invoice reminders, two-step sign-in"
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Browse by topic",
+    "label": "Help categories",
+    "all": "All articles"
+  },
+  "articles": {
+    "all": "All articles",
+    "results": "Search results",
+    "count": {
+      "one": "{{ count }} article",
+      "few": "{{ count }} articles",
+      "many": "{{ count }} articles"
+    },
+    "meta": "{{ minutes }} min read, updated {{ date }}",
+    "emptyTitle": "No articles match",
+    "emptyText": "Try a shorter phrase or another word. Our support team can answer the rest.",
+    "clear": "Clear search"
+  },
+  "feedback": {
+    "question": "Was this article helpful?",
+    "label": "Rate this article",
+    "thanks": "Thanks! Your rating helps us improve this article.",
+    "rated": "You rated this article {{ rating }} out of 5."
+  },
+  "support": {
+    "title": "Still need help?",
+    "text": "Write to our support team and get an answer within {{ hours }} working hours.",
+    "action": "Message support",
+    "onboarding": "New to Moss? Open the getting started checklist."
+  },
+  "empty": {
+    "title": "The help center is empty",
+    "text": "Articles appear here once your team publishes them. Until then, our support team answers every question.",
+    "action": "Message support"
+  },
+  "toasts": {
+    "feedback": "Feedback sent"
+  },
+  "actions": {
+    "retry": "Try again"
+  }
+}

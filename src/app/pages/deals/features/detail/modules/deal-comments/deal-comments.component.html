@@ -1,0 +1,73 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-comments">
+  <h2 class="deal-comments__title">{{ t('comments.title') }}</h2>
+  <div class="deal-comments__composer">
+    <textarea
+      txTextarea
+      autoResize
+      rows="2"
+      class="deal-comments__input"
+      [formControl]="control()"
+      [placeholder]="t('placeholders.comment')"
+      [attr.aria-label]="t('comments.label')"
+    ></textarea>
+    <div class="deal-comments__footer">
+      <button
+        txButton
+        type="button"
+        size="small"
+        icon="send"
+        [loading]="isSaving()"
+        [disabled]="isSaving() || !control().value.trim()"
+        (click)="submitted.emit()"
+      >
+        {{ t('comments.add') }}
+      </button>
+    </div>
+  </div>
+
+  @if (comments(); as comments) {
+    @if (comments.length) {
+      <tx-timeline [value]="comments" [ariaLabel]="t('comments.title')">
+        <ng-template txTimelineMarker [txTimelineMarkerOf]="comments" let-comment>
+          <tx-avatar size="small" [name]="comment.author.name" />
+        </ng-template>
+        <ng-template txTimelineContent [txTimelineContentOf]="comments" let-comment>
+          <article class="deal-comments__item">
+            <header class="deal-comments__head">
+              <span class="deal-comments__author">{{ comment.author.name }}</span>
+              <span class="deal-comments__time">{{ comment.createdAt | txRelativeTime }}</span>
+            </header>
+            <p class="deal-comments__text">{{ comment.text }}</p>
+          </article>
+        </ng-template>
+      </tx-timeline>
+    } @else {
+      <tx-empty-state
+        size="compact"
+        icon="comments"
+        [title]="t('comments.empty')"
+        [text]="t('comments.emptyText')"
+      />
+    }
+  } @else if (error()) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="deal-comments__skeleton">
+      @for (row of skeletonRows; track row) {
+        <tx-skeleton height="4rem" />
+      }
+    </div>
+  }
+</section>

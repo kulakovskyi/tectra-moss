@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex min-h-0 flex-1 flex-col;
+}
+
+.inbox-thread {
+  @apply flex min-h-0 flex-1 flex-col;
+}
+
+.inbox-thread__head {
+  @apply flex shrink-0 items-center gap-3 border-b border-border px-4 py-3;
+}
+
+.inbox-thread__back {
+  @apply lg:hidden;
+}
+
+.inbox-thread__avatar {
+  @apply hidden shrink-0 sm:flex;
+}
+
+.inbox-thread__title {
+  @apply grid min-w-0 flex-1 gap-0.5;
+}
+
+.inbox-thread__subject {
+  @apply m-0 truncate text-base font-semibold;
+}
+
+.inbox-thread__contact {
+  @apply flex min-w-0 flex-wrap gap-x-2 text-sm text-muted;
+}
+
+.inbox-thread__company {
+  @apply font-medium text-text;
+}
+
+.inbox-thread__email {
+  @apply hidden truncate md:inline;
+}
+
+.inbox-thread__actions {
+  @apply flex shrink-0 gap-1;
+}
+
+.inbox-thread__messages {
+  @apply min-h-0 flex-1;
+}
+
+.inbox-thread__list {
+  @apply grid gap-4 p-4;
+}

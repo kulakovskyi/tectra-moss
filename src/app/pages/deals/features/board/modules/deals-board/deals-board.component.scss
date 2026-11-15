@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.deals-board {
+  @apply grid min-w-0 gap-6;
+}
+
+.deals-board__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.deals-board__kanban {
+  @apply min-w-0;
+}
+
+.deals-board__column-head {
+  @apply grid w-full gap-1;
+}
+
+.deals-board__column-title {
+  @apply flex items-center justify-between gap-2 font-semibold;
+}
+
+.deals-board__column-total {
+  @apply text-sm text-muted;
+}
+
+.deals-board__column-empty {
+  @apply block p-4 text-center text-sm text-muted;
+}

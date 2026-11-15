@@ -1,0 +1,26 @@
+<div *transloco="let t; prefix: 'mossOnboarding'" class="onboarding-step-panel">
+  <p class="onboarding-step-panel__text">{{ t('steps.items.' + step().id + '.text') }}</p>
+  <p class="onboarding-step-panel__meta">
+    @if (step().completedAt; as completedAt) {
+      {{ t('steps.completedAt', { date: completedAt | txDate: TX_DATE_STYLES.date }) }}
+    } @else {
+      {{ t('steps.minutes', { minutes: guide().minutes }) }}
+    }
+  </p>
+  <div class="onboarding-step-panel__actions">
+    <a txButton [icon]="guide().icon" [routerLink]="guide().route">
+      {{ t('steps.items.' + step().id + '.action') }}
+    </a>
+    <button
+      txButton
+      outlined
+      severity="secondary"
+      [icon]="step().done ? 'undo' : 'check'"
+      [loading]="updatingId() === step().id"
+      [disabled]="updatingId() !== null"
+      (click)="toggled.emit(step())"
+    >
+      {{ step().done ? t('steps.markUndone') : t('steps.markDone') }}
+    </button>
+  </div>
+</div>

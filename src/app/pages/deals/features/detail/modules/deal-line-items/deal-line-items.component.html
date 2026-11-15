@@ -1,0 +1,158 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-line-items">
+  <header class="deal-line-items__head">
+    <div class="deal-line-items__intro">
+      <h2 class="deal-line-items__title">{{ t('items.title') }}</h2>
+      <p class="deal-line-items__text">{{ t('items.text') }}</p>
+    </div>
+  </header>
+
+  @if (rows().length) {
+    <div class="deal-line-items__table" role="table" [attr.aria-label]="t('items.title')">
+      <div class="deal-line-items__row deal-line-items__row--head" role="row">
+        <span class="deal-line-items__name" role="columnheader">{{ t('items.name') }}</span>
+        <span class="deal-line-items__cell" role="columnheader">{{ t('items.quantity') }}</span>
+        <span class="deal-line-items__cell" role="columnheader">{{ t('items.price') }}</span>
+        <span class="deal-line-items__sum" role="columnheader">{{ t('items.total') }}</span>
+        <span
+          class="deal-line-items__remove"
+          role="columnheader"
+          [attr.aria-label]="t('items.actions')"
+        ></span>
+      </div>
+      @for (row of rows(); track row.id) {
+        <div class="deal-line-items__row" role="row">
+          <span class="deal-line-items__name" role="cell">{{ row.name }}</span>
+          <span class="deal-line-items__cell" role="cell">
+            <tx-input-number
+              fluid
+              showButtons
+              buttonLayout="horizontal"
+              size="small"
+              [min]="1"
+              [max]="quantityMax"
+              [placeholder]="t('placeholders.quantity')"
+              [ariaLabel]="t('items.quantityOf', { name: row.name })"
+              [ngModel]="row.quantity"
+              (ngModelChange)="changeQuantity(row.id, $event)"
+            />
+          </span>
+          <span class="deal-line-items__cell" role="cell">
+            <tx-input-number
+              fluid
+              size="small"
+              mode="currency"
+              currencyDisplay="narrowSymbol"
+              [currency]="currency()"
+              [min]="0"
+              [placeholder]="t('placeholders.price')"
+              [ariaLabel]="t('items.priceOf', { name: row.name })"
+              [ngModel]="row.price"
+              (ngModelChange)="changePrice(row.id, $event)"
+            />
+          </span>
+          <tx-amount
+            class="deal-line-items__sum"
+            role="cell"
+            [amount]="row.total"
+            [currency]="currency()"
+          />
+          <span class="deal-line-items__remove" role="cell">
+            <button
+              txButton
+              type="button"
+              text
+              rounded
+              size="small"
+              severity="danger"
+              icon="trash"
+              [attr.aria-label]="t('items.remove', { name: row.name })"
+              (click)="itemRemoved.emit(row.id)"
+            ></button>
+          </span>
+        </div>
+      }
+    </div>
+    <div class="deal-line-items__total">
+      <span class="deal-line-items__total-label">{{ t('items.sum') }}</span>
+      <tx-amount
+        class="deal-line-items__total-value"
+        strong
+        [amount]="total()"
+        [currency]="currency()"
+      />
+    </div>
+    @if (total() !== dealAmount()) {
+      <div class="deal-line-items__mismatch">
+        <span class="deal-line-items__text">{{ t('items.mismatch') }}</span>
+        <button
+          txButton
+          type="button"
+          size="small"
+          outlined
+          severity="secondary"
+          icon="equals"
+          [loading]="isSavingAmount()"
+          [disabled]="isSavingAmount() || changed()"
+          (click)="totalApplied.emit()"
+        >
+          {{ t('items.applyTotal') }}
+        </button>
+      </div>
+    }
+  } @else {
+    <tx-empty-state
+      size="compact"
+      icon="receipt"
+      [title]="t('items.empty')"
+      [text]="t('items.emptyText')"
+    />
+  }
+
+  <tx-field [label]="t('items.add')" [hint]="t('items.addHint')">
+    <tx-list-input
+      type="text"
+      splitByLines
+      [rows]="3"
+      [placeholder]="t('placeholders.items')"
+      [ariaLabel]="t('items.add')"
+      [countLabel]="t('items.countLabel')"
+      [(text)]="text"
+      (itemsChange)="names.set($event)"
+    />
+  </tx-field>
+
+  <div class="deal-line-items__actions">
+    <button
+      txButton
+      type="button"
+      outlined
+      severity="secondary"
+      icon="plus"
+      [disabled]="!names().length"
+      (click)="addItems()"
+    >
+      {{ t('items.addButton', { count: names().length }) }}
+    </button>
+    <span class="deal-line-items__spacer"></span>
+    <button
+      txButton
+      type="button"
+      severity="secondary"
+      text
+      [disabled]="!changed() || isSaving()"
+      (click)="reverted.emit()"
+    >
+      {{ t('items.reset') }}
+    </button>
+    <button
+      txButton
+      type="button"
+      icon="check"
+      [loading]="isSaving()"
+      [disabled]="!changed() || isSaving()"
+      (click)="saved.emit()"
+    >
+      {{ t('items.save') }}
+    </button>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+@reference "#moss-tailwind";
+
+.products-skeleton {
+  @apply rounded-lg bg-card p-4.5 ring-1 ring-border;
+}

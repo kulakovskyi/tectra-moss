@@ -1,0 +1,107 @@
+<section *transloco="let t; prefix: 'mossCompanyDetail'" class="company-detail">
+  @if (company.isLoading() && !company.hasValue()) {
+    <moss-company-detail-skeleton />
+  } @else if (isNotFound()) {
+    <div class="company-detail__missing">
+      <tx-empty-state icon="building" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/companies">
+          {{ t('actions.backToList') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (company.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadCompany()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (company.value(); as company) {
+    <tx-page-header
+      [title]="company.name"
+      [subtitle]="
+        t('subtitle', { industry: t('industries.' + company.industry), city: company.city })
+      "
+    >
+      <div class="company-detail__actions">
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/companies">
+          {{ t('actions.back') }}
+        </button>
+        <button txButton icon="pencil" [loading]="isSavingFacts()" (click)="editFacts()">
+          {{ t('facts.edit') }}
+        </button>
+      </div>
+    </tx-page-header>
+
+    <div class="company-detail__grid">
+      <tx-card class="company-detail__main">
+        <div class="company-detail__body">
+          <moss-company-identity [company]="company" />
+          <tx-tabs
+            variant="line"
+            lazy
+            [tabs]="tabs()"
+            [value]="tab()"
+            [ariaLabel]="t('tabs.label')"
+            (valueChange)="selectTab($event)"
+          >
+            <tx-tab-panels>
+              <tx-tab-panel [value]="tabValue.Overview">
+                <ng-template txTabPanelContent>
+                  <moss-company-overview
+                    [company]="company"
+                    [contacts]="contactItems()"
+                    [openDealsCount]="openDeals().length"
+                    [openPipeline]="openPipeline()"
+                    [nextDeal]="nextDeal()"
+                    (contactsOpened)="openContacts()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel [value]="tabValue.Contacts">
+                <ng-template txTabPanelContent>
+                  <moss-company-contacts
+                    [contacts]="contactItems()"
+                    [error]="contacts.error()"
+                    [loading]="contacts.isLoading()"
+                    (retried)="reloadContacts()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel [value]="tabValue.Deals">
+                <ng-template txTabPanelContent>
+                  <moss-company-deals
+                    [deals]="dealItems()"
+                    [error]="deals.error()"
+                    [loading]="deals.isLoading()"
+                    (retried)="reloadDeals()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+              <tx-tab-panel [value]="tabValue.Notes">
+                <ng-template txTabPanelContent>
+                  <moss-company-notes
+                    [notes]="noteItems()"
+                    [error]="notes.error()"
+                    [control]="noteControl"
+                    [isSaving]="isSavingNote()"
+                    [deletingId]="deletingNoteId()"
+                    [currentUserId]="currentUserId()"
+                    (submitted)="addNote()"
+                    (deleted)="confirmDeleteNote($event)"
+                    (retried)="reloadNotes()"
+                  />
+                </ng-template>
+              </tx-tab-panel>
+            </tx-tab-panels>
+          </tx-tabs>
+        </div>
+      </tx-card>
+      <moss-company-facts
+        class="company-detail__facts"
+        [company]="company"
+        [isSaving]="isSavingFacts()"
+        (edited)="editFacts()"
+      />
+    </div>
+  }
+</section>

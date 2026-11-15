@@ -1,0 +1,29 @@
+<div *transloco="let t; prefix: 'mossOnboarding'" class="onboarding-guide">
+  <div class="onboarding-guide__mascot">
+    <tx-mascot playful [state]="mascotState()" [size]="112" />
+    @if (isComplete()) {
+      <tx-confetti />
+    }
+  </div>
+  <div class="onboarding-guide__body">
+    <p class="onboarding-guide__message" aria-live="polite">
+      {{ t('guide.messages.' + message()) }}
+    </p>
+    <div class="onboarding-guide__progress">
+      <span class="onboarding-guide__count">
+        {{ t('progress', { done: doneCount(), total: total() }) }}
+      </span>
+      <tx-progress-bar
+        [value]="percent()"
+        [severity]="isComplete() ? 'success' : 'primary'"
+        [ariaLabel]="t('progressLabel')"
+      />
+    </div>
+    @if (isComplete()) {
+      <div class="onboarding-guide__actions">
+        <a txButton icon="home" routerLink="/">{{ t('guide.doneAction') }}</a>
+        <a txButton text icon="question-circle" routerLink="/help">{{ t('guide.helpAction') }}</a>
+      </div>
+    }
+  </div>
+</div>

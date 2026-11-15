@@ -1,0 +1,64 @@
+<tx-table
+  *transloco="let t; prefix: 'mossDealsBoard'"
+  lazy
+  paginator
+  showTotal
+  dataKey="id"
+  stateKey="moss.deals.table"
+  [lazyLoadOnInit]="false"
+  [rowsPerPageOptions]="pageSizes"
+  [ariaLabel]="t('views.list')"
+  [value]="deals()"
+  [columns]="columns()"
+  [loading]="loading()"
+  [totalRecords]="total()"
+  [first]="first()"
+  [rows]="rows()"
+  [sortField]="sortField()"
+  [sortOrder]="sortOrder()"
+  (lazyLoad)="pageChanged.emit($event)"
+>
+  <ng-template txTableCell="name" [txTableCellOf]="deals()" let-deal>
+    <a class="deals-table__link" [routerLink]="['/deals', deal.id]">
+      <tx-highlight-text [text]="deal.name" [highlight]="search()" />
+    </a>
+  </ng-template>
+  <ng-template txTableCell="company" [txTableCellOf]="deals()" let-deal>
+    <span class="deals-table__company">
+      <tx-avatar size="small" shape="square" tooltip="none" [name]="deal.company.name" />
+      <tx-highlight-text [text]="deal.company.name" [highlight]="search()" />
+    </span>
+  </ng-template>
+  <ng-template txTableCell="stage" [txTableCellOf]="deals()" let-deal>
+    <tx-pill size="small" [tone]="stageTones[deal.stage]" [value]="t('stages.' + deal.stage)" />
+  </ng-template>
+  <ng-template txTableCell="amount" [txTableCellOf]="deals()" let-deal>
+    <tx-amount [amount]="deal.amount" [currency]="deal.currency" />
+  </ng-template>
+  <ng-template txTableCell="probability" [txTableCellOf]="deals()" let-deal>
+    {{ t('probabilityValue', { value: deal.probability }) }}
+  </ng-template>
+  <ng-template txTableCell="owner" [txTableCellOf]="deals()" let-deal>
+    {{ deal.owner.name }}
+  </ng-template>
+  <ng-template txTableCell="closeDate" [txTableCellOf]="deals()" let-deal>
+    {{ deal.closeDate | txDate }}
+  </ng-template>
+  <ng-template txTableEmpty>
+    @if (hasFilters()) {
+      <tx-empty-state icon="filter-slash" [title]="t('filtered.title')" [text]="t('filtered.text')">
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="filter-slash"
+          (click)="filtersReset.emit()"
+        >
+          {{ t('filters.reset') }}
+        </button>
+      </tx-empty-state>
+    } @else {
+      <tx-empty-state icon="briefcase" [title]="t('empty.title')" [text]="t('empty.text')" />
+    }
+  </ng-template>
+</tx-table>

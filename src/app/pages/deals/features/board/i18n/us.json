@@ -1,0 +1,86 @@
+{
+  "title": "Deals",
+  "lead": "Every deal your team is working on, from first call to signed contract.",
+  "subtitle": {
+    "one": "{{ count }} open deal worth {{ value }}. Drag a card to move it to the next stage.",
+    "few": "{{ count }} open deals worth {{ value }}. Drag a card to move it to the next stage.",
+    "many": "{{ count }} open deals worth {{ value }}. Drag a card to move it to the next stage."
+  },
+  "views": {
+    "label": "Show deals as",
+    "board": "Board",
+    "list": "List"
+  },
+  "actions": {
+    "create": "New deal",
+    "retry": "Try again"
+  },
+  "board": {
+    "label": "Deal pipeline",
+    "emptyColumn": "Drop a deal here"
+  },
+  "card": {
+    "closes": "Closes {{ date }}"
+  },
+  "stages": {
+    "lead": "Lead",
+    "qualified": "Qualified",
+    "proposal": "Proposal",
+    "negotiation": "Negotiation",
+    "won": "Won",
+    "lost": "Lost"
+  },
+  "columns": {
+    "name": "Deal",
+    "company": "Company",
+    "stage": "Stage",
+    "amount": "Value",
+    "probability": "Probability",
+    "owner": "Owner",
+    "closeDate": "Close date"
+  },
+  "probabilityValue": "{{ value }}%",
+  "filters": {
+    "label": "Filter deals",
+    "search": "Search",
+    "owner": "Owner",
+    "reset": "Reset filters"
+  },
+  "placeholders": {
+    "search": "Renewal or Acme Corp",
+    "owner": "Anyone on the team",
+    "name": "Annual license renewal",
+    "company": "Pick a company",
+    "stage": "Pick a stage",
+    "amount": "$12,000",
+    "closeDate": "Pick a date"
+  },
+  "filtered": {
+    "title": "No deals match these filters",
+    "text": "Try another name, or show deals from the whole team."
+  },
+  "empty": {
+    "title": "No deals yet",
+    "text": "Add the first deal and move it across the board as it moves forward."
+  },
+  "create": {
+    "title": "New deal",
+    "subtitle": "You can add line items, files and comments on the deal page.",
+    "name": "Deal name",
+    "company": "Company",
+    "owner": "Owner",
+    "stage": "Stage",
+    "amount": "Value",
+    "closeDate": "Expected close date",
+    "cancel": "Cancel",
+    "submit": "Create deal"
+  },
+  "serverErrors": {
+    "required": "Give the deal a name.",
+    "unknown": "Pick a company from the list."
+  },
+  "toasts": {
+    "created": "Deal created",
+    "moved": "Moved “{{ name }}” to {{ stage }}"
+  }
+}

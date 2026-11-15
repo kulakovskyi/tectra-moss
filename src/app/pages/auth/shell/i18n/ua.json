@@ -5,7 +5,9 @@
       "workspace": "Робоча область",
       "insights": "Аналітика",
       "team": "Команда",
-      "system": "Системні сторінки"
+      "system": "Системні сторінки",
+      "billing": "Рахунки",
+      "support": "Підтримка"
     },
     "items": {
       "dashboard": "Огляд",
@@ -30,7 +32,13 @@
       "notFoundPage": "Сторінка 404",
       "forbiddenPage": "Сторінка 403",
       "maintenancePage": "Технічні роботи",
-      "systemNoticesPage": "Демо-стани"
+      "systemNoticesPage": "Демо-стани",
+      "inbox": "Вхідні",
+      "calendar": "Календар",
+      "products": "Продукти",
+      "invoices": "Пропозиції й рахунки",
+      "help": "Довідка",
+      "onboarding": "Перші кроки"
     }
   },
   "topBar": {

@@ -1,0 +1,36 @@
+<a
+  *transloco="let t; prefix: 'mossInbox'"
+  class="inbox-conversation-item"
+  routerLink="."
+  queryParamsHandling="merge"
+  [queryParams]="{ conversation: conversation().id }"
+  [class.inbox-conversation-item--active]="active()"
+  [class.inbox-conversation-item--unread]="conversation().unread"
+  [attr.aria-current]="active() ? 'true' : null"
+>
+  <tx-avatar class="inbox-conversation-item__avatar" [name]="conversation().contact.name" />
+  <span class="inbox-conversation-item__body">
+    <span class="inbox-conversation-item__top">
+      <span class="inbox-conversation-item__name">
+        <tx-highlight-text [text]="conversation().contact.name" [highlight]="search()" />
+      </span>
+      <span class="inbox-conversation-item__time">
+        {{ conversation().lastMessageAt | txRelativeTime }}
+      </span>
+    </span>
+    <span class="inbox-conversation-item__subject">
+      <tx-highlight-text [text]="conversation().subject" [highlight]="search()" />
+    </span>
+    <span class="inbox-conversation-item__preview">
+      <tx-highlight-text [text]="conversation().preview" [highlight]="search()" />
+    </span>
+  </span>
+  @if (conversation().unread) {
+    <tx-badge
+      class="inbox-conversation-item__marker"
+      size="small"
+      role="img"
+      [attr.aria-label]="t('list.unread')"
+    />
+  }
+</a>

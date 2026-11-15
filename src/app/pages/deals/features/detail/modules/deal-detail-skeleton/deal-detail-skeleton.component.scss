@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.deal-detail-skeleton {
+  @apply grid gap-6;
+}
+
+.deal-detail-skeleton__header {
+  @apply flex flex-wrap items-end justify-between gap-4;
+}
+
+.deal-detail-skeleton__lines {
+  @apply grid gap-2;
+}
+
+.deal-detail-skeleton__grid {
+  @apply grid items-start gap-6 lg:grid-cols-3;
+}
+
+.deal-detail-skeleton__main {
+  @apply grid gap-6 lg:col-span-2;
+}
+
+.deal-detail-skeleton__aside {
+  @apply grid gap-6;
+}
+
+.deal-detail-skeleton__card {
+  @apply grid justify-items-stretch gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+}

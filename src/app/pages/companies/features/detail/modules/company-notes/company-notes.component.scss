@@ -1,0 +1,49 @@
+@reference "#moss-tailwind";
+
+.company-notes {
+  @apply grid gap-6;
+}
+
+.company-notes__composer {
+  @apply grid gap-2;
+}
+
+.company-notes__input {
+  @apply w-full;
+}
+
+.company-notes__footer {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.company-notes__hint {
+  @apply text-xs text-muted;
+}
+
+.company-notes__note {
+  @apply mb-3 grid gap-1.5 rounded-lg bg-ground px-4 py-3;
+}
+
+.company-notes__head {
+  @apply flex items-center gap-2;
+}
+
+.company-notes__author {
+  @apply text-sm font-semibold;
+}
+
+.company-notes__time {
+  @apply text-xs text-muted;
+}
+
+.company-notes__delete {
+  @apply ml-auto;
+}
+
+.company-notes__text {
+  @apply m-0 text-sm leading-relaxed whitespace-pre-line;
+}
+
+.company-notes__skeleton {
+  @apply grid gap-3;
+}

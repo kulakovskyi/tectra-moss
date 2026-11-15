@@ -1,0 +1,126 @@
+<section *transloco="let t; prefix: 'mossProductsList'" class="products-list">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      productCount()
+        ? t('subtitle.' + (productCount() | txPluralForm), { count: productCount() })
+        : t('lead')
+    "
+  />
+
+  <moss-products-filters />
+
+  @if (!priceList() && groups.isLoading()) {
+    <moss-products-skeleton />
+  } @else if (groups.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadProducts()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="products-list__table">
+      <tx-tree-table
+        toolbar
+        rowHover
+        dataKey="id"
+        [ariaLabel]="t('title')"
+        [value]="nodes()"
+        [columns]="columns()"
+        [loading]="groups.isLoading()"
+        [(expandedKeys)]="expandedKeys"
+      >
+        <div txTableToolbar class="products-list__toolbar">
+          <button
+            txButton
+            text
+            size="small"
+            severity="secondary"
+            icon="expand"
+            [disabled]="!nodes().length"
+            (click)="expandAll()"
+          >
+            {{ t('toolbar.expandAll') }}
+          </button>
+          <button
+            txButton
+            text
+            size="small"
+            severity="secondary"
+            icon="compress"
+            [disabled]="!expandedKeys().length"
+            (click)="collapseAll()"
+          >
+            {{ t('toolbar.collapseAll') }}
+          </button>
+        </div>
+        <ng-template txTableCell="name" [txTableCellOf]="rowTypes" let-row>
+          <moss-price-list-name [row]="row" [search]="filters.value().search" />
+        </ng-template>
+        <ng-template txTableCell="sku" [txTableCellOf]="rowTypes" let-row>
+          @if (row.sku) {
+            <tx-highlight-text
+              class="products-list__sku"
+              [text]="row.sku"
+              [highlight]="filters.value().search"
+            />
+          }
+        </ng-template>
+        <ng-template txTableCell="tags" [txTableCellOf]="rowTypes" let-row>
+          @if (row.tags.length) {
+            <tx-tag-list size="small" severity="secondary" [limit]="2" [tags]="row.tags" />
+          }
+        </ng-template>
+        <ng-template txTableCell="price" [txTableCellOf]="rowTypes" let-row>
+          @if (row.price !== null) {
+            <tx-amount
+              [strong]="row.kind === kinds.Product"
+              [amount]="row.price"
+              [currency]="row.currency"
+            />
+          }
+        </ng-template>
+        <ng-template txTableCell="billing" [txTableCellOf]="rowTypes" let-row>
+          @if (row.billing) {
+            <span class="products-list__muted">{{ t('billing.' + row.billing) }}</span>
+          }
+        </ng-template>
+        <ng-template txTableCell="status" [txTableCellOf]="rowTypes" let-row>
+          @if (row.status) {
+            <tx-pill
+              size="small"
+              [tone]="statusTones[row.status]"
+              [value]="t('status.' + row.status)"
+            />
+          }
+        </ng-template>
+        <ng-template txTableCell="updatedAt" [txTableCellOf]="rowTypes" let-row>
+          @if (row.kind === kinds.Product && row.updatedAt) {
+            <span class="products-list__muted">{{ row.updatedAt | txRelativeTime }}</span>
+          }
+        </ng-template>
+        <ng-template txTableEmpty>
+          @if (filters.isInitial()) {
+            <tx-empty-state icon="box" [title]="t('empty.title')" [text]="t('empty.text')" />
+          } @else {
+            <tx-empty-state
+              icon="filter-slash"
+              [title]="t('filtered.title')"
+              [text]="t('filtered.text')"
+            >
+              <button
+                txButton
+                outlined
+                severity="secondary"
+                icon="filter-slash"
+                (click)="resetFilters()"
+              >
+                {{ t('filters.reset') }}
+              </button>
+            </tx-empty-state>
+          }
+        </ng-template>
+      </tx-tree-table>
+    </div>
+  }
+</section>

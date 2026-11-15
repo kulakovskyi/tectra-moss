@@ -1,0 +1,86 @@
+<section *transloco="let t; prefix: 'mossInvoiceDetail'" class="invoice-detail">
+  @if (invoice.isLoading() && !invoice.hasValue()) {
+    <moss-invoice-detail-skeleton />
+  } @else if (isNotFound()) {
+    <div class="invoice-detail__missing">
+      <tx-empty-state icon="receipt" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/invoices">
+          {{ t('actions.backToList') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (invoice.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadInvoice()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (current(); as invoice) {
+    <tx-page-header
+      class="invoice-detail__header"
+      [title]="invoice.number"
+      [subtitle]="t('subtitle.' + invoice.kind, { customer: invoice.customer.name })"
+    >
+      <div class="invoice-detail__actions">
+        <tx-pill
+          [tone]="statusTones[invoice.status]"
+          [icon]="statusIcons[invoice.status]"
+          [value]="t('status.' + invoice.status)"
+        />
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/invoices">
+          {{ t('actions.back') }}
+        </button>
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="clone"
+          [loading]="isDuplicating()"
+          (click)="duplicateInvoice()"
+        >
+          {{ t('actions.duplicate') }}
+        </button>
+        <tx-export-pdf
+          variant="outlined"
+          severity="secondary"
+          [label]="t('actions.pdf')"
+          [filename]="invoice.number"
+          [data]="pdfRows()"
+          [fields]="pdfFields()"
+          [options]="pdfOptions()"
+        />
+        <button txButton outlined severity="secondary" icon="print" (click)="printInvoice()">
+          {{ t('actions.print') }}
+        </button>
+        @if (canSend()) {
+          <button txButton icon="send" [loading]="isUpdating()" (click)="confirmSend()">
+            {{ t('actions.markSent') }}
+          </button>
+        }
+        @if (canPay()) {
+          <button
+            txButton
+            severity="success"
+            icon="check-circle"
+            [loading]="isUpdating()"
+            (click)="confirmPaid()"
+          >
+            {{ t('actions.markPaid') }}
+          </button>
+        }
+      </div>
+    </tx-page-header>
+
+    <div class="invoice-detail__grid">
+      <moss-invoice-paper
+        class="invoice-detail__paper"
+        [invoice]="invoice"
+        [rows]="rows()"
+        [totals]="totals()"
+        [taxLabel]="taxLabel()"
+        [paidAt]="paidAt()"
+      />
+      <moss-invoice-history class="invoice-detail__aside" [events]="invoice.history" />
+    </div>
+  }
+</section>

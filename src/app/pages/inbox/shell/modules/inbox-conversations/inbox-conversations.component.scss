@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex min-h-0 flex-1 flex-col;
+}
+
+.inbox-conversations {
+  @apply flex min-h-0 flex-1 flex-col;
+}
+
+.inbox-conversations__head {
+  @apply grid gap-3 border-b border-border p-4;
+}
+
+.inbox-conversations__progress {
+  @apply h-1 shrink-0;
+}
+
+.inbox-conversations__scroller {
+  @apply min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus;
+}
+
+.inbox-conversations__more {
+  @apply flex justify-center p-4;
+}
+
+.inbox-conversations__foot {
+  @apply shrink-0 border-t border-border px-4 py-2 text-xs text-muted;
+}

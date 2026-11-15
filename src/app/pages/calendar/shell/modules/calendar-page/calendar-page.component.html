@@ -1,0 +1,72 @@
+<section *transloco="let t; prefix: 'mossCalendar'" class="calendar-page">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      meetings.hasValue()
+        ? t('subtitle.' + (monthMeetingsCount() | txPluralForm), {
+            count: monthMeetingsCount(),
+            month: monthStart() | txDate: monthFormat,
+          })
+        : t('subtitleLoading')
+    "
+  >
+    <button txButton icon="calendar-plus" (click)="openBooking()">{{ t('actions.book') }}</button>
+  </tx-page-header>
+
+  <tx-tabs
+    class="calendar-page__types"
+    variant="pills"
+    size="small"
+    [tabs]="typeTabs()"
+    [value]="type()"
+    [ariaLabel]="t('filters.type')"
+    (valueChange)="changeType($event)"
+  />
+
+  @if (meetings.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadMeetings()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (isEmpty()) {
+    <tx-empty-state
+      variant="framed"
+      icon="calendar"
+      [title]="t('empty.title')"
+      [text]="t('empty.text')"
+    >
+      <button txButton icon="calendar-plus" (click)="openBooking()">{{ t('empty.action') }}</button>
+    </tx-empty-state>
+  } @else if (!meetings.hasValue()) {
+    <moss-calendar-skeleton />
+  } @else {
+    <div class="calendar-page__layout">
+      <div class="calendar-page__month">
+        @defer (on viewport) {
+          <moss-calendar-month
+            [month]="monthStart()"
+            [today]="today"
+            [selectedDay]="selectedDay()"
+            [meetings]="meetingList()"
+            (monthShifted)="shiftMonth($event)"
+            (todayShown)="showToday()"
+            (daySelected)="selectDay($event)"
+            (meetingOpened)="openMeeting($event)"
+          />
+        } @placeholder {
+          <tx-skeleton height="40rem" />
+        }
+      </div>
+      <moss-calendar-day
+        class="calendar-page__day"
+        [day]="selectedDay()"
+        [meetings]="dayMeetings()"
+        (meetingOpened)="openMeeting($event)"
+        (bookingOpened)="openBooking(selectedDay())"
+      />
+    </div>
+  }
+
+  <moss-calendar-booking [(visible)]="isBookingOpen" [day]="bookingDay()" />
+</section>

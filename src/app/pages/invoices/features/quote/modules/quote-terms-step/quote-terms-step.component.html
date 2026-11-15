@@ -1,0 +1,43 @@
+<section *transloco="let t; prefix: 'mossQuoteWizard.terms'" class="quote-terms-step">
+  <tx-wizard-step-head icon="calendar" [title]="t('title')" [lead]="t('lead')" />
+  <div class="quote-terms-step__fields" [formGroup]="group()">
+    <tx-field [label]="t('fields.issueDate')" required>
+      <tx-datepicker
+        fluid
+        showIcon
+        formControlName="issueDate"
+        [placeholder]="t('placeholders.issueDate')"
+        [ariaLabel]="t('fields.issueDate')"
+      />
+    </tx-field>
+    <tx-field [label]="t('fields.paymentTerms')" required [hint]="t('hints.paymentTerms')">
+      <tx-select
+        fluid
+        formControlName="paymentTerms"
+        [options]="termOptions()"
+        [placeholder]="t('placeholders.paymentTerms')"
+      />
+    </tx-field>
+    <tx-field [label]="t('fields.taxRate')" required>
+      <tx-select
+        fluid
+        formControlName="taxRate"
+        [options]="taxOptions()"
+        [placeholder]="t('placeholders.taxRate')"
+      />
+    </tx-field>
+    <tx-field
+      class="quote-terms-step__wide"
+      [label]="t('fields.notes')"
+      [hint]="t('hints.notes', { count: notesMaxLength })"
+    >
+      <textarea
+        txTextarea
+        fluid
+        rows="3"
+        formControlName="notes"
+        [placeholder]="t('placeholders.notes')"
+      ></textarea>
+    </tx-field>
+  </div>
+</section>

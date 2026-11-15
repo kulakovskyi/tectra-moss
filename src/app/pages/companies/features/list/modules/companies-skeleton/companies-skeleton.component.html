@@ -1,0 +1,22 @@
+<div class="companies-skeleton">
+  <div class="companies-skeleton__bar">
+    <tx-skeleton width="8rem" height="1rem" />
+    <tx-skeleton width="5rem" height="2rem" />
+  </div>
+  <div class="companies-skeleton__grid">
+    @for (card of cards; track card) {
+      <div class="companies-skeleton__card">
+        <tx-skeleton size="3rem" />
+        <div class="companies-skeleton__lines">
+          <tx-skeleton width="70%" height="1rem" />
+          <tx-skeleton width="45%" height="0.75rem" />
+        </div>
+        <tx-skeleton width="55%" height="0.75rem" />
+        <div class="companies-skeleton__foot">
+          <tx-skeleton width="4rem" height="0.75rem" />
+          <tx-skeleton shape="circle" size="2rem" />
+        </div>
+      </div>
+    }
+  </div>
+</div>

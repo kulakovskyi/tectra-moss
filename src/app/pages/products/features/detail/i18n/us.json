@@ -1,0 +1,85 @@
+{
+  "title": "Product",
+  "subtitle": {
+    "monthly": "{{ category }}, billed every month",
+    "yearly": "{{ category }}, billed once a year",
+    "oneTime": "{{ category }}, paid once"
+  },
+  "categories": {
+    "software": "Software",
+    "services": "Services",
+    "hardware": "Hardware",
+    "addOns": "Add-on",
+    "training": "Training"
+  },
+  "status": {
+    "active": "On sale",
+    "draft": "Draft",
+    "retired": "Retired"
+  },
+  "billing": {
+    "monthly": "Per month",
+    "yearly": "Per year",
+    "oneTime": "One-time"
+  },
+  "form": {
+    "title": "Price and details",
+    "text": "Changes apply to new quotes. Quotes you already sent keep their prices.",
+    "plans": "Plans and variants"
+  },
+  "fields": {
+    "name": "Product name",
+    "sku": "SKU",
+    "status": "Status",
+    "price": "List price",
+    "billing": "Billing",
+    "planName": "Plan name",
+    "planPrice": "Plan price",
+    "tags": "Tags",
+    "description": "Description"
+  },
+  "placeholders": {
+    "name": "Pipeline Pro",
+    "sku": "PIP-1001",
+    "status": "Pick a status",
+    "price": "$59.00",
+    "billing": "Pick how it is billed",
+    "planName": "Growth",
+    "tags": "Type a tag and press Enter",
+    "description": "Deal pipeline with stages, forecasts and reminders"
+  },
+  "hints": {
+    "sku": "Three letters, a dash and four digits",
+    "tags": "Up to {{ count }} tags. They help find the product in the price list."
+  },
+  "errors": {
+    "sku": "Use three letters, a dash and four digits, like PIP-1001."
+  },
+  "serverErrors": {
+    "taken": "Another product already uses this SKU.",
+    "positive": "The price must be above zero."
+  },
+  "related": {
+    "title": "Often sold together",
+    "text": "Other products from your price list that customers add to the same quote.",
+    "billing": {
+      "monthly": "per month",
+      "yearly": "per year",
+      "oneTime": "one-time"
+    }
+  },
+  "actions": {
+    "back": "Back",
+    "backToList": "Back to products",
+    "save": "Save changes",
+    "cancel": "Discard changes",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "This product is not in the price list",
+    "text": "It may have been removed, or the link has a typo. Pick a product from the list."
+  },
+  "toasts": {
+    "saved": "Product saved."
+  }
+}

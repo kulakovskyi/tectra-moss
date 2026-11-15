@@ -1,0 +1,175 @@
+{
+  "title": "My tasks",
+  "subtitle": {
+    "one": "{{ count }} open task, {{ overdue }} overdue",
+    "few": "{{ count }} open tasks, {{ overdue }} overdue",
+    "many": "{{ count }} open tasks, {{ overdue }} overdue"
+  },
+  "subtitleLoading": "Calls, follow-ups and deadlines in one place",
+  "actions": {
+    "add": "Add task",
+    "edit": "Edit task",
+    "delete": "Delete task",
+    "retry": "Try again",
+    "complete": "Mark as done",
+    "reopen": "Mark as not done",
+    "undo": "Undo",
+    "pin": "Pin as a tab",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "thisMonth": "This month",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "today": "Today",
+    "openCalendar": "Open calendar",
+    "showAll": "Show all tasks",
+    "save": "Save task",
+    "cancel": "Cancel"
+  },
+  "views": {
+    "today": "Today",
+    "overdue": "Overdue",
+    "week": "This week",
+    "highPriority": "High priority",
+    "completed": "Completed"
+  },
+  "toolbar": {
+    "savedFilters": "Saved filters",
+    "allTasks": "All tasks",
+    "pinnedTitle": "Pinned filters",
+    "pinnedText": "Pick the filters you use most. They show as tabs above your tasks.",
+    "search": "Search tasks",
+    "mode": "Show tasks as"
+  },
+  "filters": {
+    "label": "Task filters",
+    "reset": "Clear filters"
+  },
+  "placeholders": {
+    "search": "Contract, demo, Globex",
+    "savedFilter": "Any saved filter",
+    "title": "Call Ava Varga about the renewal",
+    "dueAt": "Nov 18, 2026 10:00",
+    "priority": "Medium",
+    "relation": "Ava Varga or Acme Corp expansion",
+    "notes": "What to prepare or bring up"
+  },
+  "modes": {
+    "list": "List",
+    "month": "Month",
+    "day": "Day plan"
+  },
+  "columns": {
+    "done": "Done",
+    "title": "Task",
+    "relation": "Related to",
+    "dueAt": "Due",
+    "priority": "Priority",
+    "actions": "Actions"
+  },
+  "buckets": {
+    "overdue": "Overdue",
+    "today": "Due today",
+    "upcoming": "Later",
+    "done": "Done"
+  },
+  "priority": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "relationKinds": {
+    "contact": "Contacts",
+    "deal": "Deals"
+  },
+  "noRelation": "Not linked",
+  "list": {
+    "empty": {
+      "title": "No tasks match",
+      "text": "Try another saved filter or clear the search.",
+      "action": "Show all tasks"
+    }
+  },
+  "month": {
+    "title": "Tasks by due date",
+    "subtitle": "Pick a day to plan it hour by hour",
+    "more": "+{count} more",
+    "region": "Tasks by due date"
+  },
+  "day": {
+    "agenda": "Agenda",
+    "count": {
+      "one": "{{ count }} task",
+      "few": "{{ count }} tasks",
+      "many": "{{ count }} tasks"
+    },
+    "empty": {
+      "title": "Nothing due this day",
+      "text": "Add a task for this day or pick another one."
+    },
+    "pick": {
+      "title": "Pick a task",
+      "text": "Its details and actions show here."
+    },
+    "due": "Due at {{ time }}",
+    "notes": "Notes",
+    "noNotes": "No notes for this task.",
+    "clock": "Due at",
+    "splitter": "Resize the agenda"
+  },
+  "meeting": {
+    "title": "Next meeting",
+    "startsIn": "Starts in",
+    "attendees": "Attendees",
+    "empty": {
+      "title": "No meetings ahead",
+      "text": "Book one in the calendar and the countdown starts here."
+    },
+    "error": "The next meeting did not load."
+  },
+  "todayCard": {
+    "title": "Today",
+    "progress": "{{ done }} of {{ total }} done",
+    "progressLabel": "Tasks done today",
+    "clear": "Nothing is due today.",
+    "overdue": {
+      "one": "{{ count }} task is overdue",
+      "few": "{{ count }} tasks are overdue",
+      "many": "{{ count }} tasks are overdue"
+    },
+    "onTrack": "Nothing is overdue.",
+    "showOverdue": "Show overdue"
+  },
+  "empty": {
+    "title": "No tasks yet",
+    "text": "Add a call, a follow-up or a deadline. It shows up in the list, in the month view and in your day plan.",
+    "action": "Add your first task"
+  },
+  "dialog": {
+    "createTitle": "Add task",
+    "editTitle": "Edit task",
+    "fields": {
+      "title": "Task",
+      "dueAt": "Due",
+      "priority": "Priority",
+      "relation": "Related to",
+      "notes": "Notes"
+    }
+  },
+  "serverErrors": {
+    "required": "Fill in this field.",
+    "invalid": "Pick a valid date and time.",
+    "unknown": "Pick a contact or a deal from the list."
+  },
+  "confirmDelete": {
+    "title": "Delete “{{ title }}”?",
+    "message": "The task is removed for good. You cannot undo this."
+  },
+  "toasts": {
+    "created": "Task added",
+    "saved": "Task saved",
+    "deleted": "Task deleted",
+    "completed": "“{{ title }}” marked as done",
+    "reopened": "“{{ title }}” is open again"
+  }
+}

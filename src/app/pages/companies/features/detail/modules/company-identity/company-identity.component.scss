@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.company-identity {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-4;
+}
+
+.company-identity__facts {
+  @apply flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-2;
+}
+
+.company-identity__fact {
+  @apply flex items-center gap-2 text-sm text-muted;
+}
+
+.company-identity__fact--link {
+  @apply text-primary no-underline hover:underline;
+}
+
+.company-identity__icon {
+  @apply text-xs;
+}

@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.calendar-page {
+  @apply grid gap-6;
+}
+
+.calendar-page__types {
+  @apply min-w-0;
+}
+
+.calendar-page__layout {
+  @apply grid items-start gap-4 xl:grid-cols-3;
+}
+
+.calendar-page__month {
+  @apply min-w-0 xl:col-span-2;
+}
+
+.calendar-page__day {
+  @apply min-w-0;
+}

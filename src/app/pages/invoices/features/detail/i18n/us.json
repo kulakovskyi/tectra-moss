@@ -1,0 +1,113 @@
+{
+  "title": "Invoice",
+  "subtitle": {
+    "quote": "Quote for {{ customer }}",
+    "invoice": "Invoice for {{ customer }}"
+  },
+  "status": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "overdue": "Overdue",
+    "paid": "Paid"
+  },
+  "paper": {
+    "kinds": {
+      "quote": "Quote",
+      "invoice": "Invoice"
+    },
+    "termsTag": "Net {{ count }}",
+    "billTo": {
+      "quote": "Prepared for",
+      "invoice": "Bill to"
+    },
+    "issued": "Issued",
+    "due": {
+      "quote": "Valid until",
+      "invoice": "Due"
+    },
+    "amountDue": "Amount",
+    "linesLabel": "Items",
+    "columns": {
+      "description": "Item",
+      "quantity": "Qty",
+      "unitPrice": "Price",
+      "amount": "Amount"
+    },
+    "subtotal": "Subtotal",
+    "tax": "Tax {{ rate }}",
+    "total": "Total",
+    "validNote": "The prices in this quote hold until {{ date }}.",
+    "paidOn": "Paid in full on {{ date }}. Thank you.",
+    "payment": {
+      "title": "Pay online",
+      "text": "Scan the code with a phone camera or open the link.",
+      "qr": "Payment link as a QR code",
+      "copy": "Copy link",
+      "copied": "Payment link copied."
+    }
+  },
+  "history": {
+    "title": "Activity",
+    "text": "Who did what with this document.",
+    "events": {
+      "created": "{{ actor }} created it",
+      "duplicated": "{{ actor }} made it from a copy",
+      "sent": "{{ actor }} sent it to the customer",
+      "viewed": "{{ actor }} opened it",
+      "paid": "{{ actor }} paid it"
+    }
+  },
+  "pdf": {
+    "title": {
+      "quote": "Quote {{ number }}",
+      "invoice": "Invoice {{ number }}"
+    },
+    "subtitle": {
+      "quote": "For {{ customer }}, valid until {{ due }}",
+      "invoice": "Billed to {{ customer }}, due {{ due }}"
+    },
+    "columns": {
+      "description": "Item",
+      "quantity": "Qty",
+      "unitPrice": "Price",
+      "amount": "Amount"
+    },
+    "subtotal": "Subtotal",
+    "tax": "Tax {{ rate }}",
+    "total": "Total"
+  },
+  "actions": {
+    "back": "Back",
+    "backToList": "Back to quotes and invoices",
+    "duplicate": "Duplicate",
+    "pdf": "Download PDF",
+    "print": "Print",
+    "markSent": "Mark as sent",
+    "markPaid": "Mark as paid",
+    "retry": "Try again"
+  },
+  "confirmSend": {
+    "title": "Mark {{ number }} as sent?",
+    "message": {
+      "quote": "Do this after you send the quote to {{ customer }}. It can no longer be edited as a draft.",
+      "invoice": "Do this after you send the invoice to {{ customer }}. The due date starts to count."
+    },
+    "accept": "Mark as sent",
+    "reject": "Cancel"
+  },
+  "confirmPaid": {
+    "title": "Mark {{ number }} as paid?",
+    "message": "Confirm that {{ customer }} paid {{ total }}. The invoice moves to paid.",
+    "accept": "Mark as paid",
+    "reject": "Cancel"
+  },
+  "notFound": {
+    "title": "This document does not exist",
+    "text": "It may have been removed, or the link has a typo. Open it from the list."
+  },
+  "toasts": {
+    "sent": "Marked as sent.",
+    "paid": "Marked as paid.",
+    "duplicated": "Copy created as a draft."
+  }
+}

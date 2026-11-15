@@ -1,0 +1,153 @@
+{
+  "title": "Company",
+  "subtitle": "{{ industry }} company based in {{ city }}",
+  "tabs": {
+    "label": "Company sections",
+    "overview": "Overview",
+    "contacts": "Contacts",
+    "deals": "Deals",
+    "notes": "Notes"
+  },
+  "actions": {
+    "back": "Back",
+    "backToList": "Back to companies",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "This company is not here",
+    "text": "It may have been removed, or the link is wrong. Pick a company from the list."
+  },
+  "industries": {
+    "software": "Software",
+    "logistics": "Logistics",
+    "healthcare": "Healthcare",
+    "manufacturing": "Manufacturing",
+    "retail": "Retail",
+    "media": "Media",
+    "finance": "Finance",
+    "food": "Food and drink"
+  },
+  "sizes": {
+    "micro": "1–10 people",
+    "small": "11–50 people",
+    "medium": "51–200 people",
+    "large": "201–1,000 people",
+    "enterprise": "More than 1,000 people"
+  },
+  "stages": {
+    "lead": "Lead",
+    "qualified": "Qualified",
+    "proposal": "Proposal",
+    "negotiation": "Negotiation",
+    "won": "Won",
+    "lost": "Lost"
+  },
+  "identity": {
+    "owner": "Looked after by {{ name }}"
+  },
+  "overview": {
+    "label": "Company in numbers",
+    "employees": "Employees",
+    "revenue": "Annual revenue",
+    "revenueMeta": "Reported last year",
+    "openDeals": "Open deals",
+    "openDealsMeta": "Not won or lost yet",
+    "pipeline": "Open pipeline",
+    "pipelineMeta": "Value of open deals",
+    "people": "People you talk to",
+    "allPeople": "See all {{ count }}",
+    "noPeople": "No contacts from this company yet.",
+    "nextClose": "Next deal to close",
+    "closes": "closes {{ date }}",
+    "noOpenDeals": "No open deals right now.",
+    "customerSince": "Customer since"
+  },
+  "contacts": {
+    "columns": {
+      "name": "Name",
+      "jobTitle": "Job title",
+      "email": "Email"
+    },
+    "empty": "No contacts yet",
+    "emptyText": "Add the people you talk to at this company.",
+    "add": "Add a contact"
+  },
+  "deals": {
+    "columns": {
+      "name": "Deal",
+      "stage": "Stage",
+      "amount": "Value",
+      "closeDate": "Close date"
+    },
+    "empty": "No deals yet",
+    "emptyText": "Deals with this company show up here.",
+    "open": "Open the deals board"
+  },
+  "notes": {
+    "label": "New note",
+    "hint": "Only your team sees notes.",
+    "add": "Add note",
+    "delete": "Delete note",
+    "empty": "No notes yet",
+    "emptyText": "Write down what the team should know about this company."
+  },
+  "placeholders": {
+    "note": "Renewal talks start in January…",
+    "industry": "Pick an industry",
+    "size": "Pick a size",
+    "website": "https://acme.example.com",
+    "country": "Pick a country",
+    "city": "Chicago",
+    "address": "410 W Erie St",
+    "billingEmail": "billing@acme.example.com",
+    "taxId": "US123456789",
+    "paymentTerms": "30"
+  },
+  "facts": {
+    "title": "Company facts",
+    "edit": "Edit facts",
+    "sections": {
+      "address": "Address",
+      "profile": "Size and industry",
+      "website": "Website",
+      "billing": "Billing"
+    },
+    "street": "Street address",
+    "city": "City",
+    "country": "Country",
+    "industry": "Industry",
+    "size": "Company size",
+    "employees": "Employees",
+    "website": "Website",
+    "billingEmail": "Billing email",
+    "taxId": "Tax ID",
+    "paymentTerms": "Payment terms",
+    "days": {
+      "one": "{{ count }} day",
+      "few": "{{ count }} days",
+      "many": "{{ count }} days"
+    }
+  },
+  "factsDialog": {
+    "title": "Edit company facts",
+    "subtitle": "Changes show up for everyone who works with {{ name }}.",
+    "paymentTermsHint": "Days the company has to pay an invoice.",
+    "daysSuffix": " days",
+    "cancel": "Cancel",
+    "save": "Save facts"
+  },
+  "serverErrors": {
+    "invalid": "Enter a billing email like billing@acme.example.com."
+  },
+  "toasts": {
+    "factsSaved": "Company facts saved",
+    "noteAdded": "Note added",
+    "noteDeleted": "Note deleted"
+  },
+  "confirmDeleteNote": {
+    "title": "Delete this note?",
+    "message": "The note disappears for the whole team.",
+    "accept": "Delete note",
+    "reject": "Keep note"
+  }
+}

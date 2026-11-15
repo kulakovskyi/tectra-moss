@@ -34,5 +34,16 @@
   "maintenance": "Maintenance",
   "forbidden": "No access",
   "systemNotices": "Demo states",
-  "importContacts": "Import contacts"
+  "importContacts": "Import contacts",
+  "inbox": "Inbox",
+  "calendar": "Calendar",
+  "products": "Products",
+  "invoices": "Quotes and invoices",
+  "help": "Help center",
+  "onboarding": "Getting started",
+  "company": "Company",
+  "deal": "Deal",
+  "product": "Product",
+  "newQuote": "New quote",
+  "invoice": "Invoice"
 }

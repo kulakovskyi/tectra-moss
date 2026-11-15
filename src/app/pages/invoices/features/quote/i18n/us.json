@@ -1,0 +1,120 @@
+{
+  "title": "New quote",
+  "subtitle": "Pick a customer, add items from your price list and set the terms. The quote is saved as a draft you can send later.",
+  "stepOf": "Step {{ current }} of {{ total }}",
+  "steps": {
+    "customer": "Customer",
+    "items": "Items",
+    "terms": "Terms",
+    "review": "Review"
+  },
+  "categories": {
+    "software": "Software",
+    "services": "Services",
+    "hardware": "Hardware",
+    "addOns": "Add-ons",
+    "training": "Training"
+  },
+  "customer": {
+    "title": "Who is the quote for?",
+    "lead": "Pick the company. The quote goes to its main contact.",
+    "field": "Customer",
+    "placeholder": "Acme Corp",
+    "filterPlaceholder": "Company or contact name",
+    "required": "Pick a customer to continue.",
+    "retry": "Try again",
+    "empty": {
+      "title": "No customers to quote yet",
+      "text": "Add a company first, then come back to quote it.",
+      "action": "Open companies"
+    }
+  },
+  "items": {
+    "title": "What are you selling?",
+    "lead": "Add products and plans from the price list. You can change the price for this quote.",
+    "fields": {
+      "item": "Product or plan",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "total": "Line total"
+    },
+    "placeholders": {
+      "item": "Pipeline Pro, Growth",
+      "itemSearch": "Find a product",
+      "quantity": "12",
+      "unitPrice": "$59.00"
+    },
+    "errors": {
+      "item": "Pick a product or remove the line."
+    },
+    "add": "Add line",
+    "remove": "Remove line",
+    "subtotal": "Subtotal",
+    "retry": "Try again",
+    "empty": {
+      "title": "Your price list is empty",
+      "text": "Add products to the price list, then put them on a quote.",
+      "action": "Open products"
+    }
+  },
+  "terms": {
+    "title": "When should they pay?",
+    "lead": "Set the date, how long the quote stays valid and the tax.",
+    "fields": {
+      "issueDate": "Issue date",
+      "paymentTerms": "Valid for",
+      "taxRate": "Tax",
+      "notes": "Note for the customer"
+    },
+    "placeholders": {
+      "issueDate": "Nov 15, 2026",
+      "paymentTerms": "30 days",
+      "taxRate": "20%",
+      "notes": "Prices include setup and the first month of support."
+    },
+    "hints": {
+      "paymentTerms": "The invoice from this quote uses the same terms.",
+      "notes": "Up to {{ count }} characters. It is printed under the totals."
+    },
+    "options": {
+      "d14": "14 days",
+      "d30": "30 days",
+      "d45": "45 days",
+      "d60": "60 days"
+    }
+  },
+  "review": {
+    "title": "Check the quote",
+    "lead": "This is what the customer will see. Save it as a draft and send it from the quote page.",
+    "customer": "Customer",
+    "issued": "Issued",
+    "validUntil": "Valid until",
+    "columns": {
+      "description": "Item",
+      "quantity": "Qty",
+      "total": "Total"
+    },
+    "subtotal": "Subtotal",
+    "tax": "Tax {{ rate }}",
+    "total": "Total"
+  },
+  "preview": {
+    "kind": "Quote for",
+    "noCustomer": "Pick a customer",
+    "total": "Total",
+    "more": {
+      "one": "and {{ count }} more line",
+      "few": "and {{ count }} more lines",
+      "many": "and {{ count }} more lines"
+    }
+  },
+  "actions": {
+    "back": "Back to the list",
+    "backStep": "Back",
+    "next": "Next",
+    "save": "Save draft quote"
+  },
+  "toasts": {
+    "created": "Draft quote saved."
+  }
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.quote-wizard {
+  @apply grid gap-6;
+}
+
+.quote-wizard__wizard {
+  @apply overflow-hidden rounded-lg ring-1 ring-border;
+}

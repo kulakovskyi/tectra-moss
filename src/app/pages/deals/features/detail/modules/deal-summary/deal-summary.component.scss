@@ -1,0 +1,45 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.deal-summary {
+  @apply grid gap-6 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.deal-summary__value {
+  @apply grid gap-1;
+}
+
+.deal-summary__amount {
+  @apply text-4xl leading-tight;
+}
+
+.deal-summary__currency {
+  @apply text-sm text-muted;
+}
+
+.deal-summary__rows {
+  @apply grid;
+}
+
+.deal-summary__row {
+  @apply flex min-w-0 items-center justify-between gap-4 border-t border-border py-3;
+}
+
+.deal-summary__label {
+  @apply text-sm text-muted;
+}
+
+.deal-summary__company {
+  @apply flex min-w-0 items-center gap-2 truncate text-sm font-medium text-primary no-underline hover:underline;
+}
+
+.deal-summary__owner {
+  @apply flex items-center gap-2 text-sm font-medium;
+}
+
+.deal-summary__text {
+  @apply text-sm font-medium;
+}

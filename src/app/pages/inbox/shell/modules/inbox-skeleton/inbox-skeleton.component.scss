@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.inbox-skeleton {
+  @apply grid gap-4 lg:grid-cols-5;
+}
+
+.inbox-skeleton__list {
+  @apply grid content-start overflow-hidden rounded-xl border border-border bg-card lg:col-span-2;
+}
+
+.inbox-skeleton__head {
+  @apply grid gap-3 border-b border-border p-4;
+}
+
+.inbox-skeleton__row {
+  @apply flex items-start gap-3 border-b border-border px-4 py-3;
+}
+
+.inbox-skeleton__lines {
+  @apply flex-1;
+}
+
+.inbox-skeleton__thread {
+  @apply hidden content-start overflow-hidden rounded-xl border border-border bg-card lg:col-span-3 lg:grid;
+}
+
+.inbox-skeleton__messages {
+  @apply grid gap-4 p-4;
+}
+
+.inbox-skeleton__bubble {
+  @apply w-3/4;
+}
+
+.inbox-skeleton__bubble--outgoing {
+  @apply justify-self-end;
+}

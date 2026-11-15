@@ -1,0 +1,11 @@
+<div class="product-gallery">
+  <tx-galleria
+    circular
+    showItemNavigators
+    [showThumbnails]="photos().length > 1"
+    [value]="photos()"
+    [numVisible]="thumbnails"
+    [responsiveOptions]="responsive"
+    [ariaLabel]="name()"
+  />
+</div>

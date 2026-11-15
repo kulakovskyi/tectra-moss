@@ -1,0 +1,77 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block min-w-0;
+}
+
+.deal-line-items {
+  @apply grid gap-5 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.deal-line-items__head {
+  @apply flex flex-wrap items-start justify-between gap-3;
+}
+
+.deal-line-items__intro {
+  @apply grid gap-1;
+}
+
+.deal-line-items__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.deal-line-items__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.deal-line-items__table {
+  @apply grid;
+}
+
+.deal-line-items__row {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border py-3 md:flex-nowrap;
+}
+
+.deal-line-items__row--head {
+  @apply hidden py-2 text-xs font-medium text-muted md:flex;
+}
+
+.deal-line-items__name {
+  @apply w-full min-w-0 text-sm font-medium md:w-auto md:flex-1;
+}
+
+.deal-line-items__cell {
+  @apply w-36 shrink-0;
+}
+
+.deal-line-items__sum {
+  @apply ml-auto w-28 shrink-0 text-right text-sm;
+}
+
+.deal-line-items__remove {
+  @apply flex w-8 shrink-0 justify-end;
+}
+
+.deal-line-items__total {
+  @apply flex items-baseline justify-end gap-3;
+}
+
+.deal-line-items__total-label {
+  @apply text-sm text-muted;
+}
+
+.deal-line-items__total-value {
+  @apply text-xl;
+}
+
+.deal-line-items__mismatch {
+  @apply flex flex-wrap items-center justify-end gap-3 rounded-lg bg-ground px-4 py-3;
+}
+
+.deal-line-items__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.deal-line-items__spacer {
+  @apply hidden flex-1 sm:block;
+}

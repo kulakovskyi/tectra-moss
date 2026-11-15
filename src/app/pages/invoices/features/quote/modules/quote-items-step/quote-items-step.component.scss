@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.quote-items-step {
+  @apply grid gap-5;
+}
+
+.quote-items-step__lines {
+  @apply @container grid gap-4;
+}
+
+.quote-items-step__rows {
+  @apply grid gap-3;
+}
+
+.quote-items-step__line {
+  @apply grid items-end gap-3 rounded-md p-3 ring-1 ring-border @sm:grid-cols-2 @2xl:grid-cols-4;
+}
+
+.quote-items-step__item {
+  @apply @sm:col-span-2 @2xl:col-span-4;
+}
+
+.quote-items-step__total {
+  @apply grid gap-1 pb-2;
+}
+
+.quote-items-step__label {
+  @apply text-xs text-muted;
+}
+
+.quote-items-step__remove {
+  @apply justify-self-end;
+}
+
+.quote-items-step__footer {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.quote-items-step__subtotal {
+  @apply flex items-baseline gap-2;
+}

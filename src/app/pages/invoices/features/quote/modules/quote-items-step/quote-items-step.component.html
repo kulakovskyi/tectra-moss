@@ -1,0 +1,109 @@
+<section *transloco="let t; prefix: 'mossQuoteWizard.items'" class="quote-items-step">
+  <tx-wizard-step-head icon="box" [title]="t('title')" [lead]="t('lead')" />
+  @if (loading() && !itemGroups().length) {
+    <tx-skeleton width="100%" height="2.75rem" borderRadius="0.5rem" />
+    <tx-skeleton width="100%" height="2.75rem" borderRadius="0.5rem" />
+  } @else if (error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="retried.emit()">
+        {{ t('retry') }}
+      </button>
+    </tx-message>
+  } @else if (!itemGroups().length) {
+    <tx-empty-state icon="box" [title]="t('empty.title')" [text]="t('empty.text')">
+      <a txButton outlined severity="secondary" icon="box" routerLink="/products">
+        {{ t('empty.action') }}
+      </a>
+    </tx-empty-state>
+  } @else {
+    <div class="quote-items-step__lines" [formGroup]="group()">
+      <div class="quote-items-step__rows" formArrayName="lines">
+        @for (line of group().controls.lines.controls; track line; let index = $index) {
+          <div class="quote-items-step__line" [formGroupName]="index">
+            <tx-field
+              class="quote-items-step__item"
+              [label]="t('fields.item')"
+              required
+              [messages]="{ required: t('errors.item') }"
+            >
+              <tx-select
+                fluid
+                filter
+                group
+                formControlName="itemId"
+                optionLabel="label"
+                optionValue="id"
+                optionGroupLabel="label"
+                optionGroupChildren="items"
+                [options]="itemGroups()"
+                [placeholder]="t('placeholders.item')"
+                [filterPlaceholder]="t('placeholders.itemSearch')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.quantity')" required>
+              <tx-input-number
+                fluid
+                showButtons
+                buttonLayout="horizontal"
+                formControlName="quantity"
+                [min]="1"
+                [max]="maxQuantity"
+                [placeholder]="t('placeholders.quantity')"
+                [ariaLabel]="t('fields.quantity')"
+              />
+            </tx-field>
+            <tx-field [label]="t('fields.unitPrice')" required>
+              <tx-input-number
+                fluid
+                mode="currency"
+                formControlName="unitPrice"
+                [currency]="currency()"
+                [min]="0"
+                [max]="maxPrice"
+                [placeholder]="t('placeholders.unitPrice')"
+                [ariaLabel]="t('fields.unitPrice')"
+              />
+            </tx-field>
+            <div class="quote-items-step__total">
+              <span class="quote-items-step__label">{{ t('fields.total') }}</span>
+              <tx-amount
+                format="1.2-2"
+                strong
+                [amount]="lineTotals()[index] ?? 0"
+                [currency]="currency()"
+              />
+            </div>
+            <button
+              txButton
+              text
+              type="button"
+              severity="danger"
+              icon="trash"
+              class="quote-items-step__remove"
+              [disabled]="group().controls.lines.length === 1"
+              [attr.aria-label]="t('remove')"
+              [txTooltip]="t('remove')"
+              (click)="removed.emit(index)"
+            ></button>
+          </div>
+        }
+      </div>
+      <div class="quote-items-step__footer">
+        <button
+          txButton
+          outlined
+          type="button"
+          severity="secondary"
+          icon="plus"
+          (click)="added.emit()"
+        >
+          {{ t('add') }}
+        </button>
+        <span class="quote-items-step__subtotal">
+          <span class="quote-items-step__label">{{ t('subtotal') }}</span>
+          <tx-amount format="1.2-2" strong [amount]="subtotal()" [currency]="currency()" />
+        </span>
+      </div>
+    </div>
+  }
+</section>

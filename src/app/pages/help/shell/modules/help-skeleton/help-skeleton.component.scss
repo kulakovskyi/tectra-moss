@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.help-skeleton {
+  @apply grid items-start gap-4 lg:grid-cols-3;
+}
+
+.help-skeleton__aside {
+  @apply grid gap-4;
+}
+
+.help-skeleton__card {
+  @apply grid gap-3 rounded-xl border border-border bg-card p-6;
+}
+
+.help-skeleton__main {
+  @apply gap-6 lg:col-span-2;
+}
+
+.help-skeleton__article {
+  @apply border-b border-border pb-4;
+}

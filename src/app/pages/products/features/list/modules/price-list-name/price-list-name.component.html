@@ -1,0 +1,23 @@
+<ng-container *transloco="let t; prefix: 'mossProductsList'">
+  @switch (row().kind) {
+    @case (kinds.Category) {
+      <span class="price-list-name">
+        <tx-icon class="price-list-name__icon" [name]="categoryIcons[row().category]" />
+        <span class="price-list-name__category">{{ t('categories.' + row().category) }}</span>
+        <span class="price-list-name__meta">
+          {{ t('categoryCount.' + (row().count | txPluralForm), { count: row().count }) }}
+        </span>
+      </span>
+    }
+    @case (kinds.Product) {
+      <span class="price-list-name">
+        <a class="price-list-name__link" [routerLink]="['/products', row().productId]">
+          <tx-highlight-text [text]="row().name" [highlight]="search()" />
+        </a>
+      </span>
+    }
+    @default {
+      <tx-highlight-text class="price-list-name__plan" [text]="row().name" [highlight]="search()" />
+    }
+  }
+</ng-container>

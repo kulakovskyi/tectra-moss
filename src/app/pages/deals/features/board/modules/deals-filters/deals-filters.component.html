@@ -1,0 +1,50 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossDealsBoard'"
+  stateKey="moss.deals.filters-panel"
+  [ariaLabel]="t('filters.label')"
+  [busy]="isLoading()"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="deals-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="deals-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="owner"
+    [filterLabel]="t('filters.owner')"
+    [filterActive]="filters.value().ownerId | hasFilterValue"
+  >
+    <tx-label subtle for="deals-owner">{{ t('filters.owner') }}</tx-label>
+    <tx-select
+      inputId="deals-owner"
+      showClear
+      [placeholder]="t('placeholders.owner')"
+      [options]="ownerOptions()"
+      [ngModel]="filters.value().ownerId"
+      (ngModelChange)="changeOwner($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="!hasFilters()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

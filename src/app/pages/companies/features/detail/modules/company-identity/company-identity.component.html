@@ -1,0 +1,26 @@
+<div *transloco="let t; prefix: 'mossCompanyDetail'" class="company-identity">
+  <moss-company-logo size="xlarge" [name]="company().name" />
+  <div class="company-identity__facts">
+    <span class="company-identity__fact">
+      <tx-icon class="company-identity__icon" [name]="industryIcon()" />
+      {{ t('industries.' + company().industry) }}
+    </span>
+    <span class="company-identity__fact">
+      <tx-country [country]="company().country" [showName]="false" />
+      {{ company().city }}
+    </span>
+    <a
+      class="company-identity__fact company-identity__fact--link"
+      target="_blank"
+      rel="noopener"
+      [href]="company().website"
+    >
+      <tx-icon class="company-identity__icon" name="globe" />
+      {{ host() }}
+    </a>
+    <span class="company-identity__fact">
+      <tx-avatar size="small" tooltip="none" [name]="company().owner.name" />
+      {{ t('identity.owner', { name: company().owner.name }) }}
+    </span>
+  </div>
+</div>

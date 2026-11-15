@@ -1,0 +1,11 @@
+<tx-stat-tiles *transloco="let t; prefix: 'mossInvoicesList.summary'" [ariaLabel]="t('label')">
+  @for (tile of tiles(); track tile.key) {
+    <tx-stat-tile
+      [label]="t(tile.key)"
+      [icon]="tile.icon"
+      [tone]="tile.tone"
+      [value]="tile.money ? (tile.value | txNumber: moneyFormat()) : (tile.value | txNumber)"
+      [meta]="t(tile.key + 'Meta')"
+    />
+  }
+</tx-stat-tiles>

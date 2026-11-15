@@ -1,0 +1,93 @@
+<section *transloco="let t; prefix: 'mossCompanyDetail'" class="company-facts">
+  <header class="company-facts__head">
+    <h2 class="company-facts__title">{{ t('facts.title') }}</h2>
+    <button
+      txButton
+      type="button"
+      size="small"
+      outlined
+      severity="secondary"
+      icon="pencil"
+      [loading]="isSaving()"
+      (click)="edited.emit()"
+    >
+      {{ t('facts.edit') }}
+    </button>
+  </header>
+  <tx-accordion multiple [items]="items()" [(value)]="open">
+    <ng-template txAccordionContent let-item>
+      <div class="company-facts__rows">
+        @switch (item.value) {
+          @case (section.Address) {
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.street') }}</span>
+              <span class="company-facts__value">{{ company().address }}</span>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.city') }}</span>
+              <span class="company-facts__value">{{ company().city }}</span>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.country') }}</span>
+              <tx-country class="company-facts__value" [country]="company().country" />
+            </div>
+          }
+          @case (section.Profile) {
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.industry') }}</span>
+              <span class="company-facts__value">
+                {{ t('industries.' + company().industry) }}
+              </span>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.size') }}</span>
+              <span class="company-facts__value">{{ t('sizes.' + company().size) }}</span>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.employees') }}</span>
+              <span class="company-facts__value">{{ company().employees | txNumber }}</span>
+            </div>
+          }
+          @case (section.Website) {
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.website') }}</span>
+              <a
+                class="company-facts__value company-facts__value--link"
+                target="_blank"
+                rel="noopener"
+                [href]="company().website"
+              >
+                {{ company().website }}
+              </a>
+            </div>
+          }
+          @case (section.Billing) {
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.billingEmail') }}</span>
+              <a
+                class="company-facts__value company-facts__value--link"
+                [href]="'mailto:' + company().billingEmail"
+              >
+                {{ company().billingEmail }}
+              </a>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.taxId') }}</span>
+              <span class="company-facts__value">{{ company().taxId }}</span>
+            </div>
+            <div class="company-facts__row">
+              <span class="company-facts__label">{{ t('facts.paymentTerms') }}</span>
+              <span class="company-facts__value">
+                {{
+                  t('facts.days.' + (company().paymentTermsDays | txPluralForm), {
+                    count: company().paymentTermsDays,
+                  })
+                }}
+              </span>
+            </div>
+          }
+        }
+      </div>
+    </ng-template>
+  </tx-accordion>
+</section>

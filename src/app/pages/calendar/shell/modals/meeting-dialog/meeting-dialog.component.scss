@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+.meeting-dialog {
+  @apply grid gap-6;
+}
+
+.meeting-dialog__facts {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.meeting-dialog__fact {
+  @apply grid gap-1;
+}
+
+.meeting-dialog__label {
+  @apply text-sm text-muted;
+}
+
+.meeting-dialog__value {
+  @apply font-medium first-letter:uppercase;
+}
+
+.meeting-dialog__type {
+  @apply inline-flex items-center gap-2 font-medium;
+}
+
+.meeting-dialog__section {
+  @apply grid gap-2;
+}
+
+.meeting-dialog__heading {
+  @apply m-0 text-sm font-semibold;
+}
+
+.meeting-dialog__people {
+  @apply grid gap-2;
+}
+
+.meeting-dialog__person {
+  @apply flex items-center gap-3;
+}
+
+.meeting-dialog__name {
+  @apply font-medium;
+}
+
+.meeting-dialog__company {
+  @apply text-sm text-muted;
+}
+
+.meeting-dialog__text {
+  @apply m-0 max-w-prose text-sm text-muted;
+}

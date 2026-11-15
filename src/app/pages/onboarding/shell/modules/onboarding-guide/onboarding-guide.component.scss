@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.onboarding-guide {
+  @apply flex flex-col items-center gap-6 rounded-xl bg-primary-soft px-6 py-8 sm:flex-row sm:px-10 motion-safe:animate-rise;
+}
+
+.onboarding-guide__mascot {
+  @apply relative grid shrink-0 place-items-center;
+}
+
+.onboarding-guide__body {
+  @apply grid w-full min-w-0 flex-1 gap-5;
+}
+
+.onboarding-guide__message {
+  @apply m-0 max-w-xl text-xl leading-snug font-semibold text-primary-soft-text sm:text-2xl;
+}
+
+.onboarding-guide__progress {
+  @apply grid max-w-xl gap-2;
+}
+
+.onboarding-guide__count {
+  @apply text-sm font-medium text-primary-soft-text;
+}
+
+.onboarding-guide__actions {
+  @apply flex flex-wrap gap-2;
+}

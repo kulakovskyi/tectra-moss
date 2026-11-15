@@ -1,0 +1,30 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-6;
+}
+
+.tasks-skeleton__toolbar {
+  @apply flex flex-wrap justify-between gap-4;
+}
+
+.tasks-skeleton__layout {
+  @apply grid items-start gap-4 xl:grid-cols-4;
+}
+
+.tasks-skeleton__list {
+  @apply grid gap-5 rounded-xl border border-border bg-card p-6 xl:col-span-3;
+}
+
+.tasks-skeleton__row {
+  @apply grid items-center gap-4;
+  grid-template-columns: auto 1fr auto;
+}
+
+.tasks-skeleton__side {
+  @apply grid gap-4 md:grid-cols-2 xl:grid-cols-1;
+}
+
+.tasks-skeleton__bar {
+  @apply max-w-full;
+}

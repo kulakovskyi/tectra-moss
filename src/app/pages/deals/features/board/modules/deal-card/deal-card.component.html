@@ -1,0 +1,19 @@
+<article *transloco="let t; prefix: 'mossDealsBoard'" class="deal-card">
+  <div class="deal-card__company">
+    <tx-avatar size="small" shape="square" tooltip="none" [name]="deal().company.name" />
+    <span class="deal-card__company-name">{{ deal().company.name }}</span>
+  </div>
+  <a class="deal-card__link" [routerLink]="['/deals', deal().id]">{{ deal().name }}</a>
+  <tx-amount
+    class="deal-card__amount"
+    strong
+    [amount]="deal().amount"
+    [currency]="deal().currency"
+  />
+  <div class="deal-card__foot">
+    <span class="deal-card__date">
+      {{ t('card.closes', { date: deal().closeDate | txDate }) }}
+    </span>
+    <tx-avatar size="small" [name]="deal().owner.name" />
+  </div>
+</article>

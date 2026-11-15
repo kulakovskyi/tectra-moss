@@ -1,0 +1,19 @@
+<div class="tasks-skeleton__toolbar">
+  <tx-skeleton class="tasks-skeleton__bar" width="28rem" height="2.5rem" />
+  <tx-skeleton class="tasks-skeleton__bar" width="16rem" height="2.5rem" />
+</div>
+<div class="tasks-skeleton__layout">
+  <div class="tasks-skeleton__list">
+    @for (row of rows; track row) {
+      <div class="tasks-skeleton__row">
+        <tx-skeleton shape="circle" size="1.25rem" />
+        <tx-skeleton height="1rem" />
+        <tx-skeleton width="5rem" height="1.5rem" />
+      </div>
+    }
+  </div>
+  <div class="tasks-skeleton__side">
+    <tx-skeleton height="13rem" />
+    <tx-skeleton height="9rem" />
+  </div>
+</div>

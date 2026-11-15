@@ -1,0 +1,49 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block min-w-0;
+}
+
+.deal-comments {
+  @apply grid gap-5 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.deal-comments__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.deal-comments__composer {
+  @apply grid gap-2;
+}
+
+.deal-comments__input {
+  @apply w-full;
+}
+
+.deal-comments__footer {
+  @apply flex justify-end;
+}
+
+.deal-comments__item {
+  @apply mb-3 grid gap-1.5 rounded-lg bg-ground px-4 py-3;
+}
+
+.deal-comments__head {
+  @apply flex items-center gap-2;
+}
+
+.deal-comments__author {
+  @apply text-sm font-semibold;
+}
+
+.deal-comments__time {
+  @apply text-xs text-muted;
+}
+
+.deal-comments__text {
+  @apply m-0 text-sm leading-relaxed whitespace-pre-line;
+}
+
+.deal-comments__skeleton {
+  @apply grid gap-3;
+}

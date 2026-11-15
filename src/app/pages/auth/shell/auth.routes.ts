@@ -46,25 +46,49 @@ export const AUTH_ROUTES: Routes = [
         loadChildren: () => import('@moss-pages/contacts/shell').then((m) => m.CONTACTS_ROUTES),
       },
       {
+        path: 'inbox',
+        title: 'inbox',
+        loadChildren: () => import('@moss-pages/inbox/shell').then((m) => m.INBOX_ROUTES),
+      },
+      {
         path: 'companies',
         title: 'companies',
-        data: { section: 'companies' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        loadChildren: () => import('@moss-pages/companies/shell').then((m) => m.COMPANIES_ROUTES),
       },
       {
         path: 'deals',
         title: 'deals',
-        data: { section: 'deals' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        loadChildren: () => import('@moss-pages/deals/shell').then((m) => m.DEALS_ROUTES),
       },
       {
         path: 'tasks',
         title: 'tasks',
-        data: { section: 'tasks' },
-        loadChildren: () =>
-          import('@moss-pages/coming-soon/shell').then((m) => m.COMING_SOON_ROUTES),
+        loadChildren: () => import('@moss-pages/tasks/shell').then((m) => m.TASKS_ROUTES),
+      },
+      {
+        path: 'calendar',
+        title: 'calendar',
+        loadChildren: () => import('@moss-pages/calendar/shell').then((m) => m.CALENDAR_ROUTES),
+      },
+      {
+        path: 'products',
+        title: 'products',
+        loadChildren: () => import('@moss-pages/products/shell').then((m) => m.PRODUCTS_ROUTES),
+      },
+      {
+        path: 'invoices',
+        title: 'invoices',
+        loadChildren: () => import('@moss-pages/invoices/shell').then((m) => m.INVOICES_ROUTES),
+      },
+      {
+        path: 'help',
+        title: 'help',
+        loadChildren: () => import('@moss-pages/help/shell').then((m) => m.HELP_ROUTES),
+      },
+      {
+        path: 'onboarding',
+        title: 'onboarding',
+        loadChildren: () => import('@moss-pages/onboarding/shell').then((m) => m.ONBOARDING_ROUTES),
       },
       {
         path: 'projects',

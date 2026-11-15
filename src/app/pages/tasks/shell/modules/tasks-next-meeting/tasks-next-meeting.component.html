@@ -1,0 +1,55 @@
+<tx-card
+  *transloco="let t; prefix: 'mossTasks'"
+  class="tasks-next-meeting"
+  [title]="t('meeting.title')"
+>
+  @if (loading()) {
+    <div class="tasks-next-meeting__body" aria-hidden="true">
+      <tx-skeleton width="10rem" height="2.75rem" />
+      <tx-skeleton height="1rem" />
+      <tx-skeleton width="8rem" height="2rem" />
+    </div>
+  } @else if (failed()) {
+    <tx-message severity="danger" size="small" [text]="t('meeting.error')">
+      <button txButton txMessageActions text size="small" icon="refresh" (click)="retried.emit()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (meeting(); as meeting) {
+    <div class="tasks-next-meeting__body">
+      <div class="tasks-next-meeting__count">
+        <span class="tasks-next-meeting__label">{{ t('meeting.startsIn') }}</span>
+        <tx-countdown
+          class="tasks-next-meeting__timer"
+          [target]="meeting.startsAt"
+          [endingSoon]="endingSoon"
+          (completed)="started.emit()"
+        />
+      </div>
+      <div class="tasks-next-meeting__info">
+        <span class="tasks-next-meeting__name">{{ meeting.title }}</span>
+        <span class="tasks-next-meeting__when">{{ meeting.startsAt | txDate: dateFormat }}</span>
+      </div>
+      <div class="tasks-next-meeting__footer">
+        <tx-avatar-group [max]="4" size="small" tooltips [ariaLabel]="t('meeting.attendees')">
+          @for (attendee of meeting.attendees; track attendee.id) {
+            <tx-avatar [name]="attendee.name" />
+          }
+        </tx-avatar-group>
+        <a txButton text size="small" icon="calendar" routerLink="/calendar">
+          {{ t('actions.openCalendar') }}
+        </a>
+      </div>
+    </div>
+  } @else {
+    <tx-empty-state
+      icon="calendar"
+      [title]="t('meeting.empty.title')"
+      [text]="t('meeting.empty.text')"
+    >
+      <a txButton outlined severity="secondary" icon="calendar-plus" routerLink="/calendar">
+        {{ t('actions.openCalendar') }}
+      </a>
+    </tx-empty-state>
+  }
+</tx-card>

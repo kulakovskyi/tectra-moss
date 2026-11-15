@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.onboarding-skeleton {
+  @apply grid gap-6;
+}
+
+.onboarding-skeleton__guide {
+  @apply flex flex-col items-center gap-6 rounded-xl border border-border px-6 py-8 sm:flex-row sm:px-10;
+}
+
+.onboarding-skeleton__guide-body {
+  @apply grid w-full flex-1 gap-4;
+}
+
+.onboarding-skeleton__steps {
+  @apply grid gap-5 rounded-xl border border-border bg-card p-6;
+}
+
+.onboarding-skeleton__step {
+  @apply flex items-center gap-3;
+}
+
+.onboarding-skeleton__line {
+  @apply max-w-xs flex-1;
+}

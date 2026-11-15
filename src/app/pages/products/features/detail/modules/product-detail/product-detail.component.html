@@ -1,0 +1,61 @@
+<section *transloco="let t; prefix: 'mossProductDetail'" class="product-detail">
+  @if (product.isLoading() && !product.hasValue()) {
+    <moss-product-detail-skeleton />
+  } @else if (isNotFound()) {
+    <div class="product-detail__missing">
+      <tx-empty-state icon="box" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/products">
+          {{ t('actions.backToList') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (product.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadProduct()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (product.value(); as product) {
+    <tx-page-header
+      [title]="product.name"
+      [subtitle]="
+        t('subtitle.' + product.billing, { category: t('categories.' + product.category) })
+      "
+    >
+      <div class="product-detail__header-actions">
+        <tx-pill [tone]="statusTones[product.status]" [value]="t('status.' + product.status)" />
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/products">
+          {{ t('actions.back') }}
+        </button>
+      </div>
+    </tx-page-header>
+
+    <div class="product-detail__grid">
+      <moss-product-gallery
+        class="product-detail__gallery"
+        [images]="product.images"
+        [name]="product.name"
+      />
+      <moss-product-price-form
+        class="product-detail__form"
+        [form]="form"
+        [currency]="product.currency"
+        [billingOptions]="billingOptions()"
+        [statusOptions]="statusOptions()"
+        [fieldErrors]="fieldErrors()"
+        [isSaving]="isSaving()"
+        [isChanged]="changes.changed()"
+        (saved)="saveProduct()"
+        (reverted)="revertProduct()"
+      />
+    </div>
+
+    @if (relatedProducts().length) {
+      @defer (on viewport) {
+        <moss-product-related [products]="relatedProducts()" />
+      } @placeholder {
+        <tx-skeleton width="100%" height="18rem" borderRadius="0.5rem" />
+      }
+    }
+  }
+</section>

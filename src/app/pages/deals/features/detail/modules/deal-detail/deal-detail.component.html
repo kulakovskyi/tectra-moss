@@ -1,0 +1,119 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-detail">
+  @if (deal.isLoading() && !deal.hasValue()) {
+    <moss-deal-detail-skeleton />
+  } @else if (isNotFound()) {
+    <div class="deal-detail__missing">
+      <tx-empty-state icon="briefcase" [title]="t('notFound.title')" [text]="t('notFound.text')">
+        <a txButton outlined severity="secondary" icon="arrow-left" routerLink="/deals">
+          {{ t('actions.backToBoard') }}
+        </a>
+      </tx-empty-state>
+    </div>
+  } @else if (deal.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadDeal()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (deal.value(); as deal) {
+    <tx-page-header
+      [title]="deal.name"
+      [subtitle]="t('subtitle', { company: deal.company.name, owner: deal.owner.name })"
+    >
+      <div class="deal-detail__actions">
+        <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/deals">
+          {{ t('actions.back') }}
+        </button>
+        <a
+          txButton
+          outlined
+          severity="secondary"
+          icon="building"
+          [routerLink]="['/companies', deal.company.id]"
+        >
+          {{ t('actions.openCompany', { name: deal.company.name }) }}
+        </a>
+        @if (isOpen()) {
+          <button
+            txButton
+            severity="danger"
+            outlined
+            icon="times-circle"
+            [disabled]="isMovingStage()"
+            (click)="confirmLost()"
+          >
+            {{ t('actions.markLost') }}
+          </button>
+        }
+      </div>
+    </tx-page-header>
+
+    @if (isLost()) {
+      <tx-message severity="warn" icon="exclamation-triangle" [text]="t('lost.text')">
+        <button
+          txButton
+          txMessageActions
+          text
+          icon="replay"
+          [loading]="isMovingStage()"
+          (click)="reopenDeal()"
+        >
+          {{ t('lost.reopen') }}
+        </button>
+      </tx-message>
+    }
+
+    <moss-deal-stages
+      [stage]="deal.stage"
+      [busy]="isMovingStage()"
+      (stageSelected)="moveStage($event)"
+    />
+
+    <div class="deal-detail__grid">
+      <div class="deal-detail__main">
+        <moss-deal-line-items
+          [rows]="lineItemRows()"
+          [total]="lineItemsTotal()"
+          [currency]="deal.currency"
+          [dealAmount]="deal.amount"
+          [changed]="itemsChanged()"
+          [isSaving]="isSavingItems()"
+          [isSavingAmount]="isSavingAmount()"
+          (itemChanged)="changeLineItem($event)"
+          (itemRemoved)="removeLineItem($event)"
+          (itemsAdded)="addLineItems($event)"
+          (saved)="saveLineItems()"
+          (reverted)="revertLineItems()"
+          (totalApplied)="applyItemsTotal()"
+        />
+        <moss-deal-comments
+          [comments]="commentItems()"
+          [error]="comments.error()"
+          [control]="commentControl"
+          [isSaving]="isSavingComment()"
+          (submitted)="addComment()"
+          (retried)="reloadComments()"
+        />
+      </div>
+      <div class="deal-detail__aside">
+        <moss-deal-summary [deal]="deal" />
+        <moss-deal-forecast
+          [(probability)]="probability"
+          [(priority)]="priority"
+          [changed]="forecastChanged()"
+          [isSaving]="isSavingForecast()"
+          (saved)="saveForecast()"
+          (reverted)="revertForecast()"
+        />
+        <moss-deal-files
+          [files]="fileItems()"
+          [error]="files.error()"
+          [deletingId]="deletingFileId()"
+          (uploadRequested)="uploadFiles($event)"
+          (deleted)="confirmDeleteFile($event)"
+          (retried)="reloadFiles()"
+        />
+      </div>
+    </div>
+  }
+</section>
