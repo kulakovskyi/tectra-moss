@@ -1,0 +1,17 @@
+<div class="help-skeleton">
+  <div class="help-skeleton__aside">
+    <div class="help-skeleton__card">
+      <tx-skeleton width="8rem" height="1.25rem" />
+      @for (category of categories; track category) {
+        <tx-skeleton height="1.75rem" />
+      }
+    </div>
+    <tx-skeleton height="11rem" />
+  </div>
+  <div class="help-skeleton__card help-skeleton__main">
+    <tx-skeleton width="10rem" height="1.25rem" />
+    @for (article of articles; track article) {
+      <tx-skeleton class="help-skeleton__article" [lines]="2" />
+    }
+  </div>
+</div>

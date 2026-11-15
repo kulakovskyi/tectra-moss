@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.product-price-form {
+  @apply grid min-w-0 gap-5 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.product-price-form__head {
+  @apply grid gap-1;
+}
+
+.product-price-form__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.product-price-form__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.product-price-form__grid {
+  @apply grid gap-x-4 gap-y-5 sm:grid-cols-2;
+}
+
+.product-price-form__wide {
+  @apply sm:col-span-2;
+}
+
+.product-price-form__plans {
+  @apply grid gap-3 border-t border-border pt-5;
+}
+
+.product-price-form__subtitle {
+  @apply m-0 text-sm font-semibold;
+}
+
+.product-price-form__plan {
+  @apply grid gap-x-4 gap-y-3 sm:grid-cols-2;
+}
+
+.product-price-form__actions {
+  @apply flex flex-wrap justify-end gap-2 border-t border-border pt-5;
+}

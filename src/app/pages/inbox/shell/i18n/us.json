@@ -1,0 +1,97 @@
+{
+  "title": "Inbox",
+  "subtitle": "Reply to customers, loop in teammates and keep every conversation in one place.",
+  "newMessage": "New message",
+  "quickActionsLabel": "Create something",
+  "quickActions": {
+    "message": "New message",
+    "task": "New task",
+    "meeting": "New meeting",
+    "contact": "New contact"
+  },
+  "folders": {
+    "all": "Inbox",
+    "unread": "Unread",
+    "archived": "Archived"
+  },
+  "foldersLabel": "Folders",
+  "search": "Search conversations",
+  "placeholders": {
+    "search": "Name, company or subject",
+    "reply": "Write a reply, type @ to mention a teammate",
+    "to": "ava.moreau@acme.example.com",
+    "subject": "Renewal quote for next year",
+    "text": "Hi Ava, thanks for your time today…"
+  },
+  "list": {
+    "label": "Conversations",
+    "unread": "Unread",
+    "loaded": {
+      "one": "{{ shown }} of {{ count }} conversation",
+      "few": "{{ shown }} of {{ count }} conversations",
+      "many": "{{ shown }} of {{ count }} conversations"
+    },
+    "loadingMore": "Loading more conversations",
+    "loadMoreFailed": "The next conversations did not load."
+  },
+  "empty": {
+    "title": "Your inbox is empty",
+    "text": "Customer emails show up here as soon as you connect a mailbox. Start a conversation yourself in the meantime.",
+    "searchTitle": "No conversations match",
+    "searchText": "Try another name or subject, or clear the search.",
+    "folderTitle": {
+      "all": "Nothing waiting for you",
+      "unread": "You have read everything",
+      "archived": "Nothing archived yet"
+    },
+    "folderText": {
+      "all": "New customer emails will appear here.",
+      "unread": "New messages will show up here until you open them.",
+      "archived": "Archive a conversation to tidy your inbox; you can bring it back any time."
+    },
+    "reset": "Clear search"
+  },
+  "thread": {
+    "pickTitle": "Pick a conversation",
+    "pickText": "Open a conversation on the left to read it and reply.",
+    "back": "Back to conversations",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "archive": "Archive",
+    "restore": "Move to inbox",
+    "archivedNote": "This conversation is archived. A reply moves it back to the inbox.",
+    "messagesLabel": "Messages",
+    "you": "You",
+    "loading": "Loading the conversation"
+  },
+  "reply": {
+    "label": "Reply",
+    "hint": "Mentioned teammates get a notification.",
+    "send": "Send reply"
+  },
+  "compose": {
+    "title": "New message",
+    "subtitle": "The customer gets it as a normal email; replies land in this inbox.",
+    "to": "To",
+    "subject": "Subject",
+    "text": "Message",
+    "cancel": "Cancel",
+    "send": "Send message"
+  },
+  "serverErrors": {
+    "invalid": "Enter a valid email address.",
+    "required": "Fill in this field."
+  },
+  "toasts": {
+    "archived": "Conversation archived",
+    "restored": "Conversation moved to the inbox",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "replySent": "Reply sent",
+    "messageSent": "Message sent"
+  },
+  "actions": {
+    "retry": "Try again",
+    "undo": "Undo"
+  }
+}

@@ -1,0 +1,146 @@
+<section *transloco="let t; prefix: 'mossDealsBoard'" class="deals-board">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="
+      boardDeals()?.length
+        ? t('subtitle.' + (openDeals().length | txPluralForm), {
+            count: openDeals().length,
+            value: openValue() | txNumber: moneyFormat,
+          })
+        : t('lead')
+    "
+  >
+    <div class="deals-board__actions">
+      <tx-button-group [attr.aria-label]="t('views.label')" role="group">
+        <button
+          txButton
+          type="button"
+          icon="objects-column"
+          severity="secondary"
+          [outlined]="filters.value().view !== views.Board"
+          [attr.aria-pressed]="filters.value().view === views.Board"
+          (click)="changeView(views.Board)"
+        >
+          {{ t('views.board') }}
+        </button>
+        <button
+          txButton
+          type="button"
+          icon="list"
+          severity="secondary"
+          [outlined]="filters.value().view !== views.List"
+          [attr.aria-pressed]="filters.value().view === views.List"
+          (click)="changeView(views.List)"
+        >
+          {{ t('views.list') }}
+        </button>
+      </tx-button-group>
+      <button txButton type="button" icon="plus" (click)="openCreateDialog()">
+        {{ t('actions.create') }}
+      </button>
+    </div>
+  </tx-page-header>
+
+  <moss-deals-filters />
+
+  @if (filters.value().view === views.Board) {
+    @if (!boardDeals() && board.isLoading()) {
+      <moss-deals-skeleton />
+    } @else if (board.error(); as error) {
+      <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+        <button txButton txMessageActions text icon="refresh" (click)="reloadDeals()">
+          {{ t('actions.retry') }}
+        </button>
+      </tx-message>
+    } @else if (boardDeals(); as deals) {
+      @if (deals.length) {
+        <tx-kanban
+          class="deals-board__kanban"
+          itemsDraggable
+          [focusableCards]="false"
+          [columns]="columns()"
+          [itemId]="dealId"
+          [label]="t('board.label')"
+          [height]="boardHeight"
+          (itemDropped)="moveDeal($event)"
+        >
+          <ng-template txKanbanColumnHeader let-column>
+            <div class="deals-board__column-head">
+              <span class="deals-board__column-title">
+                {{ column.title }}
+                <tx-pill size="small" [tone]="stageTones[column.id]">
+                  {{ column.items.length }}
+                </tx-pill>
+              </span>
+              <tx-amount
+                class="deals-board__column-total"
+                notation="compact"
+                format="1.0-1"
+                currency="USD"
+                [amount]="columnTotals()[column.id]"
+              />
+            </div>
+          </ng-template>
+          <ng-template txKanbanCard let-deal>
+            <moss-deal-card [deal]="deal" [moving]="movingId() === deal.id" />
+          </ng-template>
+          <ng-template txKanbanEmpty>
+            <span class="deals-board__column-empty">{{ t('board.emptyColumn') }}</span>
+          </ng-template>
+        </tx-kanban>
+      } @else if (hasFilters()) {
+        <tx-empty-state
+          icon="filter-slash"
+          variant="framed"
+          [title]="t('filtered.title')"
+          [text]="t('filtered.text')"
+        >
+          <button
+            txButton
+            outlined
+            severity="secondary"
+            icon="filter-slash"
+            (click)="resetFilters()"
+          >
+            {{ t('filters.reset') }}
+          </button>
+        </tx-empty-state>
+      } @else {
+        <tx-empty-state
+          icon="objects-column"
+          variant="framed"
+          [title]="t('empty.title')"
+          [text]="t('empty.text')"
+        >
+          <button txButton icon="plus" (click)="openCreateDialog()">
+            {{ t('actions.create') }}
+          </button>
+        </tx-empty-state>
+      }
+    }
+  } @else {
+    @if (!listPage() && list.isLoading()) {
+      <moss-deals-skeleton />
+    } @else if (list.error(); as error) {
+      <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+        <button txButton txMessageActions text icon="refresh" (click)="reloadDeals()">
+          {{ t('actions.retry') }}
+        </button>
+      </tx-message>
+    } @else {
+      <moss-deals-table
+        [deals]="listPage()?.items ?? []"
+        [total]="listPage()?.total ?? 0"
+        [first]="first()"
+        [rows]="filters.value().limit"
+        [sortField]="filters.value().sortField"
+        [sortOrder]="filters.value().sortOrder"
+        [search]="filters.value().search"
+        [loading]="list.isLoading()"
+        [hasFilters]="hasFilters()"
+        (pageChanged)="changePage($event)"
+        (filtersReset)="resetFilters()"
+      />
+    }
+  }
+</section>

@@ -14,6 +14,15 @@ import {
 } from '@angular/router';
 import { provideAuthApi } from '@moss-api/auth';
 import { provideContactsApi } from '@moss-api/contacts';
+import { provideCompaniesApi } from '@moss-api/companies';
+import { provideDealsApi } from '@moss-api/deals';
+import { provideProductsApi } from '@moss-api/products';
+import { provideInvoicesApi } from '@moss-api/invoices';
+import { provideTasksApi } from '@moss-api/tasks';
+import { provideCalendarApi } from '@moss-api/calendar';
+import { provideInboxApi } from '@moss-api/inbox';
+import { provideHelpCenterApi } from '@moss-api/help-center';
+import { provideOnboardingApi } from '@moss-api/onboarding';
 import { provideDashboardApi } from '@moss-api/dashboard';
 import { provideSalesReportApi } from '@moss-api/sales-report';
 import { providePipelineReportApi } from '@moss-api/pipeline-report';
@@ -78,6 +87,15 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       provideAuthApi(config.api.mode),
       provideContactsApi(config.api.mode),
       provideNotificationsApi(config.api.mode),
+      provideCompaniesApi(config.api.mode),
+      provideDealsApi(config.api.mode),
+      provideProductsApi(config.api.mode),
+      provideInvoicesApi(config.api.mode),
+      provideTasksApi(config.api.mode),
+      provideCalendarApi(config.api.mode),
+      provideInboxApi(config.api.mode),
+      provideHelpCenterApi(config.api.mode),
+      provideOnboardingApi(config.api.mode),
       provideDashboardApi(config.api.mode),
       provideSalesReportApi(config.api.mode),
       providePipelineReportApi(config.api.mode),

@@ -1,0 +1,136 @@
+<tx-drawer
+  *transloco="let t; prefix: 'mossCalendar'"
+  size="medium"
+  [header]="t('booking.title')"
+  [(visible)]="visible"
+  (opened)="startBooking()"
+>
+  <form class="calendar-booking" [formGroup]="form" (ngSubmit)="bookMeeting()">
+    <tx-field
+      required
+      [label]="t('booking.fields.title')"
+      [errorText]="fieldErrors()['title'] ? t('serverErrors.' + fieldErrors()['title']) : undefined"
+    >
+      <input
+        txInput
+        fluid
+        formControlName="title"
+        [maxlength]="titleMaxLength"
+        [placeholder]="t('placeholders.title')"
+      />
+    </tx-field>
+    <div class="calendar-booking__pair">
+      <tx-field required [label]="t('booking.fields.type')">
+        <tx-select
+          fluid
+          formControlName="type"
+          [options]="typeOptions()"
+          [placeholder]="t('placeholders.type')"
+        />
+      </tx-field>
+      <tx-field required [label]="t('booking.fields.day')">
+        <tx-datepicker
+          fluid
+          showIcon
+          formControlName="day"
+          [minDate]="today"
+          [disabledDays]="weekendDays"
+          [placeholder]="t('placeholders.day')"
+          (selected)="changeDay($event)"
+          (cleared)="changeDay(null)"
+        />
+      </tx-field>
+    </div>
+    <tx-field
+      required
+      [label]="t('booking.fields.slot')"
+      [hint]="t('booking.slotsHint')"
+      [errorText]="
+        fieldErrors()['startsAt']
+          ? t('serverErrors.' + fieldErrors()['startsAt'])
+          : isSlotMissing()
+            ? t('serverErrors.required')
+            : undefined
+      "
+    >
+      @if (slots.error()) {
+        <tx-message severity="danger" size="small" [text]="t('booking.slotsError')">
+          <button txButton text size="small" icon="refresh" (click)="reloadSlots()">
+            {{ t('actions.retry') }}
+          </button>
+        </tx-message>
+      } @else if (slots.isLoading() && !slots.hasValue()) {
+        <div class="calendar-booking__slots" aria-hidden="true">
+          @for (slot of skeletonSlots; track slot) {
+            <tx-skeleton height="2.5rem" />
+          }
+        </div>
+      } @else if (!form.controls.day.value) {
+        <p class="calendar-booking__note">{{ t('booking.pickDay') }}</p>
+      } @else if (!freeSlots()) {
+        <p class="calendar-booking__note">{{ t('booking.noSlots') }}</p>
+      } @else {
+        <div class="calendar-booking__slots" role="group" [attr.aria-label]="t('booking.slots')">
+          @for (slot of slotList(); track slot.startsAt) {
+            <tx-toggle-button
+              fluid
+              size="small"
+              [onLabel]="slot.startsAt | txDate: timeFormat"
+              [offLabel]="slot.startsAt | txDate: timeFormat"
+              [ariaLabel]="
+                slot.busy
+                  ? t('booking.busy', { time: slot.startsAt | txDate: timeFormat })
+                  : undefined
+              "
+              [disabled]="slot.busy"
+              [ngModel]="selectedSlot() === slot.startsAt"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="pickSlot(slot.startsAt, $event)"
+            />
+          }
+        </div>
+      }
+    </tx-field>
+    <tx-field
+      required
+      [label]="t('booking.fields.attendees')"
+      [errorText]="
+        fieldErrors()['attendeeIds'] ? t('serverErrors.' + fieldErrors()['attendeeIds']) : undefined
+      "
+    >
+      <tx-multiselect
+        fluid
+        filter
+        display="chip"
+        formControlName="attendeeIds"
+        [options]="attendeeOptions()"
+        [placeholder]="t('placeholders.attendees')"
+      />
+    </tx-field>
+    <tx-field [label]="t('booking.fields.notes')">
+      <textarea
+        txTextarea
+        fluid
+        rows="3"
+        formControlName="notes"
+        [maxlength]="notesMaxLength"
+        [placeholder]="t('placeholders.notes')"
+      ></textarea>
+    </tx-field>
+  </form>
+  <div txDrawerFooter class="calendar-booking__footer">
+    <button txButton type="button" outlined severity="secondary" (click)="visible.set(false)">
+      {{ t('actions.cancel') }}
+    </button>
+    <button
+      txButton
+      type="button"
+      icon="calendar-plus"
+      [loading]="isBooking()"
+      [disabled]="isBooking()"
+      (click)="bookMeeting()"
+    >
+      {{ t('actions.book') }}
+    </button>
+  </div>
+</tx-drawer>

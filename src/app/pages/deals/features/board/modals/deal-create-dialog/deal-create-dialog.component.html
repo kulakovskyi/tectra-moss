@@ -1,0 +1,85 @@
+<ng-container *transloco="let t; prefix: 'mossDealsBoard'">
+  <tx-dialog-header [title]="t('create.title')" [subtitle]="t('create.subtitle')" />
+  <tx-dialog-content>
+    <form
+      id="deal-create-form"
+      class="deal-create-dialog__form"
+      [formGroup]="form"
+      txScrollToInvalid
+      (validSubmit)="createDeal()"
+    >
+      <tx-field
+        class="deal-create-dialog__wide"
+        [label]="t('create.name')"
+        required
+        [errorText]="fieldErrors()['name'] ? t('serverErrors.' + fieldErrors()['name']) : undefined"
+      >
+        <input txInput fluid formControlName="name" [placeholder]="t('placeholders.name')" />
+      </tx-field>
+      <tx-field
+        [label]="t('create.company')"
+        required
+        [errorText]="
+          fieldErrors()['companyId'] ? t('serverErrors.' + fieldErrors()['companyId']) : undefined
+        "
+      >
+        <tx-select
+          filter
+          formControlName="companyId"
+          [loading]="companies.isLoading()"
+          [options]="companyOptions()"
+          [placeholder]="t('placeholders.company')"
+        />
+      </tx-field>
+      <tx-field [label]="t('create.owner')" required>
+        <tx-select
+          formControlName="ownerId"
+          [options]="ownerOptions()"
+          [placeholder]="t('placeholders.owner')"
+        />
+      </tx-field>
+      <tx-field [label]="t('create.stage')">
+        <tx-select
+          formControlName="stage"
+          [options]="stageOptions()"
+          [placeholder]="t('placeholders.stage')"
+        />
+      </tx-field>
+      <tx-field [label]="t('create.amount')">
+        <tx-input-number
+          fluid
+          mode="currency"
+          currency="USD"
+          currencyDisplay="narrowSymbol"
+          formControlName="amount"
+          [min]="0"
+          [placeholder]="t('placeholders.amount')"
+        />
+      </tx-field>
+      <tx-field class="deal-create-dialog__wide" [label]="t('create.closeDate')" required>
+        <tx-datepicker
+          fluid
+          showIcon
+          formControlName="closeDate"
+          [minDate]="today"
+          [placeholder]="t('placeholders.closeDate')"
+        />
+      </tx-field>
+    </form>
+  </tx-dialog-content>
+  <tx-dialog-footer>
+    <button txButton type="button" severity="secondary" txDialogClose>
+      {{ t('create.cancel') }}
+    </button>
+    <button
+      txButton
+      type="submit"
+      form="deal-create-form"
+      icon="plus"
+      [loading]="isCreating()"
+      [disabled]="isCreating()"
+    >
+      {{ t('create.submit') }}
+    </button>
+  </tx-dialog-footer>
+</ng-container>

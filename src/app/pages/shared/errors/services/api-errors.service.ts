@@ -41,5 +41,8 @@ function toApiErrorKey(error: ApiError | null): ApiErrorKey {
   if (error.status === 404) {
     return 'notFound';
   }
+  if (error.status === 422) {
+    return 'validation';
+  }
   return error.status >= 500 ? 'server' : 'generic';
 }

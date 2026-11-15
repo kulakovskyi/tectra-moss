@@ -1,0 +1,119 @@
+<ng-container *transloco="let t; prefix: 'mossTasks'">
+  <tx-table
+    lazy
+    paginator
+    showTotal
+    dataKey="id"
+    groupRowsBy="bucket"
+    [lazyLoadOnInit]="false"
+    [ariaLabel]="t('title')"
+    [actionsHeader]="t('columns.actions')"
+    [actionsInlineCount]="2"
+    [value]="rows()"
+    [columns]="columns()"
+    [loading]="loading()"
+    [totalRecords]="total()"
+    [first]="first()"
+    [rows]="limit()"
+    (lazyLoad)="pageChanged.emit($event)"
+  >
+    <ng-template txTableGroupHeader [txTableGroupHeaderOf]="rows()" let-row let-count="count">
+      <span
+        class="tasks-list__group"
+        [class.tasks-list__group--overdue]="row.bucket === TaskBucket.Overdue"
+      >
+        {{ t('buckets.' + row.bucket) }}
+        <span class="tasks-list__group-count">{{ count }}</span>
+      </span>
+    </ng-template>
+    <ng-template txTableCell="done" [txTableCellOf]="rows()" let-task>
+      <tx-checkbox
+        binary
+        [ariaLabel]="task.done ? t('actions.reopen') : t('actions.complete')"
+        [disabled]="completingId() === task.id"
+        [ngModel]="task.done"
+        (ngModelChange)="completeTask(task, !task.done)"
+      />
+    </ng-template>
+    <ng-template txTableCell="title" [txTableCellOf]="rows()" let-task>
+      <tx-highlight-text
+        class="tasks-list__title"
+        [class.tasks-list__title--done]="task.done"
+        [text]="task.title"
+        [highlight]="search()"
+      />
+    </ng-template>
+    <ng-template txTableCell="relation" [txTableCellOf]="rows()" let-task>
+      @if (task.relation; as relation) {
+        <span class="tasks-list__relation">
+          <tx-icon class="tasks-list__relation-icon" [name]="relationIcons[relation.kind]" />
+          <a
+            class="tasks-list__link"
+            [routerLink]="
+              relation.kind === TaskRelationKind.Contact ? ['/contacts', relation.id] : ['/deals']
+            "
+          >
+            {{ relation.name }}
+          </a>
+        </span>
+      } @else {
+        <span class="tasks-list__muted">{{ t('noRelation') }}</span>
+      }
+    </ng-template>
+    <ng-template txTableCell="dueAt" [txTableCellOf]="rows()" let-task>
+      <span
+        class="tasks-list__due"
+        [class.tasks-list__due--overdue]="task.bucket === TaskBucket.Overdue"
+      >
+        {{ task.dueAt | txDate: dueFormat }}
+      </span>
+    </ng-template>
+    <ng-template txTableCell="priority" [txTableCellOf]="rows()" let-task>
+      <tx-pill dot [value]="t('priority.' + task.priority)" [tone]="priorityTones[task.priority]" />
+    </ng-template>
+    <ng-template txTableActions [txTableActionsOf]="rows()" let-task>
+      <tx-table-actions>
+        <button
+          txButton
+          severity="secondary"
+          size="small"
+          icon="pencil"
+          *txTableAction="{ id: 'edit', label: t('actions.edit') }"
+          [attr.aria-label]="t('actions.edit')"
+          [txTooltip]="t('actions.edit')"
+          (click)="edited.emit(task)"
+        ></button>
+        <button
+          txButton
+          severity="danger"
+          size="small"
+          icon="trash"
+          *txTableAction="{ id: 'delete', label: t('actions.delete') }"
+          [attr.aria-label]="t('actions.delete')"
+          [txTooltip]="t('actions.delete')"
+          [loading]="deletingId() === task.id"
+          (click)="deleted.emit(task)"
+        ></button>
+      </tx-table-actions>
+    </ng-template>
+    <ng-template txTableEmpty>
+      <tx-empty-state
+        icon="list-check"
+        [title]="t('list.empty.title')"
+        [text]="t('list.empty.text')"
+      >
+        @if (filtered()) {
+          <button
+            txButton
+            outlined
+            severity="secondary"
+            icon="filter-slash"
+            (click)="allShown.emit()"
+          >
+            {{ t('list.empty.action') }}
+          </button>
+        }
+      </tx-empty-state>
+    </ng-template>
+  </tx-table>
+</ng-container>

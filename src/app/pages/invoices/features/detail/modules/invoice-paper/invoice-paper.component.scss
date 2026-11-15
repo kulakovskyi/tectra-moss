@@ -1,0 +1,127 @@
+@reference "#moss-tailwind";
+
+.invoice-paper {
+  @apply grid min-w-0 gap-8 rounded-lg bg-card p-6 shadow-overlay ring-1 ring-border sm:p-10;
+}
+
+.invoice-paper__top {
+  @apply flex flex-wrap items-start justify-between gap-6 border-b border-border pb-6;
+}
+
+.invoice-paper__seller {
+  @apply grid gap-0.5 text-sm;
+}
+
+.invoice-paper__brand {
+  @apply text-lg font-semibold;
+}
+
+.invoice-paper__muted {
+  @apply m-0 text-sm text-muted;
+}
+
+.invoice-paper__heading {
+  @apply grid justify-items-start gap-1 sm:justify-items-end;
+}
+
+.invoice-paper__kind {
+  @apply m-0 text-3xl font-bold tracking-tight;
+}
+
+.invoice-paper__number {
+  @apply text-sm font-medium tabular-nums text-muted;
+}
+
+.invoice-paper__tags {
+  @apply mt-2 flex flex-wrap gap-2;
+}
+
+.invoice-paper__parties {
+  @apply grid gap-6 sm:grid-cols-2;
+}
+
+.invoice-paper__party {
+  @apply grid content-start gap-0.5 text-sm;
+}
+
+.invoice-paper__label {
+  @apply text-xs text-muted;
+}
+
+.invoice-paper__name {
+  @apply font-semibold;
+}
+
+.invoice-paper__dates {
+  @apply m-0 grid content-start gap-3 sm:justify-items-end;
+}
+
+.invoice-paper__date {
+  @apply grid gap-0.5 sm:justify-items-end;
+}
+
+.invoice-paper__value {
+  @apply m-0 text-sm font-medium;
+}
+
+.invoice-paper__lines {
+  @apply min-w-0;
+}
+
+.invoice-paper__totals {
+  @apply m-0 ml-auto grid w-full max-w-xs gap-2;
+}
+
+.invoice-paper__total {
+  @apply flex items-baseline justify-between gap-4;
+}
+
+.invoice-paper__total--grand {
+  @apply border-t border-border pt-3;
+}
+
+.invoice-paper__grand-label {
+  @apply text-base font-semibold;
+}
+
+.invoice-paper__footer {
+  @apply grid items-end gap-6 border-t border-border pt-6 sm:grid-cols-2;
+}
+
+.invoice-paper__note {
+  @apply grid gap-2;
+}
+
+.invoice-paper__paid {
+  @apply sm:justify-self-end;
+}
+
+.invoice-paper__payment {
+  @apply flex flex-wrap items-center gap-4 sm:justify-self-end;
+}
+
+.invoice-paper__qr {
+  @apply shrink-0;
+}
+
+.invoice-paper__pay {
+  @apply grid max-w-56 justify-items-start gap-1 text-sm;
+}
+
+.invoice-paper__link {
+  @apply break-all text-xs text-primary;
+}
+
+.invoice-paper__copy {
+  @apply -ml-2;
+}
+
+@media print {
+  .invoice-paper {
+    @apply rounded-none p-0 shadow-none ring-0;
+  }
+
+  .invoice-paper__copy {
+    @apply hidden;
+  }
+}

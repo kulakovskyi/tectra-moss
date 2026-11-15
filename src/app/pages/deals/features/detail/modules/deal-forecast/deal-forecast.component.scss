@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.deal-forecast {
+  @apply grid gap-5 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.deal-forecast__head {
+  @apply grid gap-1;
+}
+
+.deal-forecast__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.deal-forecast__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.deal-forecast__dial {
+  @apply flex justify-center;
+}
+
+.deal-forecast__actions {
+  @apply flex flex-wrap gap-2;
+}
+
+.deal-forecast__action {
+  @apply flex-1;
+}

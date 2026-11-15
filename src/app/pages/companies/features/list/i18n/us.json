@@ -1,0 +1,49 @@
+{
+  "title": "Companies",
+  "subtitle": "Every account your team sells to, with where they are and who looks after them.",
+  "count": {
+    "one": "{{ count }} company",
+    "few": "{{ count }} companies",
+    "many": "{{ count }} companies"
+  },
+  "layout": "Show companies as",
+  "people": {
+    "one": "{{ count }} person",
+    "few": "{{ count }} people",
+    "many": "{{ count }} people"
+  },
+  "industries": {
+    "software": "Software",
+    "logistics": "Logistics",
+    "healthcare": "Healthcare",
+    "manufacturing": "Manufacturing",
+    "retail": "Retail",
+    "media": "Media",
+    "finance": "Finance",
+    "food": "Food and drink"
+  },
+  "filters": {
+    "label": "Filter companies",
+    "search": "Search",
+    "industry": "Industry",
+    "country": "Country",
+    "reset": "Reset filters"
+  },
+  "placeholders": {
+    "search": "Acme or Chicago",
+    "industry": "Any industry",
+    "country": "Any country"
+  },
+  "actions": {
+    "retry": "Try again"
+  },
+  "filtered": {
+    "title": "No companies match these filters",
+    "text": "Try another name, or clear the industry and country."
+  },
+  "empty": {
+    "title": "No companies yet",
+    "text": "Companies show up here once you import contacts who work for them.",
+    "action": "Import contacts"
+  }
+}

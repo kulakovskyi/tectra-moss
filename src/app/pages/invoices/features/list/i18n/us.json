@@ -1,0 +1,74 @@
+{
+  "title": "Quotes and invoices",
+  "lead": "Every quote you send and every invoice you bill, in one list",
+  "subtitle": {
+    "one": "{{ count }} document matches: quotes you sent and invoices you billed",
+    "few": "{{ count }} documents match: quotes you sent and invoices you billed",
+    "many": "{{ count }} documents match: quotes you sent and invoices you billed"
+  },
+  "summary": {
+    "label": "Billing at a glance",
+    "outstanding": "Waiting for payment",
+    "outstandingMeta": "Sent and overdue invoices",
+    "overdue": "Overdue",
+    "overdueMeta": "Past the due date",
+    "paid": "Paid",
+    "paidMeta": "Across all paid invoices",
+    "drafts": "Drafts",
+    "draftsMeta": "Not sent to customers yet"
+  },
+  "tabs": {
+    "label": "Filter by status",
+    "all": "All",
+    "draft": "Drafts",
+    "sent": "Sent",
+    "overdue": "Overdue",
+    "paid": "Paid"
+  },
+  "columns": {
+    "number": "Number",
+    "customer": "Customer",
+    "status": "Status",
+    "issueDate": "Issued",
+    "dueDate": "Due",
+    "amount": "Amount",
+    "actions": "Actions"
+  },
+  "kinds": {
+    "quote": "Quote",
+    "invoice": "Invoice"
+  },
+  "status": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "overdue": "Overdue",
+    "paid": "Paid"
+  },
+  "filters": {
+    "label": "Quote and invoice filters",
+    "search": "Search",
+    "kind": "Type",
+    "reset": "Clear filters"
+  },
+  "placeholders": {
+    "search": "Number or customer, e.g. INV-2026-1072",
+    "kind": "Quotes and invoices"
+  },
+  "actions": {
+    "newQuote": "New quote",
+    "open": "Open",
+    "duplicate": "Duplicate",
+    "retry": "Try again"
+  },
+  "empty": {
+    "title": "No quotes or invoices yet",
+    "text": "Create a quote from your price list. Once the customer agrees, bill it from here."
+  },
+  "filtered": {
+    "title": "Nothing matches the filters",
+    "text": "Pick another status, change the search or clear the filters."
+  },
+  "toasts": {
+    "duplicated": "Copy created as a draft."
+  }
+}

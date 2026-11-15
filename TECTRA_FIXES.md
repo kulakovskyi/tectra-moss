@@ -250,6 +250,91 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style f
 
 ---
 
+## 21. `tx-stepper` throws when its steps come from `@for` or `@if`
+
+**Where:** Getting started — five `tx-step-item`s rendered in `@for` throw `NG0950: Input is required` and the stepper does not render.
+
+**Cause:** `packages/ui/stepper/src`: `TxStepper.values` reads every step's value, and `TxStep.resolvedValue` falls back to `TxStepItem.value`, a required input. The first item's host bindings run before the second item's embedded view has set its inputs.
+
+**Fix:** make `TxStepItem.value` optional and skip steps without a value, or read the values in `afterRenderEffect`.
+
+**Moss today:** the five step items are written out by hand. **Moss drops after the release:** back to `@for`.
+
+---
+
+## 22. `tx-stepper` has no completed state of its own
+
+**Where:** Getting started — a checklist finished out of order cannot show which steps are done; "completed" only means "before the active step".
+
+**Fix:** a `completed` input on `tx-step` / `tx-step-item`.
+
+**Moss today:** a "Done" tag on finished steps. **Moss drops after the release:** the tag.
+
+---
+
+## 23. `tx-truncate-text` does not clip to the available width
+
+**Where:** Help center article previews: a long preview pushed the page wider than the phone screen.
+
+**Cause:** it cuts by character count; the text has `white-space: nowrap` and nothing hides the overflow (`truncate-text.component.scss`).
+
+**Fix:** `overflow: hidden; text-overflow: ellipsis` on the text, or a width-based mode.
+
+**Moss today:** a smaller limit on phones and a clipping wrapper. **Moss drops after the release:** both.
+
+---
+
+## 24. `tx-speed-dial` ignores `routerLink` on its items
+
+**Where:** Inbox speed dial (new task, new meeting).
+
+**Cause:** `speed-dial.component.ts` (around line 193) only calls `command`.
+
+**Fix:** navigate with the router when an item has `routerLink`, like `tx-menu`.
+
+**Moss today:** handles `itemSelected` and navigates itself. **Moss drops after the release:** that handler.
+
+---
+
+## 25. `tx-confetti` pieces never fade out
+
+**Where:** Getting started when every step is done — a few pieces stay over the page title.
+
+**Fix:** fade the pieces out at the end of the keyframes and remove them.
+
+**Moss today:** nothing. **Moss drops after the release:** nothing.
+
+---
+
+## 26. `tx-table` card view drops group headers
+
+**Where:** Tasks list at phone width: Overdue / Due today / Later headers disappear although `groupRowsBy` and `txTableGroupHeader` work in the table view.
+
+**Cause:** the card branch of `packages/ui/table/src/table.component.html` (around line 353) never renders group headers.
+
+**Fix:** render the group header before the first card of each group.
+
+**Moss today:** groups show on desktop only. **Moss drops after the release:** nothing.
+
+---
+
+## 27. Smaller component gaps found on the CRM pages
+
+- `tx-analog-clock [time]` takes only a number or `Date`, while `tx-countdown` and `tx-month-calendar` take ISO strings. Moss parses the date in a `computed`.
+- A disabled `tx-toggle-button` (busy calendar slot) is lighter than an unselected one in dark mode, so busy slots look more prominent than free ones.
+- `tx-amount` with a currency drops the trailing zero: "$318.6". Moss passes `format="1.2-2"` on invoices.
+- `tx-export` PDF title and subtitle are not wrapped and run off the page (`packages/ui/export/src/writers/pdf.ts`, around lines 171–175); table cells do wrap.
+- `tx-app-layout` has no print styles, so printing a page prints the sidebar and top bar. The invoice page lays itself over the layout in `@media print`.
+- `tx-country-select` inside a reactive form logs `NG01354`: its internal `tx-select [ngModel]` registers with the parent form (`country-select.component.html`, around lines 22 and 62). Fix: `[ngModelOptions]="{ standalone: true }"`. Moss binds the company facts controls with `[formControl]` outside a `<form>`.
+- `tx-kanban` card and column templates are untyped (no `txKanbanCardOf`, like `txTableCellOf`). Moss passes the card straight into a typed input.
+- `txFileSize` prints "124 byte" instead of "124 bytes" (`packages/core/i18n/src/format-bytes.ts`, the short unit display).
+- `tx-stat-tiles` `minWidth` cannot go below the 210px `floorWidth` token unless `compact` is set (`stat-tiles.component.scss`). Moss uses `compact` on the company overview.
+- `tx-data-view` content has no inner padding token; cards and the paginator touch the rounded edge. Moss pads its own grid.
+
+**Moss drops after the release:** the `format`, the clock parsing, the print overlay and `compact` where noted.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

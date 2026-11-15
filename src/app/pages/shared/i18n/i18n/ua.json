@@ -34,5 +34,16 @@
   "maintenance": "Технічні роботи",
   "forbidden": "Немає доступу",
   "systemNotices": "Демо-стани",
-  "importContacts": "Імпорт контактів"
+  "importContacts": "Імпорт контактів",
+  "inbox": "Вхідні",
+  "calendar": "Календар",
+  "products": "Продукти",
+  "invoices": "Пропозиції й рахунки",
+  "help": "Довідка",
+  "onboarding": "Перші кроки",
+  "company": "Компанія",
+  "deal": "Угода",
+  "product": "Продукт",
+  "newQuote": "Нова пропозиція",
+  "invoice": "Рахунок"
 }

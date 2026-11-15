@@ -1,0 +1,64 @@
+<tx-card *transloco="let t; prefix: 'mossCalendar'" class="calendar-day">
+  <div class="calendar-day__head">
+    <h2 class="calendar-day__title" aria-live="polite">{{ day() | txDate: dayFormat }}</h2>
+    <span class="calendar-day__count">
+      {{ t('day.count.' + (meetings().length | txPluralForm), { count: meetings().length }) }}
+    </span>
+  </div>
+  @if (meetings().length) {
+    <tx-timeline class="calendar-day__timeline" [value]="meetings()" [ariaLabel]="t('month.title')">
+      <ng-template txTimelineMarker [txTimelineMarkerOf]="meetings()" let-meeting>
+        <span
+          class="calendar-day__marker"
+          [class.calendar-day__marker--cancelled]="meeting.status === MeetingStatus.Cancelled"
+        >
+          <tx-icon [name]="typeIcons[meeting.type]" />
+        </span>
+      </ng-template>
+      <ng-template txTimelineContent [txTimelineContentOf]="meetings()" let-meeting>
+        <div class="calendar-day__meeting">
+          <span class="calendar-day__time">
+            {{
+              t('day.time', {
+                start: meeting.startsAt | txDate: timeFormat,
+                end: meeting.endsAt | txDate: timeFormat,
+              })
+            }}
+          </span>
+          <span
+            class="calendar-day__name"
+            [class.calendar-day__name--cancelled]="meeting.status === MeetingStatus.Cancelled"
+          >
+            {{ meeting.title }}
+          </span>
+          <div class="calendar-day__row">
+            @if (meeting.status === MeetingStatus.Cancelled) {
+              <tx-pill size="small" tone="neutral" [value]="t('status.cancelled')" />
+            } @else {
+              <tx-avatar-group size="small" [max]="3" tooltips [ariaLabel]="t('dialog.attendees')">
+                @for (attendee of meeting.attendees; track attendee.id) {
+                  <tx-avatar [name]="attendee.name" />
+                }
+              </tx-avatar-group>
+            }
+            <button txButton text size="small" (click)="meetingOpened.emit(meeting)">
+              {{ t('actions.open') }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    </tx-timeline>
+  } @else {
+    <tx-empty-state icon="calendar" [title]="t('day.empty.title')" [text]="t('day.empty.text')">
+      <button
+        txButton
+        outlined
+        severity="secondary"
+        icon="calendar-plus"
+        (click)="bookingOpened.emit()"
+      >
+        {{ t('actions.book') }}
+      </button>
+    </tx-empty-state>
+  }
+</tx-card>

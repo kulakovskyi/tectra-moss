@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.deal-detail {
+  @apply grid min-w-0 gap-6;
+}
+
+.deal-detail__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.deal-detail__grid {
+  @apply grid items-start gap-6 lg:grid-cols-3;
+}
+
+.deal-detail__main {
+  @apply grid min-w-0 gap-6 lg:col-span-2;
+}
+
+.deal-detail__aside {
+  @apply grid min-w-0 gap-6;
+}
+
+.deal-detail__missing {
+  @apply rounded-lg bg-card p-6 ring-1 ring-border;
+}

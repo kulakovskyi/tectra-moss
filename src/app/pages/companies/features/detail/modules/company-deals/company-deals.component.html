@@ -1,0 +1,49 @@
+<div *transloco="let t; prefix: 'mossCompanyDetail'" class="company-deals">
+  @if (error() && !deals()) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error() | mossErrorMessage">
+      <button
+        txButton
+        txMessageActions
+        type="button"
+        text
+        size="small"
+        icon="refresh"
+        (click)="retried.emit()"
+      >
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (deals() && !deals()?.length) {
+    <tx-empty-state
+      size="compact"
+      icon="briefcase"
+      [title]="t('deals.empty')"
+      [text]="t('deals.emptyText')"
+    >
+      <a txButton outlined severity="secondary" icon="objects-column" routerLink="/deals">
+        {{ t('deals.open') }}
+      </a>
+    </tx-empty-state>
+  } @else {
+    <tx-table
+      dataKey="id"
+      [ariaLabel]="t('tabs.deals')"
+      [value]="deals() ?? []"
+      [columns]="columns()"
+      [loading]="loading()"
+    >
+      <ng-template txTableCell="name" [txTableCellOf]="deals()" let-deal>
+        <a class="company-deals__link" [routerLink]="['/deals', deal.id]">{{ deal.name }}</a>
+      </ng-template>
+      <ng-template txTableCell="stage" [txTableCellOf]="deals()" let-deal>
+        <tx-pill size="small" [tone]="stageTones[deal.stage]" [value]="t('stages.' + deal.stage)" />
+      </ng-template>
+      <ng-template txTableCell="amount" [txTableCellOf]="deals()" let-deal>
+        <tx-amount [amount]="deal.amount" [currency]="deal.currency" />
+      </ng-template>
+      <ng-template txTableCell="closeDate" [txTableCellOf]="deals()" let-deal>
+        {{ deal.closeDate | txDate }}
+      </ng-template>
+    </tx-table>
+  }
+</div>

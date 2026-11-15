@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.calendar-booking {
+  @apply grid gap-5;
+}
+
+.calendar-booking__pair {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.calendar-booking__slots {
+  @apply grid grid-cols-3 gap-2 sm:grid-cols-4;
+}
+
+.calendar-booking__note {
+  @apply m-0 text-sm text-muted;
+}
+
+.calendar-booking__footer {
+  @apply grid w-full grid-cols-2 gap-2;
+}

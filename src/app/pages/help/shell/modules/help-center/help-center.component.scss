@@ -1,0 +1,22 @@
+@reference "#moss-tailwind";
+
+.help-center {
+  @apply grid gap-6;
+}
+
+.help-center__grid {
+  @apply grid items-start gap-4 lg:grid-cols-3;
+  grid-template-rows: auto 1fr;
+}
+
+.help-center__categories {
+  @apply min-w-0;
+}
+
+.help-center__main {
+  @apply grid min-w-0 gap-4 lg:col-span-2 lg:row-span-2;
+}
+
+.help-center__support {
+  @apply min-w-0;
+}

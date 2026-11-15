@@ -1,0 +1,13 @@
+<div class="deals-skeleton">
+  @for (column of columns; track column) {
+    <div class="deals-skeleton__column">
+      <div class="deals-skeleton__head">
+        <tx-skeleton width="6rem" height="1rem" />
+        <tx-skeleton width="4rem" height="0.75rem" />
+      </div>
+      @for (card of cards; track card) {
+        <tx-skeleton height="7.5rem" />
+      }
+    </div>
+  }
+</div>

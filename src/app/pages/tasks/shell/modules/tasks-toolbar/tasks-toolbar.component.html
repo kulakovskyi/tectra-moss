@@ -1,0 +1,86 @@
+<div *transloco="let t; prefix: 'mossTasks'" class="tasks-toolbar">
+  <div class="tasks-toolbar__top">
+    <tx-pinned-tabs
+      class="tasks-toolbar__tabs"
+      [stateKey]="pinnedStateKey"
+      [options]="viewOptions()"
+      [defaultPinned]="defaultPinned"
+      [allLabel]="t('toolbar.allTasks')"
+      [dialogTitle]="t('toolbar.pinnedTitle')"
+      [dialogText]="t('toolbar.pinnedText')"
+      [ariaLabel]="t('toolbar.savedFilters')"
+      [selected]="selectedViews()"
+      (selectedChange)="changeViews($event)"
+    />
+    <tx-tabs
+      class="tasks-toolbar__modes"
+      variant="segmented"
+      size="small"
+      [tabs]="modeTabs()"
+      [value]="mode()"
+      [ariaLabel]="t('toolbar.mode')"
+      (valueChange)="changeMode($event)"
+    />
+  </div>
+  <tx-filters-panel
+    stateKey="moss.tasks.filters-panel"
+    [ariaLabel]="t('filters.label')"
+    [busy]="isLoading()"
+  >
+    <div
+      txFilterField="view"
+      [filterLabel]="t('toolbar.savedFilters')"
+      [filterActive]="view() | hasFilterValue"
+    >
+      <tx-label subtle for="tasks-view">{{ t('toolbar.savedFilters') }}</tx-label>
+      <tx-select
+        inputId="tasks-view"
+        showClear
+        [options]="viewOptions()"
+        [placeholder]="t('placeholders.savedFilter')"
+        [ngModel]="view()"
+        (ngModelChange)="changeView($event)"
+      />
+    </div>
+    <div
+      txFilterField="search"
+      [filterLabel]="t('toolbar.search')"
+      [filterActive]="search() | hasFilterValue"
+    >
+      <tx-label subtle for="tasks-search">{{ t('toolbar.search') }}</tx-label>
+      <input
+        txInput
+        txDebounceInput
+        fluid
+        id="tasks-search"
+        type="search"
+        [placeholder]="t('placeholders.search')"
+        [value]="search()"
+        (debounceValue)="changeSearch($event)"
+      />
+    </div>
+    @if (canPin()) {
+      <button
+        txButton
+        txFiltersActions
+        outlined
+        severity="secondary"
+        icon="thumbtack"
+        [attr.aria-label]="t('actions.pin')"
+        [txTooltip]="t('actions.pin')"
+        (click)="pinView()"
+      ></button>
+    }
+    <button
+      txButton
+      txFiltersActions
+      txFiltersReset
+      icon="filter-slash"
+      severity="warn"
+      [attr.aria-label]="t('filters.reset')"
+      [txTooltip]="t('filters.reset')"
+      [disabled]="!view() && !search()"
+      (click)="resetFilters()"
+    ></button>
+  </tx-filters-panel>
+</div>

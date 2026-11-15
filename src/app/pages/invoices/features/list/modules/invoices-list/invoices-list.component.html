@@ -1,0 +1,151 @@
+<section *transloco="let t; prefix: 'mossInvoicesList'" class="invoices-list">
+  <tx-page-header
+    [title]="t('title')"
+    [subtitle]="total() ? t('subtitle.' + (total() | txPluralForm), { count: total() }) : t('lead')"
+  >
+    <a txButton icon="plus" routerLink="/invoices/new">{{ t('actions.newQuote') }}</a>
+  </tx-page-header>
+
+  @if (summary.hasValue() && summary.value().total) {
+    <moss-invoices-summary [summary]="summary.value()" />
+  }
+
+  <moss-invoices-filters />
+
+  @if (!invoicesPage() && invoices.isLoading()) {
+    <moss-invoices-skeleton />
+  } @else if (invoices.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadInvoices()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else {
+    <div class="invoices-list__table">
+      <tx-tabs
+        class="invoices-list__tabs"
+        variant="line"
+        size="small"
+        [tabs]="tabs()"
+        [value]="tab()"
+        [ariaLabel]="t('tabs.label')"
+        (valueChange)="selectTab($event)"
+      />
+      <tx-table
+        lazy
+        paginator
+        showTotal
+        dataKey="id"
+        stateKey="moss.invoices.table"
+        [lazyLoadOnInit]="false"
+        [actionsInlineCount]="2"
+        [actionsHeader]="t('columns.actions')"
+        [ariaLabel]="t('title')"
+        [value]="invoicesPage()?.items ?? []"
+        [columns]="columns()"
+        [loading]="invoices.isLoading()"
+        [totalRecords]="total()"
+        [first]="first()"
+        [rows]="filters.value().limit"
+        [sortField]="filters.value().sortField"
+        [sortOrder]="filters.value().sortOrder"
+        (lazyLoad)="changePage($event)"
+      >
+        <ng-template txTableCell="number" [txTableCellOf]="rowTypes" let-invoice>
+          <div class="invoices-list__number">
+            <a class="invoices-list__link" [routerLink]="['/invoices', invoice.id]">
+              <tx-highlight-text [text]="invoice.number" [highlight]="filters.value().search" />
+            </a>
+            <tx-tag
+              size="small"
+              [severity]="kindSeverities[invoice.kind]"
+              [value]="t('kinds.' + invoice.kind)"
+            />
+          </div>
+        </ng-template>
+        <ng-template txTableCell="customer" [txTableCellOf]="rowTypes" let-invoice>
+          <div class="invoices-list__customer">
+            <tx-highlight-text
+              class="invoices-list__company"
+              [text]="invoice.customer.name"
+              [highlight]="filters.value().search"
+            />
+            <span class="invoices-list__muted">{{ invoice.customer.contact }}</span>
+          </div>
+        </ng-template>
+        <ng-template txTableCell="status" [txTableCellOf]="rowTypes" let-invoice>
+          <tx-pill
+            size="small"
+            [tone]="statusTones[invoice.status]"
+            [icon]="statusIcons[invoice.status]"
+            [value]="t('status.' + invoice.status)"
+          />
+        </ng-template>
+        <ng-template txTableCell="issueDate" [txTableCellOf]="rowTypes" let-invoice>
+          {{ invoice.issueDate | txDate }}
+        </ng-template>
+        <ng-template txTableCell="dueDate" [txTableCellOf]="rowTypes" let-invoice>
+          {{ invoice.dueDate | txDate }}
+        </ng-template>
+        <ng-template txTableCell="amount" [txTableCellOf]="rowTypes" let-invoice>
+          <tx-amount
+            format="1.2-2"
+            strong
+            [amount]="invoice.amount"
+            [currency]="invoice.currency"
+          />
+        </ng-template>
+        <ng-template txTableActions let-invoice>
+          <tx-table-actions>
+            <a
+              txButton
+              severity="secondary"
+              size="small"
+              icon="eye"
+              *txTableAction="{ id: 'open', label: t('actions.open') }"
+              [attr.aria-label]="t('actions.open')"
+              [txTooltip]="t('actions.open')"
+              [routerLink]="['/invoices', invoice.id]"
+            ></a>
+            <button
+              txButton
+              severity="secondary"
+              size="small"
+              icon="clone"
+              *txTableAction="{ id: 'duplicate', label: t('actions.duplicate') }"
+              [attr.aria-label]="t('actions.duplicate')"
+              [txTooltip]="t('actions.duplicate')"
+              [loading]="duplicatingId() === invoice.id"
+              (click)="duplicateInvoice(invoice)"
+            ></button>
+          </tx-table-actions>
+        </ng-template>
+        <ng-template txTableEmpty>
+          @if (filters.isInitial()) {
+            <tx-empty-state icon="receipt" [title]="t('empty.title')" [text]="t('empty.text')">
+              <a txButton outlined severity="secondary" icon="plus" routerLink="/invoices/new">
+                {{ t('actions.newQuote') }}
+              </a>
+            </tx-empty-state>
+          } @else {
+            <tx-empty-state
+              icon="filter-slash"
+              [title]="t('filtered.title')"
+              [text]="t('filtered.text')"
+            >
+              <button
+                txButton
+                outlined
+                severity="secondary"
+                icon="filter-slash"
+                (click)="resetFilters()"
+              >
+                {{ t('filters.reset') }}
+              </button>
+            </tx-empty-state>
+          }
+        </ng-template>
+      </tx-table>
+    </div>
+  }
+</section>

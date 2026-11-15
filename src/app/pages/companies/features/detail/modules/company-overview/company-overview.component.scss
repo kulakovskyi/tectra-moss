@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.company-overview {
+  @apply grid gap-6;
+}
+
+.company-overview__grid {
+  @apply grid gap-4 md:grid-cols-3;
+}
+
+.company-overview__block {
+  @apply grid content-start justify-items-start gap-2 rounded-lg bg-ground p-4;
+}
+
+.company-overview__title {
+  @apply m-0 text-sm font-semibold;
+}
+
+.company-overview__deal {
+  @apply font-medium text-primary no-underline hover:underline;
+}
+
+.company-overview__value {
+  @apply font-medium;
+}
+
+.company-overview__meta {
+  @apply flex flex-wrap items-center gap-2 text-sm text-muted;
+}
+
+.company-overview__muted {
+  @apply m-0 text-sm text-muted;
+}

@@ -1,0 +1,26 @@
+<article *transloco="let t; prefix: 'mossCompaniesList'" class="company-card">
+  <moss-company-logo [name]="company().name" />
+  <div class="company-card__identity">
+    <a class="company-card__link" [routerLink]="['/companies', company().id]">
+      <tx-highlight-text [text]="company().name" [highlight]="search()" />
+    </a>
+    <span class="company-card__industry">
+      <tx-icon class="company-card__icon" [name]="industryIcon()" />
+      {{ t('industries.' + company().industry) }}
+    </span>
+  </div>
+  <div class="company-card__place">
+    <tx-country [country]="company().country" [showName]="false" />
+    <span class="company-card__city">{{ company().city }}</span>
+  </div>
+  <div class="company-card__foot">
+    <span class="company-card__people">
+      {{
+        t('people.' + (company().employees | txPluralForm), {
+          count: company().employees | txNumber,
+        })
+      }}
+    </span>
+    <tx-avatar size="small" [name]="company().owner.name" />
+  </div>
+</article>

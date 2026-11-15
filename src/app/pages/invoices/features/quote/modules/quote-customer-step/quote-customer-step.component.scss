@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.quote-customer-step {
+  @apply grid gap-5;
+}
+
+.quote-customer-step__fields {
+  @apply grid gap-4;
+}
+
+.quote-customer-step__card {
+  @apply flex items-start gap-3 rounded-md p-4 ring-1 ring-border;
+}
+
+.quote-customer-step__details {
+  @apply grid min-w-0 gap-0.5 text-sm;
+}
+
+.quote-customer-step__name {
+  @apply font-semibold;
+}
+
+.quote-customer-step__muted {
+  @apply text-muted;
+}
+
+.quote-customer-step__country {
+  @apply mt-1;
+}

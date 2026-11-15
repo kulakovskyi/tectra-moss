@@ -1,0 +1,6 @@
+<span *transloco="let t; prefix: 'mossOnboarding'" class="onboarding-step-title">
+  {{ t('steps.items.' + step().id + '.title') }}
+  @if (step().done) {
+    <tx-tag severity="success" icon="check" [value]="t('steps.done')" />
+  }
+</span>

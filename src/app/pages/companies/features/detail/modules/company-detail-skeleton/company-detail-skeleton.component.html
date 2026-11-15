@@ -1,0 +1,30 @@
+<div class="company-detail-skeleton">
+  <div class="company-detail-skeleton__header">
+    <div class="company-detail-skeleton__lines">
+      <tx-skeleton width="16rem" height="2rem" />
+      <tx-skeleton width="22rem" height="1rem" />
+    </div>
+    <tx-skeleton width="9rem" height="2.5rem" />
+  </div>
+  <div class="company-detail-skeleton__grid">
+    <div class="company-detail-skeleton__main">
+      <div class="company-detail-skeleton__identity">
+        <tx-skeleton size="4rem" />
+        <tx-skeleton width="60%" height="1rem" />
+      </div>
+      <tx-skeleton width="50%" height="2rem" />
+      <div class="company-detail-skeleton__tiles">
+        @for (row of rows; track row) {
+          <tx-skeleton height="5.5rem" />
+        }
+      </div>
+      <tx-skeleton height="8rem" />
+    </div>
+    <div class="company-detail-skeleton__aside">
+      <tx-skeleton width="40%" height="1.25rem" />
+      @for (row of rows; track row) {
+        <tx-skeleton height="3rem" />
+      }
+    </div>
+  </div>
+</div>

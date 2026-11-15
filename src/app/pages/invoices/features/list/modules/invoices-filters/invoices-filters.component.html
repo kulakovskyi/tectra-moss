@@ -1,0 +1,50 @@
+<tx-filters-panel
+  *transloco="let t; prefix: 'mossInvoicesList'"
+  stateKey="moss.invoices.filters-panel"
+  [ariaLabel]="t('filters.label')"
+  [busy]="invoices.isLoading()"
+>
+  <div
+    txFilterField="search"
+    [filterLabel]="t('filters.search')"
+    [filterActive]="filters.value().search | hasFilterValue"
+  >
+    <tx-label subtle for="invoices-search">{{ t('filters.search') }}</tx-label>
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      id="invoices-search"
+      type="search"
+      [placeholder]="t('placeholders.search')"
+      [value]="filters.value().search"
+      (debounceValue)="changeSearch($event)"
+    />
+  </div>
+  <div
+    txFilterField="kind"
+    [filterLabel]="t('filters.kind')"
+    [filterActive]="filters.value().kind | hasFilterValue"
+  >
+    <tx-label subtle for="invoices-kind">{{ t('filters.kind') }}</tx-label>
+    <tx-select
+      inputId="invoices-kind"
+      showClear
+      [placeholder]="t('placeholders.kind')"
+      [options]="kindOptions()"
+      [ngModel]="filters.value().kind"
+      (ngModelChange)="changeKind($event)"
+    />
+  </div>
+  <button
+    txButton
+    txFiltersActions
+    txFiltersReset
+    icon="filter-slash"
+    severity="warn"
+    [attr.aria-label]="t('filters.reset')"
+    [txTooltip]="t('filters.reset')"
+    [disabled]="filters.isInitial()"
+    (click)="resetFilters()"
+  ></button>
+</tx-filters-panel>

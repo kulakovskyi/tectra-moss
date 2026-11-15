@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.companies-skeleton {
+  @apply grid gap-4 rounded-lg bg-card p-4 ring-1 ring-border;
+}
+
+.companies-skeleton__bar {
+  @apply flex items-center justify-between gap-4;
+}
+
+.companies-skeleton__grid {
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-5;
+}
+
+.companies-skeleton__card {
+  @apply grid gap-4 rounded-lg border border-border p-4;
+}
+
+.companies-skeleton__lines {
+  @apply grid gap-2;
+}
+
+.companies-skeleton__foot {
+  @apply flex items-center justify-between border-t border-border pt-3;
+}

@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.product-related {
+  @apply grid min-w-0 gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+}
+
+.product-related__head {
+  @apply grid gap-1;
+}
+
+.product-related__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.product-related__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.product-related__item {
+  @apply mx-2 my-1 grid gap-2 rounded-md p-2 text-text no-underline ring-1 ring-border transition-colors hover:bg-hover focus-visible:bg-hover;
+}
+
+.product-related__image {
+  @apply block overflow-hidden rounded-sm;
+}
+
+.product-related__name {
+  @apply truncate text-sm font-medium;
+}
+
+.product-related__price {
+  @apply flex items-baseline gap-2 text-sm;
+}
+
+.product-related__billing {
+  @apply text-xs text-muted;
+}

@@ -1,0 +1,90 @@
+<section *transloco="let t; prefix: 'mossCompaniesList'" class="companies-list">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  <moss-companies-filters />
+
+  @if (!companiesPage() && companies.isLoading()) {
+    <moss-companies-skeleton />
+  } @else if (companies.error(); as error) {
+    <tx-message severity="danger" icon="exclamation-circle" [text]="error | mossErrorMessage">
+      <button txButton txMessageActions text icon="refresh" (click)="reloadCompanies()">
+        {{ t('actions.retry') }}
+      </button>
+    </tx-message>
+  } @else if (companiesPage(); as page) {
+    <tx-data-view
+      lazy
+      paginator
+      [alwaysShowPaginator]="false"
+      [lazyLoadOnInit]="false"
+      [ariaLabel]="t('title')"
+      [value]="page.items"
+      [totalRecords]="total()"
+      [first]="first()"
+      [rows]="filters.value().limit"
+      [rowsPerPageOptions]="pageSizes"
+      [loading]="companies.isLoading()"
+      [layout]="filters.value().layout"
+      (layoutChange)="changeLayout($event)"
+      (lazyLoad)="changePage($event)"
+    >
+      <ng-template txDataViewHeader>
+        <div class="companies-list__bar">
+          <span class="companies-list__count">
+            {{ t('count.' + (total() | txPluralForm), { count: total() | txNumber }) }}
+          </span>
+          <tx-data-view-layout
+            [ariaLabel]="t('layout')"
+            [layout]="filters.value().layout"
+            (layoutChange)="changeLayout($event)"
+          />
+        </div>
+      </ng-template>
+      <ng-template txDataViewGrid [txDataViewGridOf]="page.items" let-items>
+        <div class="companies-list__grid" role="list" [attr.aria-label]="t('title')">
+          @for (company of items; track company.id) {
+            <moss-company-card
+              role="listitem"
+              [company]="company"
+              [search]="filters.value().search"
+            />
+          }
+        </div>
+      </ng-template>
+      <ng-template txDataViewList [txDataViewListOf]="page.items" let-items>
+        <div class="companies-list__rows" role="list" [attr.aria-label]="t('title')">
+          @for (company of items; track company.id) {
+            <moss-company-row
+              role="listitem"
+              [company]="company"
+              [search]="filters.value().search"
+            />
+          }
+        </div>
+      </ng-template>
+      <ng-template txDataViewEmpty>
+        @if (hasFilters()) {
+          <tx-empty-state
+            icon="filter-slash"
+            [title]="t('filtered.title')"
+            [text]="t('filtered.text')"
+          >
+            <button
+              txButton
+              outlined
+              severity="secondary"
+              icon="filter-slash"
+              (click)="resetFilters()"
+            >
+              {{ t('filters.reset') }}
+            </button>
+          </tx-empty-state>
+        } @else {
+          <tx-empty-state icon="building" [title]="t('empty.title')" [text]="t('empty.text')">
+            <a txButton icon="upload" routerLink="/contacts/import">{{ t('empty.action') }}</a>
+          </tx-empty-state>
+        }
+      </ng-template>
+    </tx-data-view>
+  }
+</section>

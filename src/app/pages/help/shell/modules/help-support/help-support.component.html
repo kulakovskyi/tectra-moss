@@ -1,0 +1,11 @@
+<tx-card *transloco="let t; prefix: 'mossHelpCenter'" [title]="t('support.title')">
+  <div class="help-support">
+    <p class="help-support__text">{{ t('support.text', { hours: replyHours }) }}</p>
+    <a txButton icon="envelope" routerLink="/inbox" [queryParams]="{ to: supportEmail }">
+      {{ t('support.action') }}
+    </a>
+    <a class="help-support__link" routerLink="/onboarding">
+      {{ t('support.onboarding') }}
+    </a>
+  </div>
+</tx-card>

@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.tasks-toolbar {
+  @apply grid gap-4;
+}
+
+.tasks-toolbar__top {
+  @apply grid gap-3 lg:flex lg:items-center lg:justify-between;
+}
+
+.tasks-toolbar__tabs {
+  @apply min-w-0 lg:flex-1;
+}
+
+.tasks-toolbar__modes {
+  @apply min-w-0 justify-self-start lg:shrink-0;
+}

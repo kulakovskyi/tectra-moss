@@ -1,0 +1,37 @@
+<div class="invoice-detail-skeleton">
+  <div class="invoice-detail-skeleton__header">
+    <div class="invoice-detail-skeleton__heading">
+      <tx-skeleton width="12rem" height="1.75rem" />
+      <tx-skeleton width="16rem" height="0.875rem" />
+    </div>
+    <div class="invoice-detail-skeleton__buttons">
+      <tx-skeleton width="6rem" height="2.5rem" borderRadius="999px" />
+      <tx-skeleton width="8rem" height="2.5rem" borderRadius="999px" />
+    </div>
+  </div>
+  <div class="invoice-detail-skeleton__grid">
+    <div class="invoice-detail-skeleton__paper">
+      <div class="invoice-detail-skeleton__row">
+        <tx-skeleton width="10rem" height="1.25rem" />
+        <tx-skeleton width="8rem" height="2rem" />
+      </div>
+      <div class="invoice-detail-skeleton__row">
+        <tx-skeleton width="12rem" height="4rem" />
+        <tx-skeleton width="8rem" height="4rem" />
+      </div>
+      @for (line of lines; track line) {
+        <tx-skeleton width="100%" height="1rem" />
+      }
+      <tx-skeleton width="12rem" height="3rem" class="invoice-detail-skeleton__totals" />
+    </div>
+    <div class="invoice-detail-skeleton__aside">
+      <tx-skeleton width="8rem" height="1.25rem" />
+      @for (event of events; track event) {
+        <div class="invoice-detail-skeleton__event">
+          <tx-skeleton shape="circle" size="2rem" />
+          <tx-skeleton width="10rem" height="0.875rem" />
+        </div>
+      }
+    </div>
+  </div>
+</div>

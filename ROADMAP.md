@@ -66,18 +66,18 @@ Every chart of `@tectra-ng/charts` appears at least once, on a page where it mea
 - [x] Org chart: the sales team on `org-chart`
 - [x] Report builder: pick metrics and breakdowns with `listbox`, `tree-select`, `cascade-select`, date ranges with `datepicker`, the chart updates live
 
-## Stage 5 — CRM pages
+## Stage 5 — CRM pages ✅
 
-- [ ] Companies: `data-view` of company cards with logos, `country-select` and flags, detail with `tabs` (overview, contacts, deals, notes), an `accordion` of company facts
-- [ ] Deals board: pipeline on the `kanban` block with drag between stages, card counts and sums with `amount`, a list view toggle with `button-group`
-- [ ] Deal page: stage `stepper`, value with `amount` and `currency`, probability `knob` and `slider`, priority `rating`, line items with `list-input` and `input-number`, files and comments
-- [ ] Products: price list in `tree-table` by category, product page with `carousel` / `galleria`, price editor with `input-number`, `input-mask` for SKUs, `chips-input` for tags
-- [ ] Quotes and invoices: create a quote in a `wizard`, invoice page ready to print with `export-font`, a payment `qr-code`, status `pill`s and `tag`s
-- [ ] Tasks: my tasks with `checkbox` rows and due dates, `month-calendar` view, a day plan with `splitter` and `analog-clock`, a `countdown` to the next meeting, `pinned-tabs` for saved filters
-- [ ] Inbox: conversations list that loads more on `scroll-end` and a thread in a `scroll-panel`, `mention-textarea` replies, `email-suggestion` on the "to" field, `speed-dial` for quick actions
-- [ ] Calendar: meetings by month with `month-calendar`, booking a meeting in a `drawer` with `datepicker` and time slots on `toggle-button`
-- [ ] Help center: categories in a `tree`, articles in an `accordion`, `truncate-text` previews, search with `highlight-text`, "Was this helpful?" with `rating`
-- [ ] Onboarding: a checklist on `progress-bar` and `stepper`, the mascot as a guide, `confetti` when everything is done
+- [x] Companies: `data-view` of company cards with logos, `country-select` and flags, detail with `tabs` (overview, contacts, deals, notes), an `accordion` of company facts
+- [x] Deals board: pipeline on the `kanban` block with drag between stages, card counts and sums with `amount`, a list view toggle with `button-group`
+- [x] Deal page: stage `stepper`, value with `amount` and `currency`, probability `knob` and `slider`, priority `rating`, line items with `list-input` and `input-number`, files and comments
+- [x] Products: price list in `tree-table` by category, product page with `carousel` / `galleria`, price editor with `input-number`, `input-mask` for SKUs, `chips-input` for tags
+- [x] Quotes and invoices: create a quote in a `wizard`, invoice page ready to print with `export-font`, a payment `qr-code`, status `pill`s and `tag`s
+- [x] Tasks: my tasks with `checkbox` rows and due dates, `month-calendar` view, a day plan with `splitter` and `analog-clock`, a `countdown` to the next meeting, `pinned-tabs` for saved filters
+- [x] Inbox: conversations list that loads more on `scroll-end` and a thread in a `scroll-panel`, `mention-textarea` replies, `email-suggestion` on the "to" field, `speed-dial` for quick actions
+- [x] Calendar: meetings by month with `month-calendar`, booking a meeting in a `drawer` with `datepicker` and time slots on `toggle-button`
+- [x] Help center: categories in a `tree`, articles in an `accordion`, `truncate-text` previews, search with `highlight-text`, "Was this helpful?" with `rating`
+- [x] Onboarding: a checklist on `progress-bar` and `stepper`, the mascot as a guide, `confetti` when everything is done
 
 ## Stage 6 — account and administration
 

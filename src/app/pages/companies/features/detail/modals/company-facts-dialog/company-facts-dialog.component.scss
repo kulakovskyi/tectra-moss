@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.company-facts-dialog__form {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.company-facts-dialog__wide {
+  @apply sm:col-span-2;
+}

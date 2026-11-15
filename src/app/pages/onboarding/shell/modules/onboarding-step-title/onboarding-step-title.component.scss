@@ -1,0 +1,5 @@
+@reference "#moss-tailwind";
+
+.onboarding-step-title {
+  @apply inline-flex flex-wrap items-center gap-2;
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.tasks-month__bar {
+  @apply mb-4 flex items-center gap-2;
+}
+
+.tasks-month__name {
+  @apply min-w-40 text-center text-lg font-semibold first-letter:uppercase;
+}
+
+.tasks-month__today {
+  @apply ms-auto;
+}

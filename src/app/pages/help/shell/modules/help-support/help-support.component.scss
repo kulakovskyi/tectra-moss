@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block min-w-0;
+}
+
+.help-support {
+  @apply grid justify-items-start gap-4;
+}
+
+.help-support__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.help-support__link {
+  @apply text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}

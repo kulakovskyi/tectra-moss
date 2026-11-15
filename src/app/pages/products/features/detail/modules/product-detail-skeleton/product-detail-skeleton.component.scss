@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.product-detail-skeleton {
+  @apply grid gap-6;
+}
+
+.product-detail-skeleton__header {
+  @apply grid gap-2;
+}
+
+.product-detail-skeleton__grid {
+  @apply grid items-start gap-6 lg:grid-cols-5;
+}
+
+.product-detail-skeleton__card {
+  @apply grid gap-4 rounded-lg bg-card p-6 ring-1 ring-border lg:col-span-2;
+}
+
+.product-detail-skeleton__card--gallery {
+  @apply lg:col-span-3;
+}
+
+.product-detail-skeleton__thumbnails {
+  @apply grid grid-cols-4 gap-3;
+}
+
+.product-detail-skeleton__fields {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.product-detail-skeleton__field {
+  @apply grid gap-2;
+}

@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.invoices-list {
+  @apply grid gap-6;
+}
+
+.invoices-list__table {
+  @apply grid min-w-0 gap-4 rounded-lg bg-card p-4.5 ring-1 ring-border;
+}
+
+.invoices-list__tabs {
+  @apply min-w-0;
+}
+
+.invoices-list__number {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.invoices-list__link {
+  @apply font-medium text-text tabular-nums no-underline hover:text-primary focus-visible:text-primary;
+}
+
+.invoices-list__customer {
+  @apply flex min-w-0 flex-col;
+}
+
+.invoices-list__company {
+  @apply truncate;
+}
+
+.invoices-list__muted {
+  @apply truncate text-xs text-muted;
+}

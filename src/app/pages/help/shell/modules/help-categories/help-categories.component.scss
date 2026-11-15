@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block min-w-0;
+}
+
+.help-categories__node {
+  @apply flex min-w-0 flex-1 items-center justify-between gap-2;
+}
+
+.help-categories__label {
+  @apply truncate;
+}
+
+.help-categories__count {
+  @apply shrink-0;
+}

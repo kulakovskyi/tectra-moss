@@ -1,0 +1,30 @@
+@reference "#moss-tailwind";
+
+.tasks-today {
+  @apply h-full;
+}
+
+.tasks-today__body {
+  @apply grid gap-4;
+}
+
+.tasks-today__progress {
+  @apply grid gap-2;
+}
+
+.tasks-today__value {
+  @apply text-lg font-semibold;
+}
+
+.tasks-today__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.tasks-today__overdue {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.tasks-today__warning {
+  @apply text-sm font-medium;
+  color: var(--tx-danger-base);
+}

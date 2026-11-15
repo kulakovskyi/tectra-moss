@@ -1,0 +1,108 @@
+{
+  "title": "Calendar",
+  "subtitle": {
+    "one": "{{ count }} meeting in {{ month }}",
+    "few": "{{ count }} meetings in {{ month }}",
+    "many": "{{ count }} meetings in {{ month }}"
+  },
+  "subtitleLoading": "Your meetings with clients and the team",
+  "actions": {
+    "book": "Book a meeting",
+    "retry": "Try again",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "open": "Open",
+    "cancelMeeting": "Cancel meeting",
+    "keep": "Keep meeting",
+    "close": "Close",
+    "cancel": "Cancel"
+  },
+  "filters": {
+    "type": "Meeting type",
+    "all": "All"
+  },
+  "types": {
+    "call": "Call",
+    "video": "Video call",
+    "inPerson": "In person",
+    "demo": "Demo"
+  },
+  "typeTabs": {
+    "call": "Calls",
+    "video": "Video",
+    "inPerson": "In person",
+    "demo": "Demos"
+  },
+  "status": {
+    "scheduled": "Scheduled",
+    "cancelled": "Cancelled"
+  },
+  "month": {
+    "title": "Meetings by day",
+    "subtitle": "Pick a day to see its meetings, or a meeting to open it",
+    "more": "+{count} more",
+    "region": "Meetings by day"
+  },
+  "day": {
+    "count": {
+      "one": "{{ count }} meeting",
+      "few": "{{ count }} meetings",
+      "many": "{{ count }} meetings"
+    },
+    "empty": {
+      "title": "No meetings this day",
+      "text": "The day is free. Book a meeting to fill it."
+    },
+    "time": "{{ start }} – {{ end }}"
+  },
+  "booking": {
+    "title": "Book a meeting",
+    "fields": {
+      "title": "Title",
+      "type": "Meeting type",
+      "day": "Day",
+      "slot": "Time",
+      "attendees": "Attendees",
+      "notes": "Agenda"
+    },
+    "slotsHint": "Busy times cannot be picked. Each meeting takes 30 minutes.",
+    "pickDay": "Pick a day to see free times.",
+    "noSlots": "No free times left on this day. Try another day.",
+    "busy": "{{ time }}, busy",
+    "slots": "Free times",
+    "slotsError": "Free times did not load."
+  },
+  "placeholders": {
+    "title": "Product demo for Acme Corp",
+    "type": "Video call",
+    "day": "Nov 18, 2026",
+    "attendees": "Olivia Hart, Sam Whitlock",
+    "notes": "What you want to cover"
+  },
+  "dialog": {
+    "when": "When",
+    "type": "Type",
+    "attendees": "Attendees",
+    "agenda": "Agenda",
+    "noAgenda": "No agenda yet."
+  },
+  "serverErrors": {
+    "required": "Fill in this field.",
+    "invalid": "Pick a time that has not passed yet.",
+    "taken": "Someone booked this time a moment ago. Pick another one."
+  },
+  "confirmCancel": {
+    "title": "Cancel “{{ title }}”?",
+    "message": "Attendees see the meeting as cancelled. The time becomes free again."
+  },
+  "empty": {
+    "title": "No meetings yet",
+    "text": "Book a call, a demo or a visit. It shows up on the calendar and as a countdown on your tasks.",
+    "action": "Book your first meeting"
+  },
+  "toasts": {
+    "booked": "Meeting booked",
+    "cancelled": "Meeting cancelled"
+  }
+}

@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.inbox-compose-dialog {
+  @apply contents;
+}
+
+.inbox-compose-dialog__fields {
+  @apply grid gap-4;
+}
+
+.inbox-compose-dialog__to {
+  @apply grid gap-1;
+}

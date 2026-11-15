@@ -1,0 +1,21 @@
+@reference "#moss-tailwind";
+
+.companies-list {
+  @apply grid gap-6;
+}
+
+.companies-list__bar {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.companies-list__count {
+  @apply text-sm font-medium text-muted;
+}
+
+.companies-list__grid {
+  @apply grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-5;
+}
+
+.companies-list__rows {
+  @apply grid px-2 py-1;
+}

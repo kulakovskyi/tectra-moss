@@ -1,0 +1,121 @@
+{
+  "title": "Deal",
+  "subtitle": "With {{ company }}, owned by {{ owner }}",
+  "actions": {
+    "back": "Back",
+    "backToBoard": "Back to deals",
+    "openCompany": "Open {{ name }}",
+    "markLost": "Mark as lost",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "title": "This deal is not here",
+    "text": "It may have been removed, or the link is wrong. Pick a deal on the board."
+  },
+  "lost": {
+    "text": "This deal is marked as lost. Reopen it to move it through the stages again.",
+    "reopen": "Reopen deal"
+  },
+  "stagesTitle": "Stage",
+  "stages": {
+    "lead": "Lead",
+    "qualified": "Qualified",
+    "proposal": "Proposal",
+    "negotiation": "Negotiation",
+    "won": "Won",
+    "lost": "Lost"
+  },
+  "stageHints": {
+    "lead": "First contact",
+    "qualified": "Has budget and need",
+    "proposal": "Quote sent",
+    "negotiation": "Agreeing on terms",
+    "won": "Contract signed"
+  },
+  "summary": {
+    "value": "Deal value",
+    "currency": "In {{ code }}",
+    "stage": "Stage",
+    "company": "Company",
+    "owner": "Owner",
+    "closeDate": "Expected close",
+    "created": "Created"
+  },
+  "forecast": {
+    "title": "Forecast",
+    "text": "How likely the deal is to close, and how much attention it needs.",
+    "probability": "Chance to win",
+    "priority": "Priority",
+    "priorityHint": "Five stars means the team looks at it first.",
+    "reset": "Reset",
+    "save": "Save forecast"
+  },
+  "items": {
+    "title": "Line items",
+    "text": "What the customer buys. Change quantities and prices, then save.",
+    "name": "Item",
+    "quantity": "Quantity",
+    "price": "Price",
+    "total": "Total",
+    "actions": "Actions",
+    "quantityOf": "Quantity of {{ name }}",
+    "priceOf": "Price of {{ name }}",
+    "remove": "Remove {{ name }}",
+    "sum": "Line items total",
+    "mismatch": "The deal value differs from the line items total.",
+    "applyTotal": "Use as deal value",
+    "empty": "No line items yet",
+    "emptyText": "Add the products or services this deal covers.",
+    "add": "Add items",
+    "addHint": "One item per line. They are added with a quantity of 1.",
+    "countLabel": "{count, plural, one {# item} other {# items}}",
+    "addButton": "Add to deal",
+    "reset": "Discard changes",
+    "save": "Save line items"
+  },
+  "comments": {
+    "title": "Comments",
+    "label": "New comment",
+    "add": "Post comment",
+    "empty": "No comments yet",
+    "emptyText": "Share what happened on the last call so the team stays in the loop."
+  },
+  "files": {
+    "title": "Files",
+    "hint": "Quotes, contracts and price lists up to 10 MB.",
+    "choose": "Choose files",
+    "upload": "Upload files",
+    "details": "{{ size }}, added by {{ name }} {{ time }}",
+    "delete": "Delete {{ name }}",
+    "empty": "No files yet",
+    "emptyText": "Attach the quote or contract to keep it next to the deal.",
+    "uploadFailed": "The files were not uploaded. Try again."
+  },
+  "placeholders": {
+    "quantity": "1",
+    "price": "$480",
+    "items": "Team plan seat\nOnboarding package",
+    "comment": "Sent the updated quote, waiting for their CFO…"
+  },
+  "toasts": {
+    "moved": "Deal moved to {{ stage }}",
+    "forecastSaved": "Forecast saved",
+    "itemsSaved": "Line items saved",
+    "amountSaved": "Deal value updated",
+    "commentAdded": "Comment posted",
+    "filesUploaded": "Files uploaded",
+    "fileDeleted": "File deleted"
+  },
+  "confirmLost": {
+    "title": "Mark “{{ name }}” as lost?",
+    "message": "The deal leaves the open pipeline. You can reopen it later.",
+    "accept": "Mark as lost",
+    "reject": "Keep it open"
+  },
+  "confirmDeleteFile": {
+    "title": "Delete {{ name }}?",
+    "message": "The file is removed for the whole team.",
+    "accept": "Delete file",
+    "reject": "Keep file"
+  }
+}

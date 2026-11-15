@@ -1,0 +1,38 @@
+<div class="deal-detail-skeleton">
+  <div class="deal-detail-skeleton__header">
+    <div class="deal-detail-skeleton__lines">
+      <tx-skeleton width="18rem" height="2rem" />
+      <tx-skeleton width="14rem" height="1rem" />
+    </div>
+    <tx-skeleton width="12rem" height="2.5rem" />
+  </div>
+  <div class="deal-detail-skeleton__card">
+    <tx-skeleton width="8rem" height="1.25rem" />
+    <tx-skeleton height="3rem" />
+  </div>
+  <div class="deal-detail-skeleton__grid">
+    <div class="deal-detail-skeleton__main">
+      <div class="deal-detail-skeleton__card">
+        <tx-skeleton width="8rem" height="1.25rem" />
+        @for (row of rows; track row) {
+          <tx-skeleton height="2.5rem" />
+        }
+      </div>
+      <div class="deal-detail-skeleton__card">
+        <tx-skeleton width="8rem" height="1.25rem" />
+        <tx-skeleton height="5rem" />
+      </div>
+    </div>
+    <div class="deal-detail-skeleton__aside">
+      <div class="deal-detail-skeleton__card">
+        <tx-skeleton width="10rem" height="2.5rem" />
+        @for (row of rows; track row) {
+          <tx-skeleton height="1.5rem" />
+        }
+      </div>
+      <div class="deal-detail-skeleton__card">
+        <tx-skeleton shape="circle" size="10rem" />
+      </div>
+    </div>
+  </div>
+</div>

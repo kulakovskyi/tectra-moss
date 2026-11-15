@@ -1,0 +1,13 @@
+@reference "#moss-tailwind";
+
+.deals-skeleton {
+  @apply flex gap-4 overflow-hidden;
+}
+
+.deals-skeleton__column {
+  @apply grid w-64 shrink-0 content-start gap-3 rounded-lg bg-ground p-3;
+}
+
+.deals-skeleton__head {
+  @apply grid gap-2 pb-1;
+}

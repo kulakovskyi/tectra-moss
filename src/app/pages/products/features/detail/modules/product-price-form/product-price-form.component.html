@@ -1,0 +1,141 @@
+<form
+  *transloco="let t; prefix: 'mossProductDetail'"
+  class="product-price-form"
+  txScrollToInvalid
+  [formGroup]="form()"
+  (validSubmit)="saved.emit()"
+>
+  <div class="product-price-form__head">
+    <h2 class="product-price-form__title">{{ t('form.title') }}</h2>
+    <p class="product-price-form__text">{{ t('form.text') }}</p>
+  </div>
+
+  <div class="product-price-form__grid">
+    <tx-field class="product-price-form__wide" [label]="t('fields.name')" required>
+      <input txInput fluid formControlName="name" [placeholder]="t('placeholders.name')" />
+    </tx-field>
+    <tx-field
+      [label]="t('fields.sku')"
+      required
+      [hint]="t('hints.sku')"
+      [messages]="{ pattern: t('errors.sku') }"
+      [errorText]="fieldErrors()['sku'] ? t('serverErrors.' + fieldErrors()['sku']) : undefined"
+    >
+      <input
+        txInput
+        fluid
+        formControlName="sku"
+        [txInputMask]="skuMask"
+        [characterPattern]="skuLetters"
+        [placeholder]="t('placeholders.sku')"
+      />
+    </tx-field>
+    <tx-field [label]="t('fields.status')" required>
+      <tx-select
+        fluid
+        formControlName="status"
+        [options]="statusOptions()"
+        [placeholder]="t('placeholders.status')"
+      />
+    </tx-field>
+    <tx-field
+      [label]="t('fields.price')"
+      required
+      [errorText]="fieldErrors()['price'] ? t('serverErrors.' + fieldErrors()['price']) : undefined"
+    >
+      <tx-input-number
+        fluid
+        mode="currency"
+        formControlName="price"
+        [currency]="currency()"
+        [min]="0"
+        [max]="maxPrice"
+        [placeholder]="t('placeholders.price')"
+        [ariaLabel]="t('fields.price')"
+      />
+    </tx-field>
+    <tx-field [label]="t('fields.billing')" required>
+      <tx-select
+        fluid
+        formControlName="billing"
+        [options]="billingOptions()"
+        [placeholder]="t('placeholders.billing')"
+      />
+    </tx-field>
+  </div>
+
+  @if (form().controls.plans.length) {
+    <div class="product-price-form__plans" formArrayName="plans">
+      <h3 class="product-price-form__subtitle">{{ t('form.plans') }}</h3>
+      @for (
+        plan of form().controls.plans.controls;
+        track plan.controls.id.value;
+        let index = $index
+      ) {
+        <div class="product-price-form__plan" [formGroupName]="index">
+          <tx-field [label]="t('fields.planName')" required>
+            <input
+              txInput
+              fluid
+              formControlName="name"
+              [placeholder]="t('placeholders.planName')"
+            />
+          </tx-field>
+          <tx-field [label]="t('fields.planPrice')" required>
+            <tx-input-number
+              fluid
+              mode="currency"
+              formControlName="price"
+              [currency]="currency()"
+              [min]="0"
+              [max]="maxPrice"
+              [placeholder]="t('placeholders.price')"
+              [ariaLabel]="t('fields.planPrice')"
+            />
+          </tx-field>
+        </div>
+      }
+    </div>
+  }
+
+  <tx-field [label]="t('fields.tags')" [hint]="t('hints.tags', { count: maxTags })">
+    <tx-chips-input
+      formControlName="tags"
+      addOnBlur
+      [max]="maxTags"
+      [placeholder]="t('placeholders.tags')"
+      [ariaLabel]="t('fields.tags')"
+    />
+  </tx-field>
+  <tx-field [label]="t('fields.description')">
+    <textarea
+      txTextarea
+      fluid
+      rows="3"
+      formControlName="description"
+      [placeholder]="t('placeholders.description')"
+    ></textarea>
+  </tx-field>
+
+  <div class="product-price-form__actions">
+    <button
+      txButton
+      type="button"
+      outlined
+      severity="secondary"
+      [disabled]="!isChanged() || isSaving()"
+      (click)="reverted.emit()"
+    >
+      {{ t('actions.cancel') }}
+    </button>
+    <button
+      txButton
+      type="submit"
+      icon="check"
+      [loading]="isSaving()"
+      [disabled]="!isChanged() || isSaving()"
+    >
+      {{ t('actions.save') }}
+    </button>
+  </div>
+</form>

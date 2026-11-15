@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.company-contacts {
+  @apply grid gap-4;
+}
+
+.company-contacts__person {
+  @apply flex items-center gap-3;
+}
+
+.company-contacts__link {
+  @apply font-medium text-text no-underline hover:text-primary hover:underline;
+}
+
+.company-contacts__email {
+  @apply text-primary no-underline hover:underline;
+}

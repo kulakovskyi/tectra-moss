@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.quote-review-step {
+  @apply grid gap-5;
+}
+
+.quote-review-step__facts {
+  @apply m-0 grid gap-3 sm:grid-cols-3;
+}
+
+.quote-review-step__fact {
+  @apply grid gap-0.5;
+}
+
+.quote-review-step__term {
+  @apply text-xs text-muted;
+}
+
+.quote-review-step__value {
+  @apply m-0 text-sm font-medium;
+}
+
+.quote-review-step__totals {
+  @apply m-0 ml-auto grid w-full max-w-xs gap-2;
+}
+
+.quote-review-step__total {
+  @apply flex items-baseline justify-between gap-4;
+}
+
+.quote-review-step__total--grand {
+  @apply border-t border-border pt-2 text-base;
+}
+
+.quote-review-step__notes {
+  @apply m-0 text-sm text-muted;
+}

@@ -1,0 +1,46 @@
+@reference "#moss-tailwind";
+
+.tasks-list__group {
+  @apply inline-flex items-center gap-2 font-semibold;
+}
+
+.tasks-list__group--overdue {
+  color: var(--tx-danger-base);
+}
+
+.tasks-list__group-count {
+  @apply text-sm font-normal text-muted;
+}
+
+.tasks-list__title {
+  @apply font-medium;
+}
+
+.tasks-list__title--done {
+  @apply text-muted line-through;
+}
+
+.tasks-list__relation {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.tasks-list__relation-icon {
+  @apply text-muted;
+}
+
+.tasks-list__link {
+  @apply min-w-0 truncate text-text no-underline hover:text-primary hover:underline;
+}
+
+.tasks-list__muted {
+  @apply text-muted;
+}
+
+.tasks-list__due {
+  @apply tabular-nums;
+}
+
+.tasks-list__due--overdue {
+  @apply font-medium;
+  color: var(--tx-danger-base);
+}

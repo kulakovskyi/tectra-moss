@@ -1,0 +1,23 @@
+<tx-card
+  *transloco="let t; prefix: 'mossHelpCenter'"
+  [title]="t('categories.title')"
+  [subtitle]="t('categories.subtitle')"
+>
+  <tx-tree
+    selectionMode="single"
+    [value]="nodes()"
+    [selection]="selection()"
+    [expandedKeys]="expandedKeys()"
+    [ariaLabel]="t('categories.label')"
+    (selectionChange)="selectNode($event)"
+  >
+    <ng-template txTreeNode [txTreeNodeOf]="nodes()" let-node>
+      <span class="help-categories__node">
+        <span class="help-categories__label">{{ node.label }}</span>
+        @if (node.data?.articleCount; as count) {
+          <tx-tag class="help-categories__count" [value]="count" severity="secondary" />
+        }
+      </span>
+    </ng-template>
+  </tx-tree>
+</tx-card>

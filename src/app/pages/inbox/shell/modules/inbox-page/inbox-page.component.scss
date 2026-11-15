@@ -1,0 +1,47 @@
+@reference "#moss-tailwind";
+
+.inbox-page {
+  @apply grid gap-6;
+}
+
+.inbox-page__actions {
+  @apply flex items-center gap-2;
+}
+
+.inbox-page__panes {
+  @apply grid gap-4 lg:grid-cols-5;
+}
+
+.inbox-page__pane {
+  @apply flex h-160 min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card lg:h-176;
+}
+
+.inbox-page__pane--list {
+  @apply lg:col-span-2;
+}
+
+.inbox-page__pane--thread {
+  @apply hidden lg:col-span-3 lg:flex;
+}
+
+.inbox-page__panes--thread {
+  .inbox-page__pane--list {
+    @apply hidden lg:flex;
+  }
+
+  .inbox-page__pane--thread {
+    @apply flex;
+  }
+}
+
+.inbox-page__pick {
+  @apply grid flex-1 place-items-center p-6;
+}
+
+.inbox-page__thread-loading {
+  @apply grid content-start gap-4 p-4;
+}
+
+.inbox-page__thread-loading-out {
+  @apply w-2/3 justify-self-end;
+}

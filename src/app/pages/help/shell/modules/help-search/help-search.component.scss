@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.help-search {
+  @apply grid justify-items-start gap-3 rounded-xl bg-primary-soft px-6 py-8 sm:px-10 motion-safe:animate-rise;
+}
+
+.help-search__title {
+  @apply m-0 text-2xl font-bold text-primary-soft-text sm:text-3xl;
+}
+
+.help-search__field {
+  @apply w-full max-w-2xl;
+}
+
+.help-search__hint {
+  @apply m-0 text-sm text-primary-soft-text;
+}

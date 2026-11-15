@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.tasks-next-meeting {
+  @apply h-full;
+}
+
+.tasks-next-meeting__body {
+  @apply grid gap-4;
+}
+
+.tasks-next-meeting__count {
+  @apply grid gap-1;
+}
+
+.tasks-next-meeting__label {
+  @apply text-sm text-muted;
+}
+
+.tasks-next-meeting__timer {
+  @apply text-5xl leading-none font-bold tracking-tight tabular-nums;
+}
+
+.tasks-next-meeting__info {
+  @apply grid gap-0.5;
+}
+
+.tasks-next-meeting__name {
+  @apply font-semibold;
+}
+
+.tasks-next-meeting__when {
+  @apply text-sm text-muted first-letter:uppercase;
+}
+
+.tasks-next-meeting__footer {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}

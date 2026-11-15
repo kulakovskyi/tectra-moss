@@ -1,0 +1,71 @@
+<tx-card
+  *transloco="let t; prefix: 'mossHelpCenter'"
+  class="help-articles"
+  [title]="heading()"
+  [subtitle]="
+    t('articles.count.' + (articles().length | txPluralForm), { count: articles().length })
+  "
+>
+  <div class="help-articles__progress">
+    @if (isLoading()) {
+      <tx-progress-bar mode="indeterminate" size="small" [ariaLabel]="heading()" />
+    }
+  </div>
+  @if (articles().length) {
+    <tx-accordion [value]="openId() || null" (valueChange)="openArticle($event)">
+      @for (article of articles(); track article.id) {
+        <tx-accordion-panel [value]="article.id">
+          <tx-accordion-header [headingLevel]="3">
+            <span class="help-articles__head">
+              <span class="help-articles__title">
+                <tx-highlight-text [text]="article.title" [highlight]="search()" />
+              </span>
+              <span class="help-articles__preview">
+                <tx-truncate-text
+                  [text]="article.summary"
+                  [limit]="previewLimit()"
+                  [highlight]="search()"
+                />
+              </span>
+            </span>
+          </tx-accordion-header>
+          <tx-accordion-content>
+            <div class="help-articles__body">
+              <p class="help-articles__meta">
+                {{
+                  t('articles.meta', {
+                    minutes: article.readMinutes,
+                    date: article.updatedAt | txDate: TX_DATE_STYLES.date,
+                  })
+                }}
+              </p>
+              @for (paragraph of article.body; track $index) {
+                <p class="help-articles__paragraph">
+                  <tx-highlight-text [text]="paragraph" [highlight]="search()" />
+                </p>
+              }
+              <moss-help-article-feedback
+                [rating]="ratings()[article.id] ?? null"
+                [isSending]="sendingId() === article.id"
+                [thanked]="thanked()[article.id] ?? false"
+                (rated)="rated.emit({ articleId: article.id, rating: $event })"
+              />
+            </div>
+          </tx-accordion-content>
+        </tx-accordion-panel>
+      }
+    </tx-accordion>
+  } @else {
+    <tx-empty-state
+      icon="search"
+      [title]="t('articles.emptyTitle')"
+      [text]="t('articles.emptyText')"
+    >
+      @if (search()) {
+        <button txButton text icon="times" (click)="searchCleared.emit()">
+          {{ t('articles.clear') }}
+        </button>
+      }
+    </tx-empty-state>
+  }
+</tx-card>

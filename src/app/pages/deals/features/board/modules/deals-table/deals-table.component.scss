@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.deals-table__link {
+  @apply font-medium text-text no-underline hover:text-primary hover:underline;
+}
+
+.deals-table__company {
+  @apply flex min-w-0 items-center gap-2;
+}

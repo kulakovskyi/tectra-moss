@@ -1,0 +1,48 @@
+@reference "#moss-tailwind";
+
+.inbox-conversation-item {
+  @apply relative flex items-start gap-3 border-b border-border px-4 py-3 text-text no-underline transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus;
+}
+
+.inbox-conversation-item--active {
+  @apply bg-primary-soft hover:bg-primary-soft;
+}
+
+.inbox-conversation-item__avatar {
+  @apply shrink-0;
+}
+
+.inbox-conversation-item__body {
+  @apply grid min-w-0 flex-1 gap-0.5;
+}
+
+.inbox-conversation-item__top {
+  @apply flex items-baseline justify-between gap-2;
+}
+
+.inbox-conversation-item__name {
+  @apply truncate text-sm text-muted;
+}
+
+.inbox-conversation-item__time {
+  @apply shrink-0 text-xs text-muted;
+}
+
+.inbox-conversation-item__subject {
+  @apply truncate text-sm font-medium;
+}
+
+.inbox-conversation-item__preview {
+  @apply line-clamp-2 text-sm text-muted;
+}
+
+.inbox-conversation-item--unread {
+  .inbox-conversation-item__name,
+  .inbox-conversation-item__subject {
+    @apply font-semibold text-text;
+  }
+}
+
+.inbox-conversation-item__marker {
+  @apply mt-1.5 shrink-0;
+}

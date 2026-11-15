@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.calendar-day__head {
+  @apply mb-4 grid gap-0.5;
+}
+
+.calendar-day__title {
+  @apply m-0 text-lg font-semibold first-letter:uppercase;
+}
+
+.calendar-day__count {
+  @apply text-sm text-muted;
+}
+
+.calendar-day__marker {
+  @apply grid size-8 place-items-center rounded-full bg-primary-soft text-sm text-primary;
+}
+
+.calendar-day__marker--cancelled {
+  @apply bg-hover text-muted;
+}
+
+.calendar-day__meeting {
+  @apply grid gap-1 pb-4;
+}
+
+.calendar-day__time {
+  @apply text-sm text-muted tabular-nums;
+}
+
+.calendar-day__name {
+  @apply font-semibold;
+}
+
+.calendar-day__name--cancelled {
+  @apply text-muted line-through;
+}
+
+.calendar-day__row {
+  @apply flex items-center justify-between gap-2;
+}

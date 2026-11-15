@@ -1,0 +1,72 @@
+{
+  "title": "Getting started",
+  "subtitle": "Five short steps to get Moss ready for your team. Do them in any order.",
+  "startOver": "Start over",
+  "progressLabel": "Setup progress",
+  "progress": "{{ done }} of {{ total }} steps done",
+  "guide": {
+    "messages": {
+      "none": "Hi, I’m Moss. Let’s set up your workspace together. Connecting your email is a good first step.",
+      "started": "Nice start! Keep going, each step makes the next one easier.",
+      "halfway": "More than halfway there. Your team will feel at home soon.",
+      "almost": "Just one step left. You’ve got this.",
+      "done": "Everything is set up. Moss is ready for your team!"
+    },
+    "doneAction": "Go to the dashboard",
+    "helpAction": "Read the help center"
+  },
+  "steps": {
+    "label": "Setup steps",
+    "done": "Done",
+    "minutes": "About {{ minutes }} min",
+    "completedAt": "Done {{ date }}",
+    "markDone": "Mark as done",
+    "markUndone": "Mark as not done",
+    "items": {
+      "connectEmail": {
+        "title": "Connect your email",
+        "text": "Link your work mailbox so customer emails land in the inbox and every reply is saved on the contact.",
+        "action": "Open integrations"
+      },
+      "importContacts": {
+        "title": "Import your contacts",
+        "text": "Bring your customers over from a spreadsheet or your old CRM. Moss checks for duplicates before anything is created.",
+        "action": "Import contacts"
+      },
+      "inviteTeam": {
+        "title": "Invite the team",
+        "text": "Add your teammates and pick a role for each, so everyone sees the same customers and deals.",
+        "action": "Invite teammates"
+      },
+      "createPipeline": {
+        "title": "Create a pipeline",
+        "text": "Set up the stages your deals move through, from first contact to signed contract, and add your open deals.",
+        "action": "Open deals"
+      },
+      "setUpInvoices": {
+        "title": "Set up invoices",
+        "text": "Add your company details and payment terms, then send your first invoice straight from a won deal.",
+        "action": "Open invoices"
+      }
+    }
+  },
+  "confirmReset": {
+    "title": "Start the checklist over?",
+    "message": "Every step goes back to not done. Your contacts, deals and invoices stay as they are.",
+    "accept": "Start over",
+    "reject": "Keep progress"
+  },
+  "empty": {
+    "title": "No setup steps here",
+    "text": "This workspace has no getting started checklist. Open the help center to learn your way around.",
+    "action": "Open the help center"
+  },
+  "toasts": {
+    "stepDone": "Step marked as done",
+    "stepReopened": "Step marked as not done",
+    "reset": "Checklist started over"
+  },
+  "actions": {
+    "retry": "Try again"
+  }
+}

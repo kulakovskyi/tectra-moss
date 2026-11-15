@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.price-list-name {
+  @apply inline-flex min-w-0 flex-wrap items-center gap-2;
+}
+
+.price-list-name__icon {
+  @apply text-muted;
+}
+
+.price-list-name__category {
+  @apply font-semibold;
+}
+
+.price-list-name__meta {
+  @apply text-xs text-muted;
+}
+
+.price-list-name__link {
+  @apply font-medium text-text no-underline hover:text-primary focus-visible:text-primary;
+}
+
+.price-list-name__plan {
+  @apply text-muted;
+}

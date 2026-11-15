@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply flex flex-col;
+}
+
+.product-detail {
+  @apply grid gap-6;
+}
+
+.product-detail__header-actions {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.product-detail__grid {
+  @apply grid items-start gap-6 lg:grid-cols-5;
+}
+
+.product-detail__gallery {
+  @apply min-w-0 lg:sticky lg:top-6 lg:col-span-3;
+}
+
+.product-detail__form {
+  @apply min-w-0 lg:col-span-2;
+}
+
+.product-detail__missing {
+  @apply rounded-lg bg-card p-6 ring-1 ring-border;
+}

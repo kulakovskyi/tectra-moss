@@ -5,11 +5,20 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
     key: 'workspace',
     items: [
       { key: 'dashboard', icon: 'home', route: '/' },
+      { key: 'inbox', icon: 'inbox', route: '/inbox' },
       { key: 'contacts', icon: 'address-book', route: '/contacts' },
       { key: 'companies', icon: 'building', route: '/companies' },
       { key: 'deals', icon: 'objects-column', route: '/deals' },
       { key: 'tasks', icon: 'list-check', route: '/tasks', badge: 3 },
+      { key: 'calendar', icon: 'calendar', route: '/calendar' },
       { key: 'projects', icon: 'calendar-clock', route: '/projects' },
+    ],
+  },
+  {
+    key: 'billing',
+    items: [
+      { key: 'products', icon: 'box', route: '/products' },
+      { key: 'invoices', icon: 'file', route: '/invoices' },
     ],
   },
   {
@@ -42,6 +51,13 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
           { key: 'settingsIntegrations', icon: 'link', route: '/settings/integrations' },
         ],
       },
+    ],
+  },
+  {
+    key: 'support',
+    items: [
+      { key: 'help', icon: 'question-circle', route: '/help' },
+      { key: 'onboarding', icon: 'flag', route: '/onboarding' },
     ],
   },
   {

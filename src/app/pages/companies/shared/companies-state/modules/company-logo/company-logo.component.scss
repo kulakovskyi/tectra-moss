@@ -1,0 +1,5 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply inline-flex shrink-0;
+}

@@ -1,0 +1,24 @@
+<div *transloco="let t; prefix: 'mossHelpCenter'" class="help-search" role="search">
+  <h2 class="help-search__title" id="help-search-title">{{ t('search.title') }}</h2>
+  <tx-icon-field class="help-search__field">
+    <tx-input-icon icon="search" />
+    <input
+      txInput
+      txDebounceInput
+      fluid
+      size="large"
+      type="search"
+      aria-labelledby="help-search-title"
+      [placeholder]="t('placeholders.search')"
+      [value]="search()"
+      (debounceValue)="searched.emit($event)"
+    />
+  </tx-icon-field>
+  <p class="help-search__hint" aria-live="polite">
+    @if (search() && results() !== null) {
+      {{ t('search.results.' + (results() ?? 0 | txPluralForm), { count: results() }) }}
+    } @else {
+      {{ t('search.hint') }}
+    }
+  </p>
+</div>

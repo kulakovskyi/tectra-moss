@@ -1,0 +1,122 @@
+@reference "#moss-tailwind";
+
+.tasks-day-plan__bar {
+  @apply mb-4 flex items-center gap-2;
+}
+
+.tasks-day-plan__day {
+  @apply m-0 min-w-0 text-base font-semibold first-letter:uppercase sm:text-lg;
+}
+
+.tasks-day-plan__today {
+  @apply ms-auto;
+}
+
+.tasks-day-plan__splitter {
+  @apply h-200 md:h-120;
+}
+
+.tasks-day-plan__agenda {
+  @apply grid h-full content-start gap-3 overflow-auto p-4;
+}
+
+.tasks-day-plan__heading {
+  @apply flex items-baseline justify-between gap-2;
+}
+
+.tasks-day-plan__title {
+  @apply m-0 text-base font-semibold;
+}
+
+.tasks-day-plan__count {
+  @apply text-sm text-muted;
+}
+
+.tasks-day-plan__list {
+  @apply w-full;
+}
+
+.tasks-day-plan__item {
+  @apply grid w-full items-center gap-3;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+}
+
+.tasks-day-plan__time {
+  @apply text-sm text-muted tabular-nums;
+}
+
+.tasks-day-plan__name {
+  @apply truncate;
+}
+
+.tasks-day-plan__priority {
+  @apply hidden sm:inline-flex;
+}
+
+.tasks-day-plan__name--done {
+  @apply text-muted line-through;
+}
+
+.tasks-day-plan__detail {
+  @apply grid h-full content-start gap-6 overflow-auto p-6;
+}
+
+.tasks-day-plan__head {
+  @apply grid gap-3;
+}
+
+.tasks-day-plan__task {
+  @apply m-0 text-xl leading-snug font-semibold;
+}
+
+.tasks-day-plan__task--done {
+  @apply text-muted line-through;
+}
+
+.tasks-day-plan__meta {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.tasks-day-plan__relation {
+  @apply inline-flex items-center gap-2 text-sm text-muted;
+}
+
+.tasks-day-plan__link {
+  @apply text-text no-underline hover:text-primary hover:underline;
+}
+
+.tasks-day-plan__when {
+  @apply flex items-center gap-5;
+}
+
+.tasks-day-plan__clock {
+  @apply shrink-0;
+}
+
+.tasks-day-plan__due {
+  @apply grid gap-1;
+}
+
+.tasks-day-plan__due-time {
+  @apply text-lg font-semibold;
+}
+
+.tasks-day-plan__due-relative {
+  @apply text-sm text-muted;
+}
+
+.tasks-day-plan__notes {
+  @apply grid gap-1;
+}
+
+.tasks-day-plan__label {
+  @apply m-0 text-sm font-semibold;
+}
+
+.tasks-day-plan__text {
+  @apply m-0 max-w-prose text-sm text-muted;
+}
+
+.tasks-day-plan__actions {
+  @apply flex flex-wrap items-center gap-2;
+}

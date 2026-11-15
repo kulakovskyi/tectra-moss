@@ -1,0 +1,24 @@
+<div *transloco="let t; prefix: 'mossInbox'" class="inbox-reply">
+  <tx-mention-textarea
+    autoResize
+    [lines]="2"
+    [formControl]="control()"
+    [suggestions]="people()"
+    [placeholder]="t('placeholders.reply')"
+    [ariaLabel]="t('reply.label')"
+    (mentionsChange)="mentions.set($event)"
+  />
+  <div class="inbox-reply__footer">
+    <span class="inbox-reply__hint">{{ t('reply.hint') }}</span>
+    <button
+      txButton
+      type="button"
+      icon="send"
+      [loading]="isSending()"
+      [disabled]="isSending() || !control().value.trim()"
+      (click)="submitted.emit(mentions())"
+    >
+      {{ t('reply.send') }}
+    </button>
+  </div>
+</div>

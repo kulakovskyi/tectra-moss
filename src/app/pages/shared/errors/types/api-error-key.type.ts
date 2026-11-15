@@ -1,1 +1,2 @@
-export type ApiErrorKey = 'forbidden' | 'notFound' | 'offline' | 'server' | 'generic';
+export type ApiErrorKey =
+  'forbidden' | 'notFound' | 'offline' | 'server' | 'validation' | 'generic';

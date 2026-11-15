@@ -1,0 +1,32 @@
+<section *transloco="let t; prefix: 'mossProductDetail.related'" class="product-related">
+  <div class="product-related__head">
+    <h2 class="product-related__title">{{ t('title') }}</h2>
+    <p class="product-related__text">{{ t('text') }}</p>
+  </div>
+  <tx-carousel
+    circular
+    [ariaLabel]="t('title')"
+    [value]="products()"
+    [numVisible]="visible"
+    [numScroll]="1"
+    [responsiveOptions]="responsive"
+  >
+    <ng-template txCarouselItem let-product>
+      <a class="product-related__item" [routerLink]="['/products', product.id]">
+        <tx-image
+          class="product-related__image"
+          loading="lazy"
+          [src]="product.images[0]"
+          [alt]="product.name"
+          [width]="imageWidth"
+          [height]="imageHeight"
+        />
+        <span class="product-related__name">{{ product.name }}</span>
+        <span class="product-related__price">
+          <tx-amount [amount]="product.price" [currency]="product.currency" />
+          <span class="product-related__billing">{{ t('billing.' + product.billing) }}</span>
+        </span>
+      </a>
+    </ng-template>
+  </tx-carousel>
+</section>

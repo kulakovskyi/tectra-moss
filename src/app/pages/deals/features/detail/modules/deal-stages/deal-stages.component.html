@@ -1,0 +1,10 @@
+<section *transloco="let t; prefix: 'mossDealDetail'" class="deal-stages">
+  <h2 class="deal-stages__title">{{ t('stagesTitle') }}</h2>
+  <tx-steps
+    variant="track"
+    [readonly]="false"
+    [items]="items()"
+    [activeIndex]="activeIndex()"
+    [ariaLabel]="t('stagesTitle')"
+  />
+</section>

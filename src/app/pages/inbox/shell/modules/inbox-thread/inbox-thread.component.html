@@ -1,0 +1,60 @@
+<div *transloco="let t; prefix: 'mossInbox'" class="inbox-thread">
+  @let conversation = thread().conversation;
+  <header class="inbox-thread__head">
+    <button
+      txButton
+      text
+      rounded
+      severity="secondary"
+      icon="arrow-left"
+      class="inbox-thread__back"
+      [attr.aria-label]="t('thread.back')"
+      (click)="closed.emit()"
+    ></button>
+    <tx-avatar class="inbox-thread__avatar" [name]="conversation.contact.name" />
+    <div class="inbox-thread__title">
+      <h2 class="inbox-thread__subject">{{ conversation.subject }}</h2>
+      <span class="inbox-thread__contact">
+        {{ conversation.contact.name }}
+        @if (conversation.contact.company; as company) {
+          <span class="inbox-thread__company">{{ company }}</span>
+        }
+        <span class="inbox-thread__email">{{ conversation.contact.email }}</span>
+      </span>
+    </div>
+    <div class="inbox-thread__actions">
+      <button
+        txButton
+        text
+        rounded
+        severity="secondary"
+        [icon]="conversation.unread ? 'check' : 'envelope'"
+        [disabled]="isUpdating()"
+        [attr.aria-label]="conversation.unread ? t('thread.markRead') : t('thread.markUnread')"
+        [txTooltip]="conversation.unread ? t('thread.markRead') : t('thread.markUnread')"
+        (click)="readToggled.emit(conversation)"
+      ></button>
+      <button
+        txButton
+        text
+        rounded
+        severity="secondary"
+        [icon]="conversation.archived ? 'inbox' : 'box'"
+        [disabled]="isUpdating()"
+        [attr.aria-label]="conversation.archived ? t('thread.restore') : t('thread.archive')"
+        [txTooltip]="conversation.archived ? t('thread.restore') : t('thread.archive')"
+        (click)="archiveToggled.emit(conversation)"
+      ></button>
+    </div>
+  </header>
+  <tx-scroll-panel class="inbox-thread__messages" [ariaLabel]="t('thread.messagesLabel')">
+    <div class="inbox-thread__list">
+      @if (conversation.archived) {
+        <tx-message severity="info" size="small" icon="box" [text]="t('thread.archivedNote')" />
+      }
+      @for (message of thread().messages; track message.id) {
+        <moss-inbox-message [message]="message" [people]="people()" />
+      }
+    </div>
+  </tx-scroll-panel>
+</div>

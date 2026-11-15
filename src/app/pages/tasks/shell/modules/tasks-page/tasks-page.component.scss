@@ -1,0 +1,17 @@
+@reference "#moss-tailwind";
+
+.tasks-page {
+  @apply grid gap-6;
+}
+
+.tasks-page__layout {
+  @apply grid items-start gap-4 xl:grid-cols-4;
+}
+
+.tasks-page__main {
+  @apply min-w-0 xl:col-span-3;
+}
+
+.tasks-page__side {
+  @apply grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-1;
+}
