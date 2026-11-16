@@ -1,0 +1,338 @@
+{
+  "title": "Feedback",
+  "subtitle": "Messages, toasts, confirmations, overlays and loading states from tectra. Every button here fires the real thing.",
+  "index": "Sections on this page",
+  "sections": {
+    "message": {
+      "title": "Message",
+      "text": "Inline notes that stay on the page: every severity, four looks, three sizes, with actions and with a close button."
+    },
+    "toast": {
+      "title": "Toast",
+      "text": "Short results of an action in the corner of the screen. Try each severity, a title, a sticky one, a timer, a running job and an undo."
+    },
+    "confirm": {
+      "title": "Confirmation",
+      "text": "Ask before an action happens: a plain question, a destructive one that waits for the server, and a small popup next to the button."
+    },
+    "dialog": {
+      "title": "Dialog",
+      "text": "A small task in a window, opened from code. Pick a size and send an invitation to see the result as a toast."
+    },
+    "drawer": {
+      "title": "Drawer",
+      "text": "A panel that slides in from any edge and keeps the page behind it in place."
+    },
+    "popover": {
+      "title": "Popover",
+      "text": "Rich content anchored to a button: a link to share and a list of notifications with an action in the header."
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "text": "A short hint on hover or keyboard focus, placed on any side."
+    },
+    "progress": {
+      "title": "Progress",
+      "text": "Spinners for waits of unknown length, bars for work you can measure."
+    },
+    "skeleton": {
+      "title": "Skeleton",
+      "text": "Placeholders shaped like the content they stand for. Switch the card to see the real contact replace its skeleton."
+    },
+    "statusIcon": {
+      "title": "Status icon",
+      "text": "A compact state marker with an optional label, for tables and lists."
+    },
+    "emptyState": {
+      "title": "Empty state",
+      "text": "What a block says when it has nothing to show, and what to do next."
+    },
+    "networkStatus": {
+      "title": "Network status",
+      "text": "The banner Moss shows when requests stop reaching the server, previewed inside this box."
+    },
+    "badge": {
+      "title": "Badge",
+      "text": "Small labels and counters, on their own or pinned to a button or an avatar."
+    }
+  },
+  "message": {
+    "severities": "Severities",
+    "variants": "Variants",
+    "sizes": "Sizes",
+    "withActions": "With actions",
+    "closable": "Closable",
+    "texts": {
+      "info": "Your changes are saved as a draft.",
+      "success": "The Acme Corp contract is signed.",
+      "warn": "The Northwind card expires in 5 days.",
+      "danger": "The payment from Globex was declined.",
+      "primary": "Reports can now be exported to Excel.",
+      "secondary": "Only owners can change billing.",
+      "help": "Need a hand? Open the guide.",
+      "contrast": "Maintenance tonight from 02:00."
+    },
+    "variantNames": {
+      "filled": "Filled box",
+      "outlined": "Outlined",
+      "text": "Text only",
+      "simple": "Simple"
+    },
+    "sizeNames": {
+      "small": "Small message",
+      "medium": "Medium message",
+      "large": "Large message"
+    },
+    "verify": "Confirm your email to keep receiving deal alerts.",
+    "resend": "Resend link",
+    "sent": "Link sent",
+    "reportFailed": "The quarterly report could not be built.",
+    "retry": "Try again",
+    "reportReady": "The quarterly report is ready.",
+    "buildAgain": "Build again",
+    "tip": "Tip: press / anywhere to search contacts, deals and companies.",
+    "showTip": "Show the tip again"
+  },
+  "toast": {
+    "severities": "Severities",
+    "options": "Options",
+    "withAction": "With an action",
+    "success": "Success",
+    "info": "Info",
+    "warn": "Warning",
+    "error": "Error",
+    "titled": "With a title",
+    "sticky": "Sticky",
+    "progress": "With a timer bar",
+    "loading": "Export report",
+    "clear": "Close all",
+    "undo": "Undo",
+    "draft": "Draft: Q4 renewal email",
+    "deleteDraft": "Delete draft",
+    "draftDeleted": "The draft is deleted. Undo it from the toast or here.",
+    "texts": {
+      "success": "Deal saved",
+      "info": "Daniel Reyes assigned you a task",
+      "warn": "Your trial ends in 3 days",
+      "error": "The file is larger than 10 MB",
+      "invitedTitle": "Invitation sent",
+      "invited": "Priya Nair can join the workspace for the next 7 days.",
+      "sticky": "You are offline. Changes will sync when you reconnect.",
+      "progress": "Sync finished for 1,240 contacts",
+      "deleted": "Draft deleted",
+      "exporting": "Exporting 1,240 rows",
+      "exported": "The report is ready to download"
+    }
+  },
+  "confirm": {
+    "cancel": "Cancel",
+    "publish": {
+      "open": "Publish report",
+      "title": "Publish the Q4 pipeline report?",
+      "message": "Everyone in the workspace will see it on the dashboard.",
+      "accept": "Publish"
+    },
+    "delete": {
+      "open": "Delete company",
+      "title": "Delete Acme Corp?",
+      "message": "The company, its 4 deals and their history will be removed for everyone.",
+      "accept": "Delete company",
+      "done": "Acme Corp deleted"
+    },
+    "remove": {
+      "open": "Remove teammate",
+      "message": "Remove Tom Becker from the sales team?",
+      "accept": "Remove"
+    },
+    "answers": {
+      "none": "No answer yet",
+      "published": "You published the report.",
+      "deleted": "You deleted the company.",
+      "removed": "You removed the teammate.",
+      "kept": "You cancelled. Nothing changed."
+    }
+  },
+  "dialog": {
+    "title": "Invite a teammate",
+    "subtitle": "They get an email with a link to join. Size: {{ size }}.",
+    "email": "Work email",
+    "hint": "The link stays valid for 7 days.",
+    "cancel": "Cancel",
+    "send": "Send invitation",
+    "sentTo": "Invitation sent to {{ email }}",
+    "last": "Last invitation: {{ email }}",
+    "none": "No invitations sent yet",
+    "sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xlarge": "Extra large",
+      "fullscreen": "Full screen"
+    }
+  },
+  "placeholders": {
+    "email": "priya@company.com"
+  },
+  "drawer": {
+    "title": "Deal summary",
+    "stage": "Negotiation",
+    "amount": "Amount",
+    "owner": "Owner",
+    "next": "Next step",
+    "nextStep": "Send the final quote on Friday",
+    "close": "Close",
+    "done": "Mark as reviewed",
+    "sides": {
+      "left": "From the left",
+      "right": "From the right",
+      "top": "From the top",
+      "bottom": "From the bottom"
+    }
+  },
+  "popover": {
+    "share": "Share report",
+    "shareTitle": "Share the pipeline report",
+    "link": "Report link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "shareNote": "Anyone in the workspace with the link can view the report.",
+    "notifications": "Notifications",
+    "markRead": "Mark all as read",
+    "notices": {
+      "report": { "text": "The weekly pipeline report is ready", "time": "5 minutes ago" },
+      "invoices": { "text": "Two invoices from Globex are due tomorrow", "time": "1 hour ago" },
+      "teammate": { "text": "Priya Nair joined the sales team", "time": "Yesterday" }
+    }
+  },
+  "tooltip": {
+    "help": "Help",
+    "helpText": "Deals close automatically when the contract is signed. You can reopen them from the deal page.",
+    "sides": {
+      "top": "Top",
+      "right": "Right",
+      "bottom": "Bottom",
+      "left": "Left"
+    },
+    "texts": {
+      "top": "Shown above the button",
+      "right": "Shown on the right",
+      "bottom": "Shown below the button",
+      "left": "Shown on the left"
+    }
+  },
+  "progress": {
+    "spinnerSizes": "Spinner sizes",
+    "spinnerColors": "Spinner colours",
+    "inButton": "In a button",
+    "loading": "Loading",
+    "saving": "Saving",
+    "retrying": "Retrying",
+    "rollingBack": "Rolling back",
+    "save": "Save changes",
+    "savingButton": "Saving",
+    "determinate": "Measured progress",
+    "indeterminate": "Unknown length",
+    "preparing": "Preparing the export",
+    "live": "Live",
+    "upload": "Upload contacts",
+    "uploaded": "All contacts uploaded",
+    "samples": {
+      "quota": "Quarterly quota",
+      "onboarding": "Onboarding",
+      "storage": "File storage",
+      "seats": "Seats in use"
+    }
+  },
+  "skeleton": {
+    "shapes": "Shapes",
+    "lines": "Text lines",
+    "card": "Contact card",
+    "loading": "Loading",
+    "note": "Open deal worth"
+  },
+  "statusIcon": {
+    "severities": "Severities",
+    "boolean": "Yes or no",
+    "sizes": "Sizes",
+    "verified": "Email verified",
+    "notVerified": "Phone not verified",
+    "samples": {
+      "synced": "Synced",
+      "updating": "Updating",
+      "expiring": "Expires soon",
+      "failed": "Sync failed",
+      "paused": "Paused"
+    }
+  },
+  "empty": {
+    "variants": "Variants",
+    "sizes": "Sizes",
+    "tones": "Tones",
+    "framed": {
+      "title": "No deals yet",
+      "text": "Deals track what you sell, to whom and when it closes.",
+      "action": "Create deal"
+    },
+    "inset": {
+      "title": "No activity this week",
+      "text": "Calls, emails and meetings from the last 7 days show here."
+    },
+    "plain": {
+      "title": "No notifications",
+      "text": "You are all caught up."
+    },
+    "compact": {
+      "title": "No data yet",
+      "text": "The chart fills after the first closed deal."
+    },
+    "normal": {
+      "title": "No teammates",
+      "text": "Invite people to share deals and tasks."
+    },
+    "large": {
+      "title": "Bring in your contacts",
+      "text": "Import a CSV file and Moss builds your pipeline from it.",
+      "action": "Import contacts"
+    },
+    "toneSamples": {
+      "inbox": { "title": "Inbox is empty", "text": "New requests land here." },
+      "files": { "title": "No files", "text": "Upload a contract to share it." },
+      "done": { "title": "All done", "text": "Every task for today is closed." },
+      "review": { "title": "Nothing to review", "text": "Quotes waiting for you show here." },
+      "schedule": { "title": "No schedule", "text": "Pick the hours to send reports." },
+      "sync": { "title": "Sync failed", "text": "Check the connection and try again." }
+    }
+  },
+  "network": {
+    "offline": "Lose the connection",
+    "online": "Reconnect",
+    "hint": "The banner appears at the bottom of this box, the same way it does at the bottom of the app.",
+    "states": {
+      "online": "Online",
+      "offline": "Offline",
+      "restored": "Back online"
+    }
+  },
+  "badge": {
+    "severities": "Severities",
+    "sizes": "Sizes",
+    "overlay": "On a button or an avatar",
+    "unread": "unread messages",
+    "inbox": "Inbox",
+    "reports": "Reports",
+    "online": "online",
+    "add": "New message",
+    "addMany": "99 more",
+    "read": "Mark as read",
+    "samples": {
+      "new": "New",
+      "draft": "Draft",
+      "paid": "Paid",
+      "beta": "Beta",
+      "due": "Due",
+      "overdue": "Overdue",
+      "pro": "Pro",
+      "admin": "Admin"
+    }
+  }
+}

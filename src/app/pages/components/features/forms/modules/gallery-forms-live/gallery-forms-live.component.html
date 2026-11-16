@@ -1,0 +1,117 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section anchor="live-form" [title]="t('live.title')" [text]="t('live.text')">
+    <div class="gallery-forms-live">
+      <form
+        class="gallery-forms-live__form"
+        [formGroup]="form"
+        txScrollToInvalid
+        (validSubmit)="sendInvite()"
+      >
+        <tx-field [label]="t('live.fields.name')" required>
+          <input
+            txInput
+            fluid
+            formControlName="name"
+            autocomplete="name"
+            [placeholder]="t('placeholders.name')"
+          />
+        </tx-field>
+        <tx-field [label]="t('live.fields.email')" required>
+          <input
+            txInput
+            fluid
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [placeholder]="t('placeholders.email')"
+          />
+        </tx-field>
+        <tx-field [label]="t('live.fields.role')" required>
+          <tx-select
+            formControlName="role"
+            [options]="roleOptions()"
+            [placeholder]="t('placeholders.role')"
+          />
+        </tx-field>
+        <tx-field
+          [label]="t('live.fields.startDate')"
+          required
+          [messages]="{ futureDate: t('live.errors.futureDate') }"
+        >
+          <tx-datepicker
+            showIcon
+            fluid
+            formControlName="startDate"
+            [placeholder]="t('placeholders.date')"
+            [ariaLabel]="t('live.fields.startDate')"
+          />
+        </tx-field>
+        <tx-field [label]="t('live.fields.seats')" required>
+          <tx-input-number
+            showButtons
+            fluid
+            formControlName="seats"
+            [min]="1"
+            [max]="50"
+            [placeholder]="t('placeholders.seats')"
+            [ariaLabel]="t('live.fields.seats')"
+          />
+        </tx-field>
+        <tx-field class="gallery-forms-live__wide" [label]="t('live.fields.note')">
+          <textarea
+            txTextarea
+            fluid
+            autoResize
+            rows="2"
+            maxlength="200"
+            formControlName="note"
+            #noteArea="txTextarea"
+            [placeholder]="t('placeholders.inviteNote')"
+          ></textarea>
+          <tx-textarea-counter [for]="noteArea" />
+        </tx-field>
+        <tx-field
+          class="gallery-forms-live__wide"
+          [messages]="{ required: t('live.errors.terms') }"
+        >
+          <tx-checkbox binary formControlName="terms" [label]="t('live.fields.terms')" />
+        </tx-field>
+        <div class="gallery-forms-live__actions">
+          <button txButton type="button" severity="secondary" outlined (click)="resetInvite()">
+            {{ t('live.reset') }}
+          </button>
+          <button txButton type="submit" icon="send">{{ t('live.submit') }}</button>
+        </div>
+      </form>
+
+      <aside class="gallery-forms-live__preview" [attr.aria-label]="t('live.preview')">
+        <p class="gallery-forms-live__preview-title">{{ t('live.preview') }}</p>
+        <div class="gallery-forms-live__person">
+          @if (previewName(); as name) {
+            <tx-avatar size="large" shape="circle" [name]="name" />
+          } @else {
+            <tx-avatar size="large" shape="circle" icon="user" [ariaLabel]="t('live.emptyName')" />
+          }
+          <div class="gallery-forms-live__person-text">
+            <span class="gallery-forms-live__name">{{ previewName() || t('live.emptyName') }}</span>
+            <span class="gallery-forms-live__email">{{
+              previewEmail() || t('live.emptyEmail')
+            }}</span>
+          </div>
+        </div>
+        <div class="gallery-forms-live__meta">
+          @if (previewRole(); as role) {
+            <tx-pill size="small" tone="primary" [value]="t('options.roles.' + role)" />
+          }
+          @if (previewStart(); as start) {
+            <tx-pill
+              size="small"
+              icon="calendar"
+              [value]="t('live.starts', { date: start | txDate: TX_DATE_STYLES.date })"
+            />
+          }
+        </div>
+      </aside>
+    </div>
+  </moss-gallery-section>
+</ng-container>

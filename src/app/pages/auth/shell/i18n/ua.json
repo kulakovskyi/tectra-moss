@@ -7,7 +7,8 @@
       "team": "Команда",
       "system": "Системні сторінки",
       "billing": "Рахунки",
-      "support": "Підтримка"
+      "support": "Підтримка",
+      "components": "Компоненти"
     },
     "items": {
       "dashboard": "Огляд",
@@ -42,7 +43,14 @@
       "settingsAppearance": "Вигляд",
       "settingsBilling": "Оплата",
       "developers": "API-ключі",
-      "auditLog": "Журнал змін"
+      "auditLog": "Журнал змін",
+      "componentsForms": "Форми",
+      "componentsButtons": "Кнопки й меню",
+      "componentsData": "Дані",
+      "componentsFeedback": "Зворотний зв’язок",
+      "componentsMedia": "Медіа й інше",
+      "componentsCharts": "Графіки",
+      "componentsUtilities": "Утиліти"
     }
   },
   "topBar": {

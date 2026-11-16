@@ -1,0 +1,170 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryFeedback'">
+  <moss-gallery-section
+    anchor="empty-state"
+    [title]="t('sections.emptyState.title')"
+    [text]="t('sections.emptyState.text')"
+  >
+    <h3 class="gallery-feedback-states__label">{{ t('empty.variants') }}</h3>
+    <div class="gallery-feedback-states__variants">
+      <tx-empty-state
+        variant="framed"
+        icon="briefcase"
+        [title]="t('empty.framed.title')"
+        [text]="t('empty.framed.text')"
+      >
+        <button txButton icon="plus">{{ t('empty.framed.action') }}</button>
+      </tx-empty-state>
+      <tx-empty-state
+        variant="inset"
+        icon="history"
+        tone="neutral"
+        [title]="t('empty.inset.title')"
+        [text]="t('empty.inset.text')"
+      />
+      <tx-empty-state
+        icon="bell"
+        tone="neutral"
+        [title]="t('empty.plain.title')"
+        [text]="t('empty.plain.text')"
+      />
+    </div>
+    <h3 class="gallery-feedback-states__label">{{ t('empty.sizes') }}</h3>
+    <div class="gallery-feedback-states__sizes">
+      <tx-empty-state
+        size="compact"
+        variant="inset"
+        icon="chart-bar"
+        [title]="t('empty.compact.title')"
+        [text]="t('empty.compact.text')"
+      />
+      <tx-empty-state
+        variant="inset"
+        icon="users"
+        [title]="t('empty.normal.title')"
+        [text]="t('empty.normal.text')"
+      />
+      <tx-empty-state
+        size="large"
+        variant="inset"
+        icon="sparkles"
+        [title]="t('empty.large.title')"
+        [text]="t('empty.large.text')"
+      >
+        <button txButton icon="file-import">{{ t('empty.large.action') }}</button>
+      </tx-empty-state>
+    </div>
+    <h3 class="gallery-feedback-states__label">{{ t('empty.tones') }}</h3>
+    <div class="gallery-feedback-states__tones">
+      @for (sample of emptyTones; track sample.key) {
+        <tx-empty-state
+          size="compact"
+          variant="inset"
+          [tone]="sample.tone"
+          [icon]="sample.icon"
+          [title]="t('empty.toneSamples.' + sample.key + '.title')"
+          [text]="t('empty.toneSamples.' + sample.key + '.text')"
+        />
+      }
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="network-status"
+    [title]="t('sections.networkStatus.title')"
+    [text]="t('sections.networkStatus.text')"
+  >
+    <div class="gallery-feedback-states__screen">
+      <div class="gallery-feedback-states__row">
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="wifi"
+          [disabled]="isOffline()"
+          (click)="goOffline()"
+        >
+          {{ t('network.offline') }}
+        </button>
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="check"
+          [disabled]="!isOffline()"
+          (click)="goOnline()"
+        >
+          {{ t('network.online') }}
+        </button>
+        <tx-tag
+          [value]="t('network.states.' + networkState())"
+          [severity]="
+            isOffline() ? 'danger' : networkState() === 'restored' ? 'success' : 'secondary'
+          "
+        />
+      </div>
+      <span class="gallery-feedback-states__muted">{{ t('network.hint') }}</span>
+      <tx-network-status bodyClass="" />
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="badge"
+    [title]="t('sections.badge.title')"
+    [text]="t('sections.badge.text')"
+  >
+    <h3 class="gallery-feedback-states__label">{{ t('badge.severities') }}</h3>
+    <div class="gallery-feedback-states__row">
+      @for (sample of badgeSamples; track sample.key) {
+        <tx-badge [severity]="sample.severity" [value]="t('badge.samples.' + sample.key)" />
+      }
+    </div>
+    <h3 class="gallery-feedback-states__label">{{ t('badge.sizes') }}</h3>
+    <div class="gallery-feedback-states__row">
+      <tx-badge size="small" [value]="3" />
+      <tx-badge [value]="12" />
+      <tx-badge size="large" [value]="48" />
+      <tx-badge size="xlarge" [value]="120" />
+    </div>
+    <h3 class="gallery-feedback-states__label">{{ t('badge.overlay') }}</h3>
+    <div class="gallery-feedback-states__row gallery-feedback-states__row--wide">
+      <tx-overlay-badge
+        severity="danger"
+        [value]="unread()"
+        [max]="badgeMax"
+        [ariaLabel]="t('badge.unread')"
+      >
+        <button
+          txButton
+          text
+          severity="secondary"
+          icon="envelope"
+          [attr.aria-label]="t('badge.inbox')"
+        ></button>
+      </tx-overlay-badge>
+      <tx-overlay-badge severity="primary" [value]="t('badge.samples.new')">
+        <button txButton outlined severity="secondary">{{ t('badge.reports') }}</button>
+      </tx-overlay-badge>
+      <tx-overlay-badge shape="circle" severity="success" [ariaLabel]="t('badge.online')">
+        <tx-avatar tooltip="none" [name]="onlinePerson" />
+      </tx-overlay-badge>
+      <div class="gallery-feedback-states__actions">
+        <button txButton text size="small" icon="plus" (click)="addMessage()">
+          {{ t('badge.add') }}
+        </button>
+        <button txButton text size="small" icon="plus-circle" (click)="addManyMessages()">
+          {{ t('badge.addMany') }}
+        </button>
+        <button
+          txButton
+          text
+          size="small"
+          severity="secondary"
+          icon="check"
+          (click)="readMessages()"
+        >
+          {{ t('badge.read') }}
+        </button>
+      </div>
+    </div>
+  </moss-gallery-section>
+</ng-container>

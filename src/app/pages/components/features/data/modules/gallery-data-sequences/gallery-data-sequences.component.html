@@ -1,0 +1,132 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryData'">
+  <moss-gallery-section
+    anchor="timeline"
+    [title]="t('sections.timeline.title')"
+    [text]="t('sections.timeline.text')"
+  >
+    <div class="gallery-data-sequences__grid">
+      <div class="gallery-data-sequences__example">
+        <h3 class="gallery-data-sequences__label" id="gallery-timeline-left">
+          {{ t('timeline.left') }}
+        </h3>
+        <tx-timeline ariaLabelledBy="gallery-timeline-left" [value]="events">
+          <ng-template txTimelineContent [txTimelineContentOf]="events" let-event>
+            <span class="gallery-data-sequences__event">{{
+              t('timeline.events.' + event.key)
+            }}</span>
+            <span class="gallery-data-sequences__date">{{ event.date | txDate }}</span>
+          </ng-template>
+        </tx-timeline>
+      </div>
+      <div class="gallery-data-sequences__example">
+        <h3 class="gallery-data-sequences__label" id="gallery-timeline-right">
+          {{ t('timeline.right') }}
+        </h3>
+        <tx-timeline align="right" ariaLabelledBy="gallery-timeline-right" [value]="events">
+          <ng-template txTimelineContent [txTimelineContentOf]="events" let-event>
+            <span class="gallery-data-sequences__event">{{
+              t('timeline.events.' + event.key)
+            }}</span>
+            <span class="gallery-data-sequences__date">{{ event.date | txDate }}</span>
+          </ng-template>
+        </tx-timeline>
+      </div>
+      <div class="gallery-data-sequences__example">
+        <h3 class="gallery-data-sequences__label" id="gallery-timeline-alternate">
+          {{ t('timeline.alternate') }}
+        </h3>
+        <tx-timeline align="alternate" ariaLabelledBy="gallery-timeline-alternate" [value]="events">
+          <ng-template txTimelineMarker [txTimelineMarkerOf]="events" let-event>
+            <span class="gallery-data-sequences__marker" aria-hidden="true">
+              <tx-icon [name]="event.icon" />
+            </span>
+          </ng-template>
+          <ng-template txTimelineOpposite [txTimelineOppositeOf]="events" let-event>
+            <span class="gallery-data-sequences__date">{{ event.date | txDate }}</span>
+          </ng-template>
+          <ng-template txTimelineContent [txTimelineContentOf]="events" let-event>
+            <span class="gallery-data-sequences__event">{{
+              t('timeline.events.' + event.key)
+            }}</span>
+          </ng-template>
+        </tx-timeline>
+      </div>
+    </div>
+    <div class="gallery-data-sequences__example">
+      <h3 class="gallery-data-sequences__label" id="gallery-timeline-horizontal">
+        {{ t('timeline.horizontal') }}
+      </h3>
+      <tx-timeline
+        layout="horizontal"
+        ariaLabelledBy="gallery-timeline-horizontal"
+        [value]="events"
+      >
+        <ng-template txTimelineContent [txTimelineContentOf]="events" let-event>
+          <span class="gallery-data-sequences__event">{{ t('timeline.events.' + event.key) }}</span>
+          <span class="gallery-data-sequences__date">{{ event.date | txDate }}</span>
+        </ng-template>
+      </tx-timeline>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="virtual-scroller"
+    [title]="t('sections.virtualScroller.title')"
+    [text]="t('sections.virtualScroller.text', { count: activityCount | txNumber })"
+  >
+    <div class="gallery-data-sequences__bar">
+      <button
+        txButton
+        outlined
+        size="small"
+        severity="secondary"
+        icon="arrow-down"
+        (click)="scrollToEnd()"
+      >
+        {{ t('virtual.toEnd') }}
+      </button>
+      <button
+        txButton
+        outlined
+        size="small"
+        severity="secondary"
+        icon="arrow-up"
+        (click)="scrollToStart()"
+      >
+        {{ t('virtual.toStart') }}
+      </button>
+      <span class="gallery-data-sequences__date" aria-live="polite">
+        {{
+          t('virtual.range', {
+            from: visibleFrom() | txNumber,
+            to: visibleTo() | txNumber,
+            total: activityCount | txNumber,
+          })
+        }}
+      </span>
+    </div>
+    <tx-virtual-scroller
+      class="gallery-data-sequences__scroller"
+      scrollHeight="20rem"
+      [ariaLabel]="t('sections.virtualScroller.title')"
+      [items]="activity"
+      [itemSize]="rowHeight"
+      (scrollIndexChange)="changeRange($event)"
+    >
+      <ng-template
+        txVirtualScrollerItem
+        [txVirtualScrollerItemOf]="activity"
+        let-item
+        let-odd="odd"
+      >
+        <div class="gallery-data-sequences__row" [class.gallery-data-sequences__row--odd]="odd">
+          <span class="gallery-data-sequences__number">{{ item.id | txNumber }}</span>
+          <tx-avatar size="small" tooltip="none" [name]="item.person" />
+          <span class="gallery-data-sequences__text">
+            {{ t('virtual.kinds.' + item.kind, { person: item.person, company: item.company }) }}
+          </span>
+        </div>
+      </ng-template>
+    </tx-virtual-scroller>
+  </moss-gallery-section>
+</ng-container>

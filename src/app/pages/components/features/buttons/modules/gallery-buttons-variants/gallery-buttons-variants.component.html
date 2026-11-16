@@ -1,0 +1,248 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryButtons'">
+  <moss-gallery-section anchor="variants" [title]="t('variants.title')" [text]="t('variants.text')">
+    <div class="gallery-buttons-variants__rows">
+      @for (variant of variants; track variant) {
+        <div class="gallery-buttons-variants__row">
+          <span class="gallery-buttons-variants__row-label">{{
+            t('variants.rows.' + variant)
+          }}</span>
+          <div class="gallery-buttons-variants__buttons">
+            @for (severity of severities; track severity) {
+              <button
+                txButton
+                type="button"
+                [severity]="severity"
+                [outlined]="variant === 'outlined'"
+                [text]="variant === 'text'"
+                [raised]="variant === 'raised'"
+                [rounded]="variant === 'rounded'"
+                (click)="pressButton(t('severities.' + severity))"
+              >
+                {{ t('severities.' + severity) }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+      <div class="gallery-buttons-variants__row">
+        <span class="gallery-buttons-variants__row-label">{{ t('variants.link') }}</span>
+        <div class="gallery-buttons-variants__buttons">
+          <button txButton type="button" link (click)="pressButton(t('variants.linkAction'))">
+            {{ t('variants.linkAction') }}
+          </button>
+          <button
+            txButton
+            type="button"
+            plain
+            text
+            icon="filter"
+            (click)="pressButton(t('variants.plainAction'))"
+          >
+            {{ t('variants.plainAction') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="sizes-icons" [title]="t('sizes.title')" [text]="t('sizes.text')">
+    <div class="gallery-buttons-variants__buttons">
+      @for (size of sizes; track size) {
+        <button
+          txButton
+          type="button"
+          icon="plus"
+          [size]="size"
+          (click)="pressButton(t('sizes.' + size))"
+        >
+          {{ t('sizes.' + size) }}
+        </button>
+      }
+    </div>
+    <div class="gallery-buttons-variants__buttons">
+      <button
+        txButton
+        type="button"
+        icon="download"
+        outlined
+        (click)="pressButton(t('sizes.export'))"
+      >
+        {{ t('sizes.export') }}
+      </button>
+      <button
+        txButton
+        type="button"
+        icon="arrow-right"
+        iconPos="right"
+        severity="secondary"
+        (click)="pressButton(t('sizes.next'))"
+      >
+        {{ t('sizes.next') }}
+      </button>
+      <button
+        txButton
+        type="button"
+        icon="pencil"
+        [attr.aria-label]="t('sizes.edit')"
+        [txTooltip]="t('sizes.edit')"
+        (click)="pressButton(t('sizes.edit'))"
+      ></button>
+      <button
+        txButton
+        type="button"
+        icon="refresh"
+        severity="secondary"
+        outlined
+        [attr.aria-label]="t('sizes.refresh')"
+        [txTooltip]="t('sizes.refresh')"
+        (click)="pressButton(t('sizes.refresh'))"
+      ></button>
+      <button
+        txButton
+        type="button"
+        icon="trash"
+        severity="danger"
+        text
+        rounded
+        [attr.aria-label]="t('sizes.delete')"
+        [txTooltip]="t('sizes.delete')"
+        (click)="pressButton(t('sizes.delete'))"
+      ></button>
+      <button
+        txButton
+        type="button"
+        icon="plus"
+        rounded
+        size="large"
+        [attr.aria-label]="t('sizes.add')"
+        [txTooltip]="t('sizes.add')"
+        (click)="pressButton(t('sizes.add'))"
+      ></button>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="states" [title]="t('states.title')" [text]="t('states.text')">
+    <div class="gallery-buttons-variants__buttons">
+      <button
+        txButton
+        type="button"
+        icon="check"
+        [loading]="pendingButton() === 'save'"
+        [disabled]="pendingButton() === 'save'"
+        (click)="runSlowAction('save', t('states.save'))"
+      >
+        {{ t('states.save') }}
+      </button>
+      <button
+        txButton
+        type="button"
+        icon="sync"
+        severity="secondary"
+        outlined
+        [loading]="pendingButton() === 'sync'"
+        [disabled]="pendingButton() === 'sync'"
+        (click)="runSlowAction('sync', t('states.sync'))"
+      >
+        {{ t('states.sync') }}
+      </button>
+      <button txButton type="button" icon="lock" disabled>{{ t('states.disabled') }}</button>
+      <button txButton type="button" outlined disabled>{{ t('states.disabledOutlined') }}</button>
+      <button
+        txButton
+        type="button"
+        icon="inbox"
+        [badge]="4"
+        (click)="pressButton(t('states.inbox'))"
+      >
+        {{ t('states.inbox') }}
+      </button>
+      <button
+        txButton
+        type="button"
+        severity="secondary"
+        badgeSeverity="danger"
+        [badge]="2"
+        (click)="pressButton(t('states.failed'))"
+      >
+        {{ t('states.failed') }}
+      </button>
+      <tx-overlay-badge severity="danger" [value]="7" [ariaLabel]="t('states.unread')">
+        <button
+          txButton
+          type="button"
+          icon="bell"
+          severity="secondary"
+          outlined
+          [attr.aria-label]="t('states.notifications')"
+          (click)="pressButton(t('states.notifications'))"
+        ></button>
+      </tx-overlay-badge>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="button-group" [title]="t('group.title')" [text]="t('group.text')">
+    <div class="gallery-buttons-variants__buttons">
+      <tx-button-group [attr.aria-label]="t('group.period')">
+        @for (option of periods; track option) {
+          <button
+            txButton
+            type="button"
+            size="small"
+            severity="secondary"
+            [outlined]="period() !== option"
+            [attr.aria-pressed]="period() === option"
+            (click)="pickPeriod(option, t('group.periods.' + option))"
+          >
+            {{ t('group.periods.' + option) }}
+          </button>
+        }
+      </tx-button-group>
+      <tx-button-group [attr.aria-label]="t('group.align')">
+        <button
+          txButton
+          type="button"
+          size="small"
+          icon="align-left"
+          severity="secondary"
+          [outlined]="alignment() !== 'left'"
+          [attr.aria-pressed]="alignment() === 'left'"
+          [attr.aria-label]="t('group.alignLeft')"
+          (click)="pickAlignment('left', t('group.alignLeft'))"
+        ></button>
+        <button
+          txButton
+          type="button"
+          size="small"
+          icon="align-center"
+          severity="secondary"
+          [outlined]="alignment() !== 'center'"
+          [attr.aria-pressed]="alignment() === 'center'"
+          [attr.aria-label]="t('group.alignCenter')"
+          (click)="pickAlignment('center', t('group.alignCenter'))"
+        ></button>
+        <button
+          txButton
+          type="button"
+          size="small"
+          icon="align-right"
+          severity="secondary"
+          [outlined]="alignment() !== 'right'"
+          [attr.aria-pressed]="alignment() === 'right'"
+          [attr.aria-label]="t('group.alignRight')"
+          (click)="pickAlignment('right', t('group.alignRight'))"
+        ></button>
+      </tx-button-group>
+      <tx-button-group [attr.aria-label]="t('group.record')">
+        <button txButton type="button" size="small" (click)="pressButton(t('group.approve'))">
+          {{ t('group.approve') }}
+        </button>
+        <button txButton type="button" size="small" (click)="pressButton(t('group.reply'))">
+          {{ t('group.reply') }}
+        </button>
+        <button txButton type="button" size="small" (click)="pressButton(t('group.decline'))">
+          {{ t('group.decline') }}
+        </button>
+      </tx-button-group>
+    </div>
+  </moss-gallery-section>
+</ng-container>

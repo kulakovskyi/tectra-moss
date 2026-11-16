@@ -1,0 +1,286 @@
+{
+  "title": "Utilities",
+  "subtitle": "Directives, pipes, services and helpers from tectra utils, each with a line on what it does and a demo you can try.",
+  "index": "Utility groups",
+  "families": {
+    "dom": "Behaviour on elements",
+    "format": "Formatting and text",
+    "time": "Time, requests and the page",
+    "forms": "Filters, forms and selection"
+  },
+  "actions": {
+    "reset": "Reset"
+  },
+  "placeholders": {
+    "note": "Call back after the demo",
+    "amount": "1 284 530.75",
+    "count": "3",
+    "text": "Acme Corp quarterly report 2026",
+    "link": "acme-corp.example.com",
+    "company": "Acme",
+    "invoice": "INV-0142",
+    "name": "Olivia Hart",
+    "email": "olivia@example.com",
+    "domain": "fernway.studio",
+    "website": "https://fernway.studio",
+    "password": "At least 8 characters",
+    "price": "1 250.00"
+  },
+  "dom": {
+    "autoFocus": {
+      "title": "txAutoFocus",
+      "text": "Puts the cursor into a field as soon as it appears and can select its text.",
+      "open": "Add a note",
+      "close": "Hide the note",
+      "label": "Note",
+      "draft": "Call back on Friday"
+    },
+    "styleClass": {
+      "title": "txStyleClass",
+      "text": "Toggles or animates a class on another element without writing a handler.",
+      "toggle": "Compact rows",
+      "rows": {
+        "inbox": "Inbox",
+        "deals": "Deals",
+        "invoices": "Invoices",
+        "tasks": "Tasks"
+      }
+    },
+    "stopPropagation": {
+      "title": "txStopPropagation",
+      "text": "Keeps a click on an inner button from also clicking the row around it.",
+      "row": "Click the row",
+      "button": "Inner button",
+      "counts": "Row clicks: {{ row }}. Button clicks: {{ button }}."
+    },
+    "clipboard": {
+      "title": "txCopy and TxClipboard",
+      "text": "Copies text with one attribute, or from code, and confirms it with a toast.",
+      "copyKey": "Copy key",
+      "copyLink": "Copy invoice link",
+      "keyCopied": "API key copied",
+      "linkCopied": "Invoice link copied",
+      "copied": "Last copied: {{ value }}"
+    },
+    "inView": {
+      "title": "txInView",
+      "text": "Tells you when an element scrolls into view, for reveals and lazy work.",
+      "visible": "In view",
+      "hidden": "Out of view",
+      "entries": "Times entered: {{ count }}",
+      "scroll": "Scroll this box down.",
+      "target": "Here I am"
+    },
+    "breakpoints": {
+      "title": "TxBreakpoints",
+      "text": "Screen size and media queries as signals that update when the window changes.",
+      "mobile": "Phone width",
+      "tablet": "Tablet width",
+      "wide": "Wide screen",
+      "dark": "System dark mode",
+      "hint": "Resize the window and watch the dots change."
+    },
+    "scrollEnd": {
+      "title": "txScrollEnd",
+      "text": "Asks for the next page when a list is scrolled to its end.",
+      "event": "Activity {{ number }}",
+      "loading": "Loading more activity",
+      "count": "{{ count }} of {{ total }} loaded"
+    },
+    "dragScroll": {
+      "title": "txDragScroll",
+      "text": "Lets people grab a wide area and drag it sideways; the live demo sits on the Media page.",
+      "link": "Try it on the Media page"
+    }
+  },
+  "format": {
+    "date": {
+      "title": "txDate",
+      "text": "Formats dates with patterns or locale styles in the current language.",
+      "formats": {
+        "dateTime": "Date and time",
+        "date": "Date",
+        "timeShort": "Time",
+        "isoDay": "ISO day",
+        "longDate": "Long date",
+        "mediumDateTime": "Medium date and time"
+      }
+    },
+    "relative": {
+      "title": "txRelativeTime",
+      "text": "Says how long ago or how soon something happens.",
+      "short": "Short style"
+    },
+    "number": {
+      "title": "txNumber",
+      "text": "Formats numbers, money and units for the current language.",
+      "label": "Amount",
+      "samples": {
+        "plain": "Plain",
+        "decimals": "Two decimals",
+        "compact": "Compact",
+        "currency": "Euros",
+        "unit": "Kilometres"
+      }
+    },
+    "fileSize": {
+      "title": "txFileSize",
+      "text": "Turns a byte count into a readable size.",
+      "binary": "Binary units (1024)"
+    },
+    "currency": {
+      "title": "txCurrencySymbol",
+      "text": "Shows a currency as a narrow symbol, symbol, code or name."
+    },
+    "plural": {
+      "title": "txPlural and txPluralForm",
+      "text": "Pick the right word form for a number in any language.",
+      "label": "Number of deals",
+      "key": "Translation key",
+      "deals": {
+        "one": "{{ count }} open deal",
+        "few": "{{ count }} open deals",
+        "many": "{{ count }} open deals"
+      },
+      "forms": {
+        "=0": "No deals yet",
+        "one": "# deal",
+        "few": "# deals",
+        "many": "# deals",
+        "other": "# deals"
+      },
+      "share": "Share of 12, as percent"
+    },
+    "text": {
+      "title": "txTruncate and text helpers",
+      "text": "Shorten, capitalise, slugify and transliterate text, or add https to a bare link.",
+      "label": "Text",
+      "sample": "acme Corp quarterly report for the year 2026",
+      "middle": "Truncated in the middle",
+      "link": "Link"
+    },
+    "filter": {
+      "title": "txSearch and txFilterBy",
+      "text": "Filter a list in the template by search text or by a field value.",
+      "search": "Search companies",
+      "none": "No companies match.",
+      "region": "Region",
+      "regions": {
+        "all": "All",
+        "europe": "Europe",
+        "americas": "Americas",
+        "asia": "Asia"
+      }
+    },
+    "random": {
+      "title": "pickRandom and shuffle",
+      "text": "Pick a random item or shuffle a list, for demos and fair rotations.",
+      "pick": "Pick who calls next",
+      "shuffle": "Shuffle the rota",
+      "picked": "{{ name }} calls next.",
+      "item": "{{ position }}. {{ name }}"
+    },
+    "http": {
+      "title": "HTTP helpers",
+      "text": "Readable labels and tones for status codes, and query params built from a filter object.",
+      "status": "{{ code }} {{ label }}"
+    }
+  },
+  "time": {
+    "clock": {
+      "title": "TxClock",
+      "text": "One shared ticking clock and countdown signals, so timers stay in step.",
+      "now": "Now, from the shared clock",
+      "start": "Start a 30-second offer",
+      "expired": "Offer expired",
+      "left": "{{ seconds }} s left"
+    },
+    "debounce": {
+      "title": "txDebounceInput",
+      "text": "Waits until typing stops before it searches.",
+      "label": "Search",
+      "counts": "Keystrokes: {{ keys }}. Searches sent: {{ searches }}.",
+      "last": "Last search: {{ value }}"
+    },
+    "poll": {
+      "title": "poll",
+      "text": "Asks the server again and again with growing pauses until a job is done.",
+      "start": "Export contacts",
+      "running": "Checking the export, request {{ requests }}",
+      "done": "Export ready after {{ requests }} requests"
+    },
+    "stream": {
+      "title": "readTextStream",
+      "text": "Shows a streamed answer word by word as it arrives.",
+      "ask": "Summarise the Acme account",
+      "empty": "The summary appears here.",
+      "answer": "Acme Corp renews in March. Four deals are open for $186K, two in negotiation. Olivia Hart owns the account and meets their team on Friday."
+    },
+    "title": {
+      "title": "TxTitle",
+      "text": "Sets the browser tab title for the page, translated or as given.",
+      "change": "Set the tab title",
+      "custom": "Acme Corp renewal",
+      "hint": "Look at the browser tab."
+    },
+    "goBack": {
+      "title": "txGoBack",
+      "text": "Goes back in history, or to a fallback page when there is no history.",
+      "back": "Go back",
+      "hint": "Opened this page directly? It goes to the Charts page instead."
+    },
+    "scrolling": {
+      "title": "provideTxScrolling",
+      "text": "Scrolls to the top on a new page and back to where you were on Back and Forward.",
+      "hint": "Moss turns it on once for the whole app. Open another page, scroll, then press Back to see it."
+    }
+  },
+  "forms": {
+    "filterState": {
+      "title": "txFilterState",
+      "text": "Keeps filters in a signal, saves them and mirrors them in the address bar.",
+      "status": "Invoice status",
+      "statuses": {
+        "all": "All",
+        "open": "Open",
+        "paid": "Paid",
+        "overdue": "Overdue"
+      },
+      "search": "Invoice number",
+      "initial": "Default filters",
+      "changed": "Changed: {{ fields }}",
+      "reset": "Reset filters",
+      "hint": "Change a filter and look at the address bar, then reload the page."
+    },
+    "formChanges": {
+      "title": "trackFormChanges",
+      "text": "Tells you whether a form differs from its saved state and puts it back.",
+      "name": "Name",
+      "email": "Email",
+      "unsaved": "Unsaved changes",
+      "saved": "Saved",
+      "clean": "No changes",
+      "save": "Save profile",
+      "revert": "Undo changes"
+    },
+    "validators": {
+      "title": "TxValidators and txScrollToInvalid",
+      "text": "Ready validators for domains, links, passwords and prices; a failed submit jumps to the first error.",
+      "domain": "Workspace domain",
+      "domainHint": "acme.com and northwind.com are taken.",
+      "website": "Website",
+      "password": "Password",
+      "price": "Price",
+      "submit": "Check the form",
+      "valid": "All fields are valid.",
+      "invalid": "Fix the highlighted fields."
+    },
+    "selection": {
+      "title": "TxSelection",
+      "text": "Tracks which rows are selected, with select all and a partial state.",
+      "all": "Select all invoices",
+      "item": "{{ id }}, {{ company }}",
+      "count": "Selected: {{ count }}"
+    }
+  }
+}

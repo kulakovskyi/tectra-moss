@@ -1,0 +1,293 @@
+<section *transloco="let t; prefix: 'mossGalleryUtilities'" id="format" class="utilities-format">
+  <h2 class="utilities-format__title">{{ t('families.format') }}</h2>
+  <div class="utilities-format__grid">
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="date"
+      [title]="t('format.date.title')"
+      [text]="t('format.date.text')"
+    >
+      <div class="utilities-format__table">
+        @for (sample of dateSamples; track sample.key) {
+          <div class="utilities-format__line">
+            <span class="utilities-format__label">{{
+              t('format.date.formats.' + sample.key)
+            }}</span>
+            <span class="utilities-format__value">{{ sampleDate | txDate: sample.format }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="relative-time"
+      [title]="t('format.relative.title')"
+      [text]="t('format.relative.text')"
+    >
+      <tx-toggle-switch
+        size="small"
+        [label]="t('format.relative.short')"
+        [ngModel]="shortStyle()"
+        (ngModelChange)="shortStyle.set($event)"
+      />
+      <div class="utilities-format__table">
+        @for (date of relativeDates(); track $index) {
+          <div class="utilities-format__line">
+            <span class="utilities-format__label">{{ date | txDate: dateTimeFormat }}</span>
+            <span class="utilities-format__value">{{
+              date | txRelativeTime: relativeOptions()
+            }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="number"
+      [title]="t('format.number.title')"
+      [text]="t('format.number.text')"
+    >
+      <tx-field [label]="t('format.number.label')">
+        <tx-input-number
+          fluid
+          [maxFractionDigits]="2"
+          [placeholder]="t('placeholders.amount')"
+          [ngModel]="amount()"
+          (ngModelChange)="amount.set($event ?? 0)"
+        />
+      </tx-field>
+      <div class="utilities-format__table">
+        @for (sample of numberSamples; track sample.key) {
+          <div class="utilities-format__line">
+            <span class="utilities-format__label">{{
+              t('format.number.samples.' + sample.key)
+            }}</span>
+            <span class="utilities-format__value">{{ amount() | txNumber: sample.options }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="file-size"
+      [title]="t('format.fileSize.title')"
+      [text]="t('format.fileSize.text')"
+    >
+      <tx-toggle-switch
+        size="small"
+        [label]="t('format.fileSize.binary')"
+        [ngModel]="binary()"
+        (ngModelChange)="binary.set($event)"
+      />
+      <div class="utilities-format__table">
+        @for (bytes of fileSizes; track bytes) {
+          <div class="utilities-format__line">
+            <span class="utilities-format__label">{{ bytes | txNumber }}</span>
+            <span class="utilities-format__value">{{ bytes | txFileSize: fileSizeOptions() }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="currency-symbol"
+      [title]="t('format.currency.title')"
+      [text]="t('format.currency.text')"
+    >
+      <div class="utilities-format__table">
+        @for (currency of currencies; track currency) {
+          <div class="utilities-format__line">
+            <span class="utilities-format__label">{{ currency }}</span>
+            <span class="utilities-format__symbols">
+              @for (display of currencyDisplays; track display) {
+                <tx-tag severity="secondary" [value]="currency | txCurrencySymbol: display" />
+              }
+            </span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="plural"
+      [title]="t('format.plural.title')"
+      [text]="t('format.plural.text')"
+    >
+      <tx-field [label]="t('format.plural.label')">
+        <tx-input-number
+          fluid
+          showButtons
+          [min]="0"
+          [placeholder]="t('placeholders.count')"
+          [ngModel]="count()"
+          (ngModelChange)="count.set($event ?? 0)"
+        />
+      </tx-field>
+      <div class="utilities-format__table">
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">txPluralForm</span>
+          <span class="utilities-format__value">{{ count() | txPluralForm }}</span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">{{ t('format.plural.key') }}</span>
+          <span class="utilities-format__value">
+            {{ t('format.plural.deals.' + (count() | txPluralForm), { count: count() }) }}
+          </span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">txPlural</span>
+          <span class="utilities-format__value">{{ count() | txPlural: pluralForms() }}</span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">{{ t('format.plural.share') }}</span>
+          <span class="utilities-format__value">{{ share() | txNumber: percent }}</span>
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="text"
+      [title]="t('format.text.title')"
+      [text]="t('format.text.text')"
+    >
+      <tx-field [label]="t('format.text.label')">
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.text')"
+          [ngModel]="text()"
+          (ngModelChange)="text.set($event)"
+        />
+      </tx-field>
+      <div class="utilities-format__table">
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">txTruncate</span>
+          <span class="utilities-format__value">{{ text() | txTruncate: truncateLimit }}</span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">{{ t('format.text.middle') }}</span>
+          <span class="utilities-format__value">
+            {{ text() | txTruncate: truncateLimit : '…' : 'middle' }}
+          </span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">txCapitalize</span>
+          <span class="utilities-format__value">{{ text() | txCapitalize }}</span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">slugify</span>
+          <span class="utilities-format__value">{{ slug() }}</span>
+        </div>
+        <div class="utilities-format__line">
+          <span class="utilities-format__label">transliterate</span>
+          <span class="utilities-format__value">{{ latin() }}</span>
+        </div>
+      </div>
+      <tx-field [label]="t('format.text.link')">
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.link')"
+          [ngModel]="link()"
+          (ngModelChange)="link.set($event)"
+        />
+      </tx-field>
+      <div class="utilities-format__line">
+        <span class="utilities-format__label">txHttpPrefix</span>
+        <span class="utilities-format__value">{{ link() | txHttpPrefix }}</span>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="search"
+      [title]="t('format.filter.title')"
+      [text]="t('format.filter.text')"
+    >
+      <tx-field [label]="t('format.filter.search')">
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.company')"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+        />
+      </tx-field>
+      <div class="utilities-format__tags">
+        @for (company of companies | txSearch: search() : ['name']; track company.name) {
+          <tx-tag severity="info" [value]="company.name" />
+        } @empty {
+          <span class="utilities-format__hint">{{ t('format.filter.none') }}</span>
+        }
+      </div>
+      <tx-tabs
+        size="small"
+        [tabs]="regionTabs()"
+        [value]="region()"
+        [ariaLabel]="t('format.filter.region')"
+        (valueChange)="changeRegion($event)"
+      />
+      <div class="utilities-format__tags">
+        @for (
+          company of companies | txFilterBy: regionFilter() : ['region'] : 'equals';
+          track company.name
+        ) {
+          <tx-tag severity="secondary" [value]="company.name" />
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="random"
+      [title]="t('format.random.title')"
+      [text]="t('format.random.text')"
+    >
+      <div class="utilities-format__tags">
+        <button txButton size="small" icon="sparkles" (click)="pickPerson()">
+          {{ t('format.random.pick') }}
+        </button>
+        <button txButton outlined size="small" icon="sync" (click)="shufflePeople()">
+          {{ t('format.random.shuffle') }}
+        </button>
+      </div>
+      @if (picked(); as person) {
+        <p class="utilities-format__hint">{{ t('format.random.picked', { name: person }) }}</p>
+      }
+      <div class="utilities-format__tags">
+        @for (person of order(); track person; let index = $index) {
+          <tx-tag
+            severity="contrast"
+            [value]="t('format.random.item', { position: index + 1, name: person })"
+          />
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-format__section"
+      anchor="http"
+      [title]="t('format.http.title')"
+      [text]="t('format.http.text')"
+    >
+      <div class="utilities-format__tags">
+        @for (status of statuses; track status) {
+          <tx-tag
+            [severity]="status | txHttpStatusTone"
+            [value]="t('format.http.status', { code: status, label: status | txHttpStatusLabel })"
+          />
+        }
+      </div>
+      <div class="utilities-format__line">
+        <span class="utilities-format__label">buildHttpParams</span>
+        <span class="utilities-format__value utilities-format__value--wrap">{{ queryString }}</span>
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

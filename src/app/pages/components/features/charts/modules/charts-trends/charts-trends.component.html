@@ -1,0 +1,152 @@
+<section *transloco="let t; prefix: 'mossGalleryCharts'" id="trends" class="charts-trends">
+  <h2 class="charts-trends__title">{{ t('families.trends') }}</h2>
+  <div class="charts-trends__grid">
+    <moss-gallery-section
+      class="charts-trends__section charts-trends__section--wide"
+      anchor="line-chart"
+      [title]="t('trends.line.title')"
+      [text]="t('trends.line.text')"
+    >
+      <div class="charts-trends__options">
+        <tx-tabs
+          size="small"
+          [tabs]="curveTabs()"
+          [value]="curve()"
+          [ariaLabel]="t('options.curve')"
+          (valueChange)="changeCurve($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.area')"
+          [ngModel]="area()"
+          (ngModelChange)="area.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.stacked')"
+          [ngModel]="stacked()"
+          (ngModelChange)="stacked.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.brush')"
+          [ngModel]="brush()"
+          (ngModelChange)="brush.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-line-chart
+          toolbar
+          zoom
+          xType="time"
+          legendPosition="top"
+          legendAlign="end"
+          valueFormat="integer"
+          [curve]="curve()"
+          [area]="area()"
+          [stacked]="stacked()"
+          [brush]="brush()"
+          [height]="heroHeight"
+          [series]="signupSeries()"
+          [categories]="weeks()"
+          [annotations]="signupAnnotations()"
+          [yAxisTitle]="t('trends.line.axis')"
+          [ariaLabel]="t('trends.line.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="heroSkeleton" />
+      }
+      <p class="charts-trends__note">{{ t('trends.line.note') }}</p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-trends__section"
+      anchor="range-area-chart"
+      [title]="t('trends.range.title')"
+      [text]="t('trends.range.text')"
+    >
+      <div class="charts-trends__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.edges')"
+          [ngModel]="edges()"
+          (ngModelChange)="edges.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-range-area-chart
+          curve="smooth"
+          legendPosition="top"
+          legendAlign="end"
+          [edges]="edges()"
+          [height]="height"
+          [series]="forecastSeries()"
+          [categories]="months()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('trends.range.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-trends__section"
+      anchor="rank-chart"
+      [title]="t('trends.rank.title')"
+      [text]="t('trends.rank.text')"
+    >
+      <div class="charts-trends__options">
+        <tx-tabs
+          size="small"
+          [tabs]="legendTabs()"
+          [value]="legendVariant()"
+          [ariaLabel]="t('options.legend')"
+          (valueChange)="changeLegend($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-rank-chart
+          showLegend
+          legendPosition="top"
+          legendAlign="end"
+          [legendVariant]="legendVariant()"
+          [height]="height"
+          [maxRank]="maxRank"
+          [rankLabel]="t('trends.rank.rank')"
+          [series]="rankSeries()"
+          [ariaLabel]="t('trends.rank.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-trends__section charts-trends__section--wide"
+      anchor="sparkline"
+      [title]="t('trends.sparkline.title')"
+      [text]="t('trends.sparkline.text')"
+    >
+      @defer (on viewport) {
+        <div class="charts-trends__sparklines">
+          @for (item of sparklines; track item.key) {
+            <div class="charts-trends__sparkline">
+              <span class="charts-trends__sparkline-label">
+                {{ t('trends.sparkline.items.' + item.key) }}
+              </span>
+              <tx-sparkline
+                class="charts-trends__sparkline-chart"
+                [values]="item.values"
+                [tone]="item.tone"
+                [ariaLabel]="t('trends.sparkline.items.' + item.key)"
+              />
+            </div>
+          }
+        </div>
+      } @placeholder {
+        <tx-skeleton height="4rem" />
+      }
+    </moss-gallery-section>
+  </div>
+</section>

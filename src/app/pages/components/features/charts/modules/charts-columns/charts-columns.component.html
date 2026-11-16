@@ -1,0 +1,159 @@
+<section *transloco="let t; prefix: 'mossGalleryCharts'" id="columns" class="charts-columns">
+  <h2 class="charts-columns__title">{{ t('families.columns') }}</h2>
+  <div class="charts-columns__grid">
+    <moss-gallery-section
+      class="charts-columns__section charts-columns__section--wide"
+      anchor="column-chart"
+      [title]="t('columns.column.title')"
+      [text]="t('columns.column.text')"
+    >
+      <div class="charts-columns__options">
+        <tx-tabs
+          size="small"
+          [tabs]="modeTabs()"
+          [value]="mode()"
+          [ariaLabel]="t('options.mode')"
+          (valueChange)="changeMode($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.horizontal')"
+          [ngModel]="horizontal()"
+          (ngModelChange)="horizontal.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.dataLabels')"
+          [ngModel]="dataLabels()"
+          (ngModelChange)="dataLabels.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-column-chart
+          toolbar
+          legendPosition="top"
+          legendAlign="end"
+          [stacked]="stacked()"
+          [stackType]="stackType()"
+          [horizontal]="horizontal()"
+          [dataLabels]="dataLabels()"
+          [height]="height"
+          [series]="bookings()"
+          [categories]="quarters()"
+          [valueFormat]="bookingsFormat()"
+          [ariaLabel]="t('columns.column.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-columns__section"
+      anchor="negative-columns"
+      [title]="t('columns.negative.title')"
+      [text]="t('columns.negative.text')"
+    >
+      @defer (on viewport) {
+        <tx-column-chart
+          stacked
+          legendPosition="top"
+          legendAlign="end"
+          valueFormat="integer"
+          [height]="height"
+          [series]="customers()"
+          [categories]="months()"
+          [ariaLabel]="t('columns.negative.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-columns__section"
+      anchor="combo-chart"
+      [title]="t('columns.combo.title')"
+      [text]="t('columns.combo.text')"
+    >
+      <div class="charts-columns__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.markers')"
+          [ngModel]="markers()"
+          (ngModelChange)="markers.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-combo-chart
+          legendPosition="top"
+          legendAlign="end"
+          y2ValueFormat="integer"
+          [markers]="markers()"
+          [height]="height"
+          [series]="plan()"
+          [categories]="months()"
+          [annotations]="planAnnotations()"
+          [valueFormat]="moneyFormat()"
+          [y2AxisTitle]="t('columns.deals')"
+          [ariaLabel]="t('columns.combo.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-columns__section"
+      anchor="waterfall-chart"
+      [title]="t('columns.waterfall.title')"
+      [text]="t('columns.waterfall.text')"
+    >
+      <div class="charts-columns__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.dataLabels')"
+          [ngModel]="waterfallLabels()"
+          (ngModelChange)="waterfallLabels.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.connectors')"
+          [ngModel]="connectors()"
+          (ngModelChange)="connectors.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-waterfall-chart
+          labelMode="auto"
+          [dataLabels]="waterfallLabels()"
+          [connectors]="connectors()"
+          [height]="height"
+          [items]="bridge()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('columns.waterfall.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-columns__section"
+      anchor="bullet-chart"
+      [title]="t('columns.bullet.title')"
+      [text]="t('columns.bullet.text')"
+    >
+      @defer (on viewport) {
+        <tx-bullet-chart
+          [height]="height"
+          [items]="quotas()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('columns.bullet.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+  </div>
+</section>

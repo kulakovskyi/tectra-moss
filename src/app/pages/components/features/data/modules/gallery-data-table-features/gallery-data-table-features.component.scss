@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid min-w-0 gap-6;
+}
+
+.gallery-data-table-features__pair {
+  @apply grid min-w-0 gap-6 xl:grid-cols-2;
+}
+
+.gallery-data-table-features__example {
+  @apply grid min-w-0 content-start gap-3;
+}
+
+.gallery-data-table-features__label {
+  @apply m-0 text-sm font-semibold;
+}
+
+.gallery-data-table-features__group {
+  @apply flex items-center gap-2;
+}
+
+.gallery-data-table-features__owner {
+  @apply font-semibold;
+}
+
+.gallery-data-table-features__muted {
+  @apply text-sm text-muted;
+}
+
+.gallery-data-table-features__group-total {
+  @apply block text-end text-sm text-muted;
+}
+
+.gallery-data-table-features__details {
+  @apply grid gap-4 py-2 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.gallery-data-table-features__detail {
+  @apply grid content-start gap-1;
+}
+
+.gallery-data-table-features__company {
+  @apply flex items-center gap-2;
+}
+
+.gallery-data-table-features__status {
+  @apply flex flex-wrap items-center justify-between gap-3 text-sm;
+}
+
+.gallery-data-table-features__total {
+  @apply flex items-center gap-2;
+}

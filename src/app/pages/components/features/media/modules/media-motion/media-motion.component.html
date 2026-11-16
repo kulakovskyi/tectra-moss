@@ -1,0 +1,177 @@
+<section *transloco="let t; prefix: 'mossGalleryMedia'" id="motion" class="media-motion">
+  <h2 class="media-motion__title">{{ t('families.motion') }}</h2>
+  <div class="media-motion__grid">
+    <moss-gallery-section
+      class="media-motion__section media-motion__section--wide"
+      anchor="mascot"
+      [title]="t('motion.mascot.title')"
+      [text]="t('motion.mascot.text')"
+    >
+      <div class="media-motion__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.playful')"
+          [ngModel]="playful()"
+          (ngModelChange)="playful.set($event)"
+        />
+      </div>
+      <div class="media-motion__mascots">
+        @for (state of mascotStates; track state) {
+          <div class="media-motion__mascot">
+            <tx-mascot
+              [state]="state"
+              [size]="mascotSize"
+              [playful]="playful()"
+              [label]="t('motion.mascot.states.' + state)"
+            />
+            <span class="media-motion__mascot-label">{{ t('motion.mascot.states.' + state) }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-motion__section"
+      anchor="hover-effect"
+      [title]="t('motion.hover.title')"
+      [text]="t('motion.hover.text')"
+    >
+      <tx-hover-effect class="media-motion__plan">
+        <tx-card [title]="t('motion.hover.plan')" [subtitle]="t('motion.hover.planText')">
+          <div class="media-motion__plan-body">
+            <span class="media-motion__price">{{ t('motion.hover.price') }}</span>
+            <div class="media-motion__pills">
+              <tx-pill size="small" tone="primary" [value]="t('motion.hover.perks.seats')" />
+              <tx-pill size="small" [value]="t('motion.hover.perks.support')" />
+            </div>
+            <button txButton fluid>{{ t('motion.hover.choose') }}</button>
+          </div>
+        </tx-card>
+      </tx-hover-effect>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-motion__section"
+      anchor="drag-scroll"
+      [title]="t('motion.drag.title')"
+      [text]="t('motion.drag.text')"
+    >
+      <div
+        class="media-motion__board"
+        txDragScroll
+        [class.media-motion__board--dragging]="isDragging()"
+        (dragStart)="isDragging.set(true)"
+        (dragEnd)="isDragging.set(false)"
+      >
+        @for (stage of stages; track stage.key) {
+          <tx-card class="media-motion__column" [title]="t('motion.drag.stages.' + stage.key)">
+            <div class="media-motion__column-body">
+              <span class="media-motion__hint">
+                {{ t('motion.drag.deals', { count: stage.deals }) }}
+              </span>
+              <button txButton outlined size="small" (click)="openedStage.set(stage.key)">
+                {{ t('motion.drag.open') }}
+              </button>
+            </div>
+          </tx-card>
+        }
+      </div>
+      <p class="media-motion__hint">
+        @if (openedStage(); as stage) {
+          {{ t('motion.drag.opened', { stage: t('motion.drag.stages.' + stage) }) }}
+        } @else {
+          {{ t('motion.drag.idle') }}
+        }
+      </p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-motion__section"
+      anchor="analog-clock"
+      [title]="t('motion.clock.title')"
+      [text]="t('motion.clock.text')"
+    >
+      <div class="media-motion__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.seconds')"
+          [ngModel]="showSeconds()"
+          (ngModelChange)="showSeconds.set($event)"
+        />
+      </div>
+      <div class="media-motion__clocks">
+        @for (clock of clocks; track clock.key) {
+          <div class="media-motion__clock">
+            <tx-analog-clock
+              class="media-motion__clock-face"
+              [timezone]="clock.timezone"
+              [showSeconds]="showSeconds()"
+              [ariaLabel]="t('motion.clock.cities.' + clock.key)"
+            />
+            <span class="media-motion__mascot-label">{{
+              t('motion.clock.cities.' + clock.key)
+            }}</span>
+          </div>
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-motion__section"
+      anchor="countdown"
+      [title]="t('motion.countdown.title')"
+      [text]="t('motion.countdown.text')"
+    >
+      <div class="media-motion__timers">
+        <div class="media-motion__timer">
+          <span class="media-motion__hint">{{ t('motion.countdown.offer') }}</span>
+          <tx-countdown class="media-motion__time" [target]="offerEnds()" />
+          <button txButton text size="small" icon="refresh" (click)="resetOffer()">
+            {{ t('actions.reset') }}
+          </button>
+        </div>
+        <div class="media-motion__timer">
+          <span class="media-motion__hint">{{ t('motion.countdown.hold') }}</span>
+          @if (timerDone()) {
+            <span class="media-motion__done">{{ t('motion.countdown.released') }}</span>
+          } @else {
+            @for (run of timerRuns(); track run) {
+              <tx-countdown
+                class="media-motion__time"
+                [value]="shortTimer"
+                [suffix]="t('motion.countdown.seconds')"
+                [endingSoon]="endingSoon"
+                [paused]="paused()"
+                (completed)="timerDone.set(true)"
+              />
+            }
+          }
+          <div class="media-motion__actions">
+            <button
+              txButton
+              text
+              size="small"
+              [icon]="paused() ? 'play' : 'pause'"
+              [disabled]="timerDone()"
+              (click)="togglePause()"
+            >
+              {{ paused() ? t('motion.countdown.resume') : t('motion.countdown.pause') }}
+            </button>
+            <button txButton text size="small" icon="replay" (click)="restartTimer()">
+              {{ t('motion.countdown.restart') }}
+            </button>
+          </div>
+        </div>
+        <div class="media-motion__timer">
+          <span class="media-motion__hint">{{ t('motion.countdown.trial') }}</span>
+          <tx-countdown
+            class="media-motion__time"
+            unit="days"
+            [value]="12"
+            [suffix]="t('motion.countdown.days')"
+          />
+        </div>
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

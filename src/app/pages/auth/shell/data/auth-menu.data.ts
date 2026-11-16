@@ -65,6 +65,18 @@ export const AUTH_MENU: readonly AuthMenuSection[] = [
     ],
   },
   {
+    key: 'components',
+    items: [
+      { key: 'componentsForms', icon: 'list', route: '/components/forms' },
+      { key: 'componentsButtons', icon: 'bars', route: '/components/buttons' },
+      { key: 'componentsData', icon: 'table', route: '/components/data' },
+      { key: 'componentsFeedback', icon: 'bell', route: '/components/feedback' },
+      { key: 'componentsMedia', icon: 'image', route: '/components/media' },
+      { key: 'componentsCharts', icon: 'chart-bar', route: '/components/charts' },
+      { key: 'componentsUtilities', icon: 'wrench', route: '/components/utilities' },
+    ],
+  },
+  {
     key: 'system',
     items: [
       { key: 'errorPage', icon: 'exclamation-triangle', route: '/error' },

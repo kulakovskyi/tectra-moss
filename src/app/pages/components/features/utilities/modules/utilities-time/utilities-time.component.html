@@ -1,0 +1,155 @@
+<section *transloco="let t; prefix: 'mossGalleryUtilities'" id="time" class="utilities-time">
+  <h2 class="utilities-time__title">{{ t('families.time') }}</h2>
+  <div class="utilities-time__grid">
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="clock"
+      [title]="t('time.clock.title')"
+      [text]="t('time.clock.text')"
+    >
+      <div class="utilities-time__row">
+        <span class="utilities-time__big">{{ now() | txDate: timeFormat }}</span>
+        <span class="utilities-time__hint">{{ t('time.clock.now') }}</span>
+      </div>
+      <div class="utilities-time__row">
+        <button txButton size="small" icon="stopwatch" (click)="startOffer()">
+          {{ t('time.clock.start') }}
+        </button>
+        @if (offerEnds() !== null) {
+          <tx-pill
+            dot
+            [tone]="offerTone()"
+            [value]="
+              offer.isExpired()
+                ? t('time.clock.expired')
+                : t('time.clock.left', { seconds: offerSeconds() })
+            "
+          />
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="debounce-input"
+      [title]="t('time.debounce.title')"
+      [text]="t('time.debounce.text')"
+    >
+      <tx-field [label]="t('time.debounce.label')">
+        <input
+          txInput
+          fluid
+          txDebounceInput
+          [debounceTime]="debounceMs"
+          [placeholder]="t('placeholders.company')"
+          (input)="countKeystroke()"
+          (debounceValue)="runSearch($event)"
+        />
+      </tx-field>
+      <p class="utilities-time__hint">
+        {{ t('time.debounce.counts', { keys: keystrokes(), searches: searches() }) }}
+      </p>
+      @if (debounced()) {
+        <p class="utilities-time__hint">{{ t('time.debounce.last', { value: debounced() }) }}</p>
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="polling"
+      [title]="t('time.poll.title')"
+      [text]="t('time.poll.text')"
+    >
+      <div class="utilities-time__row">
+        <button txButton size="small" icon="download" [loading]="polling()" (click)="startExport()">
+          {{ t('time.poll.start') }}
+        </button>
+        @if (job(); as current) {
+          <span class="utilities-time__hint">
+            {{
+              current.done
+                ? t('time.poll.done', { requests: requests() })
+                : t('time.poll.running', { requests: requests() })
+            }}
+          </span>
+        }
+      </div>
+      <tx-progress-bar
+        showValue
+        [value]="job()?.progress ?? 0"
+        [ariaLabel]="t('time.poll.title')"
+      />
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="stream"
+      [title]="t('time.stream.title')"
+      [text]="t('time.stream.text')"
+    >
+      <div class="utilities-time__row">
+        <button
+          txButton
+          size="small"
+          icon="sparkles"
+          [loading]="streaming()"
+          (click)="streamAnswer()"
+        >
+          {{ t('time.stream.ask') }}
+        </button>
+      </div>
+      <tx-card>
+        <p class="utilities-time__answer" aria-live="polite">
+          {{ answer() || t('time.stream.empty') }}
+        </p>
+      </tx-card>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="title"
+      [title]="t('time.title.title')"
+      [text]="t('time.title.text')"
+    >
+      <div class="utilities-time__row">
+        <button txButton size="small" icon="pen-line" (click)="changeTitle()">
+          {{ t('time.title.change') }}
+        </button>
+        <button
+          txButton
+          text
+          size="small"
+          icon="undo"
+          [disabled]="!titleChanged()"
+          (click)="resetTitle()"
+        >
+          {{ t('actions.reset') }}
+        </button>
+      </div>
+      <p class="utilities-time__hint">{{ t('time.title.hint') }}</p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="go-back"
+      [title]="t('time.goBack.title')"
+      [text]="t('time.goBack.text')"
+    >
+      <div class="utilities-time__row">
+        <button txButton outlined size="small" icon="arrow-left" txGoBack="/components/charts">
+          {{ t('time.goBack.back') }}
+        </button>
+      </div>
+      <p class="utilities-time__hint">{{ t('time.goBack.hint') }}</p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-time__section"
+      anchor="scrolling"
+      [title]="t('time.scrolling.title')"
+      [text]="t('time.scrolling.text')"
+    >
+      <p class="utilities-time__hint">{{ t('time.scrolling.hint') }}</p>
+    </moss-gallery-section>
+  </div>
+</section>

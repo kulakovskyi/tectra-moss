@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.gallery-media {
+  @apply grid gap-8;
+}
+
+.gallery-media__index {
+  @apply -mt-4 flex flex-wrap gap-2;
+}

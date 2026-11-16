@@ -51,5 +51,13 @@
   "developers": "API-ключі",
   "auditLog": "Журнал змін",
   "profileSecurity": "Двоетапний вхід",
-  "profileSessions": "Активні сеанси"
+  "profileSessions": "Активні сеанси",
+  "components": "Компоненти",
+  "componentsForms": "Форми",
+  "componentsButtons": "Кнопки й меню",
+  "componentsData": "Дані",
+  "componentsFeedback": "Зворотний зв’язок",
+  "componentsMedia": "Медіа й інше",
+  "componentsCharts": "Графіки",
+  "componentsUtilities": "Утиліти"
 }

@@ -1,0 +1,49 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-6;
+}
+
+.gallery-buttons-actions__row {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.gallery-buttons-actions__dials {
+  @apply grid gap-4 sm:grid-cols-3;
+}
+
+.gallery-buttons-actions__stage {
+  @apply relative h-64 rounded-lg border border-dashed border-border p-3;
+}
+
+.gallery-buttons-actions__stage-label {
+  @apply text-sm text-muted;
+}
+
+.gallery-buttons-actions__dial--bottom {
+  @apply absolute bottom-4 left-1/2 -translate-x-1/2;
+}
+
+.gallery-buttons-actions__dial--center {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+.gallery-buttons-actions__dial--corner {
+  @apply absolute right-4 bottom-4;
+}
+
+.gallery-buttons-actions__record {
+  @apply flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-4;
+}
+
+.gallery-buttons-actions__record-head {
+  @apply flex min-w-0 flex-wrap items-center gap-2;
+}
+
+.gallery-buttons-actions__record-title {
+  @apply font-semibold;
+}
+
+.gallery-buttons-actions__record-actions {
+  @apply flex items-center gap-2;
+}

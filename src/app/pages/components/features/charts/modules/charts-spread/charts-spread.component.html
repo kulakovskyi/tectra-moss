@@ -1,0 +1,169 @@
+<section *transloco="let t; prefix: 'mossGalleryCharts'" id="spread" class="charts-spread">
+  <h2 class="charts-spread__title">{{ t('families.spread') }}</h2>
+  <div class="charts-spread__grid">
+    <moss-gallery-section
+      class="charts-spread__section"
+      anchor="scatter-chart"
+      [title]="t('spread.scatter.title')"
+      [text]="t('spread.scatter.text')"
+    >
+      <div class="charts-spread__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.trendLine')"
+          [ngModel]="trendLine()"
+          (ngModelChange)="trendLine.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-scatter-chart
+          legendPosition="top"
+          legendAlign="end"
+          xValueFormat="integer"
+          sizeFormat="integer"
+          [trendLine]="trendLine()"
+          [height]="height"
+          [series]="deals()"
+          [annotations]="dealAnnotations()"
+          [valueFormat]="moneyFormat()"
+          [xAxisTitle]="t('spread.scatter.cycle')"
+          [yAxisTitle]="t('spread.scatter.amount')"
+          [sizeLabel]="t('spread.scatter.meetings')"
+          [ariaLabel]="t('spread.scatter.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-spread__section"
+      anchor="candlestick-chart"
+      [title]="t('spread.candlestick.title')"
+      [text]="t('spread.candlestick.text')"
+    >
+      <div class="charts-spread__options">
+        <tx-tabs
+          size="small"
+          [tabs]="candleTabs()"
+          [value]="candleVariant()"
+          [ariaLabel]="t('options.variant')"
+          (valueChange)="changeCandleVariant($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.volume')"
+          [ngModel]="volume()"
+          (ngModelChange)="volume.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-candlestick-chart
+          volumeFormat="integer"
+          [variant]="candleVariant()"
+          [showVolume]="volume()"
+          [height]="height"
+          [data]="candles()"
+          [valueFormat]="moneyFormat()"
+          [yAxisTitle]="t('spread.candlestick.axis')"
+          [ariaLabel]="t('spread.candlestick.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-spread__section"
+      anchor="boxplot-chart"
+      [title]="t('spread.boxplot.title')"
+      [text]="t('spread.boxplot.text')"
+    >
+      <div class="charts-spread__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.outliers')"
+          [ngModel]="outliers()"
+          (ngModelChange)="outliers.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-boxplot-chart
+          legendPosition="top"
+          legendAlign="end"
+          valueFormat="number"
+          [showOutliers]="outliers()"
+          [height]="height"
+          [series]="responseTimes()"
+          [categories]="channels()"
+          [yAxisTitle]="t('spread.boxplot.hours')"
+          [ariaLabel]="t('spread.boxplot.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-spread__section"
+      anchor="radar-chart"
+      [title]="t('spread.radar.title')"
+      [text]="t('spread.radar.text')"
+    >
+      <div class="charts-spread__options">
+        <tx-tabs
+          size="small"
+          [tabs]="radarTabs()"
+          [value]="radarShape()"
+          [ariaLabel]="t('options.shape')"
+          (valueChange)="changeRadarShape($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.fill')"
+          [ngModel]="radarFill()"
+          (ngModelChange)="radarFill.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-radar-chart
+          markers
+          legendPosition="bottom"
+          valueFormat="integer"
+          [shape]="radarShape()"
+          [fill]="radarFill()"
+          [min]="0"
+          [max]="skillMax"
+          [rings]="5"
+          [height]="height"
+          [series]="skillSeries()"
+          [categories]="skills()"
+          [ariaLabel]="t('spread.radar.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-spread__section charts-spread__section--wide"
+      anchor="heatmap"
+      [title]="t('spread.heatmap.title')"
+      [text]="t('spread.heatmap.text')"
+    >
+      @defer (on viewport) {
+        <tx-heatmap
+          [groups]="heatmapGroups()"
+          [rows]="heatmapRows()"
+          [legend]="heatmapLegend()"
+          [scaleSteps]="heatmapSteps"
+          [scaleMin]="0"
+          [scaleMax]="heatmapMax"
+          [labels]="heatmapLabels()"
+        />
+      } @placeholder {
+        <tx-skeleton height="16rem" />
+      }
+    </moss-gallery-section>
+  </div>
+</section>

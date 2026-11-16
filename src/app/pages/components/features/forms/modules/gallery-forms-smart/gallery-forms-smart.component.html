@@ -1,0 +1,87 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="chips"
+    [title]="t('smart.chips.title')"
+    [text]="t('smart.chips.text')"
+  >
+    <div class="gallery-forms-smart__grid">
+      <tx-field [label]="t('smart.chips.keywords')" [hint]="t('smart.chips.keywordsHint')">
+        <tx-chips-input
+          showClear
+          [max]="6"
+          [placeholder]="t('placeholders.keyword')"
+          [ariaLabel]="t('smart.chips.keywords')"
+          [(ngModel)]="keywords"
+        />
+      </tx-field>
+      <tx-field [label]="t('smart.chips.emails')" [hint]="t('smart.chips.emailsHint')">
+        <tx-chips-input
+          separator=","
+          addOnBlur
+          [itemPattern]="emailPattern"
+          [placeholder]="t('placeholders.email')"
+          [ariaLabel]="t('smart.chips.emails')"
+          [(ngModel)]="recipients"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="mentions"
+    [title]="t('smart.mentions.title')"
+    [text]="t('smart.mentions.text')"
+  >
+    <div class="gallery-forms-smart__split">
+      <tx-field [label]="t('smart.mentions.comment')">
+        <tx-mention-textarea
+          autoResize
+          [lines]="3"
+          [suggestions]="mentionPeople"
+          [placeholder]="t('placeholders.comment')"
+          [ariaLabel]="t('smart.mentions.comment')"
+          [(ngModel)]="comment"
+          (mentionsChange)="mentioned.set($event)"
+        />
+      </tx-field>
+      <p class="gallery-forms-smart__value">
+        @if (mentionedNames(); as names) {
+          {{ t('smart.mentions.mentioned', { names }) }}
+        } @else {
+          {{ t('smart.mentions.nobody') }}
+        }
+      </p>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="suggestions"
+    [title]="t('smart.suggestions.title')"
+    [text]="t('smart.suggestions.text')"
+  >
+    <div class="gallery-forms-smart__split">
+      <div class="gallery-forms-smart__stack">
+        <tx-field [label]="t('smart.suggestions.email')" [hint]="t('smart.suggestions.emailHint')">
+          <input
+            txInput
+            fluid
+            type="email"
+            autocomplete="off"
+            [placeholder]="t('placeholders.email')"
+            [(ngModel)]="email"
+          />
+        </tx-field>
+        <tx-email-suggestion [value]="email()" (applied)="email.set($event)" />
+      </div>
+      <tx-field [label]="t('smart.suggestions.domains')">
+        <tx-list-input
+          type="domain"
+          [rows]="4"
+          [placeholder]="t('placeholders.domains')"
+          [ariaLabel]="t('smart.suggestions.domains')"
+          [(text)]="domainsText"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+</ng-container>

@@ -1,0 +1,45 @@
+@reference "#moss-tailwind";
+
+.charts-trends {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.charts-trends__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.charts-trends__grid {
+  @apply grid gap-6 xl:grid-cols-2;
+}
+
+.charts-trends__section {
+  @apply min-w-0;
+}
+
+.charts-trends__section--wide {
+  @apply xl:col-span-2;
+}
+
+.charts-trends__options {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+
+.charts-trends__note {
+  @apply m-0 text-sm text-muted;
+}
+
+.charts-trends__sparklines {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-5;
+}
+
+.charts-trends__sparkline {
+  @apply grid gap-2 rounded-lg border border-border p-4;
+}
+
+.charts-trends__sparkline-label {
+  @apply text-sm text-muted;
+}
+
+.charts-trends__sparkline-chart {
+  @apply block h-10 w-full;
+}

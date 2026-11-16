@@ -1,0 +1,53 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid min-w-0 gap-6;
+}
+
+.gallery-data-sequences__grid {
+  @apply grid min-w-0 gap-6 md:grid-cols-3;
+}
+
+.gallery-data-sequences__example {
+  @apply grid min-w-0 content-start gap-3;
+}
+
+.gallery-data-sequences__label {
+  @apply m-0 text-sm font-semibold;
+}
+
+.gallery-data-sequences__event {
+  @apply block font-medium;
+}
+
+.gallery-data-sequences__date {
+  @apply text-sm text-muted;
+}
+
+.gallery-data-sequences__marker {
+  @apply inline-flex size-8 items-center justify-center rounded-full bg-primary-soft text-sm text-primary-soft-text;
+}
+
+.gallery-data-sequences__bar {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.gallery-data-sequences__scroller {
+  @apply block rounded-md border border-border;
+}
+
+.gallery-data-sequences__row {
+  @apply flex h-12 items-center gap-3 px-3;
+}
+
+.gallery-data-sequences__row--odd {
+  @apply bg-hover;
+}
+
+.gallery-data-sequences__number {
+  @apply w-14 text-end text-sm text-muted tabular-nums;
+}
+
+.gallery-data-sequences__text {
+  @apply truncate text-sm;
+}

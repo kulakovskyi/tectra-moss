@@ -1,0 +1,236 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="labels"
+    [title]="t('layout.labels.title')"
+    [text]="t('layout.labels.text')"
+  >
+    <div class="gallery-forms-layout__grid">
+      <div class="gallery-forms-layout__stack">
+        <tx-label for="gallery-label-basic">{{ t('layout.labels.basic') }}</tx-label>
+        <input txInput fluid id="gallery-label-basic" [placeholder]="t('placeholders.company')" />
+      </div>
+      <div class="gallery-forms-layout__stack">
+        <tx-label for="gallery-label-required" required [tooltip]="t('layout.labels.tooltip')">
+          {{ t('layout.labels.required') }}
+        </tx-label>
+        <input txInput fluid id="gallery-label-required" [placeholder]="t('placeholders.email')" />
+      </div>
+      <div class="gallery-forms-layout__stack">
+        <tx-label for="gallery-label-subtle" subtle>{{ t('layout.labels.subtle') }}</tx-label>
+        <input txInput fluid id="gallery-label-subtle" [placeholder]="t('placeholders.phone')" />
+      </div>
+      <tx-float-label>
+        <input txInput fluid id="gallery-float-over" />
+        <label for="gallery-float-over">{{ t('layout.labels.floatOver') }}</label>
+      </tx-float-label>
+      <tx-float-label variant="in">
+        <input txInput fluid id="gallery-float-in" [value]="t('samples.name')" />
+        <label for="gallery-float-in">{{ t('layout.labels.floatIn') }}</label>
+      </tx-float-label>
+      <tx-float-label variant="on">
+        <input txInput fluid id="gallery-float-on" />
+        <label for="gallery-float-on">{{ t('layout.labels.floatOn') }}</label>
+      </tx-float-label>
+      <tx-ifta-label>
+        <tx-input-number
+          fluid
+          mode="currency"
+          currency="USD"
+          inputId="gallery-ifta-amount"
+          [placeholder]="t('placeholders.budget')"
+          [(ngModel)]="price"
+        />
+        <label for="gallery-ifta-amount">{{ t('layout.labels.ifta') }}</label>
+      </tx-ifta-label>
+      <tx-ifta-label>
+        <input
+          txInput
+          fluid
+          variant="filled"
+          id="gallery-ifta-note"
+          [placeholder]="t('placeholders.optional')"
+        />
+        <label for="gallery-ifta-note">{{ t('layout.labels.iftaFilled') }}</label>
+      </tx-ifta-label>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="groups"
+    [title]="t('layout.groups.title')"
+    [text]="t('layout.groups.text')"
+  >
+    <div class="gallery-forms-layout__grid">
+      <tx-field [label]="t('layout.groups.website')">
+        <tx-input-group fluid>
+          <tx-input-group-addon>{{ t('layout.groups.protocol') }}</tx-input-group-addon>
+          <input txInput [placeholder]="t('placeholders.website')" />
+        </tx-input-group>
+      </tx-field>
+      <tx-field [label]="t('layout.groups.price')">
+        <tx-input-group fluid>
+          <tx-input-group-addon>{{ t('layout.groups.currency') }}</tx-input-group-addon>
+          <input txInput txKeyFilter="money" [placeholder]="t('placeholders.price')" />
+          <tx-input-group-addon>{{ t('layout.groups.cents') }}</tx-input-group-addon>
+        </tx-input-group>
+      </tx-field>
+      <tx-field [label]="t('layout.groups.searchButton')">
+        <tx-input-group fluid>
+          <input txInput [placeholder]="t('placeholders.search')" [(ngModel)]="search" />
+          <button
+            txButton
+            type="button"
+            icon="search"
+            [attr.aria-label]="t('layout.groups.searchButton')"
+            (click)="searched.set(search())"
+          ></button>
+        </tx-input-group>
+      </tx-field>
+      <tx-field [label]="t('layout.groups.icon')">
+        <tx-icon-field fluid>
+          <tx-input-icon icon="search" />
+          <input txInput [placeholder]="t('placeholders.search')" [(ngModel)]="search" />
+          <tx-input-clear />
+        </tx-icon-field>
+      </tx-field>
+      <tx-field [label]="t('layout.groups.iconEnd')">
+        <tx-icon-field fluid>
+          <input txInput type="email" [placeholder]="t('placeholders.email')" />
+          <tx-input-icon icon="envelope" position="end" />
+        </tx-icon-field>
+      </tx-field>
+      <tx-field [label]="t('layout.groups.copy')">
+        <tx-icon-field fluid>
+          <tx-input-icon icon="link" />
+          <input
+            txInput
+            readonly
+            [value]="t('samples.inviteLink')"
+            [placeholder]="t('placeholders.website')"
+          />
+          <tx-input-copy />
+        </tx-icon-field>
+      </tx-field>
+    </div>
+    @if (searched()) {
+      <p class="gallery-forms-layout__value">
+        {{ t('layout.groups.searched', { query: searched() }) }}
+      </p>
+    }
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="field-states"
+    [title]="t('layout.field.title')"
+    [text]="t('layout.field.text')"
+  >
+    <div class="gallery-forms-layout__grid">
+      <tx-field [label]="t('layout.field.hint')" [hint]="t('layout.field.hintText')">
+        <input txInput fluid [placeholder]="t('placeholders.workspace')" />
+      </tx-field>
+      <tx-field [label]="t('layout.field.required')" required showImmediately>
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.company')"
+          [formControl]="requiredControl"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.error')" showImmediately>
+        <input
+          txInput
+          fluid
+          type="email"
+          [placeholder]="t('placeholders.email')"
+          [formControl]="emailControl"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.success')" [successText]="t('layout.field.successText')">
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.handle')"
+          [formControl]="handleControl"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.tooltip')" [tooltip]="t('layout.field.tooltipText')">
+        <input txInput fluid [placeholder]="t('placeholders.taxId')" />
+      </tx-field>
+      <tx-field [label]="t('layout.field.disabled')">
+        <input
+          txInput
+          fluid
+          disabled
+          [value]="t('samples.otherCompany')"
+          [placeholder]="t('placeholders.company')"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.readonly')">
+        <input
+          txInput
+          fluid
+          readonly
+          [value]="t('samples.account')"
+          [placeholder]="t('placeholders.account')"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.invalid')" [errorText]="t('layout.field.invalidText')">
+        <input
+          txInput
+          fluid
+          invalid
+          [value]="t('samples.badPhone')"
+          [placeholder]="t('placeholders.phone')"
+        />
+      </tx-field>
+      <tx-field [label]="t('layout.field.loading')" [hint]="t('layout.field.loadingText')">
+        <tx-select loading [options]="stageOptions()" [placeholder]="t('placeholders.loading')" />
+      </tx-field>
+    </div>
+    <div class="gallery-forms-layout__horizontal">
+      <tx-field layout="horizontal" [label]="t('layout.field.horizontalName')">
+        <input txInput fluid [placeholder]="t('placeholders.workspace')" />
+      </tx-field>
+      <tx-field
+        layout="horizontal"
+        [label]="t('layout.field.horizontalStage')"
+        [hint]="t('layout.field.horizontalHint')"
+      >
+        <tx-select [options]="stageOptions()" [placeholder]="t('placeholders.stage')" />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="fieldset"
+    [title]="t('layout.fieldset.title')"
+    [text]="t('layout.fieldset.text')"
+  >
+    <div class="gallery-forms-layout__split">
+      <tx-fieldset [legend]="t('layout.fieldset.contact')">
+        <div class="gallery-forms-layout__stack">
+          <tx-field [label]="t('layout.fieldset.name')">
+            <input txInput fluid [placeholder]="t('placeholders.name')" />
+          </tx-field>
+          <tx-field [label]="t('layout.fieldset.email')">
+            <input txInput fluid type="email" [placeholder]="t('placeholders.email')" />
+          </tx-field>
+        </div>
+      </tx-fieldset>
+      <tx-fieldset
+        toggleable
+        [legend]="t('layout.fieldset.billing')"
+        [(collapsed)]="isAddressCollapsed"
+      >
+        <div class="gallery-forms-layout__stack">
+          <tx-field [label]="t('layout.fieldset.street')">
+            <input txInput fluid [placeholder]="t('placeholders.street')" />
+          </tx-field>
+          <tx-field [label]="t('layout.fieldset.city')">
+            <input txInput fluid [placeholder]="t('placeholders.city')" />
+          </tx-field>
+        </div>
+      </tx-fieldset>
+    </div>
+  </moss-gallery-section>
+</ng-container>

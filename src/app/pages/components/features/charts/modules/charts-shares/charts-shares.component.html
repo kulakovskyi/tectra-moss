@@ -1,0 +1,258 @@
+<section *transloco="let t; prefix: 'mossGalleryCharts'" id="shares" class="charts-shares">
+  <h2 class="charts-shares__title">{{ t('families.shares') }}</h2>
+  <div class="charts-shares__grid">
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="pie-chart"
+      [title]="t('shares.pie.title')"
+      [text]="t('shares.pie.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-tabs
+          size="small"
+          [tabs]="pieTabs()"
+          [value]="pieMode()"
+          [ariaLabel]="t('options.shape')"
+          (valueChange)="changePieMode($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-pie-chart
+          legendValues
+          [legendPosition]="legendPosition()"
+          chartWidth="100%"
+          [chartHeight]="height"
+          [donutSize]="donutSize()"
+          [startAngle]="startAngle()"
+          [endAngle]="endAngle()"
+          [showDataLabels]="pieMode() === 'pie'"
+          [pieData]="sources()"
+          [totalLabel]="t('shares.pie.total')"
+          [totalFormatter]="moneyFormat()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('shares.pie.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="radial-bar"
+      [title]="t('shares.radial.title')"
+      [text]="t('shares.radial.text')"
+    >
+      @defer (on viewport) {
+        <tx-radial-bar
+          legendValues
+          [legendPosition]="legendPosition()"
+          valueFormat="integer"
+          [height]="height"
+          [items]="winRates()"
+          [totalLabel]="t('shares.radial.average')"
+          [ariaLabel]="t('shares.radial.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="gauge"
+      [title]="t('shares.gauge.title')"
+      [text]="t('shares.gauge.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-tabs
+          size="small"
+          [tabs]="gaugeTabs()"
+          [value]="gaugeMode()"
+          [ariaLabel]="t('options.gauge')"
+          (valueChange)="changeGaugeMode($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        @if (gaugeMode() === 'arc') {
+          <tx-gauge
+            tone="success"
+            [needle]="false"
+            [height]="height"
+            [value]="quotaAchieved"
+            [max]="quotaTarget"
+            [label]="t('shares.gauge.quota')"
+            [valueFormat]="moneyFormat()"
+            [ariaLabel]="t('shares.gauge.quota')"
+          />
+        } @else {
+          <tx-gauge
+            needle
+            [height]="height"
+            [value]="healthScore"
+            [max]="100"
+            [bands]="healthBands()"
+            [label]="t('shares.gauge.score')"
+            valueFormat="integer"
+            [ariaLabel]="t('shares.gauge.score')"
+          />
+        }
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="funnel-chart"
+      [title]="t('shares.funnel.title')"
+      [text]="t('shares.funnel.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.conversion')"
+          [ngModel]="conversion()"
+          (ngModelChange)="conversion.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.colorful')"
+          [ngModel]="colorful()"
+          (ngModelChange)="colorful.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-funnel-chart
+          valueFormat="integer"
+          [showConversion]="conversion()"
+          [colorful]="colorful()"
+          [height]="height"
+          [items]="funnel()"
+          [ariaLabel]="t('shares.funnel.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="bar-list"
+      [title]="t('shares.barList.title')"
+      [text]="t('shares.barList.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.topFive')"
+          [ngModel]="topOnly()"
+          (ngModelChange)="topOnly.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-bar-list
+          [items]="companies()"
+          [limit]="companiesLimit()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('shares.barList.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="segmented-bar"
+      [title]="t('shares.segmented.title')"
+      [text]="t('shares.segmented.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.percent')"
+          [ngModel]="showPercent()"
+          (ngModelChange)="showPercent.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <div class="charts-shares__bars">
+          <tx-segmented-bar
+            size="large"
+            valueFormat="integer"
+            [showPercent]="showPercent()"
+            [showValue]="!showPercent()"
+            [items]="dealSizes()"
+            [ariaLabel]="t('shares.segmented.title')"
+          />
+          <tx-segmented-bar
+            size="small"
+            valueFormat="integer"
+            [showLegend]="false"
+            [items]="dealSizes()"
+            [ariaLabel]="t('shares.segmented.compact')"
+          />
+        </div>
+      } @placeholder {
+        <tx-skeleton height="6rem" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="treemap"
+      [title]="t('shares.treemap.title')"
+      [text]="t('shares.treemap.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.values')"
+          [ngModel]="treemapValues()"
+          (ngModelChange)="treemapValues.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-treemap
+          [showValues]="treemapValues()"
+          [height]="height"
+          [items]="spend()"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('shares.treemap.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-shares__section"
+      anchor="sunburst-chart"
+      [title]="t('shares.sunburst.title')"
+      [text]="t('shares.sunburst.text')"
+    >
+      <div class="charts-shares__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.labels')"
+          [ngModel]="sunburstLabels()"
+          (ngModelChange)="sunburstLabels.set($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-sunburst-chart
+          drill
+          [showLabels]="sunburstLabels()"
+          [height]="height"
+          [data]="regionProducts()"
+          [totalLabel]="t('shares.sunburst.total')"
+          [valueFormat]="moneyFormat()"
+          [ariaLabel]="t('shares.sunburst.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+  </div>
+</section>

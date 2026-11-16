@@ -1,0 +1,136 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="checkbox"
+    [title]="t('choices.checkbox.title')"
+    [text]="t('choices.checkbox.text')"
+  >
+    <div class="gallery-forms-choices__grid">
+      <div class="gallery-forms-choices__stack">
+        <tx-checkbox binary [label]="t('choices.checkbox.terms')" [(ngModel)]="agreed" />
+        <tx-checkbox
+          binary
+          [label]="t('choices.checkbox.digest')"
+          [description]="t('choices.checkbox.digestText')"
+          [(ngModel)]="digest"
+        />
+        <tx-checkbox binary [label]="t('choices.checkbox.partial')" [(indeterminate)]="isPartial" />
+        <tx-checkbox binary disabled [label]="t('choices.checkbox.disabled')" [ngModel]="true" />
+        <tx-checkbox binary invalid [label]="t('choices.checkbox.invalid')" />
+      </div>
+      <tx-field [label]="t('choices.checkbox.group')">
+        <tx-checkbox-group
+          selectAll
+          [selectAllLabel]="t('choices.checkbox.selectAll')"
+          [ariaLabel]="t('choices.checkbox.group')"
+          [(ngModel)]="selectedChannels"
+        >
+          @for (channel of channels; track channel) {
+            <tx-checkbox [value]="channel" [label]="t('options.channels.' + channel)" />
+          }
+        </tx-checkbox-group>
+      </tx-field>
+      <div class="gallery-forms-choices__stack">
+        <tx-checkbox binary size="small" [label]="t('choices.checkbox.small')" [ngModel]="true" />
+        <tx-checkbox binary [label]="t('choices.checkbox.medium')" [ngModel]="true" />
+        <tx-checkbox binary size="large" [label]="t('choices.checkbox.large')" [ngModel]="true" />
+        <tx-checkbox binary variant="filled" [label]="t('choices.checkbox.filled')" />
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="radio"
+    [title]="t('choices.radio.title')"
+    [text]="t('choices.radio.text')"
+  >
+    <div class="gallery-forms-choices__split">
+      <tx-field [label]="t('choices.radio.frequency')">
+        <tx-radio-group
+          name="gallery-frequency"
+          [ariaLabel]="t('choices.radio.frequency')"
+          [(ngModel)]="frequency"
+        >
+          <tx-radio-button value="daily" [label]="t('choices.radio.daily')" />
+          <tx-radio-button value="weekly" [label]="t('choices.radio.weekly')" />
+          <tx-radio-button value="monthly" [label]="t('choices.radio.monthly')" />
+          <tx-radio-button value="never" disabled [label]="t('choices.radio.never')" />
+        </tx-radio-group>
+      </tx-field>
+      <tx-field [label]="t('choices.radio.plan')">
+        <tx-radio-group
+          name="gallery-plan"
+          orientation="horizontal"
+          [ariaLabel]="t('choices.radio.plan')"
+          [(ngModel)]="plan"
+        >
+          @for (option of plans; track option) {
+            <tx-radio-button
+              tile
+              [value]="option"
+              [label]="t('options.plans.' + option)"
+              [description]="t('choices.radio.prices.' + option)"
+            />
+          }
+        </tx-radio-group>
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="switches"
+    [title]="t('choices.switches.title')"
+    [text]="t('choices.switches.text')"
+  >
+    <div class="gallery-forms-choices__split">
+      <div class="gallery-forms-choices__stack">
+        <tx-toggle-switch
+          [label]="t('choices.switches.autoAssign')"
+          [description]="t('choices.switches.autoAssignText')"
+          [(ngModel)]="autoAssign"
+        />
+        <tx-toggle-switch
+          labelPosition="start"
+          [label]="t('choices.switches.quietHours')"
+          [(ngModel)]="quietHours"
+        />
+        <tx-toggle-switch size="small" [label]="t('choices.switches.small')" [ngModel]="true" />
+        <tx-toggle-switch size="large" [label]="t('choices.switches.large')" [ngModel]="true" />
+        <tx-toggle-switch disabled [label]="t('choices.switches.disabled')" [ngModel]="false" />
+      </div>
+      <div class="gallery-forms-choices__buttons">
+        <tx-toggle-button
+          onIcon="bold"
+          offIcon="bold"
+          [onLabel]="t('choices.switches.bold')"
+          [offLabel]="t('choices.switches.bold')"
+          [(ngModel)]="bold"
+        />
+        <tx-toggle-button
+          onIcon="thumbtack"
+          offIcon="thumbtack"
+          [onLabel]="t('choices.switches.pinned')"
+          [offLabel]="t('choices.switches.pin')"
+          [(ngModel)]="pinned"
+        />
+        <tx-toggle-button
+          onIcon="bell"
+          offIcon="bell-slash"
+          iconPos="right"
+          [onLabel]="t('choices.switches.following')"
+          [offLabel]="t('choices.switches.follow')"
+          [(ngModel)]="following"
+        />
+        <tx-toggle-button
+          size="small"
+          [onLabel]="t('choices.switches.on')"
+          [offLabel]="t('choices.switches.off')"
+        />
+        <tx-toggle-button
+          disabled
+          [onLabel]="t('choices.switches.on')"
+          [offLabel]="t('choices.switches.off')"
+        />
+      </div>
+    </div>
+  </moss-gallery-section>
+</ng-container>

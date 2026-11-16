@@ -1,0 +1,486 @@
+{
+  "title": "Forms",
+  "subtitle": "Every input, picker and toggle in tectra, live. Type, pick and submit to see how each one behaves.",
+  "value": "Value: {{ value }}",
+  "index": {
+    "label": "Jump to a group",
+    "inputs": "Inputs",
+    "selects": "Selects",
+    "pickers": "Pickers",
+    "choices": "Checkboxes and switches",
+    "smart": "Smart text",
+    "layout": "Labels and fields",
+    "live": "Live form"
+  },
+  "inputs": {
+    "text": {
+      "title": "Text input",
+      "text": "txInput styles a plain input: three sizes, a filled variant and every state.",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "filled": "Filled",
+      "disabled": "Disabled",
+      "readonly": "Read only",
+      "invalid": "Invalid",
+      "invalidError": "Enter a full email address."
+    },
+    "textarea": {
+      "title": "Textarea",
+      "text": "Grows with the text, counts characters and can lock its size.",
+      "autoResize": "Grows as you type",
+      "hint": "Up to 160 characters.",
+      "fixed": "Fixed size",
+      "disabled": "Disabled",
+      "disabledValue": "Notes are locked while the deal is under review."
+    },
+    "password": {
+      "title": "Password",
+      "text": "A strength meter, show and hide, a clear button and a generator for tokens.",
+      "meter": "New password",
+      "clear": "Current password",
+      "generator": "API token",
+      "generatorHint": "Press the key button to make a new one.",
+      "generate": "Generate a token",
+      "strength": {
+        "weak": "Weak password",
+        "medium": "Fair password",
+        "strong": "Strong password"
+      }
+    },
+    "numbers": {
+      "title": "Numbers",
+      "text": "Steppers, currency, a suffix and fixed decimals, formatted for the current language.",
+      "seats": "Seats",
+      "budget": "Budget",
+      "discount": "Discount",
+      "weight": "Parcel weight",
+      "weightSuffix": " kg"
+    },
+    "masks": {
+      "title": "Masks and codes",
+      "text": "A mask keeps the format while you type; the code input moves to the next box by itself.",
+      "phone": "Phone",
+      "card": "Card number",
+      "otp": "Sign-in code",
+      "otpHint": "Six digits, numbers only.",
+      "otpDone": "Code complete",
+      "pin": "Hidden PIN"
+    },
+    "keyFilter": {
+      "title": "Key filter",
+      "text": "txKeyFilter blocks the keys a field cannot take, so a wrong character never appears.",
+      "presets": {
+        "pint": "Quantity",
+        "money": "Amount",
+        "alpha": "Initials",
+        "hex": "Colour code"
+      },
+      "hints": {
+        "pint": "Whole numbers only.",
+        "money": "Digits and one decimal point.",
+        "alpha": "Letters only.",
+        "hex": "0–9 and A–F."
+      },
+      "placeholders": {
+        "pint": "12",
+        "money": "1499.90",
+        "alpha": "OH",
+        "hex": "10B981"
+      }
+    }
+  },
+  "selects": {
+    "select": {
+      "title": "Select",
+      "text": "Pick one value: with search, groups, a clear button, loading and disabled states.",
+      "filter": "With search",
+      "basic": "With checkmark",
+      "groups": "Grouped by team",
+      "filled": "Filled",
+      "loading": "Loading",
+      "disabled": "Disabled"
+    },
+    "multiselect": {
+      "title": "Multiselect",
+      "text": "Pick several values as chips or a short list, with an optional limit.",
+      "chips": "Chips",
+      "comma": "Short list with search",
+      "limit": "Up to two",
+      "limitHint": "The list stops after two picks."
+    },
+    "autocomplete": {
+      "title": "Autocomplete",
+      "text": "Suggestions appear as you type; pick one value or collect several.",
+      "single": "Company",
+      "singleHint": "Type “gl” or open the list.",
+      "multiple": "Accounts"
+    },
+    "hierarchy": {
+      "title": "Cascade and tree select",
+      "text": "Choose from nested lists: step through levels or check whole branches.",
+      "cascade": "Office",
+      "path": "Office with full path",
+      "tree": "Department",
+      "treeCheckbox": "Departments"
+    },
+    "listbox": {
+      "title": "Listbox",
+      "text": "A list that stays open: one value, several with checkboxes, or with search.",
+      "single": "Deal stage",
+      "multiple": "Contact channels",
+      "filter": "Owner"
+    },
+    "country": {
+      "title": "Country select",
+      "text": "Countries with flags, names in the current language, one or many.",
+      "single": "Country",
+      "multiple": "Markets"
+    }
+  },
+  "pickers": {
+    "dates": {
+      "title": "Date and time",
+      "text": "A single day, a range, a day with time, time only, a month or an open calendar.",
+      "single": "Close date",
+      "range": "Report period",
+      "dateTime": "Meeting",
+      "time": "Reminder",
+      "month": "Billing month",
+      "disabled": "Disabled",
+      "inline": "Calendar",
+      "rangeValue": "Report covers {{ start }} to {{ end }}.",
+      "rangeEmpty": "Pick a report period to see it here."
+    },
+    "slider": {
+      "title": "Slider",
+      "text": "Drag or use the arrow keys: one value, a range, labelled marks and steps.",
+      "single": "Discount",
+      "range": "Deal size",
+      "marks": "Plan",
+      "steps": "Volume",
+      "disabled": "Disabled",
+      "percent": "{value} %",
+      "money": "${value}"
+    },
+    "knob": {
+      "title": "Knob and rating",
+      "text": "Turn a dial for a value in a range, or give a score in stars.",
+      "quota": "Storage quota",
+      "progress": "Onboarding done",
+      "readonly": "Read only",
+      "gb": "{value} GB",
+      "percent": "{value}%"
+    },
+    "rating": {
+      "basic": "Customer score",
+      "half": "Half stars",
+      "readonly": "Read only",
+      "disabled": "Disabled"
+    },
+    "colors": {
+      "title": "Colours",
+      "text": "A colour picker with presets, a set of swatches for labels and an open picker.",
+      "field": "Brand colour",
+      "swatches": "Label colour",
+      "inline": "Chart colour"
+    },
+    "upload": {
+      "title": "File upload",
+      "text": "Drop a file or browse for one; type and size are checked before anything is sent.",
+      "dropzone": "Contract",
+      "hint": "PDF, PNG or JPG, up to 5 MB",
+      "basic": "Profile photo",
+      "choose": "Choose photo"
+    }
+  },
+  "choices": {
+    "checkbox": {
+      "title": "Checkbox",
+      "text": "Single checks with a description, a mixed state, a group with select all, sizes and states.",
+      "terms": "I agree to the terms",
+      "digest": "Weekly digest",
+      "digestText": "A Monday summary of deals that moved.",
+      "partial": "Some contacts selected",
+      "disabled": "Disabled and checked",
+      "invalid": "Invalid",
+      "group": "Notify me by",
+      "selectAll": "All channels",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "filled": "Filled"
+    },
+    "radio": {
+      "title": "Radio button",
+      "text": "One answer from a few: a plain list or tiles with a short description.",
+      "frequency": "Report frequency",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "never": "Never",
+      "plan": "Plan",
+      "prices": {
+        "starter": "Free for 3 seats",
+        "team": "$12 per seat",
+        "business": "$29 per seat"
+      }
+    },
+    "switches": {
+      "title": "Toggle switch and toggle button",
+      "text": "Switches turn a setting on and off; toggle buttons keep a pressed state.",
+      "autoAssign": "Assign new leads",
+      "autoAssignText": "Round robin across the sales team.",
+      "quietHours": "Quiet hours",
+      "small": "Small",
+      "large": "Large",
+      "disabled": "Disabled",
+      "bold": "Bold",
+      "pin": "Pin",
+      "pinned": "Pinned",
+      "follow": "Follow",
+      "following": "Following",
+      "on": "On",
+      "off": "Off"
+    }
+  },
+  "smart": {
+    "chips": {
+      "title": "Chips input",
+      "text": "Type and press Enter to add a chip; Backspace removes the last one.",
+      "keywords": "Keywords",
+      "keywordsHint": "Up to six keywords.",
+      "emails": "Recipients",
+      "emailsHint": "Separate addresses with a comma. Invalid ones are refused."
+    },
+    "mentions": {
+      "title": "Mentions",
+      "text": "Type @ to mention a teammate; the list filters as you type.",
+      "comment": "Comment",
+      "mentioned": "Mentioned: {{ names }}",
+      "nobody": "Nobody mentioned yet."
+    },
+    "suggestions": {
+      "title": "Email suggestion and list input",
+      "text": "Catches typos in email domains and turns pasted lists into checked items.",
+      "email": "Work email",
+      "emailHint": "Try a typo like gmial.com.",
+      "domains": "Allowed domains"
+    }
+  },
+  "layout": {
+    "labels": {
+      "title": "Labels",
+      "text": "Labels above, inside or floating over the field, with required marks and tooltips.",
+      "basic": "Company",
+      "required": "Work email",
+      "tooltip": "We send the invite to this address.",
+      "subtle": "Phone",
+      "floatOver": "Full name",
+      "floatIn": "Owner",
+      "floatOn": "Job title",
+      "ifta": "Deal value",
+      "iftaFilled": "Note"
+    },
+    "groups": {
+      "title": "Input group and icon field",
+      "text": "Add text, symbols or a button around a field, or an icon, clear and copy inside it.",
+      "website": "Website",
+      "protocol": "https://",
+      "price": "Price",
+      "currency": "$",
+      "cents": ".00",
+      "searchButton": "Search",
+      "icon": "With icon and clear",
+      "iconEnd": "Icon at the end",
+      "copy": "Invite link",
+      "searched": "You searched for “{{ query }}”."
+    },
+    "field": {
+      "title": "Field states",
+      "text": "tx-field adds a label, hint, error or success line to any control.",
+      "hint": "With hint",
+      "hintText": "Shown in the sidebar and in invites.",
+      "required": "Required",
+      "error": "Error",
+      "success": "Success",
+      "successText": "This handle is free.",
+      "tooltip": "With tooltip",
+      "tooltipText": "Your VAT or EIN, as printed on invoices.",
+      "disabled": "Disabled",
+      "readonly": "Read only",
+      "invalid": "Invalid",
+      "invalidText": "Enter the full number with the area code.",
+      "loading": "Loading",
+      "loadingText": "Stages load from your pipeline.",
+      "horizontalName": "Workspace",
+      "horizontalStage": "Default stage",
+      "horizontalHint": "New deals start here."
+    },
+    "fieldset": {
+      "title": "Fieldset",
+      "text": "Group related fields under a legend; a toggleable one folds away.",
+      "contact": "Contact",
+      "billing": "Billing address",
+      "name": "Full name",
+      "email": "Email",
+      "street": "Street",
+      "city": "City"
+    }
+  },
+  "live": {
+    "title": "Live form",
+    "text": "Send an invite: fields check themselves, and Send jumps to the first one that needs a fix.",
+    "fields": {
+      "name": "Full name",
+      "email": "Work email",
+      "role": "Role",
+      "startDate": "Start date",
+      "seats": "Seats",
+      "note": "Personal note",
+      "terms": "The invitee may see every deal in the workspace"
+    },
+    "errors": {
+      "futureDate": "Pick a day after today.",
+      "terms": "Confirm the access to send the invite."
+    },
+    "reset": "Clear form",
+    "submit": "Send invite",
+    "preview": "Invite preview",
+    "emptyName": "New teammate",
+    "emptyEmail": "No email yet",
+    "starts": "Starts {{ date }}",
+    "sent": "Invite sent to {{ name }}."
+  },
+  "options": {
+    "stages": {
+      "lead": "Lead",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "tags": {
+      "enterprise": "Enterprise",
+      "partner": "Partner",
+      "renewal": "Renewal",
+      "upsell": "Upsell",
+      "trial": "Trial",
+      "atRisk": "At risk"
+    },
+    "channels": {
+      "email": "Email",
+      "phone": "Phone",
+      "chat": "Chat",
+      "meeting": "Meeting"
+    },
+    "teams": {
+      "sales": "Sales",
+      "success": "Customer success",
+      "support": "Support"
+    },
+    "roles": {
+      "admin": "Admin",
+      "manager": "Manager",
+      "agent": "Agent",
+      "viewer": "Viewer"
+    },
+    "plans": {
+      "starter": "Starter",
+      "team": "Team",
+      "business": "Business"
+    },
+    "colors": {
+      "emerald": "Emerald",
+      "teal": "Teal",
+      "sky": "Sky",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "pink": "Pink",
+      "orange": "Orange",
+      "amber": "Amber"
+    },
+    "places": {
+      "europe": "Europe",
+      "germany": "Germany",
+      "berlin": "Berlin",
+      "munich": "Munich",
+      "ukraine": "Ukraine",
+      "kyiv": "Kyiv",
+      "lviv": "Lviv",
+      "america": "North America",
+      "usa": "United States",
+      "newYork": "New York",
+      "austin": "Austin",
+      "canada": "Canada",
+      "toronto": "Toronto",
+      "vancouver": "Vancouver"
+    },
+    "departments": {
+      "revenue": "Revenue",
+      "sales": "Sales",
+      "success": "Customer success",
+      "marketing": "Marketing",
+      "product": "Product",
+      "design": "Design",
+      "engineering": "Engineering",
+      "board": "Board"
+    }
+  },
+  "placeholders": {
+    "company": "Acme Corp",
+    "companies": "Add accounts",
+    "email": "anna@company.com",
+    "name": "Olivia Hart",
+    "note": "Called about the renewal, follow up on Friday",
+    "password": "At least 8 characters",
+    "token": "No token yet",
+    "seats": "12",
+    "budget": "$48,500",
+    "discount": "15 %",
+    "weight": "2.75 kg",
+    "phone": "+1 (555) 014-2290",
+    "card": "4242 4242 4242 4242",
+    "owner": "Pick an owner",
+    "stage": "Pick a stage",
+    "assignee": "Pick a teammate",
+    "loading": "Loading stages",
+    "tags": "Add tags",
+    "search": "Search",
+    "office": "Pick an office",
+    "department": "Pick a department",
+    "departments": "Pick departments",
+    "country": "Pick a country",
+    "markets": "Pick markets",
+    "date": "11/24/2026",
+    "period": "11/01/2026 – 11/30/2026",
+    "dateTime": "11/24/2026 14:30",
+    "time": "09:00",
+    "month": "11/26",
+    "color": "#047857",
+    "keyword": "renewal",
+    "comment": "Thanks @Priya Nair, the quote looks right",
+    "domains": "acme.com, northwind.io",
+    "optional": "Optional",
+    "website": "acme.com",
+    "price": "1499",
+    "workspace": "Acme sales team",
+    "handle": "acme-sales",
+    "taxId": "US 12-3456789",
+    "account": "ACC-20418",
+    "street": "221 Market Street",
+    "city": "San Francisco",
+    "role": "Pick a role",
+    "inviteNote": "Welcome aboard, your first pipeline review is on Monday"
+  },
+  "samples": {
+    "company": "Globex",
+    "otherCompany": "Initech",
+    "badEmail": "olivia@acme",
+    "name": "Daniel Reyes",
+    "account": "ACC-20418",
+    "badPhone": "+1 555",
+    "inviteLink": "https://moss.example.com/invite/7f3a"
+  }
+}

@@ -1,0 +1,254 @@
+<section *transloco="let t; prefix: 'mossGalleryMedia'" id="identity" class="media-identity">
+  <h2 class="media-identity__title">{{ t('families.identity') }}</h2>
+  <div class="media-identity__grid">
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="avatar"
+      [title]="t('identity.avatar.title')"
+      [text]="t('identity.avatar.text')"
+    >
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.sizes') }}</span>
+        <div class="media-identity__items">
+          @for (size of avatarSizes; track size) {
+            <tx-avatar name="Olivia Hart" tooltip [size]="size" />
+          }
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.avatar.content') }}</span>
+        <div class="media-identity__items">
+          <tx-avatar size="large" tooltip [name]="people[0].name" [image]="people[0].image" />
+          <tx-avatar size="large" tooltip name="Daniel Reyes" />
+          <tx-avatar size="large" icon="user" [ariaLabel]="t('identity.avatar.guest')" />
+          <tx-avatar size="large" label="+3" [ariaLabel]="t('identity.avatar.more')" />
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.shapes') }}</span>
+        <div class="media-identity__items">
+          @for (person of people; track person.name) {
+            <tx-avatar size="large" shape="square" [name]="person.name" [image]="person.image" />
+          }
+          <tx-avatar size="large" shape="square" name="Acme Corp" tone="orange" />
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.tones') }}</span>
+        <div class="media-identity__items">
+          @for (tone of avatarTones; track tone) {
+            <tx-avatar [tone]="tone" [name]="t('identity.avatar.tones.' + tone)" tooltip />
+          }
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="avatar-group"
+      [title]="t('identity.group.title')"
+      [text]="t('identity.group.text')"
+    >
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.group.members') }}</span>
+        <div class="media-identity__items">
+          <tx-avatar-group
+            tooltips
+            morePopover
+            [max]="teamVisible"
+            [addButton]="invitees().length > 0"
+            [addLabel]="t('identity.group.invite')"
+            [ariaLabel]="t('identity.group.members')"
+            (add)="inviteMember()"
+          >
+            @for (name of team(); track name) {
+              <tx-avatar [name]="name" />
+            }
+          </tx-avatar-group>
+          <button txButton text size="small" icon="undo" (click)="resetTeam()">
+            {{ t('actions.reset') }}
+          </button>
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.group.teams') }}</span>
+        <div class="media-identity__items">
+          <tx-avatar-group size="small" shape="square" [ariaLabel]="t('identity.group.teams')">
+            <tx-avatar tone="green" [name]="t('identity.group.sales')" />
+            <tx-avatar tone="sky" [name]="t('identity.group.success')" />
+            <tx-avatar tone="purple" [name]="t('identity.group.engineering')" />
+          </tx-avatar-group>
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="badge"
+      [title]="t('identity.badge.title')"
+      [text]="t('identity.badge.text')"
+    >
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.severities') }}</span>
+        <div class="media-identity__items">
+          @for (severity of badgeSeverities; track severity; let index = $index) {
+            <tx-badge [severity]="severity" [value]="index + 1" />
+          }
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.sizes') }}</span>
+        <div class="media-identity__items">
+          @for (size of badgeSizes; track size) {
+            <tx-badge severity="danger" value="12" [size]="size" />
+          }
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.badge.overlay') }}</span>
+        <div class="media-identity__items">
+          <tx-overlay-badge
+            severity="danger"
+            [max]="9"
+            [value]="notifications()"
+            [ariaLabel]="t('identity.badge.unread', { count: notifications() })"
+          >
+            <tx-icon name="bell" class="media-identity__bell" />
+          </tx-overlay-badge>
+          <button
+            txButton
+            outlined
+            size="small"
+            icon="inbox"
+            [badge]="notifications()"
+            badgeSeverity="danger"
+          >
+            {{ t('identity.badge.inbox') }}
+          </button>
+          <button txButton text size="small" icon="plus" (click)="addNotification()">
+            {{ t('identity.badge.add') }}
+          </button>
+          <button
+            txButton
+            text
+            size="small"
+            severity="secondary"
+            icon="check"
+            (click)="clearNotifications()"
+          >
+            {{ t('identity.badge.clear') }}
+          </button>
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="chip"
+      [title]="t('identity.chip.title')"
+      [text]="t('identity.chip.text')"
+    >
+      <div class="media-identity__items">
+        @for (chip of chips(); track chip.key) {
+          <tx-chip
+            removable
+            [label]="t('identity.chip.items.' + chip.key)"
+            [icon]="chip.icon"
+            [image]="chip.image"
+            [alt]="t('identity.chip.items.' + chip.key)"
+            [removeLabel]="t('actions.remove')"
+            (removed)="removeChip(chip.key)"
+          />
+        } @empty {
+          <span class="media-identity__hint">{{ t('identity.chip.empty') }}</span>
+        }
+      </div>
+      <div class="media-identity__items">
+        <tx-chip [label]="t('identity.chip.items.plain')" />
+        <button txButton text size="small" icon="undo" (click)="resetChips()">
+          {{ t('actions.reset') }}
+        </button>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="tag"
+      [title]="t('identity.tag.title')"
+      [text]="t('identity.tag.text')"
+    >
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('captions.severities') }}</span>
+        <div class="media-identity__items">
+          @for (severity of tagSeverities; track severity) {
+            <tx-tag [severity]="severity" [value]="t('severities.' + severity)" />
+          }
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.tag.styles') }}</span>
+        <div class="media-identity__items">
+          <tx-tag rounded severity="success" icon="check" [value]="t('identity.tag.paid')" />
+          <tx-tag size="small" severity="info" [value]="t('identity.tag.small')" />
+          <tx-tag size="large" severity="warn" icon="clock" [value]="t('identity.tag.due')" />
+          <tx-tag
+            copyable
+            severity="secondary"
+            value="INV-2026-0142"
+            (copied)="copiedTag.set($event)"
+          />
+        </div>
+      </div>
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.tag.removable') }}</span>
+        <div class="media-identity__items">
+          @for (key of tags(); track key) {
+            <tx-tag
+              removable
+              severity="contrast"
+              [value]="t('identity.tag.items.' + key)"
+              [removeLabel]="t('actions.remove')"
+              (removed)="removeTag(key)"
+            />
+          }
+          <button txButton text size="small" icon="undo" (click)="resetTags()">
+            {{ t('actions.reset') }}
+          </button>
+        </div>
+      </div>
+      @if (copiedTag()) {
+        <span class="media-identity__hint">{{
+          t('identity.tag.copied', { value: copiedTag() })
+        }}</span>
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-identity__section"
+      anchor="pill"
+      [title]="t('identity.pill.title')"
+      [text]="t('identity.pill.text')"
+    >
+      @for (variant of pillVariants; track variant) {
+        <div class="media-identity__row">
+          <span class="media-identity__caption">{{ t('identity.pill.variants.' + variant) }}</span>
+          <div class="media-identity__items">
+            @for (tone of pillTones; track tone) {
+              <tx-pill [tone]="tone" [variant]="variant" [value]="t('tones.' + tone)" />
+            }
+          </div>
+        </div>
+      }
+      <div class="media-identity__row">
+        <span class="media-identity__caption">{{ t('identity.pill.extras') }}</span>
+        <div class="media-identity__items">
+          <tx-pill dot tone="success" [value]="t('identity.pill.online')" />
+          <tx-pill dot tone="warn" [value]="t('identity.pill.away')" />
+          <tx-pill icon="star" tone="help" [value]="t('identity.pill.vip')" />
+          <tx-pill size="small" tone="info" [value]="t('identity.pill.small')" />
+          <tx-pill size="large" tone="primary" [value]="t('identity.pill.large')" />
+        </div>
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

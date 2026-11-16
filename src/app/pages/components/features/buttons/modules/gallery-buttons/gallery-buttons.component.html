@@ -1,0 +1,22 @@
+<section *transloco="let t; prefix: 'mossGalleryButtons'" class="gallery-buttons">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+
+  <nav class="gallery-buttons__index" [attr.aria-label]="t('index.label')">
+    @for (group of groups; track group.key) {
+      <a
+        txButton
+        size="small"
+        severity="secondary"
+        outlined
+        routerLink="."
+        [fragment]="group.anchor"
+      >
+        {{ t('index.' + group.key) }}
+      </a>
+    }
+  </nav>
+
+  <moss-gallery-buttons-variants (action)="announceAction($event)" />
+  <moss-gallery-buttons-actions (action)="announceAction($event)" />
+  <moss-gallery-buttons-menus (action)="announceAction($event)" />
+</section>

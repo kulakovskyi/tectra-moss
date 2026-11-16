@@ -1,0 +1,164 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryFeedback'">
+  <moss-gallery-section
+    anchor="dialog"
+    [title]="t('sections.dialog.title')"
+    [text]="t('sections.dialog.text')"
+  >
+    <div class="gallery-feedback-overlays__row">
+      @for (size of dialogSizes; track size) {
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="window-maximize"
+          (click)="openInvite(size)"
+        >
+          {{ t('dialog.sizes.' + size) }}
+        </button>
+      }
+    </div>
+    <span class="gallery-feedback-overlays__muted" aria-live="polite">
+      {{ lastInvite() ? t('dialog.last', { email: lastInvite() }) : t('dialog.none') }}
+    </span>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="drawer"
+    [title]="t('sections.drawer.title')"
+    [text]="t('sections.drawer.text')"
+  >
+    <div class="gallery-feedback-overlays__row">
+      @for (side of drawerSides; track side) {
+        <button txButton outlined severity="secondary" icon="sidebar" (click)="openDrawer(side)">
+          {{ t('drawer.sides.' + side) }}
+        </button>
+      }
+    </div>
+    <tx-drawer
+      size="small"
+      [header]="t('drawer.title')"
+      [position]="drawerSide()"
+      [(visible)]="isDrawerOpen"
+    >
+      <div class="gallery-feedback-overlays__deal">
+        <div class="gallery-feedback-overlays__person">
+          <tx-avatar shape="square" tooltip="none" [name]="deal.company" />
+          <div class="gallery-feedback-overlays__identity">
+            <span class="gallery-feedback-overlays__name">{{ deal.company }}</span>
+            <span class="gallery-feedback-overlays__muted">{{ t('drawer.stage') }}</span>
+          </div>
+        </div>
+        <div class="gallery-feedback-overlays__facts">
+          <span class="gallery-feedback-overlays__muted">{{ t('drawer.amount') }}</span>
+          <tx-amount currency="USD" strong [amount]="deal.amount" />
+          <span class="gallery-feedback-overlays__muted">{{ t('drawer.owner') }}</span>
+          <span>{{ deal.owner }}</span>
+          <span class="gallery-feedback-overlays__muted">{{ t('drawer.next') }}</span>
+          <span>{{ t('drawer.nextStep') }}</span>
+        </div>
+      </div>
+      <div txDrawerFooter class="gallery-feedback-overlays__footer">
+        <button txButton severity="secondary" (click)="closeDrawer()">
+          {{ t('drawer.close') }}
+        </button>
+        <button txButton icon="check" (click)="closeDrawer()">{{ t('drawer.done') }}</button>
+      </div>
+    </tx-drawer>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="popover"
+    [title]="t('sections.popover.title')"
+    [text]="t('sections.popover.text')"
+  >
+    <div class="gallery-feedback-overlays__row">
+      <button txButton icon="share-alt" [txPopoverTrigger]="sharePopover">
+        {{ t('popover.share') }}
+      </button>
+      <button
+        txButton
+        outlined
+        severity="secondary"
+        icon="bell"
+        [badge]="unread() || undefined"
+        badgeSeverity="danger"
+        [txPopoverTrigger]="noticesPopover"
+      >
+        {{ t('popover.notifications') }}
+      </button>
+    </div>
+    <tx-popover #sharePopover closeButton [header]="t('popover.shareTitle')">
+      <div class="gallery-feedback-overlays__popover">
+        <tx-input-group>
+          <input txInput readonly [attr.aria-label]="t('popover.link')" [value]="shareLink" />
+          <button
+            txButton
+            severity="secondary"
+            icon="copy"
+            [attr.aria-label]="t('popover.copy')"
+            [txTooltip]="t('popover.copy')"
+            [txCopy]="shareLink"
+            [copyMessage]="t('popover.copied')"
+          ></button>
+        </tx-input-group>
+        <span class="gallery-feedback-overlays__muted">{{ t('popover.shareNote') }}</span>
+      </div>
+    </tx-popover>
+    <tx-popover #noticesPopover placement="bottom-start" [header]="t('popover.notifications')">
+      <button
+        txPopoverHeader
+        txButton
+        text
+        size="small"
+        severity="secondary"
+        [disabled]="!unread()"
+        (click)="markAllRead()"
+      >
+        {{ t('popover.markRead') }}
+      </button>
+      <div class="gallery-feedback-overlays__notices">
+        @for (notice of notices; track notice; let index = $index) {
+          <div
+            class="gallery-feedback-overlays__notice"
+            [class.gallery-feedback-overlays__notice--unread]="index < unread()"
+          >
+            <span>{{ t('popover.notices.' + notice + '.text') }}</span>
+            <span class="gallery-feedback-overlays__muted">
+              {{ t('popover.notices.' + notice + '.time') }}
+            </span>
+          </div>
+        }
+      </div>
+    </tx-popover>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="tooltip"
+    [title]="t('sections.tooltip.title')"
+    [text]="t('sections.tooltip.text')"
+  >
+    <div class="gallery-feedback-overlays__row">
+      @for (side of tooltipSides; track side) {
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          [txTooltip]="t('tooltip.texts.' + side)"
+          [tooltipPlacement]="side"
+        >
+          {{ t('tooltip.sides.' + side) }}
+        </button>
+      }
+      <button
+        txButton
+        text
+        rounded
+        severity="secondary"
+        icon="question-circle"
+        [attr.aria-label]="t('tooltip.help')"
+        [txTooltip]="t('tooltip.helpText')"
+        tooltipMultiline
+      ></button>
+    </div>
+  </moss-gallery-section>
+</ng-container>

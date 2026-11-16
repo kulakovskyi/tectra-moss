@@ -1,0 +1,234 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="select"
+    [title]="t('selects.select.title')"
+    [text]="t('selects.select.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field [label]="t('selects.select.filter')">
+        <tx-select
+          filter
+          showClear
+          [options]="people"
+          [placeholder]="t('placeholders.owner')"
+          [filterPlaceholder]="t('placeholders.search')"
+          [(ngModel)]="owner"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.select.basic')">
+        <tx-select
+          checkmark
+          [options]="stageOptions()"
+          [placeholder]="t('placeholders.stage')"
+          [(ngModel)]="stage"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.select.groups')">
+        <tx-select
+          group
+          optionGroupLabel="label"
+          optionGroupChildren="items"
+          [options]="teamGroups()"
+          [placeholder]="t('placeholders.assignee')"
+          [(ngModel)]="assignee"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.select.filled')">
+        <tx-select
+          variant="filled"
+          [options]="stageOptions()"
+          [placeholder]="t('placeholders.stage')"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.select.loading')">
+        <tx-select loading [options]="[]" [placeholder]="t('placeholders.loading')" />
+      </tx-field>
+      <tx-field [label]="t('selects.select.disabled')">
+        <tx-select
+          disabled
+          [options]="stageOptions()"
+          [placeholder]="t('placeholders.stage')"
+          [ngModel]="'won'"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="multiselect"
+    [title]="t('selects.multiselect.title')"
+    [text]="t('selects.multiselect.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field [label]="t('selects.multiselect.chips')">
+        <tx-multiselect
+          display="chip"
+          showClear
+          [options]="tagOptions()"
+          [placeholder]="t('placeholders.tags')"
+          [(ngModel)]="tags"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.multiselect.comma')">
+        <tx-multiselect
+          filter
+          [maxSelectedLabels]="2"
+          [options]="tagOptions()"
+          [placeholder]="t('placeholders.tags')"
+          [filterPlaceholder]="t('placeholders.search')"
+          [(ngModel)]="tagsCompact"
+        />
+      </tx-field>
+      <tx-field
+        [label]="t('selects.multiselect.limit')"
+        [hint]="t('selects.multiselect.limitHint')"
+      >
+        <tx-multiselect
+          [selectionLimit]="2"
+          [options]="people"
+          [placeholder]="t('placeholders.owner')"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="autocomplete"
+    [title]="t('selects.autocomplete.title')"
+    [text]="t('selects.autocomplete.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field
+        [label]="t('selects.autocomplete.single')"
+        [hint]="t('selects.autocomplete.singleHint')"
+      >
+        <tx-autocomplete
+          localSearch
+          dropdown
+          [suggestions]="companies"
+          [placeholder]="t('placeholders.company')"
+          [(ngModel)]="company"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.autocomplete.multiple')">
+        <tx-autocomplete
+          localSearch
+          multiple
+          [suggestions]="companies"
+          [placeholder]="t('placeholders.companies')"
+          [(ngModel)]="accounts"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="hierarchy"
+    [title]="t('selects.hierarchy.title')"
+    [text]="t('selects.hierarchy.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field [label]="t('selects.hierarchy.cascade')">
+        <tx-cascade-select
+          showClear
+          optionLabel="label"
+          optionValue="key"
+          optionGroupLabel="label"
+          optionDisabled="disabled"
+          [optionGroupChildren]="['children', 'children']"
+          [options]="places()"
+          [placeholder]="t('placeholders.office')"
+          [(ngModel)]="office"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.hierarchy.path')">
+        <tx-cascade-select
+          showPath
+          optionLabel="label"
+          optionValue="key"
+          optionGroupLabel="label"
+          optionDisabled="disabled"
+          [optionGroupChildren]="['children', 'children']"
+          [options]="places()"
+          [placeholder]="t('placeholders.office')"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.hierarchy.tree')">
+        <tx-tree-select
+          showClear
+          [options]="departments()"
+          [placeholder]="t('placeholders.department')"
+          [(ngModel)]="department"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.hierarchy.treeCheckbox')">
+        <tx-tree-select
+          selectionMode="checkbox"
+          display="chip"
+          filter
+          [options]="departments()"
+          [placeholder]="t('placeholders.departments')"
+          [filterPlaceholder]="t('placeholders.search')"
+          [(ngModel)]="departmentList"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="listbox"
+    [title]="t('selects.listbox.title')"
+    [text]="t('selects.listbox.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field [label]="t('selects.listbox.single')">
+        <tx-listbox
+          checkmark
+          [options]="stageOptions()"
+          [ariaLabel]="t('selects.listbox.single')"
+          [(ngModel)]="listStage"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.listbox.multiple')">
+        <tx-listbox
+          multiple
+          checkbox
+          [options]="channelOptions()"
+          [ariaLabel]="t('selects.listbox.multiple')"
+          [(ngModel)]="listChannels"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.listbox.filter')">
+        <tx-listbox
+          filter
+          [options]="people"
+          [filterPlaceholder]="t('placeholders.search')"
+          [ariaLabel]="t('selects.listbox.filter')"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="country"
+    [title]="t('selects.country.title')"
+    [text]="t('selects.country.text')"
+  >
+    <div class="gallery-forms-selects__grid">
+      <tx-field [label]="t('selects.country.single')">
+        <tx-country-select
+          showClear
+          [placeholder]="t('placeholders.country')"
+          [(ngModel)]="country"
+        />
+      </tx-field>
+      <tx-field [label]="t('selects.country.multiple')">
+        <tx-country-select
+          multiple
+          [placeholder]="t('placeholders.markets')"
+          [(ngModel)]="markets"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+</ng-container>

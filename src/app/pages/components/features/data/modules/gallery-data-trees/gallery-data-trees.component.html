@@ -1,0 +1,162 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryData'">
+  <moss-gallery-section
+    anchor="tree-table"
+    [title]="t('sections.treeTable.title')"
+    [text]="t('sections.treeTable.text')"
+  >
+    <div class="gallery-data-trees__bar">
+      <button
+        txButton
+        outlined
+        size="small"
+        severity="secondary"
+        icon="angle-double-down"
+        (click)="revenueTable.expandAll()"
+      >
+        {{ t('treeTable.expandAll') }}
+      </button>
+      <button
+        txButton
+        outlined
+        size="small"
+        severity="secondary"
+        icon="angle-double-up"
+        (click)="revenueTable.collapseAll()"
+      >
+        {{ t('treeTable.collapseAll') }}
+      </button>
+      <span class="gallery-data-trees__muted" aria-live="polite">
+        {{ t('treeTable.checked', { count: revenueChecked() }) }}
+      </span>
+    </div>
+    <tx-tree-table
+      #revenueTable
+      selectionMode="checkbox"
+      [ariaLabel]="t('sections.treeTable.title')"
+      [value]="revenue"
+      [columns]="revenueColumns()"
+      [(expandedKeys)]="revenueExpanded"
+      [(selection)]="revenueSelection"
+    >
+      <ng-template txTableCell="name" [txTableCellOf]="revenueRows" let-row>
+        @if (row.groupKey) {
+          <span class="gallery-data-trees__group">{{ t('treeTable.groups.' + row.groupKey) }}</span>
+        } @else {
+          <span class="gallery-data-trees__person">
+            <tx-avatar size="small" tooltip="none" [name]="row.name" />
+            {{ row.name }}
+          </span>
+        }
+      </ng-template>
+      <ng-template txTableCell="quota" [txTableCellOf]="revenueRows" let-row>
+        <tx-amount currency="USD" notation="compact" [amount]="row.quota" />
+      </ng-template>
+      <ng-template txTableCell="won" [txTableCellOf]="revenueRows" let-row>
+        <tx-amount currency="USD" notation="compact" [amount]="row.won" />
+      </ng-template>
+      <ng-template txTableCell="attainment" [txTableCellOf]="revenueRows" let-row>
+        <tx-progress-bar
+          class="gallery-data-trees__attainment"
+          size="small"
+          showValue
+          [severity]="row.attainment >= 90 ? 'success' : row.attainment >= 75 ? 'primary' : 'warn'"
+          [value]="row.attainment"
+          [ariaLabel]="t('columns.attainment')"
+        />
+      </ng-template>
+    </tx-tree-table>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="tree"
+    [title]="t('sections.tree.title')"
+    [text]="t('sections.tree.text')"
+  >
+    <div class="gallery-data-trees__grid">
+      <div class="gallery-data-trees__example">
+        <h3 class="gallery-data-trees__label">{{ t('tree.single') }}</h3>
+        <tx-tree
+          selectionMode="single"
+          [ariaLabel]="t('tree.single')"
+          [value]="accountNodes()"
+          [expandedKeys]="treeExpanded"
+          [(selection)]="singleSelection"
+        />
+        <span class="gallery-data-trees__muted" aria-live="polite">
+          {{ singleLabel() ? t('tree.selected', { names: singleLabel() }) : t('tree.none') }}
+        </span>
+      </div>
+      <div class="gallery-data-trees__example">
+        <h3 class="gallery-data-trees__label">{{ t('tree.multiple') }}</h3>
+        <tx-tree
+          selectionMode="multiple"
+          [metaKeySelection]="false"
+          [ariaLabel]="t('tree.multiple')"
+          [value]="accountNodes()"
+          [expandedKeys]="treeExpanded"
+          [(selection)]="multipleSelection"
+        />
+        <span class="gallery-data-trees__muted" aria-live="polite">
+          {{ multipleLabel() ? t('tree.selected', { names: multipleLabel() }) : t('tree.none') }}
+        </span>
+      </div>
+      <div class="gallery-data-trees__example">
+        <h3 class="gallery-data-trees__label">{{ t('tree.checkbox') }}</h3>
+        <tx-tree
+          selectionMode="checkbox"
+          [ariaLabel]="t('tree.checkbox')"
+          [value]="accountNodes()"
+          [expandedKeys]="treeExpanded"
+          [(selection)]="checkboxSelection"
+        />
+        <span class="gallery-data-trees__muted" aria-live="polite">
+          {{ t('tree.checked', { count: checkboxCount() }) }}
+        </span>
+      </div>
+      <div class="gallery-data-trees__example">
+        <div class="gallery-data-trees__head">
+          <h3 class="gallery-data-trees__label">{{ t('tree.lazy') }}</h3>
+          <button
+            txButton
+            text
+            size="small"
+            severity="secondary"
+            icon="refresh"
+            [attr.aria-label]="t('tree.reset')"
+            (click)="resetFolders()"
+          >
+            {{ t('tree.reset') }}
+          </button>
+        </div>
+        <tx-tree
+          loadingMode="icon"
+          [ariaLabel]="t('tree.lazy')"
+          [value]="folderNodes()"
+          (nodeExpand)="loadFolder($event)"
+        />
+        <span class="gallery-data-trees__muted">{{ t('tree.lazyHint') }}</span>
+      </div>
+      <div class="gallery-data-trees__example gallery-data-trees__example--wide">
+        <h3 class="gallery-data-trees__label">{{ t('tree.drag') }}</h3>
+        <tx-tree
+          draggableNodes
+          droppableNodes
+          validateDrop
+          [ariaLabel]="t('tree.drag')"
+          [value]="boardNodes()"
+          [expandedKeys]="boardStages"
+          (valueChange)="saveBoard($event)"
+          (nodeDrop)="dropDeal($event)"
+        />
+        <span class="gallery-data-trees__status" aria-live="polite">
+          @if (movedDeal() && movedStage(); as stage) {
+            <tx-icon name="check" />
+            {{ t('tree.moved', { name: movedDeal(), stage: t('stages.' + stage) }) }}
+          } @else {
+            <span class="gallery-data-trees__muted">{{ t('tree.dragHint') }}</span>
+          }
+        </span>
+      </div>
+    </div>
+  </moss-gallery-section>
+</ng-container>

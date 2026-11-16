@@ -1,0 +1,72 @@
+@reference "#moss-tailwind";
+
+.utilities-dom {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.utilities-dom__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.utilities-dom__grid {
+  @apply grid gap-6 lg:grid-cols-2;
+}
+
+.utilities-dom__section {
+  @apply min-w-0;
+}
+
+.utilities-dom__row {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.utilities-dom__rows {
+  @apply grid w-full overflow-hidden rounded-lg border border-border;
+}
+
+.utilities-dom__compact-row {
+  @apply border-b border-border px-3 py-3 text-sm last:border-b-0;
+  transition: padding var(--tx-motion-duration) var(--tx-motion-easing);
+}
+
+.utilities-dom__rows--compact .utilities-dom__compact-row {
+  @apply py-1;
+}
+
+.utilities-dom__clickable {
+  @apply flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border p-4 hover:bg-hover;
+}
+
+.utilities-dom__hint {
+  @apply m-0 text-sm text-muted;
+}
+
+.utilities-dom__scroller {
+  @apply flex h-40 rounded-lg border border-border;
+}
+
+.utilities-dom__track {
+  @apply grid h-120 content-between gap-2 p-4;
+}
+
+.utilities-dom__target {
+  @apply rounded-lg bg-primary-soft p-4 text-center font-semibold text-primary;
+}
+
+.utilities-dom__feed {
+  @apply h-48 overflow-auto rounded-lg border border-border;
+}
+
+.utilities-dom__feed-row {
+  @apply border-b border-border px-3 py-2 text-sm last:border-b-0;
+}
+
+.utilities-dom__feed-loader {
+  @apply flex justify-center p-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utilities-dom__compact-row {
+    transition: none;
+  }
+}
