@@ -5,7 +5,7 @@
 }
 
 .inbox-skeleton__list {
-  @apply grid content-start overflow-hidden rounded-xl border border-border bg-card lg:col-span-2;
+  @apply grid content-start overflow-hidden lg:col-span-2 card-frame;
 }
 
 .inbox-skeleton__head {
@@ -21,7 +21,7 @@
 }
 
 .inbox-skeleton__thread {
-  @apply hidden content-start overflow-hidden rounded-xl border border-border bg-card lg:col-span-3 lg:grid;
+  @apply hidden content-start overflow-hidden lg:col-span-3 lg:grid card-frame;
 }
 
 .inbox-skeleton__messages {

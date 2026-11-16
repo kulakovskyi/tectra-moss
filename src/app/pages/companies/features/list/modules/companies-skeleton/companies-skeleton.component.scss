@@ -1,7 +1,7 @@
 @reference "#moss-tailwind";
 
 .companies-skeleton {
-  @apply grid gap-4 rounded-lg bg-card p-4 ring-1 ring-border;
+  @apply grid gap-4 p-4 card-frame;
 }
 
 .companies-skeleton__bar {

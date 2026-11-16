@@ -5,7 +5,7 @@
 }
 
 .deal-stages {
-  @apply grid gap-4 overflow-x-auto rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply grid gap-4 overflow-x-auto p-6 card-frame;
 }
 
 .deal-stages__title {

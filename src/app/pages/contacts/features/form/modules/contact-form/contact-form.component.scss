@@ -9,7 +9,7 @@
 }
 
 .contact-form__card {
-  @apply grid gap-8 rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply grid gap-8 p-6 card-frame;
 }
 
 .contact-form__section {

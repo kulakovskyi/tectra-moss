@@ -1,7 +1,7 @@
 @reference "#moss-tailwind";
 
 .notifications-skeleton {
-  @apply grid gap-1 rounded-xl border border-border bg-card p-6;
+  @apply grid gap-1 p-6 card-frame;
 }
 
 .notifications-skeleton__intro {

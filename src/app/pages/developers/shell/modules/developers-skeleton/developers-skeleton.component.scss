@@ -5,11 +5,11 @@
 }
 
 .developers-skeleton__table {
-  @apply rounded-lg bg-card p-4 ring-1 ring-border;
+  @apply p-4 card-frame;
 }
 
 .developers-skeleton__card {
-  @apply grid gap-3 rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply grid gap-3 p-6 card-frame;
 }
 
 .developers-skeleton__fields {

@@ -5,7 +5,7 @@
 }
 
 .deal-summary {
-  @apply grid gap-6 rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply grid gap-6 p-6 card-frame;
 }
 
 .deal-summary__value {

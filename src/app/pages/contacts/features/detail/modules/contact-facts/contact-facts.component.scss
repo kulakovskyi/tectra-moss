@@ -5,7 +5,7 @@
 }
 
 .contact-facts {
-  @apply flex flex-col gap-4 rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply flex flex-col gap-4 p-6 card-frame;
 }
 
 .contact-facts__title {

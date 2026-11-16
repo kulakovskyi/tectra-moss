@@ -1,9 +1,9 @@
 import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { GALLERY_FEEDBACK_SECTIONS } from '../../data/gallery-feedback.data';
 import { provideGalleryFeedbackScope } from '../../providers/transloco.provider';
 import { GalleryFeedbackMessagesComponent } from '../gallery-feedback-messages/gallery-feedback-messages.component';
@@ -14,10 +14,12 @@ import { GalleryFeedbackStatesComponent } from '../gallery-feedback-states/galle
 @Component({
   selector: 'moss-gallery-feedback',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
     TxPageHeader,
-    TxButton,
     GalleryFeedbackMessagesComponent,
     GalleryFeedbackOverlaysComponent,
     GalleryFeedbackProgressComponent,
@@ -30,6 +32,8 @@ import { GalleryFeedbackStatesComponent } from '../gallery-feedback-states/galle
 })
 export class GalleryFeedbackComponent {
   private viewportScroller = inject(ViewportScroller);
+
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
 
   protected readonly sections = GALLERY_FEEDBACK_SECTIONS;
 

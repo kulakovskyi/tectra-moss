@@ -2,7 +2,7 @@
 
 Kit issues found while building Moss, to be fixed in the tectra repository. Moss runs on `@tectra-ng/*` 0.4.2. Each item lists where it shows, the cause, the proposed fix and what Moss drops once the fix is released.
 
-How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style from the Moss preset, light and dark theme. Kit paths are relative to the tectra repository.
+How to check: Moss in mock mode (`npx ng serve --port 4401`), the classic `tectra` style from the Moss preset, light and dark theme. Kit paths are relative to the tectra repository.
 
 ---
 
@@ -74,7 +74,7 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style f
 
 **Fix:** give `statTile` a `shadow` token and let the `soft` style set the tile radius and shadow like the card (or default the tile to the card tokens).
 
-**Moss today:** `MOSS_PRESET_OVERRIDES` sets `statTile.root.borderRadius` to `var(--tx-card-border-radius)`; the shadow cannot be set. **Moss drops after the release:** that override.
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets `statTile.root.borderRadius` to `var(--tx-radius-lg)`, the same as the card (item 37); the shadow cannot be set. **Moss drops after the release:** that override.
 
 ---
 
@@ -397,6 +397,8 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style f
 
 Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` maps 0…`maxRank` instead of 1…`maxRank`, so 1st place sits one row below the top; with `rankTickStep` returning 5 only "1" is labelled, at the empty top row. **Fix:** `(rank - 1) / (maxRank - 1)` and a tick step of 1 when `maxRank` is 10 or less.
 
+Still open in 0.4.2 and reported again from the demo: the Team "Leaderboard" draws four lines with one "1" at the top and no other places, so the chart reads as broken. `rankTickStep` and `rankY` take no input, so Moss cannot work around it.
+
 ---
 
 ## 34. Smaller gaps found on the gallery pages
@@ -411,6 +413,73 @@ Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` m
 - `@tectra-ng/utils/filter` imports `resolveField` from `@tectra-ng/ui/table` at run time, so the filter helpers pull table code into the chunk that uses them.
 
 **Moss drops after the release:** the touched demo control, the knob size and the phone legend switch.
+
+---
+
+## 35. The `soft` style is not ready: take it out of the kit for now
+
+**Where:** every Moss page while the preset used `soft` (Moss ran on it until this item; it is now on the classic `tectra` style and offers only `tectra`, `edge` and `paper` in the style switch).
+
+**Cause:** `packages/themes/src/styles/soft` reshapes only part of the kit and leaves the rest on the base look, so a page mixes two styles. What showed in Moss:
+
+- Light `surface.border` is `surface[100]` (`soft.semantic.ts`), almost the ground colour: card, table, tab and field outlines vanish on `tx-app-layout`, and the segmented tabs on the page lose their edge completely (item 36).
+- Buttons, toggle buttons, tags and the paginator turn into pills, but `tx-tabs`, `tx-button-group`, `tx-pinned-tabs`, `tx-table` and `tx-stat-tile` keep the base radii (item 6), so pill buttons sit next to square segments.
+- Radii are raw pixels (`22px`, `26px`, `18px`, `16px`, `6px`) instead of the radius scale, and the overlay and modal shadows are fixed `rgba(12, 16, 21, …)` that ignore the surface palette.
+- Fields are filled with `surface-100` and their border is the same colour, so a field on a grey panel has no edge until hover.
+
+**Fix:** remove `soft` from `TECTRA_STYLES` and the theme configurator until it covers every component and passes the light and dark gallery check; then bring it back on the radius scale and the surface tokens, with a border colour that stays visible on `surface-ground`.
+
+**Moss today:** `MOSS_DEFAULT_THEME.style` is `TECTRA_STYLES.tectra`; `MOSS_STYLES` drops `soft`; a saved `soft` choice falls back to the default. **Moss drops after the release:** nothing; item 6 closes with this one.
+
+---
+
+## 36. Segmented and pill tabs disappear on the page ground
+
+**Where:** tabs placed straight on the `tx-app-layout` content, not inside a card: the period and filter tabs in `tx-page-header` (Projects, Org chart, Sales, Team and Finance reports), the meeting types on Calendar, the saved filters (`tx-pinned-tabs`) and the view switch on Tasks.
+
+**Cause:** `packages/themes/src/components/tabs.tokens.ts` fills the `segmented` and `pills` track with `surface-ground`, the same colour as the page, with a thin `surface-border` ring, so the group has no visible edge and the inactive tabs float as loose text. The `raised` input fixes it per instance, but `tx-pinned-tabs` (`packages/blocks/pinned-tabs`) renders its own `tx-tabs` without forwarding `raised`, so its tabs cannot be raised at all.
+
+**Fix:** forward `raised` from `tx-pinned-tabs`, and either default the `segmented` and `pills` track to the `raised` look or give the track `surface-card` when the tabs are not inside a card.
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` points `tabs.segmented.background` / `borderColor` and `tabs.pills.background` / `ringColor` / `tab.active*` at the `tabs.raised.*` tokens, so every tab group is raised. **Moss drops after the release:** that `tabs` block of the overrides.
+
+---
+
+## 37. Cards, panels and stat tiles do not match the filters panel
+
+**Where:** every list page: the filters panel sits above a `tx-card`, a `tx-stat-tiles` row or a table frame, and the two surfaces have different corners and depth. The filters panel is the same kind of surface as a card, so they should look the same.
+
+**Cause:** `packages/themes/src/components/filters-panel.tokens.ts` uses `radius-lg` (10px), a 1px `surface-border` ring and no shadow, while `layout.tokens.ts` gives `card` and `panel` a raw `16px` radius and `card` a shadow; `statTile` follows neither (item 6).
+
+**Fix:** one surface radius token (`radius-lg`) and one surface shadow for `card`, `panel`, `statTile`, `dataView` and `filtersPanel`, so a style changes them together.
+
+Component tokens make this harder: `--tx-card-*` and `--tx-filters-panel-*` exist only on a page that renders that component, so an app cannot build a matching frame from them and a preset cannot point one component at another's token.
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets the `card`, `panel` and `statTile` radius to `var(--tx-radius-lg)` and `card.root.shadow` to `none`; the `card-frame` utility in `src/tailwind.css` draws table frames and own cards from `surface-card`, `surface-border` and `radius-lg`. **Moss drops after the release:** the `card`, `panel` and `statTile` overrides.
+
+---
+
+## 38. The hidden data table of a chart overflows its container
+
+**Where:** Pipeline report, "From lead source to outcome": the sankey sits in a horizontally scrolling wrapper, and the wheel scrolls it 170px down to an empty area, cutting off the top nodes.
+
+**Cause:** the charts render their screen-reader `<table class="cdk-visually-hidden">` inside the chart host. A `<table>` ignores `height: 1px`, so it keeps its full height (560px for the sankey) and adds scroll height to any `overflow: auto` ancestor.
+
+**Fix:** put the `cdk-visually-hidden` class on a wrapping `div` instead of the `table`, or give the chart host `overflow: clip` for the hidden table.
+
+**Moss today:** `.pipeline-flows__canvas` uses `overflow-x-auto overflow-y-hidden`. **Moss drops after the release:** `overflow-y-hidden`.
+
+---
+
+## 39. `tx-analog-clock` turns into an oval when its width is set
+
+**Where:** Components → Media, "Analog clock": three clocks in a grid, each with a max width, were drawn as tall ovals.
+
+**Cause:** the host takes both `width` and `height` from the `size` token (210px), so any width from the layout keeps the 210px height; the ticks are placed by `size` too.
+
+**Fix:** size the face with `aspect-ratio: 1` and `width: 100%` up to `size`, and place the ticks and hands in percent of the face.
+
+**Moss today:** the gallery sets `[dt]="{ root: { size: '8rem' } }"` and no width. **Moss drops after the release:** nothing.
 
 ---
 

@@ -13,7 +13,7 @@
 }
 
 .product-detail-skeleton__card {
-  @apply grid gap-4 rounded-lg bg-card p-6 ring-1 ring-border lg:col-span-2;
+  @apply grid gap-4 p-6 card-frame lg:col-span-2;
 }
 
 .product-detail-skeleton__card--gallery {

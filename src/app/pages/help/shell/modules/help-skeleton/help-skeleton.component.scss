@@ -9,7 +9,7 @@
 }
 
 .help-skeleton__card {
-  @apply grid gap-3 rounded-xl border border-border bg-card p-6;
+  @apply grid gap-3 p-6 card-frame;
 }
 
 .help-skeleton__main {

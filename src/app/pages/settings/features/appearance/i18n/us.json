@@ -23,7 +23,6 @@
     "subtitle": "The corner shape, the accent colour and the background tint of every screen.",
     "reset": "Reset to default",
     "styles": {
-      "soft": "Soft",
       "tectra": "Classic",
       "edge": "Edge",
       "paper": "Paper"

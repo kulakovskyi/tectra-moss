@@ -1,4 +1,3 @@
-import { TectraConsoleLayoutTokens, TectraDeepPartial } from '@tectra-ng/themes';
 import {
   ApiKeyExpiry,
   ApiKeyScope,
@@ -70,7 +69,3 @@ export const SIGNING_SECRET_DEFAULT_LENGTH = 40;
 export const SIGNING_SECRET_MIN_LENGTH = 24;
 
 export const SIGNING_SECRET_MAX_LENGTH = 64;
-
-export const DEVELOPERS_CONSOLE_TOKENS: TectraDeepPartial<TectraConsoleLayoutTokens> = {
-  root: { minHeight: 'auto' },
-};

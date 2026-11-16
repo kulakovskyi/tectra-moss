@@ -4,6 +4,10 @@
   @apply grid gap-6;
 }
 
+.companies-list__view {
+  @apply min-w-0 overflow-hidden card-frame;
+}
+
 .companies-list__bar {
   @apply flex flex-wrap items-center justify-between gap-3;
 }

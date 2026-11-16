@@ -1,9 +1,9 @@
 import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { GALLERY_DATA_SECTIONS } from '../../data/gallery-data.data';
 import { provideGalleryDataScope } from '../../providers/transloco.provider';
 import { GalleryDataCollectionsComponent } from '../gallery-data-collections/gallery-data-collections.component';
@@ -15,10 +15,12 @@ import { GalleryDataTreesComponent } from '../gallery-data-trees/gallery-data-tr
 @Component({
   selector: 'moss-gallery-data',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
     TxPageHeader,
-    TxButton,
     GalleryDataTableComponent,
     GalleryDataTableFeaturesComponent,
     GalleryDataTreesComponent,
@@ -32,6 +34,8 @@ import { GalleryDataTreesComponent } from '../gallery-data-trees/gallery-data-tr
 })
 export class GalleryDataComponent {
   private viewportScroller = inject(ViewportScroller);
+
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
 
   protected readonly sections = GALLERY_DATA_SECTIONS;
 

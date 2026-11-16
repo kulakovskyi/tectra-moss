@@ -1,5 +1,9 @@
 @reference "#moss-tailwind";
 
+:host {
+  @apply block min-w-0 lg:card-frame lg:p-4.5;
+}
+
 .deals-table__link {
   @apply font-medium text-text no-underline hover:text-primary hover:underline;
 }

@@ -1,3 +1,4 @@
+import { TectraAnalogClockTokens, TectraDeepPartial } from '@tectra-ng/themes';
 import { TxIconName } from '@tectra-ng/icons';
 import { TxMascotState } from '@tectra-ng/blocks/mascot';
 import { TxQrDotStyle } from '@tectra-ng/blocks/qr-code';
@@ -165,6 +166,10 @@ export const MEDIA_MASCOT_STATES: TxMascotState[] = [
   'stretching',
 ];
 export const MEDIA_MASCOT_SIZE = '72px';
+
+export const MEDIA_CLOCK_TOKENS: TectraDeepPartial<TectraAnalogClockTokens> = {
+  root: { size: '8rem' },
+};
 export const MEDIA_MASCOT_HERO_SIZE = '160px';
 
 export const MEDIA_CLOCKS: GalleryClock[] = [

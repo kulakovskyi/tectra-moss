@@ -9,7 +9,7 @@
 }
 
 .products-list__table {
-  @apply min-w-0 rounded-lg bg-card p-4.5 ring-1 ring-border;
+  @apply min-w-0 p-4.5 card-frame;
 }
 
 .products-list__toolbar {

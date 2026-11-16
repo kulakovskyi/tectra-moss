@@ -1,5 +1,9 @@
 @reference "#moss-tailwind";
 
+:host {
+  @apply block min-w-0 lg:card-frame lg:p-4.5;
+}
+
 .tasks-list__group {
   @apply inline-flex items-center gap-2 font-semibold;
 }

@@ -7,13 +7,7 @@ import {
   inject,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-  TranslocoDirective,
-  TranslocoService,
-  translateObjectSignal,
-  translateSignal,
-} from '@jsverse/transloco';
-import { TxConsoleLayout, TxConsoleRailItem } from '@tectra-ng/blocks/console-layout';
+import { TranslocoDirective, TranslocoService, translateObjectSignal } from '@jsverse/transloco';
 import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
@@ -30,7 +24,6 @@ import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import {
   DEVELOPERS_API_BASE_URL,
-  DEVELOPERS_CONSOLE_TOKENS,
   DEVELOPERS_SECTIONS,
   REQUEST_STATUS_FILTERS,
 } from '../../data/developers.data';
@@ -50,7 +43,6 @@ import { SigningSecretComponent } from '../signing-secret/signing-secret.compone
   selector: 'moss-developers-page',
   imports: [
     TranslocoDirective,
-    TxConsoleLayout,
     TxEmptyState,
     TxPageHeader,
     TxButton,
@@ -82,11 +74,9 @@ export class DevelopersPageComponent {
   private destroyRef = inject(DestroyRef);
   private sectionLabels = translateObjectSignal('sections', {}, DEVELOPERS_SCOPE);
   private statusLabels = translateObjectSignal('requests.status', {}, DEVELOPERS_SCOPE);
-  private environmentLabel = translateSignal('console.environment', {}, DEVELOPERS_SCOPE);
 
   protected readonly DevelopersSection = DevelopersSection;
   protected readonly baseUrl = DEVELOPERS_API_BASE_URL;
-  protected readonly consoleTokens = DEVELOPERS_CONSOLE_TOKENS;
   protected readonly section = this.developersService.section;
   protected readonly status = this.developersService.status;
   protected readonly apiKeys = this.developersService.apiKeys;
@@ -97,20 +87,14 @@ export class DevelopersPageComponent {
   protected readonly isRotating = this.developersService.isRotating;
   protected readonly fieldErrors = this.developersService.fieldErrors;
 
-  protected readonly railItems = computed<TxConsoleRailItem[]>(() => {
+  protected readonly sectionTabs = computed<TxTabItem[]>(() => {
     const labels = this.sectionLabels();
-    const current = this.section();
     return DEVELOPERS_SECTIONS.map((item) => ({
+      value: item.section,
       label: labels?.[item.section] ?? '',
       icon: item.icon,
-      active: item.section === current,
-      command: () => this.developersService.changeSection(item.section),
     }));
   });
-  protected readonly crumbs = computed(() => [
-    this.environmentLabel(),
-    this.sectionLabels()?.[this.section()] ?? '',
-  ]);
   protected readonly statusTabs = computed<TxTabItem[]>(() => {
     const labels = this.statusLabels();
     return REQUEST_STATUS_FILTERS.map((status) => ({
@@ -141,6 +125,13 @@ export class DevelopersPageComponent {
           this.developersService.revokeApiKey(key.id).pipe(takeUntilDestroyed(this.destroyRef)),
         ),
     });
+  }
+
+  changeSection(value: TxTabValue | undefined): void {
+    const section = DEVELOPERS_SECTIONS.find((item) => item.section === value)?.section;
+    if (section) {
+      this.developersService.changeSection(section);
+    }
   }
 
   changeStatus(value: TxTabValue | undefined): void {

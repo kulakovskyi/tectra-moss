@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
 import { TxToastService } from '@tectra-ng/ui/toast';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import { GALLERY_BUTTONS_GROUPS } from '../../data/gallery-buttons.data';
 import { provideGalleryButtonsScope } from '../../providers/transloco.provider';
@@ -14,10 +14,12 @@ import { GalleryButtonsVariantsComponent } from '../gallery-buttons-variants/gal
 @Component({
   selector: 'moss-gallery-buttons',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
     TxPageHeader,
-    TxButton,
     GalleryButtonsVariantsComponent,
     GalleryButtonsActionsComponent,
     GalleryButtonsMenusComponent,
@@ -30,6 +32,8 @@ import { GalleryButtonsVariantsComponent } from '../gallery-buttons-variants/gal
 export class GalleryButtonsComponent {
   private txToastService = inject(TxToastService);
   private translocoService = inject(TranslocoService);
+
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
 
   protected readonly groups = GALLERY_BUTTONS_GROUPS;
 

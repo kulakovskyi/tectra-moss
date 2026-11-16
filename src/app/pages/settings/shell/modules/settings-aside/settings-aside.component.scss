@@ -5,7 +5,7 @@
 }
 
 .settings-aside {
-  @apply flex flex-col gap-2 rounded-xl border border-border bg-card p-2;
+  @apply flex flex-col gap-2 p-2 card-frame;
 }
 
 .settings-aside__heading {
