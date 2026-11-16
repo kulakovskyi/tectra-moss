@@ -1,0 +1,149 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryData'">
+  <moss-gallery-section
+    anchor="data-view"
+    [title]="t('sections.dataView.title')"
+    [text]="t('sections.dataView.text')"
+  >
+    <tx-data-view
+      paginator
+      [ariaLabel]="t('sections.dataView.title')"
+      [value]="companies"
+      [rows]="companyPageSize"
+      [(layout)]="layout"
+    >
+      <ng-template txDataViewHeader>
+        <div class="gallery-data-collections__bar">
+          <span class="gallery-data-collections__count">
+            {{ t('dataView.count', { count: companies.length }) }}
+          </span>
+          <tx-data-view-layout [ariaLabel]="t('dataView.layout')" [(layout)]="layout" />
+        </div>
+      </ng-template>
+      <ng-template txDataViewList [txDataViewListOf]="companies" let-items>
+        <div class="gallery-data-collections__list">
+          @for (company of items; track company.id) {
+            <div class="gallery-data-collections__row">
+              <tx-avatar shape="square" tooltip="none" [name]="company.name" />
+              <div class="gallery-data-collections__info">
+                <span class="gallery-data-collections__name">{{ company.name }}</span>
+                <span class="gallery-data-collections__muted">
+                  {{ t('dataView.owner', { name: company.owner }) }}
+                </span>
+              </div>
+              <tx-tag
+                class="gallery-data-collections__tag"
+                severity="secondary"
+                [value]="t('industries.' + company.industry)"
+              />
+              <div class="gallery-data-collections__money">
+                <tx-amount currency="USD" [amount]="company.pipeline" strong />
+                <span class="gallery-data-collections__muted">
+                  {{ t('dataView.deals', { count: company.openDeals }) }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </ng-template>
+      <ng-template txDataViewGrid [txDataViewGridOf]="companies" let-items>
+        <div class="gallery-data-collections__cards">
+          @for (company of items; track company.id) {
+            <div class="gallery-data-collections__card">
+              <div class="gallery-data-collections__card-head">
+                <tx-avatar shape="square" tooltip="none" [name]="company.name" />
+                <tx-tag severity="secondary" [value]="t('industries.' + company.industry)" />
+              </div>
+              <div class="gallery-data-collections__info">
+                <span class="gallery-data-collections__name">{{ company.name }}</span>
+                <span class="gallery-data-collections__muted">
+                  {{ t('dataView.owner', { name: company.owner }) }}
+                </span>
+              </div>
+              <div class="gallery-data-collections__card-foot">
+                <tx-amount currency="USD" [amount]="company.pipeline" strong />
+                <span class="gallery-data-collections__muted">
+                  {{ t('dataView.deals', { count: company.openDeals }) }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </ng-template>
+    </tx-data-view>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="paginator"
+    [title]="t('sections.paginator.title')"
+    [text]="t('sections.paginator.text')"
+  >
+    <div class="gallery-data-collections__stack">
+      <div class="gallery-data-collections__example">
+        <h3 class="gallery-data-collections__label">{{ t('paginator.full') }}</h3>
+        <tx-paginator
+          showCurrentPageReport
+          [ariaLabel]="t('paginator.full')"
+          [totalRecords]="total"
+          [rowsPerPageOptions]="pageSizes"
+          [(first)]="first"
+          [(rows)]="rows"
+        />
+        <span class="gallery-data-collections__status" aria-live="polite">
+          {{ t('paginator.status', pageRange()) }}
+        </span>
+      </div>
+      <div class="gallery-data-collections__pair">
+        <div class="gallery-data-collections__example">
+          <h3 class="gallery-data-collections__label">{{ t('paginator.dropdown') }}</h3>
+          <tx-paginator
+            showJumpToPageDropdown
+            [showPageLinks]="false"
+            [ariaLabel]="t('paginator.dropdown')"
+            [rows]="pageSize"
+            [totalRecords]="total"
+            [(first)]="jumpFirst"
+          />
+        </div>
+        <div class="gallery-data-collections__example">
+          <h3 class="gallery-data-collections__label">{{ t('paginator.input') }}</h3>
+          <tx-paginator
+            showJumpToPageInput
+            [showPageLinks]="false"
+            [dt]="jumpInputTokens"
+            [ariaLabel]="t('paginator.input')"
+            [rows]="pageSize"
+            [totalRecords]="total"
+            [(first)]="jumpFirst"
+          />
+        </div>
+      </div>
+      <span class="gallery-data-collections__status" aria-live="polite">
+        {{ t('paginator.page', { page: jumpPage() }) }}
+      </span>
+      <div class="gallery-data-collections__pair">
+        <div class="gallery-data-collections__example">
+          <h3 class="gallery-data-collections__label">{{ t('paginator.compact') }}</h3>
+          <tx-paginator
+            compactBreakpoint="200rem"
+            [ariaLabel]="t('paginator.compact')"
+            [rows]="pageSize"
+            [totalRecords]="total"
+            [(first)]="compactFirst"
+          />
+        </div>
+        <div class="gallery-data-collections__example">
+          <div class="gallery-data-collections__head">
+            <h3 class="gallery-data-collections__label">{{ t('paginator.disabled') }}</h3>
+            <tx-toggle-switch [label]="t('paginator.disable')" [(ngModel)]="isDisabled" />
+          </div>
+          <tx-paginator
+            [ariaLabel]="t('paginator.disabled')"
+            [disabled]="isDisabled()"
+            [rows]="pageSize"
+            [totalRecords]="total"
+          />
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+</ng-container>

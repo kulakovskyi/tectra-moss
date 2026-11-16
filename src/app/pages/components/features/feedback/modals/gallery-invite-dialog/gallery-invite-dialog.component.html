@@ -1,0 +1,30 @@
+<form
+  *transloco="let t; prefix: 'mossGalleryFeedback'"
+  class="gallery-invite-dialog"
+  [formGroup]="form"
+  txScrollToInvalid
+  (validSubmit)="sendInvite()"
+>
+  <tx-dialog-header
+    [title]="t('dialog.title')"
+    [subtitle]="t('dialog.subtitle', { size: t('dialog.sizes.' + data.size) })"
+  />
+  <tx-dialog-content>
+    <tx-field required [label]="t('dialog.email')" [hint]="t('dialog.hint')">
+      <input
+        txInput
+        fluid
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        [placeholder]="t('placeholders.email')"
+      />
+    </tx-field>
+  </tx-dialog-content>
+  <tx-dialog-footer>
+    <button txButton type="button" severity="secondary" txDialogClose>
+      {{ t('dialog.cancel') }}
+    </button>
+    <button txButton type="submit" icon="send">{{ t('dialog.send') }}</button>
+  </tx-dialog-footer>
+</form>

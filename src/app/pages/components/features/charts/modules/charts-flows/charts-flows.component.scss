@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+.charts-flows {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.charts-flows__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.charts-flows__grid {
+  @apply grid gap-6 xl:grid-cols-2;
+}
+
+.charts-flows__section {
+  @apply min-w-0;
+}
+
+.charts-flows__section--wide {
+  @apply xl:col-span-2;
+}
+
+.charts-flows__options {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-3;
+}

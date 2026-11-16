@@ -92,17 +92,17 @@ Every chart of `@tectra-ng/charts` appears at least once, on a page where it mea
 - [x] Users: list with `avatar`s and status, invite in a `dialog` with `chips-input` and `email-suggestion`, deactivate with `confirm`
 - [x] Audit log: `table` with `filters-panel`, date range, `tree` of changed fields in the row details
 
-## Stage 7 — the kit gallery
+## Stage 7 — the kit gallery ✅
 
 A "Components" section in the menu, one page per group, for every tectra part that no CRM page above uses naturally, each with its variants (sizes, severities, states, light and dark):
 
-- [ ] Forms: every input, select, picker and toggle, `key-filter`, `input-group`, `icon-field`, `label`, `field` states
-- [ ] Buttons and menus: `button` variants, `split-button`, `button-group`, `speed-dial`, `menu`, `menubar`, `actions-menu`, `toolbar`
-- [ ] Data: `table` features, `tree-table`, `tree`, `data-view`, `paginator`, `timeline`, `virtual-scroller`
-- [ ] Feedback: `message`, `toast`, `confirm`, `dialog`, `drawer`, `popover`, `tooltip`, `progress-spinner`, `skeleton`, `status-icon`, `empty-state`
-- [ ] Media and misc: `avatar` groups, `badge`, `chip`, `image`, `galleria`, `carousel`, `divider`, `panel`, `fieldset`, `hover-effect`, `drag-scroll`, `qr-code`, `mascot` states
-- [ ] Charts: every chart type side by side with its options
-- [ ] Utilities: `auto-focus`, `style-class`, `stop-propagation`, `clipboard`, `in-view`, `breakpoint`, `relative-time`, `plural` shown with small live examples
+- [x] Forms: every input, select, picker and toggle, `key-filter`, `input-group`, `icon-field`, `label`, `field` states
+- [x] Buttons and menus: `button` variants, `split-button`, `button-group`, `speed-dial`, `menu`, `menubar`, `actions-menu`, `toolbar`
+- [x] Data: `table` features, `tree-table`, `tree`, `data-view`, `paginator`, `timeline`, `virtual-scroller`
+- [x] Feedback: `message`, `toast`, `confirm`, `dialog`, `drawer`, `popover`, `tooltip`, `progress-spinner`, `skeleton`, `status-icon`, `empty-state`
+- [x] Media and misc: `avatar` groups, `badge`, `chip`, `image`, `galleria`, `carousel`, `divider`, `panel`, `fieldset`, `hover-effect`, `drag-scroll`, `qr-code`, `mascot` states
+- [x] Charts: every chart type side by side with its options
+- [x] Utilities: `auto-focus`, `style-class`, `stop-propagation`, `clipboard`, `in-view`, `breakpoint`, `relative-time`, `plural` shown with small live examples
 
 ## Stage 8 — ship
 

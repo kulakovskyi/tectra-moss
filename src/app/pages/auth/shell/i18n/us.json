@@ -7,7 +7,8 @@
       "team": "Team",
       "system": "System pages",
       "billing": "Billing",
-      "support": "Support"
+      "support": "Support",
+      "components": "Components"
     },
     "items": {
       "dashboard": "Overview",
@@ -42,7 +43,14 @@
       "settingsAppearance": "Appearance",
       "settingsBilling": "Billing",
       "developers": "API keys",
-      "auditLog": "Audit log"
+      "auditLog": "Audit log",
+      "componentsForms": "Forms",
+      "componentsButtons": "Buttons and menus",
+      "componentsData": "Data",
+      "componentsFeedback": "Feedback",
+      "componentsMedia": "Media and more",
+      "componentsCharts": "Charts",
+      "componentsUtilities": "Utilities"
     }
   },
   "topBar": {

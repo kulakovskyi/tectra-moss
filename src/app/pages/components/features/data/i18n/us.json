@@ -1,0 +1,187 @@
+{
+  "title": "Data",
+  "subtitle": "Tables, trees, lists and timelines from tectra, filled with sample CRM records. Sort, select, edit and drag right here.",
+  "index": "Sections on this page",
+  "sections": {
+    "table": {
+      "title": "Table",
+      "text": "Sort by any header, tick rows, hide or move columns with the gear, resize edges. Company and amount stay pinned while you scroll sideways; on a phone each row turns into a card."
+    },
+    "grouping": {
+      "title": "Row grouping",
+      "text": "Group tasks by owner with collapsible headers and a total under each group, or merge the owner cell across its rows."
+    },
+    "expansion": {
+      "title": "Row expansion",
+      "text": "Open a deal to see its contact, region, close date and chance to win without leaving the list."
+    },
+    "editing": {
+      "title": "Cell editing",
+      "text": "Click a contact, amount, chance or stage to change it. Enter saves the cell, Escape cancels."
+    },
+    "treeTable": {
+      "title": "Tree table",
+      "text": "Revenue against quota by region, team and seller. Open branches, tick whole teams, compare progress."
+    },
+    "tree": {
+      "title": "Tree",
+      "text": "Pick one account, several, or tick whole regions. Folders load their files when opened, and deals move between stages by dragging."
+    },
+    "dataView": {
+      "title": "Data view",
+      "text": "The same companies as cards or as a list. Switch the layout and page through them."
+    },
+    "paginator": {
+      "title": "Paginator",
+      "text": "Page links with a page size, jumping to a page from a list or a field, a compact version and a disabled one."
+    },
+    "timeline": {
+      "title": "Timeline",
+      "text": "A deal from first contact to signature, laid out on the left, on the right, alternating and across."
+    },
+    "virtualScroller": {
+      "title": "Virtual scroller",
+      "text": "{{ count }} activity records scroll smoothly because only the visible rows are drawn."
+    }
+  },
+  "columns": {
+    "company": "Company",
+    "contact": "Contact",
+    "owner": "Owner",
+    "stage": "Stage",
+    "region": "Region",
+    "probability": "Chance to win",
+    "closeDate": "Close date",
+    "amount": "Amount",
+    "titleKey": "Task",
+    "hours": "Time",
+    "name": "Region, team or seller",
+    "deals": "Deals",
+    "quota": "Quota",
+    "won": "Won",
+    "attainment": "Attainment"
+  },
+  "table": {
+    "total": "Total",
+    "loading": "Loading",
+    "empty": "No rows",
+    "selected": "Selected deals: {{ count }}, worth",
+    "clear": "Clear selection",
+    "hint": "Tick rows to see their total here",
+    "emptyTitle": "No deals to show",
+    "emptyText": "Deals you create or import appear in this table.",
+    "restore": "Show sample deals"
+  },
+  "stages": {
+    "lead": "Lead",
+    "qualified": "Qualified",
+    "proposal": "Proposal",
+    "negotiation": "Negotiation",
+    "won": "Won",
+    "lost": "Lost"
+  },
+  "regions": {
+    "europe": "Europe",
+    "northAmerica": "North America",
+    "asia": "Asia"
+  },
+  "industries": {
+    "software": "Software",
+    "retail": "Retail",
+    "logistics": "Logistics",
+    "finance": "Finance",
+    "health": "Healthcare",
+    "energy": "Energy"
+  },
+  "grouping": {
+    "subheader": "Group headers with totals",
+    "rowspan": "Merged cells",
+    "count": "Tasks: {{ count }}",
+    "hours": "{{ hours }} h",
+    "total": "Total: {{ hours }} h"
+  },
+  "tasks": {
+    "demo": "Run a product demo",
+    "proposal": "Send the proposal",
+    "contract": "Review the contract",
+    "followUp": "Follow up after the call",
+    "onboarding": "Plan the onboarding",
+    "pricing": "Agree on pricing",
+    "review": "Hold the quarterly review"
+  },
+  "percent": "{{ value }}%",
+  "editing": {
+    "saved": "{{ name }}: {{ field }} changed",
+    "hint": "Nothing changed yet"
+  },
+  "treeTable": {
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "checked": "Checked rows: {{ count }}",
+    "groups": {
+      "europe": "Europe",
+      "northAmerica": "North America",
+      "asia": "Asia",
+      "enterprise": "Enterprise team",
+      "growth": "Growth team"
+    }
+  },
+  "tree": {
+    "single": "Single selection",
+    "multiple": "Multiple selection",
+    "checkbox": "Checkboxes",
+    "lazy": "Children loaded on open",
+    "drag": "Drag deals between stages",
+    "selected": "Selected: {{ names }}",
+    "none": "Nothing selected",
+    "checked": "Checked: {{ count }}",
+    "reset": "Reset",
+    "lazyHint": "Open a folder to load its files.",
+    "folders": {
+      "proposals": "Proposals",
+      "contracts": "Contracts",
+      "invoices": "Invoices"
+    },
+    "moved": "{{ name }} moved to {{ stage }}",
+    "dragHint": "Drag a company onto another stage or between deals."
+  },
+  "dataView": {
+    "count": "Companies: {{ count }}",
+    "layout": "Layout",
+    "owner": "Owner: {{ name }}",
+    "deals": "Open deals: {{ count }}"
+  },
+  "paginator": {
+    "full": "Page links and page size",
+    "dropdown": "Jump with a list",
+    "input": "Jump with a field",
+    "compact": "Compact",
+    "disabled": "Disabled",
+    "disable": "Disable",
+    "status": "Showing {{ from }}–{{ to }} of {{ total }}",
+    "page": "Both jump paginators are on page {{ page }}"
+  },
+  "timeline": {
+    "left": "Left",
+    "right": "Right",
+    "alternate": "Alternate with markers",
+    "horizontal": "Horizontal",
+    "events": {
+      "created": "Lead created",
+      "demo": "Demo held",
+      "proposal": "Proposal sent",
+      "signed": "Contract signed"
+    }
+  },
+  "virtual": {
+    "toEnd": "Go to the last row",
+    "toStart": "Back to the first row",
+    "range": "Rows {{ from }}–{{ to }} of {{ total }}",
+    "kinds": {
+      "call": "{{ person }} called {{ company }}",
+      "email": "{{ person }} emailed {{ company }}",
+      "meeting": "{{ person }} met with {{ company }}",
+      "note": "{{ person }} added a note to {{ company }}"
+    }
+  }
+}

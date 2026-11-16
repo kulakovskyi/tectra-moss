@@ -1,0 +1,172 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryFeedback'">
+  <moss-gallery-section
+    anchor="progress"
+    [title]="t('sections.progress.title')"
+    [text]="t('sections.progress.text')"
+  >
+    <div class="gallery-feedback-progress__columns">
+      <div class="gallery-feedback-progress__group">
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.spinnerSizes') }}</h3>
+        <div class="gallery-feedback-progress__row">
+          <tx-progress-spinner size="small" [ariaLabel]="t('progress.loading')" />
+          <tx-progress-spinner [ariaLabel]="t('progress.loading')" />
+          <tx-progress-spinner size="large" [ariaLabel]="t('progress.loading')" />
+        </div>
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.spinnerColors') }}</h3>
+        <div class="gallery-feedback-progress__row">
+          <tx-progress-spinner color="var(--tx-success-base)" [ariaLabel]="t('progress.saving')" />
+          <tx-progress-spinner color="var(--tx-warn-base)" [ariaLabel]="t('progress.retrying')" />
+          <tx-progress-spinner
+            color="var(--tx-danger-base)"
+            [ariaLabel]="t('progress.rollingBack')"
+          />
+        </div>
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.inButton') }}</h3>
+        <div class="gallery-feedback-progress__row">
+          <button txButton icon="save" [loading]="isSaving()" (click)="saveChanges()">
+            {{ isSaving() ? t('progress.savingButton') : t('progress.save') }}
+          </button>
+        </div>
+      </div>
+      <div class="gallery-feedback-progress__group">
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.determinate') }}</h3>
+        @for (sample of progressSamples; track sample.key) {
+          <div class="gallery-feedback-progress__meter">
+            <span class="gallery-feedback-progress__meter-label">
+              {{ t('progress.samples.' + sample.key) }}
+            </span>
+            <tx-progress-bar
+              showValue
+              [value]="sample.value"
+              [severity]="sample.severity"
+              [ariaLabel]="t('progress.samples.' + sample.key)"
+            />
+          </div>
+        }
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.indeterminate') }}</h3>
+        <tx-progress-bar mode="indeterminate" [ariaLabel]="t('progress.preparing')" />
+        <h3 class="gallery-feedback-progress__label">{{ t('progress.live') }}</h3>
+        <tx-progress-bar
+          showValue
+          [value]="upload()"
+          [severity]="upload() === 100 ? 'success' : 'primary'"
+          [ariaLabel]="t('progress.upload')"
+        />
+        <div class="gallery-feedback-progress__row">
+          <button
+            txButton
+            outlined
+            size="small"
+            severity="secondary"
+            icon="upload"
+            [disabled]="isUploading()"
+            (click)="startUpload()"
+          >
+            {{ t('progress.upload') }}
+          </button>
+          @if (upload() === 100) {
+            <span class="gallery-feedback-progress__muted" aria-live="polite">
+              {{ t('progress.uploaded') }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="skeleton"
+    [title]="t('sections.skeleton.title')"
+    [text]="t('sections.skeleton.text')"
+  >
+    <div class="gallery-feedback-progress__columns">
+      <div class="gallery-feedback-progress__group">
+        <h3 class="gallery-feedback-progress__label">{{ t('skeleton.shapes') }}</h3>
+        <div class="gallery-feedback-progress__row" aria-hidden="true">
+          <tx-skeleton shape="circle" size="3.5rem" />
+          <tx-skeleton width="9rem" height="3.5rem" />
+          <tx-skeleton size="3.5rem" borderRadius="var(--tx-radius-lg)" />
+          <tx-skeleton width="6rem" height="3.5rem" animation="none" />
+        </div>
+        <h3 class="gallery-feedback-progress__label">{{ t('skeleton.lines') }}</h3>
+        <tx-skeleton aria-hidden="true" [lines]="3" />
+      </div>
+      <div class="gallery-feedback-progress__group">
+        <div class="gallery-feedback-progress__head">
+          <h3 class="gallery-feedback-progress__label">{{ t('skeleton.card') }}</h3>
+          <tx-toggle-switch [label]="t('skeleton.loading')" [(ngModel)]="isCardLoading" />
+        </div>
+        <div class="gallery-feedback-progress__card" aria-live="polite">
+          @if (isCardLoading()) {
+            <div class="gallery-feedback-progress__person" aria-hidden="true">
+              <tx-skeleton shape="circle" size="2.5rem" />
+              <div class="gallery-feedback-progress__identity">
+                <tx-skeleton width="8rem" />
+                <tx-skeleton width="5rem" height="0.625rem" />
+              </div>
+            </div>
+            <tx-skeleton aria-hidden="true" [lines]="2" />
+          } @else {
+            <div class="gallery-feedback-progress__person">
+              <tx-avatar tooltip="none" [name]="contact.owner" />
+              <div class="gallery-feedback-progress__identity">
+                <span class="gallery-feedback-progress__name">{{ contact.owner }}</span>
+                <span class="gallery-feedback-progress__muted">{{ contact.company }}</span>
+              </div>
+            </div>
+            <span class="gallery-feedback-progress__muted">
+              {{ t('skeleton.note') }}
+              <tx-amount currency="USD" strong [amount]="contact.amount" />
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="status-icon"
+    [title]="t('sections.statusIcon.title')"
+    [text]="t('sections.statusIcon.text')"
+  >
+    <div class="gallery-feedback-progress__group">
+      <h3 class="gallery-feedback-progress__label">{{ t('statusIcon.severities') }}</h3>
+      <div class="gallery-feedback-progress__row">
+        @for (sample of statusSamples; track sample.key) {
+          <span class="gallery-feedback-progress__status">
+            <tx-status-icon
+              [severity]="sample.severity"
+              [toolTip]="t('statusIcon.samples.' + sample.key)"
+            />
+            <span aria-hidden="true">{{ t('statusIcon.samples.' + sample.key) }}</span>
+          </span>
+        }
+      </div>
+      <h3 class="gallery-feedback-progress__label">{{ t('statusIcon.boolean') }}</h3>
+      <div class="gallery-feedback-progress__row">
+        <span class="gallery-feedback-progress__status">
+          <tx-status-icon [status]="true" [toolTip]="t('statusIcon.verified')" />
+          <span aria-hidden="true">{{ t('statusIcon.verified') }}</span>
+        </span>
+        <span class="gallery-feedback-progress__status">
+          <tx-status-icon [status]="false" [toolTip]="t('statusIcon.notVerified')" />
+          <span aria-hidden="true">{{ t('statusIcon.notVerified') }}</span>
+        </span>
+      </div>
+      <h3 class="gallery-feedback-progress__label">{{ t('statusIcon.sizes') }}</h3>
+      <div class="gallery-feedback-progress__row">
+        <tx-status-icon
+          size="small"
+          severity="success"
+          [toolTip]="t('statusIcon.samples.synced')"
+        />
+        <tx-status-icon severity="success" [toolTip]="t('statusIcon.samples.synced')" />
+        <tx-status-icon
+          size="large"
+          severity="success"
+          [toolTip]="t('statusIcon.samples.synced')"
+        />
+      </div>
+    </div>
+  </moss-gallery-section>
+</ng-container>

@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.gallery-buttons {
+  @apply grid gap-6;
+}
+
+.gallery-buttons__index {
+  @apply flex flex-wrap gap-2;
+}

@@ -94,6 +94,19 @@
       "@moss-api/api-keys": ["./src/app/api/api-keys/index.ts"],
       "@moss-api/users": ["./src/app/api/users/index.ts"],
       "@moss-api/audit-log": ["./src/app/api/audit-log/index.ts"],
+      "@moss-pages/components/forms": ["./src/app/pages/components/features/forms/index.ts"],
+      "@moss-pages/components/buttons": ["./src/app/pages/components/features/buttons/index.ts"],
+      "@moss-pages/components/data": ["./src/app/pages/components/features/data/index.ts"],
+      "@moss-pages/components/feedback": ["./src/app/pages/components/features/feedback/index.ts"],
+      "@moss-pages/components/media": ["./src/app/pages/components/features/media/index.ts"],
+      "@moss-pages/components/charts": ["./src/app/pages/components/features/charts/index.ts"],
+      "@moss-pages/components/utilities": [
+        "./src/app/pages/components/features/utilities/index.ts"
+      ],
+      "@moss-pages/components/shell": ["./src/app/pages/components/shell/index.ts"],
+      "@moss-pages/components/shared/gallery": [
+        "./src/app/pages/components/shared/gallery/index.ts"
+      ],
       "@moss-api/shared/http": ["./src/app/api/shared/http/index.ts"],
       "@moss-api/shared/session": ["./src/app/api/shared/session/index.ts"],
       "@moss-pages/auth/shell": ["./src/app/pages/auth/shell/index.ts"],

@@ -1,0 +1,189 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryButtons'">
+  <moss-gallery-section anchor="split-button" [title]="t('split.title')" [text]="t('split.text')">
+    <div class="gallery-buttons-actions__row">
+      <tx-split-button
+        icon="check"
+        [label]="t('split.save')"
+        [model]="saveItems()"
+        [menuAriaLabel]="t('split.more')"
+        (clicked)="pressButton(t('split.save'))"
+        (itemSelected)="pickItem($event)"
+      />
+      <tx-split-button
+        icon="download"
+        severity="secondary"
+        outlined
+        [label]="t('split.export')"
+        [model]="exportItems()"
+        [menuAriaLabel]="t('split.more')"
+        (clicked)="pressButton(t('split.export'))"
+        (itemSelected)="pickItem($event)"
+      />
+      <tx-split-button
+        icon="send"
+        severity="success"
+        raised
+        [label]="t('split.send')"
+        [model]="saveItems()"
+        [menuAriaLabel]="t('split.more')"
+        (clicked)="pressButton(t('split.send'))"
+        (itemSelected)="pickItem($event)"
+      />
+      <tx-split-button
+        size="small"
+        text
+        [label]="t('split.small')"
+        [model]="exportItems()"
+        [menuAriaLabel]="t('split.more')"
+        (clicked)="pressButton(t('split.small'))"
+        (itemSelected)="pickItem($event)"
+      />
+      <tx-split-button
+        disabled
+        [label]="t('split.disabled')"
+        [model]="saveItems()"
+        [menuAriaLabel]="t('split.more')"
+      />
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="speed-dial"
+    [title]="t('speedDial.title')"
+    [text]="t('speedDial.text')"
+  >
+    <div class="gallery-buttons-actions__dials">
+      <div class="gallery-buttons-actions__stage">
+        <span class="gallery-buttons-actions__stage-label">{{ t('speedDial.linear') }}</span>
+        <tx-speed-dial
+          class="gallery-buttons-actions__dial--bottom"
+          direction="up"
+          [model]="createItems()"
+          [ariaLabel]="t('speedDial.create')"
+          (itemSelected)="pickItem($event)"
+        />
+      </div>
+      <div class="gallery-buttons-actions__stage">
+        <span class="gallery-buttons-actions__stage-label">{{ t('speedDial.circle') }}</span>
+        <tx-speed-dial
+          class="gallery-buttons-actions__dial--center"
+          type="circle"
+          severity="secondary"
+          [radius]="72"
+          [model]="createItems()"
+          [ariaLabel]="t('speedDial.create')"
+          (itemSelected)="pickItem($event)"
+        />
+      </div>
+      <div class="gallery-buttons-actions__stage">
+        <span class="gallery-buttons-actions__stage-label">{{ t('speedDial.quarter') }}</span>
+        <tx-speed-dial
+          class="gallery-buttons-actions__dial--corner"
+          type="quarter-circle"
+          direction="up-left"
+          severity="contrast"
+          hideIcon="times"
+          [radius]="96"
+          [model]="createItems()"
+          [ariaLabel]="t('speedDial.create')"
+          (itemSelected)="pickItem($event)"
+        />
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="toolbar" [title]="t('toolbar.title')" [text]="t('toolbar.text')">
+    <tx-toolbar [ariaLabel]="t('toolbar.label')">
+      <button
+        txButton
+        txToolbarStart
+        type="button"
+        icon="plus"
+        (click)="pressButton(t('toolbar.new'))"
+      >
+        {{ t('toolbar.new') }}
+      </button>
+      <button
+        txButton
+        txToolbarStart
+        type="button"
+        icon="upload"
+        severity="secondary"
+        (click)="pressButton(t('toolbar.import'))"
+      >
+        {{ t('toolbar.import') }}
+      </button>
+      <button
+        txButton
+        txToolbarStart
+        type="button"
+        icon="print"
+        severity="secondary"
+        text
+        [attr.aria-label]="t('toolbar.print')"
+        [txTooltip]="t('toolbar.print')"
+        (click)="pressButton(t('toolbar.print'))"
+      ></button>
+      <tx-icon-field txToolbarCenter>
+        <tx-input-icon icon="search" />
+        <input
+          txInput
+          size="small"
+          [placeholder]="t('toolbar.searchPlaceholder')"
+          [attr.aria-label]="t('toolbar.search')"
+        />
+      </tx-icon-field>
+      <tx-split-button
+        txToolbarEnd
+        icon="download"
+        severity="secondary"
+        outlined
+        [label]="t('split.export')"
+        [model]="exportItems()"
+        [menuAriaLabel]="t('split.more')"
+        (clicked)="pressButton(t('split.export'))"
+        (itemSelected)="pickItem($event)"
+      />
+    </tx-toolbar>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="actions-menu"
+    [title]="t('actionsMenu.title')"
+    [text]="t('actionsMenu.text')"
+  >
+    <div class="gallery-buttons-actions__record">
+      <div class="gallery-buttons-actions__record-head">
+        <span class="gallery-buttons-actions__record-title">{{ t('actionsMenu.deal') }}</span>
+        <tx-pill size="small" tone="primary" [value]="t('actionsMenu.stage')" />
+      </div>
+      <div class="gallery-buttons-actions__record-actions">
+        <button
+          txButton
+          type="button"
+          icon="pencil"
+          size="small"
+          (click)="pressButton(t('items.edit'))"
+        >
+          {{ t('items.edit') }}
+        </button>
+        <tx-actions-menu
+          [items]="rowActions()"
+          [tooltip]="t('actionsMenu.more')"
+          (itemSelect)="pickRowAction($event)"
+        />
+      </div>
+    </div>
+    <div class="gallery-buttons-actions__record">
+      <div class="gallery-buttons-actions__record-head">
+        <span class="gallery-buttons-actions__record-title">{{ t('actionsMenu.contact') }}</span>
+      </div>
+      <tx-actions-menu
+        size="small"
+        [items]="rowActions()"
+        [tooltip]="t('actionsMenu.more')"
+        (itemSelect)="pickRowAction($event)"
+      />
+    </div>
+  </moss-gallery-section>
+</ng-container>

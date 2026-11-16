@@ -1,0 +1,207 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryFeedback'">
+  <moss-gallery-section
+    anchor="message"
+    [title]="t('sections.message.title')"
+    [text]="t('sections.message.text')"
+  >
+    <div class="gallery-feedback-messages__columns">
+      <div class="gallery-feedback-messages__group">
+        <h3 class="gallery-feedback-messages__label">{{ t('message.severities') }}</h3>
+        @for (sample of samples; track sample.severity) {
+          <tx-message
+            [severity]="sample.severity"
+            [icon]="sample.icon"
+            [text]="t('message.texts.' + sample.severity)"
+          />
+        }
+      </div>
+      <div class="gallery-feedback-messages__group">
+        <h3 class="gallery-feedback-messages__label">{{ t('message.variants') }}</h3>
+        @for (variant of variants; track $index) {
+          <tx-message
+            severity="warn"
+            icon="exclamation-triangle"
+            [variant]="variant ?? undefined"
+            [text]="t('message.variantNames.' + (variant ?? 'filled'))"
+          />
+        }
+        <h3 class="gallery-feedback-messages__label">{{ t('message.sizes') }}</h3>
+        @for (size of sizes; track size) {
+          <tx-message icon="info-circle" [size]="size" [text]="t('message.sizeNames.' + size)" />
+        }
+      </div>
+    </div>
+    <div class="gallery-feedback-messages__columns">
+      <div class="gallery-feedback-messages__group">
+        <h3 class="gallery-feedback-messages__label">{{ t('message.withActions') }}</h3>
+        <tx-message severity="warn" icon="envelope" [text]="t('message.verify')">
+          <button
+            txButton
+            txMessageActions
+            outlined
+            size="small"
+            severity="warn"
+            [disabled]="isLinkSent()"
+            (click)="resendLink()"
+          >
+            {{ isLinkSent() ? t('message.sent') : t('message.resend') }}
+          </button>
+        </tx-message>
+        @if (isReportFailed()) {
+          <tx-message severity="danger" icon="times-circle" [text]="t('message.reportFailed')">
+            <button
+              txButton
+              txMessageActions
+              size="small"
+              severity="danger"
+              icon="refresh"
+              (click)="retryReport()"
+            >
+              {{ t('message.retry') }}
+            </button>
+          </tx-message>
+        } @else {
+          <tx-message severity="success" icon="check-circle" [text]="t('message.reportReady')">
+            <button
+              txButton
+              txMessageActions
+              text
+              size="small"
+              severity="secondary"
+              (click)="failReport()"
+            >
+              {{ t('message.buildAgain') }}
+            </button>
+          </tx-message>
+        }
+      </div>
+      <div class="gallery-feedback-messages__group">
+        <h3 class="gallery-feedback-messages__label">{{ t('message.closable') }}</h3>
+        @if (isTipShown()) {
+          <tx-message icon="lightbulb" closable [text]="t('message.tip')" (closed)="hideTip()" />
+        } @else {
+          <div>
+            <button
+              txButton
+              outlined
+              size="small"
+              severity="secondary"
+              icon="undo"
+              (click)="showTip()"
+            >
+              {{ t('message.showTip') }}
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="toast"
+    [title]="t('sections.toast.title')"
+    [text]="t('sections.toast.text')"
+  >
+    <div class="gallery-feedback-messages__group">
+      <h3 class="gallery-feedback-messages__label">{{ t('toast.severities') }}</h3>
+      <div class="gallery-feedback-messages__row">
+        <button txButton outlined severity="success" icon="check" (click)="showSuccessToast()">
+          {{ t('toast.success') }}
+        </button>
+        <button txButton outlined severity="info" icon="info-circle" (click)="showInfoToast()">
+          {{ t('toast.info') }}
+        </button>
+        <button
+          txButton
+          outlined
+          severity="warn"
+          icon="exclamation-triangle"
+          (click)="showWarnToast()"
+        >
+          {{ t('toast.warn') }}
+        </button>
+        <button txButton outlined severity="danger" icon="times-circle" (click)="showErrorToast()">
+          {{ t('toast.error') }}
+        </button>
+      </div>
+    </div>
+    <div class="gallery-feedback-messages__group">
+      <h3 class="gallery-feedback-messages__label">{{ t('toast.options') }}</h3>
+      <div class="gallery-feedback-messages__row">
+        <button txButton outlined severity="secondary" icon="user-plus" (click)="showTitledToast()">
+          {{ t('toast.titled') }}
+        </button>
+        <button txButton outlined severity="secondary" icon="thumbtack" (click)="showStickyToast()">
+          {{ t('toast.sticky') }}
+        </button>
+        <button
+          txButton
+          outlined
+          severity="secondary"
+          icon="stopwatch"
+          (click)="showProgressToast()"
+        >
+          {{ t('toast.progress') }}
+        </button>
+        <button txButton outlined severity="secondary" icon="file-export" (click)="exportReport()">
+          {{ t('toast.loading') }}
+        </button>
+        <button txButton text severity="secondary" icon="times" (click)="clearToasts()">
+          {{ t('toast.clear') }}
+        </button>
+      </div>
+    </div>
+    <div class="gallery-feedback-messages__group">
+      <h3 class="gallery-feedback-messages__label">{{ t('toast.withAction') }}</h3>
+      <div class="gallery-feedback-messages__row">
+        @if (isDraftDeleted()) {
+          <span class="gallery-feedback-messages__muted" aria-live="polite">
+            {{ t('toast.draftDeleted') }}
+          </span>
+          <button txButton text size="small" icon="undo" (click)="restoreDraft()">
+            {{ t('toast.undo') }}
+          </button>
+        } @else {
+          <span class="gallery-feedback-messages__draft">{{ t('toast.draft') }}</span>
+          <button
+            txButton
+            outlined
+            size="small"
+            severity="danger"
+            icon="trash"
+            (click)="deleteDraft()"
+          >
+            {{ t('toast.deleteDraft') }}
+          </button>
+        }
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="confirm"
+    [title]="t('sections.confirm.title')"
+    [text]="t('sections.confirm.text')"
+  >
+    <div class="gallery-feedback-messages__row">
+      <button txButton icon="send" (click)="confirmPublish()">
+        {{ t('confirm.publish.open') }}
+      </button>
+      <button txButton outlined severity="danger" icon="trash" (click)="confirmDelete()">
+        {{ t('confirm.delete.open') }}
+      </button>
+      <button
+        txButton
+        outlined
+        severity="secondary"
+        icon="user-minus"
+        (click)="confirmRemove($event)"
+      >
+        {{ t('confirm.remove.open') }}
+      </button>
+    </div>
+    <span class="gallery-feedback-messages__muted" aria-live="polite">
+      {{ answerKey() ? t('confirm.answers.' + answerKey()) : t('confirm.answers.none') }}
+    </span>
+  </moss-gallery-section>
+</ng-container>

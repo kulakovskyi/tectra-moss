@@ -1,0 +1,165 @@
+<section *transloco="let t; prefix: 'mossGalleryMedia'" id="layout" class="media-layout">
+  <h2 class="media-layout__title">{{ t('families.layout') }}</h2>
+  <div class="media-layout__grid">
+    <moss-gallery-section
+      class="media-layout__section media-layout__section--wide"
+      anchor="tabs"
+      [title]="t('layout.tabs.title')"
+      [text]="t('layout.tabs.text')"
+    >
+      <div class="media-layout__options">
+        <tx-tabs
+          size="small"
+          variant="segmented"
+          [tabs]="variantTabs()"
+          [value]="tabsVariant()"
+          [ariaLabel]="t('options.variant')"
+          (valueChange)="changeVariant($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.small')"
+          [ngModel]="smallTabs()"
+          (ngModelChange)="smallTabs.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.vertical')"
+          [ngModel]="verticalTabs()"
+          (ngModelChange)="verticalTabs.set($event)"
+        />
+      </div>
+      <tx-tabs
+        [variant]="tabsVariant()"
+        [size]="smallTabs() ? 'small' : 'medium'"
+        [orientation]="verticalTabs() ? 'vertical' : 'horizontal'"
+        [tabs]="demoTabs()"
+        [value]="activeTab()"
+        [ariaLabel]="t('layout.tabs.label')"
+        (valueChange)="selectTab($event)"
+      >
+        <tx-tab-panels>
+          @for (tab of demoTabs(); track tab.value) {
+            <tx-tab-panel [value]="tab.value">
+              <ng-template txTabPanelContent>
+                <p class="media-layout__panel-text">{{ t('layout.tabs.content.' + tab.value) }}</p>
+              </ng-template>
+            </tx-tab-panel>
+          }
+        </tx-tab-panels>
+      </tx-tabs>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-layout__section"
+      anchor="accordion"
+      [title]="t('layout.accordion.title')"
+      [text]="t('layout.accordion.text')"
+    >
+      <div class="media-layout__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.multiple')"
+          [ngModel]="multiple()"
+          (ngModelChange)="multiple.set($event)"
+        />
+      </div>
+      <tx-accordion [multiple]="multiple()">
+        @for (panel of accordionPanels; track panel) {
+          <tx-accordion-panel
+            [value]="panel"
+            [tone]="panel === 'sso' ? 'warn' : undefined"
+            [disabled]="panel === 'export'"
+          >
+            <tx-accordion-header>{{
+              t('layout.accordion.items.' + panel + '.title')
+            }}</tx-accordion-header>
+            <tx-accordion-content>
+              <p class="media-layout__panel-text">
+                {{ t('layout.accordion.items.' + panel + '.text') }}
+              </p>
+            </tx-accordion-content>
+          </tx-accordion-panel>
+        }
+      </tx-accordion>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-layout__section"
+      anchor="panel"
+      [title]="t('layout.panel.title')"
+      [text]="t('layout.panel.text')"
+    >
+      <div class="media-layout__options">
+        <tx-tabs
+          size="small"
+          [tabs]="panelTabs()"
+          [value]="panelVariant()"
+          [ariaLabel]="t('options.variant')"
+          (valueChange)="changePanelVariant($event)"
+        />
+      </div>
+      <tx-panel
+        toggleable
+        icon="building"
+        [variant]="panelVariant()"
+        [title]="t('layout.panel.company')"
+        [subtitle]="t('layout.panel.subtitle')"
+        [toggleLabel]="t('layout.panel.toggle')"
+        [collapsed]="panelCollapsed()"
+        (collapsedChange)="panelCollapsed.set($event)"
+      >
+        <div class="media-layout__tags">
+          <tx-tag severity="success" [value]="t('layout.panel.active')" />
+          <tx-tag severity="secondary" [value]="t('layout.panel.plan')" />
+          <tx-tag severity="info" [value]="t('layout.panel.seats')" />
+        </div>
+        <p class="media-layout__panel-text">{{ t('layout.panel.body') }}</p>
+      </tx-panel>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-layout__section"
+      anchor="fieldset"
+      [title]="t('layout.fieldset.title')"
+      [text]="t('layout.fieldset.text')"
+    >
+      <tx-fieldset
+        toggleable
+        [legend]="t('layout.fieldset.legend')"
+        [collapsed]="fieldsetCollapsed()"
+        (collapsedChange)="fieldsetCollapsed.set($event)"
+      >
+        <p class="media-layout__panel-text">{{ t('layout.fieldset.body') }}</p>
+      </tx-fieldset>
+      <tx-fieldset [legend]="t('layout.fieldset.fixed')">
+        <p class="media-layout__panel-text">{{ t('layout.fieldset.fixedBody') }}</p>
+      </tx-fieldset>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-layout__section"
+      anchor="divider"
+      [title]="t('layout.divider.title')"
+      [text]="t('layout.divider.text')"
+    >
+      <div class="media-layout__dividers">
+        @for (align of dividerAligns; track align) {
+          <tx-divider [align]="align">{{ t('layout.divider.aligns.' + align) }}</tx-divider>
+        }
+        @for (type of dividerTypes; track type) {
+          <tx-divider [type]="type" />
+        }
+      </div>
+      <div class="media-layout__inline">
+        <button txButton text size="small" icon="pencil">{{ t('actions.edit') }}</button>
+        <tx-divider layout="vertical" />
+        <button txButton text size="small" icon="copy">{{ t('actions.copy') }}</button>
+        <tx-divider layout="vertical" />
+        <button txButton text size="small" severity="danger" icon="trash">
+          {{ t('actions.remove') }}
+        </button>
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

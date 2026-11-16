@@ -1,0 +1,90 @@
+<section *transloco="let t; prefix: 'mossGalleryCharts'" id="flows" class="charts-flows">
+  <h2 class="charts-flows__title">{{ t('families.flows') }}</h2>
+  <div class="charts-flows__grid">
+    <moss-gallery-section
+      class="charts-flows__section charts-flows__section--wide"
+      anchor="gantt-chart"
+      [title]="t('flows.gantt.title')"
+      [text]="t('flows.gantt.text')"
+    >
+      <div class="charts-flows__options">
+        <tx-tabs
+          size="small"
+          [tabs]="labelTabs()"
+          [value]="barLabels()"
+          [ariaLabel]="t('options.barLabels')"
+          (valueChange)="changeBarLabels($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-gantt-chart
+          [tasks]="tasks()"
+          toolbar
+          [zoom]="zoom()"
+          [barLabels]="barLabels()"
+          [today]="today"
+          [padding]="4"
+          [maxHeight]="ganttMaxHeight"
+          [labelHeader]="t('flows.gantt.customer')"
+          [ariaLabel]="t('flows.gantt.title')"
+          (zoomChange)="zoom.set($event)"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="ganttMaxHeight" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-flows__section charts-flows__section--wide"
+      anchor="sankey-chart"
+      [title]="t('flows.sankey.title')"
+      [text]="t('flows.sankey.text')"
+    >
+      <div class="charts-flows__options">
+        <tx-tabs
+          size="small"
+          [tabs]="alignTabs()"
+          [value]="align()"
+          [ariaLabel]="t('options.align')"
+          (valueChange)="changeAlign($event)"
+        />
+      </div>
+      @defer (on viewport) {
+        <tx-sankey-chart
+          showValues
+          valueFormat="integer"
+          [align]="align()"
+          [height]="height"
+          [nodes]="nodes()"
+          [links]="links()"
+          [ariaLabel]="t('flows.sankey.title')"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="skeleton" />
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="charts-flows__section charts-flows__section--wide"
+      anchor="org-chart"
+      [title]="t('flows.org.title')"
+      [text]="t('flows.org.text')"
+    >
+      @defer (on viewport) {
+        <tx-org-chart
+          [nodes]="people()"
+          [highlightIds]="matches()"
+          [focusId]="matches()[0] ?? null"
+          [labels]="orgLabels()"
+          [height]="orgHeight"
+          (nodeToggle)="toggleNode($event)"
+          (expandAll)="expandAll(true)"
+          (collapseAll)="expandAll(false)"
+          (searchChange)="searchPeople($event)"
+        />
+      } @placeholder {
+        <tx-skeleton [height]="orgHeight" />
+      }
+    </moss-gallery-section>
+  </div>
+</section>

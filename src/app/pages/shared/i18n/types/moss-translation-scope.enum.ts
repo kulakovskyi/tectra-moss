@@ -59,4 +59,11 @@ export enum MossTranslationScope {
   UsersPage = 'mossUsers',
   DevelopersPage = 'mossDevelopers',
   AuditLogPage = 'mossAuditLog',
+  GalleryForms = 'mossGalleryForms',
+  GalleryButtons = 'mossGalleryButtons',
+  GalleryData = 'mossGalleryData',
+  GalleryFeedback = 'mossGalleryFeedback',
+  GalleryMedia = 'mossGalleryMedia',
+  GalleryCharts = 'mossGalleryCharts',
+  GalleryUtilities = 'mossGalleryUtilities',
 }

@@ -1,0 +1,144 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryData'">
+  <moss-gallery-section
+    anchor="table-grouping"
+    [title]="t('sections.grouping.title')"
+    [text]="t('sections.grouping.text')"
+  >
+    <div class="gallery-data-table-features__pair">
+      <div class="gallery-data-table-features__example">
+        <h3 class="gallery-data-table-features__label">{{ t('grouping.subheader') }}</h3>
+        <tx-table
+          dataKey="id"
+          groupRowsBy="owner"
+          expandableRowGroups
+          [ariaLabel]="t('grouping.subheader')"
+          [value]="tasks"
+          [columns]="taskColumns()"
+        >
+          <ng-template txTableGroupHeader [txTableGroupHeaderOf]="tasks" let-task let-count="count">
+            <span class="gallery-data-table-features__group">
+              <tx-avatar size="small" tooltip="none" [name]="task.owner" />
+              <span class="gallery-data-table-features__owner">{{ task.owner }}</span>
+              <span class="gallery-data-table-features__muted">
+                {{ t('grouping.count', { count }) }}
+              </span>
+            </span>
+          </ng-template>
+          <ng-template txTableCell="titleKey" [txTableCellOf]="tasks" let-task>
+            {{ t('tasks.' + task.titleKey) }}
+          </ng-template>
+          <ng-template txTableCell="hours" [txTableCellOf]="tasks" let-task>
+            {{ t('grouping.hours', { hours: task.hours }) }}
+          </ng-template>
+          <ng-template txTableGroupFooter [txTableGroupFooterOf]="tasks" let-task>
+            <span class="gallery-data-table-features__group-total">
+              {{ t('grouping.total', { hours: groupHours()[task.owner] }) }}
+            </span>
+          </ng-template>
+        </tx-table>
+      </div>
+      <div class="gallery-data-table-features__example">
+        <h3 class="gallery-data-table-features__label">{{ t('grouping.rowspan') }}</h3>
+        <tx-table
+          dataKey="id"
+          groupRowsBy="owner"
+          rowGroupMode="rowspan"
+          [ariaLabel]="t('grouping.rowspan')"
+          [value]="tasks"
+          [columns]="taskSpanColumns()"
+        >
+          <ng-template txTableCell="titleKey" [txTableCellOf]="tasks" let-task>
+            {{ t('tasks.' + task.titleKey) }}
+          </ng-template>
+        </tx-table>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="table-expansion"
+    [title]="t('sections.expansion.title')"
+    [text]="t('sections.expansion.text')"
+  >
+    <tx-table
+      dataKey="id"
+      [ariaLabel]="t('sections.expansion.title')"
+      [value]="expansionDeals"
+      [columns]="expansionColumns()"
+      [(expandedRowKeys)]="expandedKeys"
+    >
+      <ng-template txTableCell="stage" [txTableCellOf]="expansionDeals" let-deal>
+        <tx-pill size="small" [tone]="stageTones[deal.stage]" [value]="t('stages.' + deal.stage)" />
+      </ng-template>
+      <ng-template txTableCell="amount" [txTableCellOf]="expansionDeals" let-deal>
+        <tx-amount currency="USD" [amount]="deal.amount" />
+      </ng-template>
+      <ng-template txTableExpansion [txTableExpansionOf]="expansionDeals" let-deal>
+        <div class="gallery-data-table-features__details">
+          <div class="gallery-data-table-features__detail">
+            <span class="gallery-data-table-features__muted">{{ t('columns.contact') }}</span>
+            <span class="gallery-data-table-features__company">
+              <tx-avatar size="small" tooltip="none" [name]="deal.contact" />
+              {{ deal.contact }}
+            </span>
+          </div>
+          <div class="gallery-data-table-features__detail">
+            <span class="gallery-data-table-features__muted">{{ t('columns.region') }}</span>
+            <span>{{ t('regions.' + deal.region) }}</span>
+          </div>
+          <div class="gallery-data-table-features__detail">
+            <span class="gallery-data-table-features__muted">{{ t('columns.closeDate') }}</span>
+            <span>{{ deal.closeDate | txDate }}</span>
+          </div>
+          <div class="gallery-data-table-features__detail">
+            <span class="gallery-data-table-features__muted">{{ t('columns.probability') }}</span>
+            <tx-progress-bar
+              size="small"
+              showValue
+              [value]="deal.probability"
+              [ariaLabel]="t('columns.probability')"
+            />
+          </div>
+        </div>
+      </ng-template>
+    </tx-table>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="table-editing"
+    [title]="t('sections.editing.title')"
+    [text]="t('sections.editing.text')"
+  >
+    <tx-table
+      dataKey="id"
+      editMode="cell"
+      [ariaLabel]="t('sections.editing.title')"
+      [value]="editDeals()"
+      [columns]="editColumns()"
+      (cellEditComplete)="saveCell($event)"
+    >
+      <ng-template txTableCell="stage" [txTableCellOf]="editDeals()" let-deal>
+        <tx-pill size="small" [tone]="stageTones[deal.stage]" [value]="t('stages.' + deal.stage)" />
+      </ng-template>
+      <ng-template txTableCell="amount" [txTableCellOf]="editDeals()" let-deal>
+        <tx-amount currency="USD" [amount]="deal.amount" />
+      </ng-template>
+      <ng-template txTableCell="probability" [txTableCellOf]="editDeals()" let-deal>
+        {{ t('percent', { value: deal.probability }) }}
+      </ng-template>
+    </tx-table>
+    <div class="gallery-data-table-features__status" aria-live="polite">
+      @if (lastEdit(); as edit) {
+        <span>{{
+          t('editing.saved', { name: edit.row.company, field: t('columns.' + edit.field) })
+        }}</span>
+      } @else {
+        <span class="gallery-data-table-features__muted">{{ t('editing.hint') }}</span>
+      }
+      <span class="gallery-data-table-features__total">
+        {{ t('table.total') }}
+        <tx-amount currency="USD" [amount]="editTotal()" strong />
+      </span>
+    </div>
+  </moss-gallery-section>
+</ng-container>

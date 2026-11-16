@@ -51,5 +51,13 @@
   "developers": "API keys",
   "auditLog": "Audit log",
   "profileSecurity": "Two-step sign-in",
-  "profileSessions": "Active sessions"
+  "profileSessions": "Active sessions",
+  "components": "Components",
+  "componentsForms": "Forms",
+  "componentsButtons": "Buttons and menus",
+  "componentsData": "Data",
+  "componentsFeedback": "Feedback",
+  "componentsMedia": "Media and more",
+  "componentsCharts": "Charts",
+  "componentsUtilities": "Utilities"
 }

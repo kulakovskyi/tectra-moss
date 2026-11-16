@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid min-w-0 gap-6;
+}
+
+.gallery-feedback-messages__columns {
+  @apply grid min-w-0 gap-6 lg:grid-cols-2;
+}
+
+.gallery-feedback-messages__group {
+  @apply grid min-w-0 content-start gap-3;
+}
+
+.gallery-feedback-messages__label {
+  @apply m-0 text-sm font-semibold;
+}
+
+.gallery-feedback-messages__row {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.gallery-feedback-messages__muted {
+  @apply text-sm text-muted;
+}
+
+.gallery-feedback-messages__draft {
+  @apply font-medium;
+}

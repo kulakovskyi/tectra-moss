@@ -1,0 +1,9 @@
+@reference "#moss-tailwind";
+
+.gallery-section {
+  @apply scroll-mt-24;
+}
+
+.gallery-section__body {
+  @apply grid gap-6;
+}

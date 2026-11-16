@@ -1,0 +1,228 @@
+<section *transloco="let t; prefix: 'mossGalleryUtilities'" id="dom" class="utilities-dom">
+  <h2 class="utilities-dom__title">{{ t('families.dom') }}</h2>
+  <div class="utilities-dom__grid">
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="auto-focus"
+      [title]="t('dom.autoFocus.title')"
+      [text]="t('dom.autoFocus.text')"
+    >
+      <div class="utilities-dom__row">
+        <button txButton outlined size="small" icon="pencil" (click)="toggleNote()">
+          {{ noteOpen() ? t('dom.autoFocus.close') : t('dom.autoFocus.open') }}
+        </button>
+      </div>
+      @if (noteOpen()) {
+        <tx-field [label]="t('dom.autoFocus.label')">
+          <input
+            txInput
+            fluid
+            txAutoFocus
+            select
+            [value]="t('dom.autoFocus.draft')"
+            [placeholder]="t('placeholders.note')"
+          />
+        </tx-field>
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="style-class"
+      [title]="t('dom.styleClass.title')"
+      [text]="t('dom.styleClass.text')"
+    >
+      <div class="utilities-dom__row">
+        <button
+          txButton
+          outlined
+          size="small"
+          icon="bars"
+          txStyleClass="@next"
+          toggleClass="utilities-dom__rows--compact"
+        >
+          {{ t('dom.styleClass.toggle') }}
+        </button>
+        <div class="utilities-dom__rows">
+          @for (row of compactRows; track row) {
+            <div class="utilities-dom__compact-row">{{ t('dom.styleClass.rows.' + row) }}</div>
+          }
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="stop-propagation"
+      [title]="t('dom.stopPropagation.title')"
+      [text]="t('dom.stopPropagation.text')"
+    >
+      <div
+        class="utilities-dom__clickable"
+        tabindex="0"
+        role="button"
+        (click)="countRowClick()"
+        (keyup.enter)="countRowClick()"
+      >
+        <span>{{ t('dom.stopPropagation.row') }}</span>
+        <button
+          txButton
+          size="small"
+          severity="secondary"
+          txStopPropagation="click"
+          (click)="countButtonClick()"
+        >
+          {{ t('dom.stopPropagation.button') }}
+        </button>
+      </div>
+      <p class="utilities-dom__hint">
+        {{ t('dom.stopPropagation.counts', { row: rowClicks(), button: buttonClicks() }) }}
+      </p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="clipboard"
+      [title]="t('dom.clipboard.title')"
+      [text]="t('dom.clipboard.text')"
+    >
+      <div class="utilities-dom__row">
+        <tx-tag severity="secondary" [value]="apiKey" />
+        <button
+          txButton
+          size="small"
+          icon="copy"
+          [txCopy]="apiKey"
+          [copyMessage]="t('dom.clipboard.keyCopied')"
+          (copied)="copied.set($event)"
+        >
+          {{ t('dom.clipboard.copyKey') }}
+        </button>
+        <button txButton outlined size="small" icon="link" (click)="copyInvoiceLink()">
+          {{ t('dom.clipboard.copyLink') }}
+        </button>
+      </div>
+      @if (copied()) {
+        <p class="utilities-dom__hint">{{ t('dom.clipboard.copied', { value: copied() }) }}</p>
+      }
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="in-view"
+      [title]="t('dom.inView.title')"
+      [text]="t('dom.inView.text')"
+    >
+      <div class="utilities-dom__row">
+        <tx-pill
+          dot
+          [tone]="target.isInView() ? 'success' : 'neutral'"
+          [value]="target.isInView() ? t('dom.inView.visible') : t('dom.inView.hidden')"
+        />
+        <span class="utilities-dom__hint">{{ t('dom.inView.entries', { count: entries() }) }}</span>
+      </div>
+      <tx-scroll-panel class="utilities-dom__scroller" [ariaLabel]="t('dom.inView.title')">
+        <div class="utilities-dom__track">
+          <span class="utilities-dom__hint">{{ t('dom.inView.scroll') }}</span>
+          <div
+            class="utilities-dom__target"
+            txInView
+            #target="txInView"
+            [once]="false"
+            [threshold]="0.5"
+            (entered)="entries.set(entries() + 1)"
+          >
+            {{ t('dom.inView.target') }}
+          </div>
+        </div>
+      </tx-scroll-panel>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="breakpoints"
+      [title]="t('dom.breakpoints.title')"
+      [text]="t('dom.breakpoints.text')"
+    >
+      <div class="utilities-dom__row">
+        <tx-pill
+          dot
+          [tone]="isMobile() ? 'success' : 'neutral'"
+          [value]="t('dom.breakpoints.mobile')"
+        />
+        <tx-pill
+          dot
+          [tone]="isTablet() ? 'success' : 'neutral'"
+          [value]="t('dom.breakpoints.tablet')"
+        />
+        <tx-pill
+          dot
+          [tone]="isWide() ? 'success' : 'neutral'"
+          [value]="t('dom.breakpoints.wide')"
+        />
+        <tx-pill
+          dot
+          [tone]="isDark() ? 'success' : 'neutral'"
+          [value]="t('dom.breakpoints.dark')"
+        />
+      </div>
+      <p class="utilities-dom__hint">{{ t('dom.breakpoints.hint') }}</p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="scroll-end"
+      [title]="t('dom.scrollEnd.title')"
+      [text]="t('dom.scrollEnd.text')"
+    >
+      <div
+        class="utilities-dom__feed"
+        tabindex="0"
+        txScrollEnd
+        [attr.aria-label]="t('dom.scrollEnd.title')"
+        [currentCount]="events().length"
+        [maxLimit]="eventTotal"
+        [disabled]="loadingEvents()"
+        (scrolledToBottom)="loadMoreEvents()"
+      >
+        @for (event of events(); track event) {
+          <div class="utilities-dom__feed-row">
+            {{ t('dom.scrollEnd.event', { number: event }) }}
+          </div>
+        }
+        @if (loadingEvents()) {
+          <div class="utilities-dom__feed-loader">
+            <tx-progress-spinner size="small" [ariaLabel]="t('dom.scrollEnd.loading')" />
+          </div>
+        }
+      </div>
+      <div class="utilities-dom__row">
+        <span class="utilities-dom__hint">
+          {{ t('dom.scrollEnd.count', { count: events().length, total: eventTotal }) }}
+        </span>
+        <button txButton text size="small" icon="undo" (click)="resetEvents()">
+          {{ t('actions.reset') }}
+        </button>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-dom__section"
+      anchor="drag-scroll"
+      [title]="t('dom.dragScroll.title')"
+      [text]="t('dom.dragScroll.text')"
+    >
+      <div class="utilities-dom__row">
+        <a
+          txButton
+          outlined
+          size="small"
+          icon="arrows-h"
+          routerLink="/components/media"
+          fragment="drag-scroll"
+          >{{ t('dom.dragScroll.link') }}</a
+        >
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

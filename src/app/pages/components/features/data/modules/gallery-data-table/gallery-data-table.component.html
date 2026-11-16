@@ -1,0 +1,103 @@
+<moss-gallery-section
+  *transloco="let t; prefix: 'mossGalleryData'"
+  anchor="table"
+  [title]="t('sections.table.title')"
+  [text]="t('sections.table.text')"
+>
+  <div class="gallery-data-table__controls">
+    <tx-toggle-switch [label]="t('table.loading')" [(ngModel)]="isLoading" />
+    <tx-toggle-switch [label]="t('table.empty')" [(ngModel)]="isEmpty" />
+  </div>
+
+  <tx-table
+    dataKey="id"
+    stateKey="moss.gallery.deals"
+    selectionMode="checkbox"
+    paginator
+    showTotal
+    toolbar
+    columnSettings
+    resizableColumns
+    reorderableColumns
+    rowHover
+    [ariaLabel]="t('sections.table.title')"
+    [value]="deals()"
+    [columns]="columns()"
+    [loading]="isLoading()"
+    [rows]="pageSize"
+    [rowsPerPageOptions]="pageSizes"
+    [(sortField)]="sortField"
+    [(sortOrder)]="sortOrder"
+    [(selection)]="selection"
+  >
+    <div txTableToolbar class="gallery-data-table__toolbar">
+      @if (selectedDeals().length) {
+        <span class="gallery-data-table__selected">
+          {{ t('table.selected', { count: selectedDeals().length }) }}
+          <tx-amount currency="USD" [amount]="selectedAmount()" strong />
+        </span>
+        <button
+          txButton
+          text
+          size="small"
+          severity="secondary"
+          icon="times"
+          (click)="clearSelection()"
+        >
+          {{ t('table.clear') }}
+        </button>
+      } @else {
+        <span class="gallery-data-table__hint">{{ t('table.hint') }}</span>
+      }
+    </div>
+
+    <ng-template txTableCell="company" [txTableCellOf]="deals()" let-deal>
+      <span class="gallery-data-table__company">
+        <tx-avatar size="small" shape="square" tooltip="none" [name]="deal.company" />
+        <span class="gallery-data-table__name">{{ deal.company }}</span>
+      </span>
+    </ng-template>
+    <ng-template txTableCell="owner" [txTableCellOf]="deals()" let-deal>
+      <span class="gallery-data-table__company">
+        <tx-avatar size="small" tooltip="none" [name]="deal.owner" />
+        {{ deal.owner }}
+      </span>
+    </ng-template>
+    <ng-template txTableCell="stage" [txTableCellOf]="deals()" let-deal>
+      <tx-pill size="small" [tone]="stageTones[deal.stage]" [value]="t('stages.' + deal.stage)" />
+    </ng-template>
+    <ng-template txTableCell="region" [txTableCellOf]="deals()" let-deal>
+      {{ t('regions.' + deal.region) }}
+    </ng-template>
+    <ng-template txTableCell="probability" [txTableCellOf]="deals()" let-deal>
+      <tx-progress-bar
+        class="gallery-data-table__chance"
+        size="small"
+        showValue
+        [value]="deal.probability"
+        [ariaLabel]="t('columns.probability')"
+      />
+    </ng-template>
+    <ng-template txTableCell="closeDate" [txTableCellOf]="deals()" let-deal>
+      {{ deal.closeDate | txDate }}
+    </ng-template>
+    <ng-template txTableCell="amount" [txTableCellOf]="deals()" let-deal>
+      <tx-amount currency="USD" [amount]="deal.amount" />
+    </ng-template>
+    <ng-template txTableFooterCell="amount">
+      <tx-amount currency="USD" [amount]="total()" strong />
+    </ng-template>
+    <ng-template txTableEmpty>
+      <tx-empty-state
+        size="compact"
+        icon="briefcase"
+        [title]="t('table.emptyTitle')"
+        [text]="t('table.emptyText')"
+      >
+        <button txButton size="small" icon="refresh" (click)="isEmpty.set(false)">
+          {{ t('table.restore') }}
+        </button>
+      </tx-empty-state>
+    </ng-template>
+  </tx-table>
+</moss-gallery-section>

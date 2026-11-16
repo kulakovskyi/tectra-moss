@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-6;
+}
+
+.gallery-forms-pickers__grid {
+  @apply grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.gallery-forms-pickers__inline {
+  @apply flex flex-wrap items-start gap-4;
+}
+
+.gallery-forms-pickers__value {
+  @apply m-0 text-sm text-muted;
+}
+
+.gallery-forms-pickers__dials {
+  @apply flex flex-wrap items-start gap-8;
+}
+
+.gallery-forms-pickers__wide {
+  @apply sm:col-span-2;
+}

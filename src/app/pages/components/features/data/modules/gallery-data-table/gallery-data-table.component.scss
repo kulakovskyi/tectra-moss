@@ -1,0 +1,29 @@
+@reference "#moss-tailwind";
+
+.gallery-data-table__controls {
+  @apply flex flex-wrap items-center gap-6;
+}
+
+.gallery-data-table__toolbar {
+  @apply flex min-h-8 flex-wrap items-center gap-3;
+}
+
+.gallery-data-table__selected {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.gallery-data-table__hint {
+  @apply text-sm text-muted;
+}
+
+.gallery-data-table__company {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.gallery-data-table__name {
+  @apply truncate font-medium;
+}
+
+.gallery-data-table__chance {
+  @apply w-full;
+}

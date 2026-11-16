@@ -1,0 +1,357 @@
+{
+  "title": "Media and more",
+  "subtitle": "The mascot, avatars, badges, images, layout blocks and small moving parts, each with its variants side by side.",
+  "index": "Sections on this page",
+  "families": {
+    "motion": "Mascot and motion",
+    "identity": "People and labels",
+    "images": "Images",
+    "layout": "Layout blocks"
+  },
+  "captions": {
+    "sizes": "Sizes",
+    "shapes": "Shapes",
+    "tones": "Tones",
+    "severities": "Severities"
+  },
+  "severities": {
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "success": "Success",
+    "info": "Info",
+    "warn": "Warning",
+    "danger": "Danger",
+    "help": "Help",
+    "contrast": "Contrast"
+  },
+  "tones": {
+    "neutral": "Neutral",
+    "primary": "Primary",
+    "success": "Paid",
+    "info": "Sent",
+    "warn": "Due soon",
+    "danger": "Overdue",
+    "help": "Draft",
+    "contrast": "Archived"
+  },
+  "actions": {
+    "reset": "Reset",
+    "remove": "Remove",
+    "edit": "Edit",
+    "copy": "Copy"
+  },
+  "placeholders": {
+    "link": "https://example.com/invite"
+  },
+  "options": {
+    "thumbnails": "Thumbnail position",
+    "positions": {
+      "bottom": "Bottom",
+      "left": "Left",
+      "right": "Right",
+      "top": "Top"
+    },
+    "dots": "Dot style",
+    "dotStyles": {
+      "square": "Square",
+      "dots": "Dots",
+      "rounded": "Rounded",
+      "soft": "Soft"
+    },
+    "logo": "Logo in the middle",
+    "autoplay": "Autoplay",
+    "circular": "Loop",
+    "variant": "Style",
+    "variants": {
+      "line": "Line",
+      "pills": "Pills",
+      "segmented": "Segmented"
+    },
+    "panels": {
+      "card": "Card",
+      "inset": "Inset",
+      "plain": "Plain"
+    },
+    "small": "Small",
+    "vertical": "Vertical",
+    "multiple": "Open several",
+    "playful": "React to the pointer",
+    "seconds": "Second hand"
+  },
+  "identity": {
+    "avatar": {
+      "title": "Avatar",
+      "text": "A photo, initials or an icon for a person or a company.",
+      "content": "Photo, initials, icon and counter",
+      "guest": "Guest",
+      "more": "3 more people",
+      "tones": {
+        "blue": "Bea Lund",
+        "green": "Gus Moreno",
+        "sky": "Sky Tanaka",
+        "orange": "Omar Reed",
+        "purple": "Pia Kowalski",
+        "red": "Ray Duarte"
+      }
+    },
+    "group": {
+      "title": "Avatar group",
+      "text": "Stacked avatars with a counter for the rest and an invite button.",
+      "members": "Deal team",
+      "invite": "Invite a teammate",
+      "teams": "Teams",
+      "sales": "Sales",
+      "success": "Customer success",
+      "engineering": "Engineering"
+    },
+    "badge": {
+      "title": "Badge",
+      "text": "Small counters on their own, on a button or over an icon.",
+      "overlay": "On a button and over an icon",
+      "unread": "{{ count }} unread",
+      "inbox": "Inbox",
+      "add": "New message",
+      "clear": "Mark all read"
+    },
+    "chip": {
+      "title": "Chip",
+      "text": "Removable labels with an icon or a photo.",
+      "items": {
+        "vip": "VIP customer",
+        "renewal": "Renews in March",
+        "enterprise": "Enterprise",
+        "owner": "Olivia Hart",
+        "europe": "Europe",
+        "plain": "Without an icon"
+      },
+      "empty": "All chips removed."
+    },
+    "tag": {
+      "title": "Tag",
+      "text": "Compact status labels: severities, sizes, icons, copy and remove.",
+      "styles": "Rounded, sizes, icon and copy",
+      "paid": "Paid",
+      "small": "Small",
+      "due": "Due Friday",
+      "removable": "Removable",
+      "items": {
+        "urgent": "Urgent",
+        "q4": "Q4 target",
+        "renewal": "Renewal"
+      },
+      "copied": "Copied {{ value }}"
+    },
+    "pill": {
+      "title": "Pill",
+      "text": "Status pills in every tone, in soft, solid and outline styles.",
+      "variants": {
+        "soft": "Soft",
+        "solid": "Solid",
+        "outline": "Outline"
+      },
+      "extras": "Dot, icon and sizes",
+      "online": "Online",
+      "away": "Away",
+      "vip": "VIP",
+      "small": "Small",
+      "large": "Large"
+    }
+  },
+  "images": {
+    "galleria": {
+      "title": "Galleria",
+      "text": "A photo viewer with thumbnails, arrows and a full-screen mode.",
+      "fullScreen": "Open full screen",
+      "showing": "Showing: {{ title }}"
+    },
+    "photos": {
+      "office": {
+        "title": "Head office",
+        "text": "Where the Acme Corp account team sits."
+      },
+      "workshop": {
+        "title": "Onboarding workshop",
+        "text": "Day one with the Globex team."
+      },
+      "board": {
+        "title": "Pipeline board",
+        "text": "Deals by stage on the big screen."
+      },
+      "lunch": {
+        "title": "Team lunch",
+        "text": "Celebrating the Northwind renewal."
+      },
+      "whiteboard": {
+        "title": "Planning session",
+        "text": "Next quarter's targets, sketched out."
+      },
+      "training": {
+        "title": "Training day",
+        "text": "New sellers learn the product."
+      }
+    },
+    "image": {
+      "title": "Image",
+      "text": "Click a picture to open the preview, then zoom and rotate it."
+    },
+    "qr": {
+      "title": "QR code",
+      "text": "Type a link and the code redraws; pick a dot style or put the logo in the middle.",
+      "label": "QR code for the invite link",
+      "link": "Link",
+      "hint": "Scan it with a phone camera to open the link."
+    },
+    "carousel": {
+      "title": "Carousel",
+      "text": "Products in a sliding row; it shows fewer cards on smaller screens.",
+      "add": "Add",
+      "added": "Added {{ name }} to the quote."
+    },
+    "products": {
+      "dashboard": "Sales dashboard",
+      "mobile": "Mobile app seat",
+      "headset": "Call headset",
+      "phone": "Desk phone",
+      "scanner": "Card scanner",
+      "migration": "Data migration"
+    }
+  },
+  "layout": {
+    "tabs": {
+      "title": "Tabs",
+      "text": "Line, pill and segmented tabs with icons, counters, a disabled tab and panels.",
+      "label": "Account sections",
+      "items": {
+        "overview": "Overview",
+        "deals": "Deals",
+        "files": "Files",
+        "archive": "Archive"
+      },
+      "content": {
+        "overview": "Acme Corp has been a customer since 2023 and renews in March.",
+        "deals": "Four open deals worth $186K, two of them in negotiation.",
+        "files": "Twelve files, including the signed contract and the Q4 proposal.",
+        "archive": "Nothing archived yet."
+      }
+    },
+    "accordion": {
+      "title": "Accordion",
+      "text": "Questions that open one at a time or several at once, with a highlighted and a disabled panel.",
+      "items": {
+        "billing": {
+          "title": "When are invoices sent?",
+          "text": "On the first working day of each month, to the billing contact."
+        },
+        "seats": {
+          "title": "Can I add seats mid-month?",
+          "text": "Yes. New seats are charged for the days left in the month."
+        },
+        "export": {
+          "title": "How do I export all data?",
+          "text": "Exports are turned off on this demo workspace."
+        },
+        "sso": {
+          "title": "Single sign-on certificate expires soon",
+          "text": "Upload the new certificate before 30 November to keep sign-in working."
+        }
+      }
+    },
+    "panel": {
+      "title": "Panel",
+      "text": "A titled block that folds away, in card, inset and plain styles.",
+      "company": "Acme Corp",
+      "subtitle": "Manufacturing, 1,200 employees",
+      "toggle": "Show or hide Acme Corp details",
+      "active": "Active",
+      "plan": "Business plan",
+      "seats": "48 seats",
+      "body": "Account owner Olivia Hart. Next review on 2 December."
+    },
+    "fieldset": {
+      "title": "Fieldset",
+      "text": "Groups related content under a legend; it can fold away too.",
+      "legend": "Billing address",
+      "body": "Acme Corp, 14 Harbour Street, Rotterdam, Netherlands.",
+      "fixed": "Payment terms",
+      "fixedBody": "Net 30 days, invoices in euros."
+    },
+    "divider": {
+      "title": "Divider",
+      "text": "Lines that separate content: with a label, in three styles, or upright between actions.",
+      "aligns": {
+        "start": "Today",
+        "center": "Yesterday",
+        "end": "Last week"
+      }
+    }
+  },
+  "motion": {
+    "mascot": {
+      "title": "Mascot",
+      "text": "Moss in every state. Use it for onboarding, empty pages and moments worth celebrating.",
+      "states": {
+        "idle": "Idle",
+        "thinking": "Thinking",
+        "happy": "Happy",
+        "sleeping": "Sleeping",
+        "walking": "Walking",
+        "waving": "Waving",
+        "looking": "Looking around",
+        "hopping": "Hopping",
+        "dancing": "Dancing",
+        "stretching": "Stretching"
+      }
+    },
+    "hover": {
+      "title": "Hover effect",
+      "text": "The card tilts toward the pointer. Move your mouse over it.",
+      "plan": "Business",
+      "planText": "For growing sales teams",
+      "price": "$24 per seat",
+      "perks": {
+        "seats": "Unlimited deals",
+        "support": "Priority support"
+      },
+      "choose": "Choose Business"
+    },
+    "drag": {
+      "title": "Drag to scroll",
+      "text": "Grab the board and drag it sideways. Buttons still work after a drag.",
+      "stages": {
+        "new": "New",
+        "qualified": "Qualified",
+        "demo": "Demo",
+        "proposal": "Proposal",
+        "negotiation": "Negotiation",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "deals": "Deals: {{ count }}",
+      "open": "Open stage",
+      "opened": "Opened {{ stage }}.",
+      "idle": "Open a stage to see the click land."
+    },
+    "clock": {
+      "title": "Analog clock",
+      "text": "Local time for offices in other time zones.",
+      "cities": {
+        "kyiv": "Kyiv",
+        "newYork": "New York",
+        "tokyo": "Tokyo"
+      }
+    },
+    "countdown": {
+      "title": "Countdown",
+      "text": "Time left to a date or for a set duration; it turns red when time is nearly up.",
+      "offer": "Discount ends in",
+      "hold": "Seat on hold",
+      "released": "Released",
+      "seconds": "s",
+      "pause": "Pause",
+      "resume": "Resume",
+      "restart": "Restart",
+      "trial": "Trial ends in",
+      "days": "days"
+    }
+  }
+}

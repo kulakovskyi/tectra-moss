@@ -1,0 +1,198 @@
+<section *transloco="let t; prefix: 'mossGalleryUtilities'" id="forms" class="utilities-forms">
+  <h2 class="utilities-forms__title">{{ t('families.forms') }}</h2>
+  <div class="utilities-forms__grid">
+    <moss-gallery-section
+      class="utilities-forms__section"
+      anchor="filter-state"
+      [title]="t('forms.filterState.title')"
+      [text]="t('forms.filterState.text')"
+    >
+      <tx-tabs
+        size="small"
+        [tabs]="statusTabs()"
+        [value]="filters.value().status"
+        [ariaLabel]="t('forms.filterState.status')"
+        (valueChange)="changeStatus($event)"
+      />
+      <tx-field [label]="t('forms.filterState.search')">
+        <input
+          txInput
+          fluid
+          [placeholder]="t('placeholders.invoice')"
+          [ngModel]="filters.value().search"
+          (ngModelChange)="changeSearch($event)"
+        />
+      </tx-field>
+      <div class="utilities-forms__row">
+        <tx-pill
+          dot
+          [tone]="filters.isInitial() ? 'neutral' : 'info'"
+          [value]="
+            filters.isInitial()
+              ? t('forms.filterState.initial')
+              : t('forms.filterState.changed', { fields: changedFilters() })
+          "
+        />
+        <button
+          txButton
+          text
+          size="small"
+          icon="filter-slash"
+          [disabled]="filters.isInitial()"
+          (click)="resetFilters()"
+        >
+          {{ t('forms.filterState.reset') }}
+        </button>
+      </div>
+      <p class="utilities-forms__hint">{{ t('forms.filterState.hint') }}</p>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-forms__section"
+      anchor="form-changes"
+      [title]="t('forms.formChanges.title')"
+      [text]="t('forms.formChanges.text')"
+    >
+      <form class="utilities-forms__form" [formGroup]="profile" (ngSubmit)="saveProfile()">
+        <tx-field [label]="t('forms.formChanges.name')" [control]="profile.controls.name">
+          <input txInput fluid formControlName="name" [placeholder]="t('placeholders.name')" />
+        </tx-field>
+        <tx-field [label]="t('forms.formChanges.email')" [control]="profile.controls.email">
+          <input txInput fluid formControlName="email" [placeholder]="t('placeholders.email')" />
+        </tx-field>
+        <div class="utilities-forms__row">
+          <tx-pill
+            dot
+            [tone]="profileChanges.changed() ? 'warn' : 'success'"
+            [value]="
+              profileChanges.changed()
+                ? t('forms.formChanges.unsaved')
+                : profileSaved()
+                  ? t('forms.formChanges.saved')
+                  : t('forms.formChanges.clean')
+            "
+          />
+        </div>
+        <div class="utilities-forms__row">
+          <button
+            txButton
+            size="small"
+            type="submit"
+            icon="save"
+            [disabled]="!profileChanges.changed() || profile.invalid"
+          >
+            {{ t('forms.formChanges.save') }}
+          </button>
+          <button
+            txButton
+            text
+            size="small"
+            type="button"
+            icon="undo"
+            [disabled]="!profileChanges.changed()"
+            (click)="revertProfile()"
+          >
+            {{ t('forms.formChanges.revert') }}
+          </button>
+        </div>
+      </form>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-forms__section"
+      anchor="validators"
+      [title]="t('forms.validators.title')"
+      [text]="t('forms.validators.text')"
+    >
+      <form
+        class="utilities-forms__form"
+        txScrollToInvalid
+        [formGroup]="domainForm"
+        (validSubmit)="submitResult.set('valid')"
+        (invalidSubmit)="submitResult.set('invalid')"
+      >
+        <tx-field
+          required
+          [label]="t('forms.validators.domain')"
+          [hint]="t('forms.validators.domainHint')"
+          [control]="domainForm.controls.domain"
+        >
+          <input txInput fluid formControlName="domain" [placeholder]="t('placeholders.domain')" />
+        </tx-field>
+        <tx-field [label]="t('forms.validators.website')" [control]="domainForm.controls.website">
+          <input
+            txInput
+            fluid
+            formControlName="website"
+            [placeholder]="t('placeholders.website')"
+          />
+        </tx-field>
+        <tx-field
+          required
+          [label]="t('forms.validators.password')"
+          [control]="domainForm.controls.password"
+        >
+          <input
+            txInput
+            fluid
+            type="password"
+            autocomplete="new-password"
+            formControlName="password"
+            [placeholder]="t('placeholders.password')"
+          />
+        </tx-field>
+        <tx-field [label]="t('forms.validators.price')" [control]="domainForm.controls.price">
+          <input txInput fluid formControlName="price" [placeholder]="t('placeholders.price')" />
+        </tx-field>
+        <div class="utilities-forms__row">
+          <button txButton size="small" type="submit" icon="check">
+            {{ t('forms.validators.submit') }}
+          </button>
+        </div>
+        @if (submitResult(); as result) {
+          <tx-message
+            [severity]="result === 'valid' ? 'success' : 'warn'"
+            [text]="t('forms.validators.' + result)"
+          />
+        }
+      </form>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="utilities-forms__section"
+      anchor="selection"
+      [title]="t('forms.selection.title')"
+      [text]="t('forms.selection.text')"
+    >
+      <div class="utilities-forms__list">
+        <div class="utilities-forms__item utilities-forms__item--head">
+          <tx-checkbox
+            binary
+            [label]="t('forms.selection.all')"
+            [indeterminate]="someSelected()"
+            [ngModel]="allSelected()"
+            (ngModelChange)="toggleAllInvoices($event)"
+          />
+        </div>
+        @for (invoice of invoices(); track invoice.id) {
+          <div class="utilities-forms__item">
+            <tx-checkbox
+              binary
+              [label]="t('forms.selection.item', { id: invoice.id, company: invoice.company })"
+              [ngModel]="invoice.selected"
+              (ngModelChange)="toggleInvoice(invoice.id, $event)"
+            />
+            <tx-amount [amount]="invoice.amount" [currency]="currency" />
+          </div>
+        }
+      </div>
+      <div class="utilities-forms__row">
+        <tx-tag
+          severity="info"
+          [value]="t('forms.selection.count', { count: selection.count() })"
+        />
+        <tx-amount strong [amount]="selectedTotal()" [currency]="currency" />
+      </div>
+    </moss-gallery-section>
+  </div>
+</section>

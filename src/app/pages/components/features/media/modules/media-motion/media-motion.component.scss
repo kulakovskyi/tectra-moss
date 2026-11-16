@@ -1,0 +1,105 @@
+@reference "#moss-tailwind";
+
+.media-motion {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.media-motion__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.media-motion__grid {
+  @apply grid gap-6 xl:grid-cols-2;
+}
+
+.media-motion__section {
+  @apply min-w-0;
+}
+
+.media-motion__section--wide {
+  @apply xl:col-span-2;
+}
+
+.media-motion__options {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+
+.media-motion__mascots {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5;
+}
+
+.media-motion__mascot {
+  @apply grid justify-items-center gap-2 rounded-lg bg-primary-soft p-4;
+}
+
+.media-motion__mascot-label {
+  @apply text-sm text-muted;
+}
+
+.media-motion__plan {
+  @apply mx-auto block w-full max-w-xs;
+}
+
+.media-motion__plan-body {
+  @apply grid gap-4;
+}
+
+.media-motion__price {
+  @apply text-3xl font-semibold;
+}
+
+.media-motion__pills {
+  @apply flex flex-wrap gap-2;
+}
+
+.media-motion__board {
+  @apply flex cursor-grab gap-3 overflow-x-auto pb-2 select-none;
+}
+
+.media-motion__board--dragging {
+  @apply cursor-grabbing;
+}
+
+.media-motion__column {
+  @apply block w-48 shrink-0;
+}
+
+.media-motion__column-body {
+  @apply grid justify-items-start gap-3;
+}
+
+.media-motion__hint {
+  @apply m-0 text-sm text-muted;
+}
+
+.media-motion__clocks {
+  @apply grid grid-cols-3 gap-4;
+}
+
+.media-motion__clock {
+  @apply grid justify-items-center gap-2;
+}
+
+.media-motion__clock-face {
+  @apply block w-full max-w-32;
+}
+
+.media-motion__timers {
+  @apply grid gap-4 sm:grid-cols-3;
+}
+
+.media-motion__timer {
+  @apply grid content-start justify-items-start gap-2 rounded-lg border border-border p-4;
+}
+
+.media-motion__time {
+  @apply text-2xl font-semibold tabular-nums;
+}
+
+.media-motion__done {
+  @apply text-2xl font-semibold text-primary;
+}
+
+.media-motion__actions {
+  @apply flex flex-wrap gap-1;
+}

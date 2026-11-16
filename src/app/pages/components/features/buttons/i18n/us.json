@@ -1,0 +1,194 @@
+{
+  "title": "Buttons and menus",
+  "subtitle": "Every button, button group and menu in tectra. Click anything: each action answers with a toast.",
+  "toast": "You chose “{{ action }}”.",
+  "index": {
+    "label": "Jump to a group",
+    "buttons": "Buttons",
+    "actions": "Split buttons and toolbars",
+    "menus": "Menus"
+  },
+  "severities": {
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "success": "Success",
+    "info": "Info",
+    "warn": "Warn",
+    "danger": "Danger",
+    "help": "Help",
+    "contrast": "Contrast"
+  },
+  "variants": {
+    "title": "Severities and variants",
+    "text": "Eight severities in five looks: solid, outlined, text, raised and rounded.",
+    "link": "Link and plain",
+    "linkAction": "View all deals",
+    "plainAction": "Filter",
+    "rows": {
+      "solid": "Solid",
+      "outlined": "Outlined",
+      "text": "Text",
+      "raised": "Raised",
+      "rounded": "Rounded"
+    }
+  },
+  "sizes": {
+    "title": "Sizes and icons",
+    "text": "Three sizes, icons on either side and icon-only buttons with a tooltip.",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "export": "Export",
+    "next": "Next step",
+    "edit": "Edit",
+    "refresh": "Refresh",
+    "delete": "Delete",
+    "add": "Add contact"
+  },
+  "states": {
+    "title": "Loading, disabled and badges",
+    "text": "Save and Sync show a spinner for a moment before they finish. Badges count what waits.",
+    "save": "Save changes",
+    "sync": "Sync calendar",
+    "disabled": "Locked",
+    "disabledOutlined": "Not available",
+    "inbox": "Inbox",
+    "failed": "Failed imports",
+    "notifications": "Notifications",
+    "unread": "7 unread"
+  },
+  "group": {
+    "title": "Button group",
+    "text": "Buttons joined into one control: a period switch, alignment and record actions.",
+    "period": "Period",
+    "periods": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "quarter": "Quarter"
+    },
+    "align": "Text alignment",
+    "alignLeft": "Align left",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
+    "record": "Request actions",
+    "approve": "Approve",
+    "reply": "Reply",
+    "decline": "Decline"
+  },
+  "split": {
+    "title": "Split button",
+    "text": "A main action with related ones in a menu next to it.",
+    "save": "Save",
+    "export": "Export",
+    "send": "Send quote",
+    "small": "Duplicate",
+    "disabled": "Publish",
+    "more": "More options"
+  },
+  "speedDial": {
+    "title": "Speed dial",
+    "text": "One floating button that fans out into quick create actions.",
+    "linear": "Opens up",
+    "circle": "Circle",
+    "quarter": "Quarter circle",
+    "create": "Create"
+  },
+  "toolbar": {
+    "title": "Toolbar",
+    "text": "Groups actions at the start, middle and end of one bar.",
+    "label": "Contacts toolbar",
+    "new": "New contact",
+    "import": "Import",
+    "print": "Print",
+    "search": "Search contacts",
+    "searchPlaceholder": "Search contacts"
+  },
+  "actionsMenu": {
+    "title": "Actions menu",
+    "text": "The more button for a header, a card or a row; destructive actions show in red.",
+    "deal": "Acme Corp renewal",
+    "stage": "Proposal",
+    "contact": "Priya Nair, Globex",
+    "more": "More actions"
+  },
+  "menu": {
+    "title": "Menu",
+    "text": "A list of commands with groups, shortcuts, badges and a disabled item, inline or in a popup.",
+    "inline": "Inline",
+    "popup": "Popup",
+    "dealActions": "Deal actions",
+    "more": "More"
+  },
+  "tiered": {
+    "title": "Tiered menu",
+    "text": "Nested commands open in sub-menus on hover or with the arrow keys.",
+    "inline": "Inline",
+    "popup": "Popup",
+    "open": "Actions"
+  },
+  "context": {
+    "title": "Context menu",
+    "text": "Right-click the card, or focus it and press Shift + F10.",
+    "label": "Deal actions",
+    "deal": "Northwind expansion",
+    "stage": "Negotiation",
+    "hint": "Right-click anywhere on this card."
+  },
+  "menubar": {
+    "title": "Menubar",
+    "text": "A horizontal navigation bar with drop-downs; it folds into a menu button on narrow screens.",
+    "label": "Main navigation",
+    "brand": "Moss",
+    "user": "Olivia Hart"
+  },
+  "panel": {
+    "title": "Panel menu",
+    "text": "Sections that expand in place, for a side navigation.",
+    "label": "Workspace navigation"
+  },
+  "items": {
+    "saveDraft": "Save as draft",
+    "saveAndSend": "Save and send",
+    "saveTemplate": "Save as template",
+    "discard": "Discard changes",
+    "exportCsv": "Export as CSV",
+    "exportPdf": "Export as PDF",
+    "exportWord": "Export as Word",
+    "newContact": "New contact",
+    "newDeal": "New deal",
+    "newTask": "New task",
+    "newNote": "New note",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "archive": "Archive",
+    "delete": "Delete",
+    "dealGroup": "Deal",
+    "shareGroup": "Share",
+    "assign": "Change owner",
+    "copyLink": "Copy link",
+    "sendEmail": "Send by email",
+    "moveTo": "Move to stage",
+    "stageQualified": "Qualified",
+    "stageProposal": "Proposal",
+    "stageNegotiation": "Negotiation",
+    "stageWon": "Won",
+    "assignTo": "Assign to",
+    "personOlivia": "Olivia Hart",
+    "personDaniel": "Daniel Reyes",
+    "personPriya": "Priya Nair",
+    "personTom": "Tom Becker",
+    "open": "Open",
+    "dashboard": "Dashboard",
+    "sales": "Sales",
+    "deals": "Deals",
+    "quotes": "Quotes",
+    "invoices": "Invoices",
+    "people": "People",
+    "contacts": "Contacts",
+    "companies": "Companies",
+    "reports": "Reports",
+    "pipeline": "Pipeline",
+    "revenue": "Revenue"
+  }
+}

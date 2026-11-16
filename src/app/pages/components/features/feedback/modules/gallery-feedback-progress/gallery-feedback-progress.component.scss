@@ -1,0 +1,57 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid min-w-0 gap-6;
+}
+
+.gallery-feedback-progress__columns {
+  @apply grid min-w-0 gap-8 lg:grid-cols-2;
+}
+
+.gallery-feedback-progress__group {
+  @apply grid min-w-0 content-start gap-3;
+}
+
+.gallery-feedback-progress__label {
+  @apply m-0 text-sm font-semibold;
+}
+
+.gallery-feedback-progress__row {
+  @apply flex flex-wrap items-center gap-6;
+}
+
+.gallery-feedback-progress__meter {
+  @apply grid gap-1;
+}
+
+.gallery-feedback-progress__meter-label {
+  @apply text-sm;
+}
+
+.gallery-feedback-progress__muted {
+  @apply text-sm text-muted;
+}
+
+.gallery-feedback-progress__head {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.gallery-feedback-progress__card {
+  @apply grid min-h-36 content-start gap-4 rounded-lg border border-border bg-card p-4;
+}
+
+.gallery-feedback-progress__person {
+  @apply flex items-center gap-3;
+}
+
+.gallery-feedback-progress__identity {
+  @apply grid gap-1.5;
+}
+
+.gallery-feedback-progress__name {
+  @apply font-semibold;
+}
+
+.gallery-feedback-progress__status {
+  @apply inline-flex items-center gap-2 text-sm;
+}

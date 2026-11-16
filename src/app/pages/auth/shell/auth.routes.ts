@@ -126,6 +126,11 @@ export const AUTH_ROUTES: Routes = [
         loadChildren: () => import('@moss-pages/audit-log/shell').then((m) => m.AUDIT_LOG_ROUTES),
       },
       {
+        path: 'components',
+        title: 'components',
+        loadChildren: () => import('@moss-pages/components/shell').then((m) => m.COMPONENTS_ROUTES),
+      },
+      {
         path: 'system-notices',
         title: 'systemNotices',
         loadChildren: () =>

@@ -1,0 +1,281 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="text-input"
+    [title]="t('inputs.text.title')"
+    [text]="t('inputs.text.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      <tx-field [label]="t('inputs.text.small')">
+        <input txInput fluid size="small" [placeholder]="t('placeholders.company')" />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.medium')">
+        <input txInput fluid [placeholder]="t('placeholders.company')" [(ngModel)]="company" />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.large')">
+        <input txInput fluid size="large" [placeholder]="t('placeholders.company')" />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.filled')">
+        <input txInput fluid variant="filled" [placeholder]="t('placeholders.email')" />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.disabled')">
+        <input
+          txInput
+          fluid
+          disabled
+          [placeholder]="t('placeholders.company')"
+          [value]="t('samples.company')"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.readonly')">
+        <input
+          txInput
+          fluid
+          readonly
+          [placeholder]="t('placeholders.company')"
+          [value]="t('samples.otherCompany')"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.text.invalid')" [errorText]="t('inputs.text.invalidError')">
+        <input
+          txInput
+          fluid
+          invalid
+          [placeholder]="t('placeholders.email')"
+          [value]="t('samples.badEmail')"
+        />
+      </tx-field>
+    </div>
+    <p class="gallery-forms-inputs__value">{{ t('value', { value: company() || '—' }) }}</p>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="textarea"
+    [title]="t('inputs.textarea.title')"
+    [text]="t('inputs.textarea.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      <tx-field [label]="t('inputs.textarea.autoResize')" [hint]="t('inputs.textarea.hint')">
+        <textarea
+          txTextarea
+          fluid
+          autoResize
+          rows="3"
+          maxlength="160"
+          #noteArea="txTextarea"
+          [placeholder]="t('placeholders.note')"
+          [(ngModel)]="note"
+        ></textarea>
+        <tx-textarea-counter [for]="noteArea" />
+      </tx-field>
+      <tx-field [label]="t('inputs.textarea.fixed')">
+        <textarea
+          txTextarea
+          fluid
+          rows="3"
+          resize="none"
+          [placeholder]="t('placeholders.note')"
+        ></textarea>
+      </tx-field>
+      <tx-field [label]="t('inputs.textarea.disabled')">
+        <textarea
+          txTextarea
+          fluid
+          rows="3"
+          disabled
+          [placeholder]="t('placeholders.note')"
+          [value]="t('inputs.textarea.disabledValue')"
+        ></textarea>
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="password"
+    [title]="t('inputs.password.title')"
+    [text]="t('inputs.password.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      <tx-field [label]="t('inputs.password.meter')">
+        <tx-password
+          feedback
+          toggleMask
+          fluid
+          autocomplete="new-password"
+          [placeholder]="t('placeholders.password')"
+          [ariaLabel]="t('inputs.password.meter')"
+          (strengthChange)="strength.set($event)"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.password.clear')">
+        <tx-password
+          toggleMask
+          showClear
+          fluid
+          autocomplete="current-password"
+          [placeholder]="t('placeholders.password')"
+          [ariaLabel]="t('inputs.password.clear')"
+        />
+      </tx-field>
+      <tx-field
+        [label]="t('inputs.password.generator')"
+        [hint]="t('inputs.password.generatorHint')"
+      >
+        <tx-input-group fluid>
+          <tx-icon-field fluid>
+            <input
+              txInput
+              readonly
+              [placeholder]="t('placeholders.token')"
+              [attr.aria-label]="t('inputs.password.generator')"
+              [formControl]="token"
+            />
+            <tx-input-copy />
+          </tx-icon-field>
+          <button
+            txButton
+            type="button"
+            icon="key"
+            [attr.aria-label]="t('inputs.password.generate')"
+            [txPasswordGenerate]="token"
+            [length]="24"
+            [symbols]="false"
+            excludeSimilar
+          ></button>
+        </tx-input-group>
+      </tx-field>
+    </div>
+    @if (strength(); as strength) {
+      <div class="gallery-forms-inputs__status">
+        <tx-pill
+          size="small"
+          [tone]="strengthTones[strength]"
+          [value]="t('inputs.password.strength.' + strength)"
+        />
+      </div>
+    }
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="numbers"
+    [title]="t('inputs.numbers.title')"
+    [text]="t('inputs.numbers.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      <tx-field [label]="t('inputs.numbers.seats')">
+        <tx-input-number
+          showButtons
+          buttonLayout="horizontal"
+          fluid
+          [min]="1"
+          [max]="250"
+          [placeholder]="t('placeholders.seats')"
+          [ariaLabel]="t('inputs.numbers.seats')"
+          [(ngModel)]="seats"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.numbers.budget')">
+        <tx-input-number
+          mode="currency"
+          currency="USD"
+          showClear
+          fluid
+          [placeholder]="t('placeholders.budget')"
+          [ariaLabel]="t('inputs.numbers.budget')"
+          [(ngModel)]="budget"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.numbers.discount')">
+        <tx-input-number
+          showButtons
+          fluid
+          suffix=" %"
+          [min]="0"
+          [max]="100"
+          [step]="5"
+          [placeholder]="t('placeholders.discount')"
+          [ariaLabel]="t('inputs.numbers.discount')"
+          [(ngModel)]="discount"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.numbers.weight')">
+        <tx-input-number
+          fluid
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+          [suffix]="t('inputs.numbers.weightSuffix')"
+          [placeholder]="t('placeholders.weight')"
+          [ariaLabel]="t('inputs.numbers.weight')"
+          [(ngModel)]="weight"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="masks"
+    [title]="t('inputs.masks.title')"
+    [text]="t('inputs.masks.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      <tx-field [label]="t('inputs.masks.phone')">
+        <input
+          txInput
+          fluid
+          txInputMask="+1 (999) 999-9999"
+          [placeholder]="t('placeholders.phone')"
+          [(ngModel)]="phone"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.masks.card')">
+        <input
+          txInput
+          fluid
+          txInputMask="9999 9999 9999 9999"
+          [placeholder]="t('placeholders.card')"
+          [(ngModel)]="card"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.masks.otp')" [hint]="t('inputs.masks.otpHint')">
+        <tx-input-otp
+          integerOnly
+          [length]="6"
+          [groupSize]="3"
+          [ariaLabel]="t('inputs.masks.otp')"
+          [ngModel]="code()"
+          (ngModelChange)="changeCode($event)"
+          (completed)="isCodeComplete.set(true)"
+        />
+      </tx-field>
+      <tx-field [label]="t('inputs.masks.pin')">
+        <tx-input-otp mask [length]="4" [ariaLabel]="t('inputs.masks.pin')" />
+      </tx-field>
+    </div>
+    @if (isCodeComplete()) {
+      <div class="gallery-forms-inputs__status">
+        <tx-pill size="small" tone="success" icon="check" [value]="t('inputs.masks.otpDone')" />
+      </div>
+    }
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="key-filter"
+    [title]="t('inputs.keyFilter.title')"
+    [text]="t('inputs.keyFilter.text')"
+  >
+    <div class="gallery-forms-inputs__grid">
+      @for (preset of keyFilters; track preset) {
+        <tx-field
+          [label]="t('inputs.keyFilter.presets.' + preset)"
+          [hint]="t('inputs.keyFilter.hints.' + preset)"
+        >
+          <input
+            txInput
+            fluid
+            [txKeyFilter]="preset"
+            [placeholder]="t('inputs.keyFilter.placeholders.' + preset)"
+          />
+        </tx-field>
+      }
+    </div>
+  </moss-gallery-section>
+</ng-container>

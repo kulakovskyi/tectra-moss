@@ -1,0 +1,14 @@
+<section *transloco="let t; prefix: 'mossGalleryMedia'" class="gallery-media">
+  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
+  <nav class="gallery-media__index" [attr.aria-label]="t('index')">
+    @for (family of families; track family.key) {
+      <a txButton text size="small" routerLink="." [fragment]="family.anchor">{{
+        t('families.' + family.key)
+      }}</a>
+    }
+  </nav>
+  <moss-media-motion />
+  <moss-media-identity />
+  <moss-media-images />
+  <moss-media-layout />
+</section>

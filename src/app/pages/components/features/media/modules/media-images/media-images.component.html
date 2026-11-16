@@ -1,0 +1,175 @@
+<section *transloco="let t; prefix: 'mossGalleryMedia'" id="images" class="media-images">
+  <h2 class="media-images__title">{{ t('families.images') }}</h2>
+  <div class="media-images__grid">
+    <moss-gallery-section
+      class="media-images__section media-images__section--wide"
+      anchor="galleria"
+      [title]="t('images.galleria.title')"
+      [text]="t('images.galleria.text')"
+    >
+      <div class="media-images__options">
+        <tx-tabs
+          size="small"
+          [tabs]="positionTabs()"
+          [value]="thumbnailsPosition()"
+          [ariaLabel]="t('options.thumbnails')"
+          (valueChange)="changePosition($event)"
+        />
+        <button
+          txButton
+          outlined
+          size="small"
+          icon="expand"
+          (click)="openFullScreen(activePhoto())"
+        >
+          {{ t('images.galleria.fullScreen') }}
+        </button>
+      </div>
+      <div class="media-images__galleria">
+        <tx-galleria
+          circular
+          showItemNavigators
+          showItemNavigatorsOnHover
+          [value]="photos()"
+          [numVisible]="thumbnails"
+          [responsiveOptions]="galleriaResponsive"
+          [thumbnailsPosition]="thumbnailsPosition()"
+          [activeIndex]="activePhoto()"
+          [ariaLabel]="t('images.galleria.title')"
+          (activeIndexChange)="activePhoto.set($event)"
+        />
+      </div>
+      <p class="media-images__note">{{ t('images.galleria.showing', { title: activeTitle() }) }}</p>
+      <tx-galleria
+        fullScreen
+        circular
+        showItemNavigators
+        [value]="photos()"
+        [numVisible]="thumbnails"
+        [responsiveOptions]="galleriaResponsive"
+        [visible]="fullScreen()"
+        [activeIndex]="activePhoto()"
+        [ariaLabel]="t('images.galleria.title')"
+        (visibleChange)="fullScreen.set($event)"
+        (activeIndexChange)="activePhoto.set($event)"
+      />
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-images__section"
+      anchor="image"
+      [title]="t('images.image.title')"
+      [text]="t('images.image.text')"
+    >
+      <div class="media-images__images">
+        @for (photo of previews; track photo.key) {
+          <tx-image
+            class="media-images__image"
+            preview
+            loading="lazy"
+            [src]="photo.src"
+            [width]="imageWidth"
+            [alt]="t('images.photos.' + photo.key + '.title')"
+          />
+        }
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-images__section"
+      anchor="qr-code"
+      [title]="t('images.qr.title')"
+      [text]="t('images.qr.text')"
+    >
+      <div class="media-images__qr">
+        <tx-qr-code
+          errorCorrection="H"
+          eyeFrameStyle="rounded"
+          eyeBallStyle="rounded"
+          [data]="qrText()"
+          [size]="qrSize"
+          [dotStyle]="qrStyle()"
+          [logo]="qrLogoSrc()"
+          [ariaLabel]="t('images.qr.label')"
+        />
+        <div class="media-images__qr-controls">
+          <tx-field [label]="t('images.qr.link')" [hint]="t('images.qr.hint')">
+            <input
+              txInput
+              fluid
+              [placeholder]="t('placeholders.link')"
+              [ngModel]="qrText()"
+              (ngModelChange)="qrText.set($event)"
+            />
+          </tx-field>
+          <tx-tabs
+            size="small"
+            [tabs]="qrTabs()"
+            [value]="qrStyle()"
+            [ariaLabel]="t('options.dots')"
+            (valueChange)="changeQrStyle($event)"
+          />
+          <tx-toggle-switch
+            size="small"
+            [label]="t('options.logo')"
+            [ngModel]="qrLogo()"
+            (ngModelChange)="qrLogo.set($event)"
+          />
+        </div>
+      </div>
+    </moss-gallery-section>
+
+    <moss-gallery-section
+      class="media-images__section media-images__section--wide"
+      anchor="carousel"
+      [title]="t('images.carousel.title')"
+      [text]="t('images.carousel.text')"
+    >
+      <div class="media-images__options">
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.autoplay')"
+          [ngModel]="autoplay()"
+          (ngModelChange)="autoplay.set($event)"
+        />
+        <tx-toggle-switch
+          size="small"
+          [label]="t('options.circular')"
+          [ngModel]="circular()"
+          (ngModelChange)="circular.set($event)"
+        />
+      </div>
+      <tx-carousel
+        [value]="products"
+        [numVisible]="carouselVisible"
+        [numScroll]="1"
+        [responsiveOptions]="carouselResponsive"
+        [circular]="circular()"
+        [autoplayInterval]="carouselInterval()"
+        [ariaLabel]="t('images.carousel.title')"
+      >
+        <ng-template txCarouselItem let-product>
+          <tx-card class="media-images__product" [title]="t('images.products.' + product.key)">
+            <tx-image
+              class="media-images__product-image"
+              loading="lazy"
+              [src]="product.image"
+              [alt]="t('images.products.' + product.key)"
+            />
+            <div class="media-images__product-foot">
+              <tx-amount strong [amount]="product.price" [currency]="currency" />
+              <button txButton size="small" icon="cart-plus" (click)="lastAdded.set(product.key)">
+                {{ t('images.carousel.add') }}
+              </button>
+            </div>
+          </tx-card>
+        </ng-template>
+      </tx-carousel>
+      @if (lastAdded(); as added) {
+        <p class="media-images__note">
+          {{ t('images.carousel.added', { name: t('images.products.' + added) }) }}
+        </p>
+      }
+    </moss-gallery-section>
+  </div>
+</section>

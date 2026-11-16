@@ -381,6 +381,39 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style f
 
 ---
 
+## 32. The paginator jump-to-page field hides the page number
+
+**Where:** Components → Data → Paginator with a jump field.
+
+**Cause:** `jumpToPageInput.maxWidth` is 31.5px in `packages/themes/src/components/paginator.tokens.ts` (lines 37–39), while the input keeps its 14px side padding.
+
+**Fix:** about `4.5rem`, or padding plus a few characters.
+
+**Moss today:** a `[dt]` override on that paginator. **Moss drops after the release:** the `dt`.
+
+---
+
+## 33. `tx-rank-chart` maps places to the wrong rows
+
+Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` maps 0…`maxRank` instead of 1…`maxRank`, so 1st place sits one row below the top; with `rankTickStep` returning 5 only "1" is labelled, at the empty top row. **Fix:** `(rank - 1) / (maxRank - 1)` and a tick step of 1 when `maxRank` is 10 or less.
+
+---
+
+## 34. Smaller gaps found on the gallery pages
+
+- `tx-field` `successText` shows only after the control is touched or dirty, even with `showImmediately` (`packages/ui/message/src/field-error.component.ts`, lines 99–108). Moss marks the demo control touched.
+- A `tx-datepicker` in the error state outlines the input but not its calendar button.
+- `tx-knob` value text does not scale with `size`: "128 GB" touches the ring at the default size. Moss uses `[size]="120"`.
+- Solid buttons in `tx-button-group` have no divider and read as one pill; outlined groups are fine.
+- Pie and radial-bar legends on the right cut labels to one letter at 390px; the kit could move the legend below on narrow widths. Moss moves it on phones.
+- `tx-scroll-panel` stops scrolling when its host gets a display class; the kit's own `display: flex` is overridden.
+- A contained `tx-network-status` preview still sets `--tx-bottom-overlay-offset` on `<body>` (`network-status.component.ts`, `afterRenderEffect`), so real toasts move up while the preview is offline.
+- `@tectra-ng/utils/filter` imports `resolveField` from `@tectra-ng/ui/table` at run time, so the filter helpers pull table code into the chunk that uses them.
+
+**Moss drops after the release:** the touched demo control, the knob size and the phone legend switch.
+
+---
+
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->

@@ -1,0 +1,25 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply grid gap-6;
+}
+
+.gallery-forms-layout__grid {
+  @apply grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+.gallery-forms-layout__stack {
+  @apply grid content-start gap-2;
+}
+
+.gallery-forms-layout__value {
+  @apply m-0 text-sm text-muted;
+}
+
+.gallery-forms-layout__horizontal {
+  @apply grid max-w-2xl gap-4;
+}
+
+.gallery-forms-layout__split {
+  @apply grid items-start gap-4 lg:grid-cols-2;
+}

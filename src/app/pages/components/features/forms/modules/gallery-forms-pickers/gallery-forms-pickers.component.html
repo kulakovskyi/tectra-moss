@@ -1,0 +1,245 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryForms'">
+  <moss-gallery-section
+    anchor="dates"
+    [title]="t('pickers.dates.title')"
+    [text]="t('pickers.dates.text')"
+  >
+    <div class="gallery-forms-pickers__grid">
+      <tx-field [label]="t('pickers.dates.single')">
+        <tx-datepicker
+          showIcon
+          showButtonBar
+          fluid
+          [placeholder]="t('placeholders.date')"
+          [ariaLabel]="t('pickers.dates.single')"
+          [(ngModel)]="closeDate"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.dates.range')">
+        <tx-datepicker
+          selectionMode="range"
+          showIcon
+          showClear
+          readonlyInput
+          fluid
+          [placeholder]="t('placeholders.period')"
+          [ariaLabel]="t('pickers.dates.range')"
+          [(ngModel)]="period"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.dates.dateTime')">
+        <tx-datepicker
+          showTime
+          showIcon
+          fluid
+          [stepMinute]="15"
+          [placeholder]="t('placeholders.dateTime')"
+          [ariaLabel]="t('pickers.dates.dateTime')"
+          [(ngModel)]="meeting"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.dates.time')">
+        <tx-datepicker
+          timeOnly
+          showIcon
+          fluid
+          icon="clock"
+          [placeholder]="t('placeholders.time')"
+          [ariaLabel]="t('pickers.dates.time')"
+          [(ngModel)]="reminder"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.dates.month')">
+        <tx-datepicker
+          view="month"
+          dateFormat="mm/yy"
+          showIcon
+          fluid
+          [placeholder]="t('placeholders.month')"
+          [ariaLabel]="t('pickers.dates.month')"
+          [(ngModel)]="month"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.dates.disabled')">
+        <tx-datepicker
+          showIcon
+          disabled
+          fluid
+          [placeholder]="t('placeholders.date')"
+          [ariaLabel]="t('pickers.dates.disabled')"
+          [ngModel]="closeDate()"
+        />
+      </tx-field>
+    </div>
+    <div class="gallery-forms-pickers__inline">
+      <tx-datepicker inline [ariaLabel]="t('pickers.dates.inline')" [(ngModel)]="inlineDate" />
+      <p class="gallery-forms-pickers__value">
+        @let start = period()?.[0];
+        @let end = period()?.[1];
+        @if (start && end) {
+          {{
+            t('pickers.dates.rangeValue', {
+              start: start | txDate: TX_DATE_STYLES.date,
+              end: end | txDate: TX_DATE_STYLES.date,
+            })
+          }}
+        } @else {
+          {{ t('pickers.dates.rangeEmpty') }}
+        }
+      </p>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="slider"
+    [title]="t('pickers.slider.title')"
+    [text]="t('pickers.slider.text')"
+  >
+    <div class="gallery-forms-pickers__grid">
+      <tx-field [label]="t('pickers.slider.single')">
+        <tx-slider
+          [valueTemplate]="t('pickers.slider.percent')"
+          [ariaLabel]="t('pickers.slider.single')"
+          [(ngModel)]="discount"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.slider.range')">
+        <tx-slider
+          range
+          [min]="dealRange.min"
+          [max]="dealRange.max"
+          [step]="dealRange.step"
+          [valueTemplate]="t('pickers.slider.money')"
+          [ariaLabel]="t('pickers.slider.range')"
+          [(ngModel)]="dealSize"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.slider.marks')">
+        <tx-slider
+          [min]="1"
+          [max]="3"
+          [step]="1"
+          [marks]="planMarks()"
+          [ariaLabel]="t('pickers.slider.marks')"
+          [(ngModel)]="plan"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.slider.steps')">
+        <tx-slider
+          showSteps
+          [step]="10"
+          [ariaLabel]="t('pickers.slider.steps')"
+          [(ngModel)]="volume"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.slider.disabled')">
+        <tx-slider disabled [ariaLabel]="t('pickers.slider.disabled')" [ngModel]="60" />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="knob-rating"
+    [title]="t('pickers.knob.title')"
+    [text]="t('pickers.knob.text')"
+  >
+    <div class="gallery-forms-pickers__dials">
+      <tx-field [label]="t('pickers.knob.quota')">
+        <tx-knob
+          [size]="120"
+          [max]="knobMax"
+          [step]="8"
+          [valueTemplate]="t('pickers.knob.gb')"
+          [ariaLabel]="t('pickers.knob.quota')"
+          [(ngModel)]="quota"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.knob.progress')">
+        <tx-knob
+          [size]="96"
+          [valueTemplate]="t('pickers.knob.percent')"
+          [ariaLabel]="t('pickers.knob.progress')"
+          [(ngModel)]="progress"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.knob.readonly')">
+        <tx-knob [size]="96" readonly [ariaLabel]="t('pickers.knob.readonly')" [ngModel]="45" />
+      </tx-field>
+    </div>
+    <div class="gallery-forms-pickers__grid">
+      <tx-field [label]="t('pickers.rating.basic')">
+        <tx-rating clearable [ariaLabel]="t('pickers.rating.basic')" [(ngModel)]="score" />
+      </tx-field>
+      <tx-field [label]="t('pickers.rating.half')">
+        <tx-rating allowHalf [ariaLabel]="t('pickers.rating.half')" [(ngModel)]="halfScore" />
+      </tx-field>
+      <tx-field [label]="t('pickers.rating.readonly')">
+        <tx-rating readonly [ariaLabel]="t('pickers.rating.readonly')" [ngModel]="5" />
+      </tx-field>
+      <tx-field [label]="t('pickers.rating.disabled')">
+        <tx-rating disabled [ariaLabel]="t('pickers.rating.disabled')" [ngModel]="2" />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="colors"
+    [title]="t('pickers.colors.title')"
+    [text]="t('pickers.colors.text')"
+  >
+    <div class="gallery-forms-pickers__grid">
+      <tx-field [label]="t('pickers.colors.field')">
+        <tx-color-picker
+          field
+          showClear
+          [presets]="pickerPresets"
+          [placeholder]="t('placeholders.color')"
+          [ariaLabel]="t('pickers.colors.field')"
+          [(ngModel)]="brandColor"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.colors.swatches')">
+        <tx-color-swatches
+          [options]="swatches()"
+          [ariaLabel]="t('pickers.colors.swatches')"
+          [(ngModel)]="labelColor"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.colors.inline')">
+        <tx-color-picker
+          inline
+          showInput
+          [ariaLabel]="t('pickers.colors.inline')"
+          [(ngModel)]="inlineColor"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="upload"
+    [title]="t('pickers.upload.title')"
+    [text]="t('pickers.upload.text')"
+  >
+    <div class="gallery-forms-pickers__grid">
+      <tx-field class="gallery-forms-pickers__wide" [label]="t('pickers.upload.dropzone')">
+        <tx-file-upload
+          accept=".pdf,.png,.jpg"
+          [maxFileSize]="uploadMaxBytes"
+          [description]="t('pickers.upload.hint')"
+          [ariaLabel]="t('pickers.upload.dropzone')"
+          [(file)]="attachment"
+        />
+      </tx-field>
+      <tx-field [label]="t('pickers.upload.basic')">
+        <tx-file-upload
+          mode="basic"
+          accept="image/*"
+          chooseIcon="camera"
+          [chooseLabel]="t('pickers.upload.choose')"
+          [ariaLabel]="t('pickers.upload.basic')"
+        />
+      </tx-field>
+    </div>
+  </moss-gallery-section>
+</ng-container>

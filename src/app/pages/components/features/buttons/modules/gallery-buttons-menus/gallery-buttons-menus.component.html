@@ -1,0 +1,135 @@
+<ng-container *transloco="let t; prefix: 'mossGalleryButtons'">
+  <moss-gallery-section anchor="menu" [title]="t('menu.title')" [text]="t('menu.text')">
+    <div class="gallery-buttons-menus__grid">
+      <div class="gallery-buttons-menus__cell">
+        <span class="gallery-buttons-menus__label">{{ t('menu.inline') }}</span>
+        <tx-menu
+          [model]="menuItems()"
+          [ariaLabel]="t('menu.inline')"
+          (itemSelected)="pickItem($event)"
+        />
+      </div>
+      <div class="gallery-buttons-menus__cell">
+        <span class="gallery-buttons-menus__label">{{ t('menu.popup') }}</span>
+        <div class="gallery-buttons-menus__triggers">
+          <button
+            txButton
+            type="button"
+            icon="ellipsis-v"
+            severity="secondary"
+            outlined
+            aria-haspopup="menu"
+            [txMenuTrigger]="dealMenu"
+          >
+            {{ t('menu.dealActions') }}
+          </button>
+          <tx-menu
+            #dealMenu
+            popup
+            placement="bottom-start"
+            [model]="menuItems()"
+            [ariaLabel]="t('menu.dealActions')"
+            (itemSelected)="pickItem($event)"
+          />
+          <button
+            txButton
+            type="button"
+            icon="ellipsis-h"
+            severity="secondary"
+            text
+            rounded
+            aria-haspopup="menu"
+            [attr.aria-label]="t('menu.more')"
+            [txMenuTrigger]="arrowMenu"
+          ></button>
+          <tx-menu
+            #arrowMenu
+            popup
+            arrow
+            placement="bottom-end"
+            [model]="menuItems()"
+            [ariaLabel]="t('menu.more')"
+            (itemSelected)="pickItem($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="tiered-menu" [title]="t('tiered.title')" [text]="t('tiered.text')">
+    <div class="gallery-buttons-menus__grid">
+      <div class="gallery-buttons-menus__cell">
+        <span class="gallery-buttons-menus__label">{{ t('tiered.inline') }}</span>
+        <tx-tiered-menu
+          [model]="tieredItems()"
+          [ariaLabel]="t('tiered.inline')"
+          (itemSelected)="pickItem($event)"
+        />
+      </div>
+      <div class="gallery-buttons-menus__cell">
+        <span class="gallery-buttons-menus__label">{{ t('tiered.popup') }}</span>
+        <div class="gallery-buttons-menus__triggers">
+          <button
+            txButton
+            type="button"
+            icon="bars"
+            aria-haspopup="menu"
+            [txMenuTrigger]="tieredMenu"
+          >
+            {{ t('tiered.open') }}
+          </button>
+          <tx-tiered-menu
+            #tieredMenu
+            popup
+            [model]="tieredItems()"
+            [ariaLabel]="t('tiered.open')"
+            (itemSelected)="pickItem($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </moss-gallery-section>
+
+  <moss-gallery-section
+    anchor="context-menu"
+    [title]="t('context.title')"
+    [text]="t('context.text')"
+  >
+    <div #dealCard class="gallery-buttons-menus__target" tabindex="0">
+      <div class="gallery-buttons-menus__target-head">
+        <span class="gallery-buttons-menus__target-title">{{ t('context.deal') }}</span>
+        <tx-pill size="small" tone="primary" [value]="t('context.stage')" />
+      </div>
+      <span class="gallery-buttons-menus__target-hint">{{ t('context.hint') }}</span>
+    </div>
+    <tx-context-menu
+      [target]="dealCard"
+      [model]="contextItems()"
+      [ariaLabel]="t('context.label')"
+      (itemSelected)="pickItem($event)"
+    />
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="menubar" [title]="t('menubar.title')" [text]="t('menubar.text')">
+    <tx-menubar
+      [model]="menubarItems()"
+      [ariaLabel]="t('menubar.label')"
+      (itemClick)="pickItem($event)"
+    >
+      <span txMenubarStart class="gallery-buttons-menus__brand">{{ t('menubar.brand') }}</span>
+      <div txMenubarEnd class="gallery-buttons-menus__menubar-end">
+        <tx-avatar size="small" shape="circle" [name]="t('menubar.user')" />
+      </div>
+    </tx-menubar>
+  </moss-gallery-section>
+
+  <moss-gallery-section anchor="panel-menu" [title]="t('panel.title')" [text]="t('panel.text')">
+    <div class="gallery-buttons-menus__panel">
+      <tx-panel-menu
+        [model]="panelItems()"
+        [ariaLabel]="t('panel.label')"
+        (itemClick)="pickItem($event)"
+      />
+    </div>
+  </moss-gallery-section>
+</ng-container>

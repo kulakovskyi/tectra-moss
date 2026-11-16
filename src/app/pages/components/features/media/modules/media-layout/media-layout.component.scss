@@ -1,0 +1,41 @@
+@reference "#moss-tailwind";
+
+.media-layout {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.media-layout__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.media-layout__grid {
+  @apply grid gap-6 xl:grid-cols-2;
+}
+
+.media-layout__section {
+  @apply min-w-0;
+}
+
+.media-layout__section--wide {
+  @apply xl:col-span-2;
+}
+
+.media-layout__options {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+
+.media-layout__panel-text {
+  @apply m-0 text-sm text-muted;
+}
+
+.media-layout__tags {
+  @apply flex flex-wrap gap-2;
+}
+
+.media-layout__inline {
+  @apply flex h-10 items-center gap-2;
+}
+
+.media-layout__dividers {
+  @apply grid;
+}

@@ -1,0 +1,37 @@
+@reference "#moss-tailwind";
+
+.media-identity {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.media-identity__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.media-identity__grid {
+  @apply grid gap-6 xl:grid-cols-2;
+}
+
+.media-identity__section {
+  @apply min-w-0;
+}
+
+.media-identity__row {
+  @apply grid gap-2;
+}
+
+.media-identity__caption {
+  @apply text-sm text-muted;
+}
+
+.media-identity__items {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.media-identity__bell {
+  @apply text-2xl text-muted;
+}
+
+.media-identity__hint {
+  @apply text-sm text-muted;
+}

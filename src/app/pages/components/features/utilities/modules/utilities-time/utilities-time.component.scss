@@ -1,0 +1,33 @@
+@reference "#moss-tailwind";
+
+.utilities-time {
+  @apply grid scroll-mt-24 gap-4;
+}
+
+.utilities-time__title {
+  @apply m-0 text-xl font-semibold;
+}
+
+.utilities-time__grid {
+  @apply grid gap-6 lg:grid-cols-2;
+}
+
+.utilities-time__section {
+  @apply min-w-0;
+}
+
+.utilities-time__row {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.utilities-time__big {
+  @apply text-3xl font-semibold tabular-nums;
+}
+
+.utilities-time__hint {
+  @apply m-0 text-sm text-muted;
+}
+
+.utilities-time__answer {
+  @apply m-0 min-h-20;
+}
