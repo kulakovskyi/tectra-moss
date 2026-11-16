@@ -119,7 +119,6 @@
     "open": "Theme settings",
     "title": "Theme",
     "styles": {
-      "soft": "Soft",
       "tectra": "Classic",
       "edge": "Edge",
       "paper": "Paper"

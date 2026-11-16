@@ -12,14 +12,14 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 ## Stage 0 — foundation ✅
 
 - [x] Angular 22 app: standalone, zoneless, signals, `moss-` prefix, ESLint, Prettier
-- [x] tectra installed with `ng add tectra-ng`; Moss preset (soft style, emerald primary, ink surface)
+- [x] tectra installed with `ng add tectra-ng`; Moss preset (classic style, emerald primary, ink surface)
 - [x] Tailwind CSS 4 with its theme mapped onto the tectra tokens (no default palette, `dark:` on the tectra theme)
 - [x] Translations with Transloco: `us` and `ua`, one lazy scope per feature, `MossLanguageService` that also switches the tectra locale and remembers the choice
 - [x] Repository files: README with the templates family, license, security, contributing, support, governance, code of conduct
 - [x] CI: lint, format, build, sign-off, conventional PR titles; CodeQL and dependency review once the repository is public; Dependabot
 - [x] Cloudflare deploy of the demo to `moss.tectra-ng.com` (turned on with the `DEPLOY_DEMO` variable)
 
-## Stage 1 — core
+## Stage 1 — core ✅
 
 - [x] Runtime config: `/config.json` loaded before start (`api.mode`, `api.baseUrl`, `api.mockLatencyMs`), typed `MossConfig`
 - [x] Feature flags in the runtime config
@@ -31,7 +31,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Page titles from route keys, in the current language
 - [x] Global error page
 
-## Stage 2 — shell
+## Stage 2 — shell ✅
 
 - [x] Public layout: header with the links, language and theme switches, footer
 - [x] Landing page: hero with a product preview, features, a showcase of animated vignettes (pipeline, revenue, tasks), how it works, pricing, FAQ, call to action; blocks rise in on load and on scroll, sticky header with smooth scrolling to the sections
@@ -44,7 +44,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 - [x] Network status pill in the app root (`network-status` block), cookie notice on the public pages (`cookie-notice`)
 - [x] 404, 403, 500 and maintenance pages with the Moss mascot
 
-## Stage 3 — the CRUD pattern (Contacts)
+## Stage 3 — the CRUD pattern (Contacts) ✅
 
 - [x] Contacts API: models, contract, HTTP and mock implementations with fixtures
 - [x] List: `tx-table` with sorting, paging, filters kept in the URL, bulk actions, export

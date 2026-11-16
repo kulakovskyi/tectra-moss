@@ -9,7 +9,7 @@ Moss is a calm, soft-edged workspace for teams that manage clients, deals and ta
 ## What you get
 
 - **Angular 22**: standalone components, signals, zoneless, `OnPush`, lazy routes.
-- **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (soft style, emerald primary, ink surface) in light and dark.
+- **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (classic style, emerald primary, ink surface) in light and dark.
 - **Tailwind CSS 4 on the kit's tokens** — page layout and spacing with utility classes; colours, fonts, radii and shadows come from the tectra preset (`bg-card`, `text-muted`, `border-border`), so the theme, the style and dark mode switch them all at once.
 - **Works without a backend.** Every API resource has an HTTP implementation and an in-memory mock with fixtures; the demo runs on the mocks, and one config value switches to your API.
 - **Auth and access** — sign in, sign up, password reset, two-factor code, session with token refresh, roles and permissions for routes, menu items and buttons.

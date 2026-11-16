@@ -2,7 +2,7 @@
 
 Kit issues found while building Moss, to be fixed in the tectra repository. Moss runs on `@tectra-ng/*` 0.4.2. Each item lists where it shows, the cause, the proposed fix and what Moss drops once the fix is released.
 
-How to check: Moss in mock mode (`npx ng serve --port 4401`), the `soft` style from the Moss preset, light and dark theme. Kit paths are relative to the tectra repository.
+How to check: Moss in mock mode (`npx ng serve --port 4401`), the classic `tectra` style from the Moss preset, light and dark theme. Kit paths are relative to the tectra repository.
 
 ---
 
@@ -411,6 +411,35 @@ Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` m
 - `@tectra-ng/utils/filter` imports `resolveField` from `@tectra-ng/ui/table` at run time, so the filter helpers pull table code into the chunk that uses them.
 
 **Moss drops after the release:** the touched demo control, the knob size and the phone legend switch.
+
+---
+
+## 35. The `soft` style is not ready: take it out of the kit for now
+
+**Where:** every Moss page while the preset used `soft` (Moss ran on it until this item; it is now on the classic `tectra` style and offers only `tectra`, `edge` and `paper` in the style switch).
+
+**Cause:** `packages/themes/src/styles/soft` reshapes only part of the kit and leaves the rest on the base look, so a page mixes two styles. What showed in Moss:
+
+- Light `surface.border` is `surface[100]` (`soft.semantic.ts`), almost the ground colour: card, table, tab and field outlines vanish on `tx-app-layout`, and the segmented tabs on the page lose their edge completely (item 36).
+- Buttons, toggle buttons, tags and the paginator turn into pills, but `tx-tabs`, `tx-button-group`, `tx-pinned-tabs`, `tx-table` and `tx-stat-tile` keep the base radii (item 6), so pill buttons sit next to square segments.
+- Radii are raw pixels (`22px`, `26px`, `18px`, `16px`, `6px`) instead of the radius scale, and the overlay and modal shadows are fixed `rgba(12, 16, 21, …)` that ignore the surface palette.
+- Fields are filled with `surface-100` and their border is the same colour, so a field on a grey panel has no edge until hover.
+
+**Fix:** remove `soft` from `TECTRA_STYLES` and the theme configurator until it covers every component and passes the light and dark gallery check; then bring it back on the radius scale and the surface tokens, with a border colour that stays visible on `surface-ground`.
+
+**Moss today:** `MOSS_DEFAULT_THEME.style` is `TECTRA_STYLES.tectra`; `MOSS_STYLES` drops `soft`; a saved `soft` choice falls back to the default. **Moss drops after the release:** nothing; item 6 closes with this one.
+
+---
+
+## 36. Segmented and pill tabs disappear on the page ground
+
+**Where:** tabs placed straight on the `tx-app-layout` content, not inside a card: the period and filter tabs in `tx-page-header` (Projects, Org chart, Sales, Team and Finance reports), the meeting types on Calendar, the saved filters (`tx-pinned-tabs`) and the view switch on Tasks.
+
+**Cause:** `packages/themes/src/components/tabs.tokens.ts` fills the `segmented` and `pills` track with `surface-ground`, the same colour as the page, with a thin `surface-border` ring, so the group has no visible edge and the inactive tabs float as loose text. The `raised` input fixes it per instance, but `tx-pinned-tabs` (`packages/blocks/pinned-tabs`) renders its own `tx-tabs` without forwarding `raised`, so its tabs cannot be raised at all.
+
+**Fix:** forward `raised` from `tx-pinned-tabs`, and either default the `segmented` and `pills` track to the `raised` look or give the track `surface-card` when the tabs are not inside a card.
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` points `tabs.segmented.background` / `borderColor` and `tabs.pills.background` / `ringColor` / `tab.active*` at the `tabs.raised.*` tokens, so every tab group is raised. **Moss drops after the release:** that `tabs` block of the overrides.
 
 ---
 

@@ -5,6 +5,21 @@ export const MOSS_PRESET_OVERRIDES: TectraDeepPartial<TectraPreset> = {
     statTile: {
       root: { borderRadius: 'var(--tx-card-border-radius)' },
     },
+    tabs: {
+      segmented: {
+        background: 'var(--tx-tabs-raised-background)',
+        borderColor: 'var(--tx-tabs-raised-ring-color)',
+      },
+      pills: {
+        background: 'var(--tx-tabs-raised-background)',
+        ringColor: 'var(--tx-tabs-raised-ring-color)',
+        tab: {
+          activeBackground: 'var(--tx-tabs-raised-pills-active-background)',
+          activeColor: 'var(--tx-tabs-raised-pills-active-color)',
+          activeShadow: 'var(--tx-tabs-raised-pills-active-shadow)',
+        },
+      },
+    },
     chart: {
       series: { color2: 'var(--tx-blue-400)' },
       rankLine: { color2: 'var(--tx-blue-400)' },
