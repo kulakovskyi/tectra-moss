@@ -18,7 +18,7 @@ export function createWorkspaceFixture(today: Date): WorkspaceSettings {
   return {
     name: 'Fernway Studio',
     logo: '/moss-logo.svg',
-    brandColor: '#047857',
+    brandColor: '#006479',
     legalName: 'Fernway Studio LLC',
     website: 'https://fernway.example.com',
     supportEmail: 'support@fernway.example.com',

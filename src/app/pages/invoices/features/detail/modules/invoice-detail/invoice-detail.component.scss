@@ -25,7 +25,7 @@
 }
 
 .invoice-detail__missing {
-  @apply rounded-lg bg-card p-6 ring-1 ring-border;
+  @apply p-6 card-frame;
 }
 
 @media print {

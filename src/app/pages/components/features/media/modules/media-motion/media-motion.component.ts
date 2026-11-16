@@ -13,6 +13,7 @@ import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import { MS_IN_MINUTE, MS_IN_SECOND } from '@tectra-ng/utils/date';
 import { TxDragScroll } from '@tectra-ng/utils/drag-scroll';
 import {
+  MEDIA_CLOCK_TOKENS,
   MEDIA_CLOCKS,
   MEDIA_ENDING_SOON_SECONDS,
   MEDIA_MASCOT_SIZE,
@@ -46,6 +47,7 @@ export class MediaMotionComponent {
   protected readonly mascotStates = MEDIA_MASCOT_STATES;
   protected readonly mascotSize = MEDIA_MASCOT_SIZE;
   protected readonly clocks = MEDIA_CLOCKS;
+  protected readonly clockTokens = MEDIA_CLOCK_TOKENS;
   protected readonly stages = MEDIA_STAGES;
   protected readonly shortTimer = MEDIA_SHORT_TIMER_SECONDS;
   protected readonly endingSoon = MEDIA_ENDING_SOON_SECONDS * MS_IN_SECOND;

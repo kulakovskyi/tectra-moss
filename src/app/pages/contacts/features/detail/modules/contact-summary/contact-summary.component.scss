@@ -5,7 +5,7 @@
 }
 
 .contact-summary {
-  @apply flex flex-col items-center gap-3 rounded-lg bg-card p-6 text-center ring-1 ring-border;
+  @apply flex flex-col items-center gap-3 p-6 card-frame text-center;
 }
 
 .contact-summary__identity {

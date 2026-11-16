@@ -5,12 +5,11 @@
 }
 
 .developers-page {
-  @apply grid;
+  @apply grid gap-6;
 }
 
-.developers-page__console {
-  @apply min-w-0 rounded-xl border border-border;
-  overflow: clip;
+.developers-page__sections {
+  @apply justify-self-start;
 }
 
 .developers-page__section {

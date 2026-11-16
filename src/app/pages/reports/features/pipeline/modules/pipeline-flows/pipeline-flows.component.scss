@@ -5,7 +5,7 @@
 }
 
 .pipeline-flows__canvas {
-  @apply overflow-x-auto;
+  @apply overflow-x-auto overflow-y-hidden;
 }
 
 .pipeline-flows__chart {

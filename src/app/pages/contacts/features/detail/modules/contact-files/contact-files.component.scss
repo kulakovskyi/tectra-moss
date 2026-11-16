@@ -17,7 +17,7 @@
 }
 
 .contact-files__tile {
-  @apply grid overflow-hidden rounded-lg bg-card ring-1 ring-border;
+  @apply grid overflow-hidden card-frame;
 
   grid-template-rows: auto 1fr auto;
 }

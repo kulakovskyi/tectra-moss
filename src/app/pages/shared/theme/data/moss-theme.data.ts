@@ -6,7 +6,7 @@ export const MOSS_DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 export const MOSS_DEFAULT_THEME: TectraPresetSource = {
   style: TECTRA_STYLES.tectra,
-  primary: 'emerald',
+  primary: 'cyan',
   surface: 'ink',
 };
 

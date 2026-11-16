@@ -12,7 +12,7 @@ Moss is built in stages, in this order. An item is ticked only when the code and
 ## Stage 0 — foundation ✅
 
 - [x] Angular 22 app: standalone, zoneless, signals, `moss-` prefix, ESLint, Prettier
-- [x] tectra installed with `ng add tectra-ng`; Moss preset (classic style, emerald primary, ink surface)
+- [x] tectra installed with `ng add tectra-ng`; Moss preset (classic style, cyan primary, ink surface)
 - [x] Tailwind CSS 4 with its theme mapped onto the tectra tokens (no default palette, `dark:` on the tectra theme)
 - [x] Translations with Transloco: `us` and `ua`, one lazy scope per feature, `MossLanguageService` that also switches the tectra locale and remembers the choice
 - [x] Repository files: README with the templates family, license, security, contributing, support, governance, code of conduct

@@ -5,7 +5,7 @@
 }
 
 .sessions-skeleton__section {
-  @apply grid gap-5 rounded-xl border border-border bg-card p-6;
+  @apply grid gap-5 p-6 card-frame;
 }
 
 .sessions-skeleton__intro {

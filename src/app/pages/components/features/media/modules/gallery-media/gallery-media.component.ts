@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { MEDIA_FAMILIES } from '../../data/gallery-media.data';
 import { scrollToFragmentOnLoad } from '../../functions/scroll-to-fragment';
 import { provideGalleryMediaScope } from '../../providers/transloco.provider';
@@ -14,9 +14,11 @@ import { MediaMotionComponent } from '../media-motion/media-motion.component';
 @Component({
   selector: 'moss-gallery-media',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
-    TxButton,
     TxPageHeader,
     MediaIdentityComponent,
     MediaImagesComponent,
@@ -29,6 +31,7 @@ import { MediaMotionComponent } from '../media-motion/media-motion.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryMediaComponent {
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
   private readonly fragmentScroll = scrollToFragmentOnLoad();
 
   protected readonly families = MEDIA_FAMILIES;

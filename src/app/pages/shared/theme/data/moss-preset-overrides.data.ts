@@ -2,8 +2,14 @@ import { TectraDeepPartial, TectraPreset } from '@tectra-ng/themes';
 
 export const MOSS_PRESET_OVERRIDES: TectraDeepPartial<TectraPreset> = {
   components: {
+    card: {
+      root: { borderRadius: 'var(--tx-radius-lg)', shadow: 'none' },
+    },
+    panel: {
+      root: { borderRadius: 'var(--tx-radius-lg)' },
+    },
     statTile: {
-      root: { borderRadius: 'var(--tx-card-border-radius)' },
+      root: { borderRadius: 'var(--tx-radius-lg)' },
     },
     tabs: {
       segmented: {

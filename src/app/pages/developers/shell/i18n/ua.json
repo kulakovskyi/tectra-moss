@@ -1,9 +1,6 @@
 {
   "title": "API-ключі",
-  "console": {
-    "environment": "Робоче середовище",
-    "rail": "Розділи для розробників"
-  },
+  "sectionsLabel": "Розділи для розробників",
   "sections": {
     "keys": "Ключі",
     "requests": "Запити",

@@ -74,7 +74,7 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the classic `tectr
 
 **Fix:** give `statTile` a `shadow` token and let the `soft` style set the tile radius and shadow like the card (or default the tile to the card tokens).
 
-**Moss today:** `MOSS_PRESET_OVERRIDES` sets `statTile.root.borderRadius` to `var(--tx-card-border-radius)`; the shadow cannot be set. **Moss drops after the release:** that override.
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets `statTile.root.borderRadius` to `var(--tx-radius-lg)`, the same as the card (item 37); the shadow cannot be set. **Moss drops after the release:** that override.
 
 ---
 
@@ -397,6 +397,8 @@ How to check: Moss in mock mode (`npx ng serve --port 4401`), the classic `tectr
 
 Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` maps 0…`maxRank` instead of 1…`maxRank`, so 1st place sits one row below the top; with `rankTickStep` returning 5 only "1" is labelled, at the empty top row. **Fix:** `(rank - 1) / (maxRank - 1)` and a tick step of 1 when `maxRank` is 10 or less.
 
+Still open in 0.4.2 and reported again from the demo: the Team "Leaderboard" draws four lines with one "1" at the top and no other places, so the chart reads as broken. `rankTickStep` and `rankY` take no input, so Moss cannot work around it.
+
 ---
 
 ## 34. Smaller gaps found on the gallery pages
@@ -440,6 +442,44 @@ Refines item 8: `rankY` in `packages/charts/rank-line/src/rank-line-layout.ts` m
 **Fix:** forward `raised` from `tx-pinned-tabs`, and either default the `segmented` and `pills` track to the `raised` look or give the track `surface-card` when the tabs are not inside a card.
 
 **Moss today:** `MOSS_PRESET_OVERRIDES` points `tabs.segmented.background` / `borderColor` and `tabs.pills.background` / `ringColor` / `tab.active*` at the `tabs.raised.*` tokens, so every tab group is raised. **Moss drops after the release:** that `tabs` block of the overrides.
+
+---
+
+## 37. Cards, panels and stat tiles do not match the filters panel
+
+**Where:** every list page: the filters panel sits above a `tx-card`, a `tx-stat-tiles` row or a table frame, and the two surfaces have different corners and depth. The filters panel is the same kind of surface as a card, so they should look the same.
+
+**Cause:** `packages/themes/src/components/filters-panel.tokens.ts` uses `radius-lg` (10px), a 1px `surface-border` ring and no shadow, while `layout.tokens.ts` gives `card` and `panel` a raw `16px` radius and `card` a shadow; `statTile` follows neither (item 6).
+
+**Fix:** one surface radius token (`radius-lg`) and one surface shadow for `card`, `panel`, `statTile`, `dataView` and `filtersPanel`, so a style changes them together.
+
+Component tokens make this harder: `--tx-card-*` and `--tx-filters-panel-*` exist only on a page that renders that component, so an app cannot build a matching frame from them and a preset cannot point one component at another's token.
+
+**Moss today:** `MOSS_PRESET_OVERRIDES` sets the `card`, `panel` and `statTile` radius to `var(--tx-radius-lg)` and `card.root.shadow` to `none`; the `card-frame` utility in `src/tailwind.css` draws table frames and own cards from `surface-card`, `surface-border` and `radius-lg`. **Moss drops after the release:** the `card`, `panel` and `statTile` overrides.
+
+---
+
+## 38. The hidden data table of a chart overflows its container
+
+**Where:** Pipeline report, "From lead source to outcome": the sankey sits in a horizontally scrolling wrapper, and the wheel scrolls it 170px down to an empty area, cutting off the top nodes.
+
+**Cause:** the charts render their screen-reader `<table class="cdk-visually-hidden">` inside the chart host. A `<table>` ignores `height: 1px`, so it keeps its full height (560px for the sankey) and adds scroll height to any `overflow: auto` ancestor.
+
+**Fix:** put the `cdk-visually-hidden` class on a wrapping `div` instead of the `table`, or give the chart host `overflow: clip` for the hidden table.
+
+**Moss today:** `.pipeline-flows__canvas` uses `overflow-x-auto overflow-y-hidden`. **Moss drops after the release:** `overflow-y-hidden`.
+
+---
+
+## 39. `tx-analog-clock` turns into an oval when its width is set
+
+**Where:** Components → Media, "Analog clock": three clocks in a grid, each with a max width, were drawn as tall ovals.
+
+**Cause:** the host takes both `width` and `height` from the `size` token (210px), so any width from the layout keeps the 210px height; the ticks are placed by `size` too.
+
+**Fix:** size the face with `aspect-ratio: 1` and `width: 100%` up to `size`, and place the ticks and hands in percent of the face.
+
+**Moss today:** the gallery sets `[dt]="{ root: { size: '8rem' } }"` and no width. **Moss drops after the release:** nothing.
 
 ---
 

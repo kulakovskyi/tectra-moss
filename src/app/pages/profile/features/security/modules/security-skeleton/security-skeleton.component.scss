@@ -1,7 +1,7 @@
 @reference "#moss-tailwind";
 
 .security-skeleton {
-  @apply grid gap-5 rounded-xl border border-border bg-card p-6;
+  @apply grid gap-5 p-6 card-frame;
 }
 
 .security-skeleton__intro {

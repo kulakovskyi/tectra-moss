@@ -1,21 +1,21 @@
 <section *transloco="let t; prefix: 'mossGalleryFeedback'" class="gallery-feedback">
   <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
 
-  <nav class="gallery-feedback__index" [attr.aria-label]="t('index')">
-    @for (section of sections; track section.anchor) {
-      <a
-        txButton
-        text
-        size="small"
-        severity="secondary"
-        routerLink="."
-        [fragment]="section.anchor"
-        (click)="scrollToSection(section.anchor)"
-      >
-        {{ t('sections.' + section.key + '.title') }}
-      </a>
-    }
-  </nav>
+  <tx-tabs class="gallery-feedback__index" variant="pills" [(value)]="activeAnchor">
+    <tx-tab-list [ariaLabel]="t('index')">
+      @for (section of sections; track section.anchor) {
+        <a
+          txTab
+          routerLink="."
+          [value]="section.anchor"
+          [fragment]="section.anchor"
+          (click)="scrollToSection(section.anchor)"
+        >
+          {{ t('sections.' + section.key + '.title') }}
+        </a>
+      }
+    </tx-tab-list>
+  </tx-tabs>
 
   <moss-gallery-feedback-messages />
   <moss-gallery-feedback-overlays />

@@ -5,7 +5,7 @@
 }
 
 .profile-section {
-  @apply grid grid-cols-1 gap-5 rounded-xl border border-border bg-card p-6;
+  @apply grid grid-cols-1 gap-5 p-6 card-frame;
 }
 
 .profile-section__intro {

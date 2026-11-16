@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { GALLERY_CHARTS_FAMILIES } from '../../data/gallery-charts.data';
 import { scrollToFragmentOnLoad } from '../../functions/scroll-to-fragment';
 import { provideGalleryChartsScope } from '../../providers/transloco.provider';
@@ -15,9 +15,11 @@ import { ChartsTrendsComponent } from '../charts-trends/charts-trends.component'
 @Component({
   selector: 'moss-gallery-charts',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
-    TxButton,
     TxPageHeader,
     ChartsColumnsComponent,
     ChartsFlowsComponent,
@@ -31,6 +33,7 @@ import { ChartsTrendsComponent } from '../charts-trends/charts-trends.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryChartsComponent {
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
   private readonly fragmentScroll = scrollToFragmentOnLoad();
 
   protected readonly families = GALLERY_CHARTS_FAMILIES;

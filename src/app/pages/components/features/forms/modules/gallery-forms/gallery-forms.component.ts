@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxButton } from '@tectra-ng/ui/button';
 import { TxToastService } from '@tectra-ng/ui/toast';
+import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import { GALLERY_FORMS_GROUPS } from '../../data/gallery-forms.data';
 import { provideGalleryFormsScope } from '../../providers/transloco.provider';
@@ -18,10 +18,12 @@ import { GalleryFormsSmartComponent } from '../gallery-forms-smart/gallery-forms
 @Component({
   selector: 'moss-gallery-forms',
   imports: [
+    TxTabs,
+    TxTabList,
+    TxTab,
     RouterLink,
     TranslocoDirective,
     TxPageHeader,
-    TxButton,
     GalleryFormsInputsComponent,
     GalleryFormsSelectsComponent,
     GalleryFormsPickersComponent,
@@ -38,6 +40,8 @@ import { GalleryFormsSmartComponent } from '../gallery-forms-smart/gallery-forms
 export class GalleryFormsComponent {
   private txToastService = inject(TxToastService);
   private translocoService = inject(TranslocoService);
+
+  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
 
   protected readonly groups = GALLERY_FORMS_GROUPS;
 

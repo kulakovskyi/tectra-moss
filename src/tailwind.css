@@ -102,6 +102,12 @@
   }
 }
 
+@utility card-frame {
+  border: 1px solid var(--tx-surface-border);
+  border-radius: var(--tx-radius-lg);
+  background: var(--tx-surface-card);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

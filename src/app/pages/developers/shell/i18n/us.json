@@ -1,9 +1,6 @@
 {
   "title": "API keys",
-  "console": {
-    "environment": "Production",
-    "rail": "Developer sections"
-  },
+  "sectionsLabel": "Developer sections",
   "sections": {
     "keys": "Keys",
     "requests": "Requests",

@@ -104,6 +104,7 @@
           <div class="media-motion__clock">
             <tx-analog-clock
               class="media-motion__clock-face"
+              [dt]="clockTokens"
               [timezone]="clock.timezone"
               [showSeconds]="showSeconds()"
               [ariaLabel]="t('motion.clock.cities.' + clock.key)"
