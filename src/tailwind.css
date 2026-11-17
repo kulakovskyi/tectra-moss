@@ -104,8 +104,9 @@
 
 @utility card-frame {
   border: 1px solid var(--tx-surface-border);
-  border-radius: var(--tx-radius-lg);
+  border-radius: var(--tx-content-radius);
   background: var(--tx-surface-card);
+  box-shadow: var(--tx-content-shadow);
 }
 
 @layer base {

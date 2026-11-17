@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -86,10 +93,15 @@ export class UsersInviteDialogComponent {
   protected readonly roleValue = toSignal(this.form.controls.role.valueChanges, {
     initialValue: this.form.controls.role.value,
   });
+  protected readonly typedEmail = signal('');
   protected readonly emailsCount = computed(() => this.emailsValue().length);
-  protected readonly suggestionSource = computed(
-    () => this.emailsValue().find((email) => suggestEmail(email, USERS_EMAIL_DOMAINS)) ?? null,
-  );
+  protected readonly suggestionSource = computed(() => {
+    const typed = this.typedEmail().trim();
+    if (typed && suggestEmail(typed, USERS_EMAIL_DOMAINS)) {
+      return typed;
+    }
+    return this.emailsValue().find((email) => suggestEmail(email, USERS_EMAIL_DOMAINS)) ?? null;
+  });
   protected readonly roleOptions = computed<UsersFilterOption<MossRole>[]>(() => {
     const texts = this.roleTexts();
     return USERS_ROLES.map((role) => ({ label: texts?.[role] ?? '', value: role }));
@@ -103,6 +115,10 @@ export class UsersInviteDialogComponent {
   }
 
   replaceEmail(source: string, email: string): void {
+    if (source === this.typedEmail().trim()) {
+      this.typedEmail.set(email);
+      return;
+    }
     const emails = this.form.controls.emails.value;
     this.form.controls.emails.setValue(
       emails

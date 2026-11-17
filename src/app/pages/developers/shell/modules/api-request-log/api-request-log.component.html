@@ -27,11 +27,10 @@
             [value]="request.method"
           />
           <span class="api-request-log__path">{{ request.path }}</span>
-          <tx-tag
+          <tx-pill
             class="api-request-log__status"
-            rounded
             size="small"
-            [severity]="request.status | txHttpStatusTone"
+            [tone]="request.status | txHttpStatusTone"
             [value]="request.status + ' ' + (request.status | txHttpStatusLabel)"
           />
           <span class="api-request-log__latency">

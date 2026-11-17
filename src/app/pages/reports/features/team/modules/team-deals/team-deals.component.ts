@@ -1,11 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
-import { TxChartAnnotation } from '@tectra-ng/charts/core';
+import { TxChartAnnotation, TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxScatterChart, TxScatterSeries } from '@tectra-ng/charts/scatter';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { TeamDeal, TeamRep } from '@moss-api/team-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { TEAM_CHART_HEIGHT } from '../../data/team-report.data';
 import { TEAM_REPORT_SCOPE } from '../../data/team-report-scope.data';
 
@@ -17,8 +15,6 @@ import { TEAM_REPORT_SCOPE } from '../../data/team-report-scope.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamDealsComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   private texts = translateObjectSignal('deals', {}, TEAM_REPORT_SCOPE);
 
   readonly reps = input.required<TeamRep[]>();
@@ -48,7 +44,8 @@ export class TeamDealsComponent {
     const average = deals.reduce((sum, deal) => sum + deal.amount, 0) / deals.length;
     return [{ type: 'y-line', y: average, label: this.texts()['average'] ?? '', tone: 'info' }];
   });
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

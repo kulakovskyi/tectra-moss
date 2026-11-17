@@ -17,7 +17,6 @@
   },
   "steps": {
     "label": "Setup steps",
-    "done": "Done",
     "minutes": "About {{ minutes }} min",
     "completedAt": "Done {{ date }}",
     "markDone": "Mark as done",

@@ -19,11 +19,7 @@ import {
 import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { OrgPerson } from '@moss-api/org-chart';
-import {
-  ORG_CHART_HEIGHT,
-  ORG_CHART_QUOTA_FORMAT,
-  ORG_CHART_TOKENS,
-} from '../../data/org-chart.data';
+import { ORG_CHART_HEIGHT, ORG_CHART_QUOTA_FORMAT } from '../../data/org-chart.data';
 import { ORG_CHART_SCOPE } from '../../data/org-chart-scope.data';
 import { orgChartNodes } from '../../functions/org-chart-nodes';
 
@@ -45,7 +41,6 @@ export class OrgChartTreeComponent {
   readonly loading = input(false);
 
   protected readonly height = ORG_CHART_HEIGHT;
-  protected readonly tokens = ORG_CHART_TOKENS;
   protected readonly nodes = linkedSignal(() =>
     orgChartNodes(this.people(), {
       roles: this.roles() ?? {},

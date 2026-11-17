@@ -67,7 +67,7 @@
       "notes": "Note for the customer"
     },
     "placeholders": {
-      "issueDate": "Nov 15, 2026",
+      "issueDate": "11/15/2026",
       "paymentTerms": "30 days",
       "taxRate": "20%",
       "notes": "Prices include setup and the first month of support."

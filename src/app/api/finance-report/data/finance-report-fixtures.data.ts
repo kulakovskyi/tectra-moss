@@ -84,7 +84,7 @@ function createYearWeeks(): FinanceWeek[] {
 
 function createCashFlow(scale: number, opening: number): FinanceCashFlowStep[] {
   return [
-    { step: FinanceCashStep.OpeningCash, value: opening, total: false },
+    { step: FinanceCashStep.OpeningCash, value: opening, total: true },
     ...CASH_FLOW.map(([step, value]) => ({
       step,
       value: Math.round((value * scale) / 1000) * 1000,

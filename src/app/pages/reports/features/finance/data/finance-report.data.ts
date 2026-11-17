@@ -33,5 +33,3 @@ export const FINANCE_ATTAINMENT_GOOD = 1;
 export const FINANCE_ATTAINMENT_CLOSE = 0.9;
 
 export const FINANCE_EXPANDED_KEYS = ['region-northAmerica'];
-
-export const FINANCE_OPENING_COLOR = 'var(--tx-surface-400)';

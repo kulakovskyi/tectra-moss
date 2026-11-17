@@ -21,7 +21,7 @@
 }
 
 .help-articles__preview {
-  @apply block min-w-0 overflow-hidden text-sm font-normal text-muted;
+  @apply min-w-0 text-sm font-normal text-muted;
 }
 
 .help-articles__body {

@@ -66,12 +66,7 @@
             </tx-field>
             <div class="quote-items-step__total">
               <span class="quote-items-step__label">{{ t('fields.total') }}</span>
-              <tx-amount
-                format="1.2-2"
-                strong
-                [amount]="lineTotals()[index] ?? 0"
-                [currency]="currency()"
-              />
+              <tx-amount strong [amount]="lineTotals()[index] ?? 0" [currency]="currency()" />
             </div>
             <button
               txButton
@@ -101,7 +96,7 @@
         </button>
         <span class="quote-items-step__subtotal">
           <span class="quote-items-step__label">{{ t('subtotal') }}</span>
-          <tx-amount format="1.2-2" strong [amount]="subtotal()" [currency]="currency()" />
+          <tx-amount strong [amount]="subtotal()" [currency]="currency()" />
         </span>
       </div>
     </div>

@@ -56,6 +56,7 @@
     "title": "Revenue forecast",
     "subtitle": "Expected monthly revenue with its likely low and high",
     "actual": "Won",
-    "expected": "Forecast"
+    "expected": "Forecast",
+    "today": "Today"
   }
 }

@@ -13,8 +13,6 @@ export const SALES_PLAN_CHART_HEIGHT = 360;
 
 export const SALES_CHART_HEIGHT = 280;
 
-export const SALES_DEALS_AXIS_STEP = 5;
-
 export const SALES_WEEK_LABEL_FORMAT: Intl.DateTimeFormatOptions = {
   day: 'numeric',
   month: 'short',
@@ -32,5 +30,3 @@ export const SALES_BRIDGE_TITLE_FORMAT: Intl.DateTimeFormatOptions = {
   year: 'numeric',
   timeZone: 'UTC',
 };
-
-export const SALES_BRIDGE_START_COLOR = 'var(--tx-chart-waterfall-total-color)';

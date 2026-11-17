@@ -17,7 +17,7 @@
 }
 
 .companies-list__grid {
-  @apply grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-5;
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-5;
 }
 
 .companies-list__rows {

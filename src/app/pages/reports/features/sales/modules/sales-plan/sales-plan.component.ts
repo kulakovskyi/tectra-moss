@@ -3,17 +3,16 @@ import {
   Component,
   booleanAttribute,
   computed,
-  inject,
   input,
+  inject,
 } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
-import { TxChartAnnotation } from '@tectra-ng/charts/core';
-import { TxComboChart, TxComboChartSeries } from '@tectra-ng/charts/combo';
+import { TxChartAnnotation, TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxLocaleService } from '@tectra-ng/core/i18n';
+import { TxComboChart, TxComboChartSeries } from '@tectra-ng/charts/combo';
 import { TxCard } from '@tectra-ng/ui/card';
 import { SalesGranularity, SalesPlanPoint } from '@moss-api/sales-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
-import { SALES_DEALS_AXIS_STEP, SALES_PLAN_CHART_HEIGHT } from '../../data/sales-report.data';
+import { SALES_PLAN_CHART_HEIGHT } from '../../data/sales-report.data';
 import { SALES_REPORT_SCOPE } from '../../data/sales-report-scope.data';
 import { salesBucketLabels } from '../../functions/sales-bucket-labels';
 
@@ -72,14 +71,8 @@ export class SalesPlanComponent {
       ? [{ type: 'x-line', x: category, label: this.texts()?.['today'] ?? '', tone: 'neutral' }]
       : [];
   });
-  protected readonly dealsMax = computed(() => {
-    const most = Math.max(0, ...this.points().map((point) => point.deals ?? 0));
-    return Math.max(
-      SALES_DEALS_AXIS_STEP,
-      Math.ceil((most * 1.25) / SALES_DEALS_AXIS_STEP) * SALES_DEALS_AXIS_STEP,
-    );
-  });
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

@@ -67,8 +67,4 @@ export class GalleryFormsLayoutComponent {
     nonNullable: true,
     validators: [Validators.required, Validators.minLength(3)],
   });
-
-  constructor() {
-    this.handleControl.markAsTouched();
-  }
 }

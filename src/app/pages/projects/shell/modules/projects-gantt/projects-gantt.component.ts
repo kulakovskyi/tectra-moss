@@ -39,9 +39,6 @@ export class ProjectsGanttComponent {
 
   protected readonly maxHeight = PROJECTS_GANTT_MAX_HEIGHT;
   protected readonly tasks = computed<TxGanttTask[]>(() =>
-    this.layout() === 'timeline' ? this.projectBars() : this.taskBars(),
-  );
-  private readonly taskBars = computed<TxGanttTask[]>(() =>
     this.projects().flatMap((project) =>
       project.tasks.map((task) => ({
         id: task.id,
@@ -51,30 +48,9 @@ export class ProjectsGanttComponent {
         end: task.end,
         progress: task.progress,
         milestone: task.milestone,
+        dependsOn: task.dependsOn,
       })),
     ),
-  );
-  private readonly projectBars = computed<TxGanttTask[]>(() =>
-    this.projects().map((project) => ({
-      id: project.id,
-      label: project.ownerName,
-      group: project.customer,
-      start: project.tasks[0]?.start ?? project.goLive,
-      end: project.goLive,
-      progress: project.progress,
-    })),
-  );
-  private readonly currentTaskIds = computed(
-    () =>
-      new Map(
-        this.projects().map((project) => [
-          project.id,
-          (
-            project.tasks.find((task) => !task.milestone && (task.progress ?? 0) < 100) ??
-            project.tasks[project.tasks.length - 1]
-          )?.id,
-        ]),
-      ),
   );
   protected readonly layoutTabs = computed<TxTabItem[]>(() =>
     PROJECTS_LAYOUTS.map((layout) => ({
@@ -92,6 +68,6 @@ export class ProjectsGanttComponent {
   }
 
   selectTask(event: TxGanttTaskEvent): void {
-    this.taskSelect.emit(this.currentTaskIds().get(event.task.id) ?? event.task.id);
+    this.taskSelect.emit(event.task.id);
   }
 }

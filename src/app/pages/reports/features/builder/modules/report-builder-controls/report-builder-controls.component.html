@@ -27,7 +27,6 @@
     <tx-field [label]="t('controls.breakdown')">
       <tx-tree-select
         [options]="breakdownTree()"
-        [expandedKeys]="breakdownGroupKeys"
         [placeholder]="t('placeholders.breakdown')"
         [ariaLabel]="t('controls.breakdown')"
         [ngModel]="filters.value().breakdown"
@@ -65,12 +64,13 @@
     </tx-field>
 
     <tx-field [label]="t('controls.chart')">
-      <tx-tabs
-        variant="segmented"
-        [tabs]="chartTabs()"
-        [value]="filters.value().chart"
+      <tx-select-button
+        fluid
+        [options]="chartOptions()"
+        [allowEmpty]="false"
         [ariaLabel]="t('controls.chart')"
-        (valueChange)="changeChart($event)"
+        [ngModel]="filters.value().chart"
+        (ngModelChange)="changeChart($event)"
       />
     </tx-field>
 

@@ -54,10 +54,10 @@
             {{ t('toolbar.collapseAll') }}
           </button>
         </div>
-        <ng-template txTableCell="name" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="name" [txTableCellOf]="nodes()" let-row>
           <moss-price-list-name [row]="row" [search]="filters.value().search" />
         </ng-template>
-        <ng-template txTableCell="sku" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="sku" [txTableCellOf]="nodes()" let-row>
           @if (row.sku) {
             <tx-highlight-text
               class="products-list__sku"
@@ -66,12 +66,12 @@
             />
           }
         </ng-template>
-        <ng-template txTableCell="tags" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="tags" [txTableCellOf]="nodes()" let-row>
           @if (row.tags.length) {
             <tx-tag-list size="small" severity="secondary" [limit]="2" [tags]="row.tags" />
           }
         </ng-template>
-        <ng-template txTableCell="price" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="price" [txTableCellOf]="nodes()" let-row>
           @if (row.price !== null) {
             <tx-amount
               [strong]="row.kind === kinds.Product"
@@ -80,12 +80,12 @@
             />
           }
         </ng-template>
-        <ng-template txTableCell="billing" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="billing" [txTableCellOf]="nodes()" let-row>
           @if (row.billing) {
             <span class="products-list__muted">{{ t('billing.' + row.billing) }}</span>
           }
         </ng-template>
-        <ng-template txTableCell="status" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="status" [txTableCellOf]="nodes()" let-row>
           @if (row.status) {
             <tx-pill
               size="small"
@@ -94,7 +94,7 @@
             />
           }
         </ng-template>
-        <ng-template txTableCell="updatedAt" [txTableCellOf]="rowTypes" let-row>
+        <ng-template txTableCell="updatedAt" [txTableCellOf]="nodes()" let-row>
           @if (row.kind === kinds.Product && row.updatedAt) {
             <span class="products-list__muted">{{ row.updatedAt | txRelativeTime }}</span>
           }

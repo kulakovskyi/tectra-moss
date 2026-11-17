@@ -8,7 +8,7 @@ import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { TxDatePipe } from '@tectra-ng/utils/date';
 import { ReportGranularity, ReportMetric } from '@moss-api/report-builder';
-import { chartMoneyFormat, chartMonthLabels } from '@moss-pages/shared/charts';
+import { chartMonthLabels } from '@moss-pages/shared/charts';
 import {
   REPORT_CHART_HEIGHT,
   REPORT_DAY_FORMAT,
@@ -70,7 +70,7 @@ export class ReportBuilderChartComponent {
   }));
   protected readonly valueFormat = computed<TxChartValueFormat>(() =>
     this.result().metric === ReportMetric.Revenue
-      ? chartMoneyFormat(this.txLocaleService.locale().intl, this.result().currency)
+      ? { currency: this.result().currency, currencyDisplay: 'narrowSymbol' }
       : 'integer',
   );
   protected readonly scopeLabel = computed(() => {

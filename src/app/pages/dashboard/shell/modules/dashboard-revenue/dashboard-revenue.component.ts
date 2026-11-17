@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, inject } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
-import { TxChartSeries } from '@tectra-ng/charts/core';
-import { TxLineChart } from '@tectra-ng/charts/line';
+import { TxChartSeries, TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxLocaleService } from '@tectra-ng/core/i18n';
+import { TxLineChart } from '@tectra-ng/charts/line';
 import { TxCard } from '@tectra-ng/ui/card';
 import { DashboardRevenueMonth } from '@moss-api/dashboard';
-import { chartMoneyFormat, chartMonthLabels } from '@moss-pages/shared/charts';
+import { chartMonthLabels } from '@moss-pages/shared/charts';
 import { DASHBOARD_CHART_HEIGHT } from '../../data/dashboard.data';
 import { DASHBOARD_SCOPE } from '../../data/dashboard-scope.data';
 
@@ -35,7 +35,8 @@ export class DashboardRevenueComponent {
     { name: this.texts()?.['actual'] ?? '', data: this.months().map((month) => month.revenue) },
     { name: this.texts()?.['target'] ?? '', data: this.months().map((month) => month.target) },
   ]);
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

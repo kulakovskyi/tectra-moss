@@ -80,10 +80,6 @@ export class TasksDayPlanComponent {
   protected readonly layout = computed(() =>
     this.txBreakpoints.isTablet() ? 'vertical' : 'horizontal',
   );
-  protected readonly selectedDueAt = computed(() => {
-    const task = this.selected();
-    return task ? Date.parse(task.dueAt) : null;
-  });
   protected readonly isToday = computed(() => isSameDay(this.day(), this.today()));
 
   selectTask(value: unknown): void {

@@ -8,7 +8,7 @@ import { TxCheckbox } from '@tectra-ng/ui/checkbox';
 import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSteps, TxStepsItem } from '@tectra-ng/ui/stepper';
-import { Subscription, firstValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { ProfileSectionComponent } from '@moss-pages/profile/shared/section';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
@@ -58,7 +58,6 @@ export class ProfileSecurityComponent {
   private translocoService = inject(TranslocoService);
   private destroyRef = inject(DestroyRef);
   private stepTexts = translateObjectSignal('setup.steps', {}, PROFILE_SECURITY_SCOPE);
-  private confirmation: Subscription | null = null;
 
   readonly code = new FormControl('', {
     nonNullable: true,
@@ -112,8 +111,7 @@ export class ProfileSecurityComponent {
       this.code.markAsTouched();
       return;
     }
-    this.confirmation?.unsubscribe();
-    this.confirmation = this.profileSecurityService
+    this.profileSecurityService
       .confirmSetup(this.code.value)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {

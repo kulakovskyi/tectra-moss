@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
-import { chartMoneyFormat, chartMonthLabels } from '@moss-pages/shared/charts';
+import { chartMonthLabels } from '@moss-pages/shared/charts';
 import { TxBulletChart, TxBulletItem } from '@tectra-ng/charts/bullet';
 import { TxColumnChart, TxColumnChartStackType } from '@tectra-ng/charts/column';
 import { TxComboChart, TxComboChartSeries } from '@tectra-ng/charts/combo';
-import { TxChartAnnotation, TxChartSeries } from '@tectra-ng/charts/core';
-import { TxWaterfallChart, TxWaterfallItem } from '@tectra-ng/charts/waterfall';
+import { TxChartAnnotation, TxChartSeries, TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxLocaleService } from '@tectra-ng/core/i18n';
+import { TxWaterfallChart, TxWaterfallItem } from '@tectra-ng/charts/waterfall';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
@@ -74,9 +74,10 @@ export class ChartsColumnsComponent {
 
   protected readonly modeTabs = computed(() => tabItems(COLUMNS_MODES, this.options()['modes']));
   protected readonly intl = computed(() => this.txLocaleService.locale().intl);
-  protected readonly moneyFormat = computed(() =>
-    chartMoneyFormat(this.intl(), GALLERY_CHART_CURRENCY),
-  );
+  protected readonly moneyFormat = computed<TxChartValueFormat>(() => ({
+    currency: GALLERY_CHART_CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+  }));
   protected readonly stacked = computed(() => this.mode() !== 'grouped');
   protected readonly stackType = computed<TxColumnChartStackType>(() =>
     this.mode() === 'percent' ? '100%' : 'normal',
