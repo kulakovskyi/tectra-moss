@@ -60,12 +60,12 @@ const PROJECTS = [
 ];
 
 const TASKS = [
-  { kind: ProjectTaskKind.Kickoff, from: 0, to: 0, owner: 0 },
-  { kind: ProjectTaskKind.Discovery, from: 0.02, to: 0.22, owner: 0 },
-  { kind: ProjectTaskKind.Migration, from: 0.2, to: 0.6, owner: 1 },
-  { kind: ProjectTaskKind.Integrations, from: 0.35, to: 0.8, owner: 2 },
-  { kind: ProjectTaskKind.Training, from: 0.75, to: 0.96, owner: 3 },
-  { kind: ProjectTaskKind.GoLive, from: 1, to: 1, owner: 0 },
+  { kind: ProjectTaskKind.Kickoff, from: 0, to: 0, owner: 0, after: [] },
+  { kind: ProjectTaskKind.Discovery, from: 0.02, to: 0.22, owner: 0, after: [0] },
+  { kind: ProjectTaskKind.Migration, from: 0.2, to: 0.6, owner: 1, after: [] },
+  { kind: ProjectTaskKind.Integrations, from: 0.35, to: 0.8, owner: 2, after: [1] },
+  { kind: ProjectTaskKind.Training, from: 0.75, to: 0.96, owner: 3, after: [2] },
+  { kind: ProjectTaskKind.GoLive, from: 1, to: 1, owner: 0, after: [4] },
 ];
 
 function dateKey(time: number): string {
@@ -94,6 +94,7 @@ function createProject(seed: (typeof PROJECTS)[number], today: number): Project 
       end: milestone ? null : dateKey(end),
       progress: milestone ? null : taskProgress(start, end, today, seed.health),
       milestone,
+      dependsOn: task.after.map((after) => `${seed.id}-${after + 1}`),
     };
   });
   const bars = tasks.filter((task) => task.progress !== null);

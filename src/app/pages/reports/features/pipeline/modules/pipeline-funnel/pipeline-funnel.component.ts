@@ -9,7 +9,7 @@ import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
 import { TxFunnelChart, TxFunnelItem } from '@tectra-ng/charts/funnel';
 import { TxCard } from '@tectra-ng/ui/card';
 import { PipelineStageCount } from '@moss-api/pipeline-report';
-import { PIPELINE_CHART_HEIGHT, PIPELINE_FUNNEL_TOKENS } from '../../data/pipeline-report.data';
+import { PIPELINE_CHART_HEIGHT } from '../../data/pipeline-report.data';
 import { PIPELINE_REPORT_SCOPE } from '../../data/pipeline-report-scope.data';
 
 @Component({
@@ -26,7 +26,6 @@ export class PipelineFunnelComponent {
   readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly height = PIPELINE_CHART_HEIGHT;
-  protected readonly tokens = PIPELINE_FUNNEL_TOKENS;
   protected readonly items = computed<TxFunnelItem[]>(() => {
     const texts = this.stageTexts();
     return this.stages().map((stage) => ({

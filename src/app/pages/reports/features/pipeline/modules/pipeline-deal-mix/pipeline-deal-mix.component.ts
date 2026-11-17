@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+} from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
 import { TxSegmentedBar, TxSegmentedBarItem } from '@tectra-ng/charts/segmented-bar';
 import { TxCard } from '@tectra-ng/ui/card';
@@ -19,6 +25,7 @@ export class PipelineDealMixComponent {
   private sizeTexts = translateObjectSignal('dealMix.sizes', {}, PIPELINE_REPORT_SCOPE);
 
   readonly dealSizes = input.required<PipelineDealSizeCount[]>();
+  readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly items = computed<TxSegmentedBarItem[]>(() => {
     const texts = this.sizeTexts();

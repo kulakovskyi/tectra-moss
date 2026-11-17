@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
+import { TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxWaterfallChart, TxWaterfallItem } from '@tectra-ng/charts/waterfall';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
-import { FinanceCashFlowStep, FinanceCashStep } from '@moss-api/finance-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
-import { FINANCE_CHART_HEIGHT, FINANCE_OPENING_COLOR } from '../../data/finance-report.data';
+import { FinanceCashFlowStep } from '@moss-api/finance-report';
+import { FINANCE_CHART_HEIGHT } from '../../data/finance-report.data';
 import { FINANCE_REPORT_SCOPE } from '../../data/finance-report-scope.data';
 
 @Component({
@@ -16,8 +15,6 @@ import { FINANCE_REPORT_SCOPE } from '../../data/finance-report-scope.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinanceCashFlowComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   private stepLabels = translateObjectSignal('cashFlow.steps', {}, FINANCE_REPORT_SCOPE);
 
   readonly steps = input.required<FinanceCashFlowStep[]>();
@@ -30,10 +27,10 @@ export class FinanceCashFlowComponent {
       label: this.stepLabels()[step.step] ?? '',
       value: step.value,
       total: step.total,
-      color: step.step === FinanceCashStep.OpeningCash ? FINANCE_OPENING_COLOR : undefined,
     })),
   );
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

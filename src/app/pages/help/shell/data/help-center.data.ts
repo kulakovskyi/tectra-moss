@@ -6,7 +6,7 @@ export const HELP_INITIAL_FILTERS: HelpFilters = {
   article: '',
 };
 
-export const HELP_PREVIEW_LIMITS = { mobile: 34, tablet: 64, desktop: 92 };
+export const HELP_PREVIEW_LIMIT = 92;
 
 export const HELP_SUPPORT_EMAIL = 'support@moss.example.com';
 

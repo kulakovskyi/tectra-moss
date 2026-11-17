@@ -45,7 +45,6 @@ import { provideMossI18n, provideMossTitle } from '@moss-pages/shared/i18n';
 import {
   MOSS_DEFAULT_RIPPLE,
   MOSS_PRESET,
-  MOSS_PRESET_OVERRIDES,
   MOSS_STYLES,
   MOSS_THEME_STORAGE_KEY,
   MossThemeService,
@@ -79,7 +78,6 @@ export function createAppConfig(config: MossConfig): ApplicationConfig {
       ),
       provideTectra({
         preset: MOSS_PRESET,
-        presetOverrides: MOSS_PRESET_OVERRIDES,
         ripple: MOSS_DEFAULT_RIPPLE,
         storageKey: MOSS_THEME_STORAGE_KEY,
         styles: MOSS_STYLES,

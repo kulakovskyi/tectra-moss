@@ -1,5 +1,4 @@
 import { TxSegmentedBarTone } from '@tectra-ng/charts/segmented-bar';
-import { TectraChartTokens, TectraDeepPartial } from '@tectra-ng/themes';
 import { PipelineDealSize, PipelineFlowNode, PipelineReportQuery } from '@moss-api/pipeline-report';
 
 export const PIPELINE_REPORT_INITIAL_FILTERS: PipelineReportQuery = {
@@ -26,8 +25,4 @@ export const PIPELINE_DEAL_SIZE_TONES: Record<PipelineDealSize, TxSegmentedBarTo
   [PipelineDealSize.Medium]: 'primary',
   [PipelineDealSize.Large]: 'warn',
   [PipelineDealSize.Enterprise]: 'secondary',
-};
-
-export const PIPELINE_FUNNEL_TOKENS: TectraDeepPartial<TectraChartTokens> = {
-  funnel: { labelWidth: '0.4' },
 };

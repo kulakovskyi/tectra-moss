@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
+import { TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxTreemap, TxTreemapItem } from '@tectra-ng/charts/treemap';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { FinanceSpendGroup, FinanceSpendLine } from '@moss-api/finance-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { FINANCE_CHART_HEIGHT } from '../../data/finance-report.data';
 import { FINANCE_REPORT_SCOPE } from '../../data/finance-report-scope.data';
 
@@ -16,8 +15,6 @@ import { FINANCE_REPORT_SCOPE } from '../../data/finance-report-scope.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinanceSpendComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   private texts = translateObjectSignal('spend', {}, FINANCE_REPORT_SCOPE);
 
   readonly spend = input.required<FinanceSpendLine[]>();
@@ -38,7 +35,8 @@ export class FinanceSpendComponent {
       }))
       .filter((group) => group.children.length),
   );
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

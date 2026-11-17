@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxBarList, TxBarListItem } from '@tectra-ng/charts/bar-list';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { DashboardSeller } from '@moss-api/dashboard';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 
 @Component({
   selector: 'moss-dashboard-sellers',
@@ -14,8 +13,6 @@ import { chartMoneyFormat } from '@moss-pages/shared/charts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardSellersComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   readonly sellers = input.required<DashboardSeller[]>();
   readonly currency = input.required<string>();
 
@@ -26,7 +23,8 @@ export class DashboardSellersComponent {
       link: '/reports/team',
     })),
   );
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

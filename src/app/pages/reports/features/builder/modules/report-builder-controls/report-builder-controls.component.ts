@@ -10,7 +10,7 @@ import { TxDatePicker } from '@tectra-ng/ui/datepicker';
 import { TxField } from '@tectra-ng/ui/field';
 import { TxListbox } from '@tectra-ng/ui/listbox';
 import { TxSelectOptionTemplate } from '@tectra-ng/ui/select';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { TxTreeNode } from '@tectra-ng/ui/tree';
 import { TxTreeSelect } from '@tectra-ng/ui/tree-select';
 import { ReportBreakdown, ReportMetric } from '@moss-api/report-builder';
@@ -39,8 +39,8 @@ import { ReportScopeOption } from '../../types/report-scope-option.interface';
     TxField,
     TxIcon,
     TxListbox,
+    TxSelectButton,
     TxSelectOptionTemplate,
-    TxTabs,
     TxTreeSelect,
   ],
   templateUrl: './report-builder-controls.component.html',
@@ -59,7 +59,6 @@ export class ReportBuilderControlsComponent {
   private chartLabels = translateObjectSignal('charts', {}, REPORT_BUILDER_SCOPE);
 
   protected readonly filters = this.reportBuilderService.filters;
-  protected readonly breakdownGroupKeys = REPORT_BREAKDOWN_GROUPS.map((group) => group.key);
   protected readonly period = computed(() => [
     fromDateKey(this.filters.value().from),
     fromDateKey(this.filters.value().to),
@@ -77,6 +76,7 @@ export class ReportBuilderControlsComponent {
       label: this.groupLabels()?.[group.key] ?? '',
       icon: group.icon,
       selectable: false,
+      expanded: true,
       children: group.breakdowns.map((breakdown) => ({
         key: breakdown,
         label: this.breakdownLabels()?.[breakdown] ?? '',
@@ -95,7 +95,7 @@ export class ReportBuilderControlsComponent {
       ],
     }));
   });
-  protected readonly chartTabs = computed<TxTabItem[]>(() =>
+  protected readonly chartOptions = computed<ReportOption[]>(() =>
     Object.values(ReportChartType).map((chart) => ({
       value: chart,
       label: this.chartLabels()?.[chart] ?? '',
@@ -131,7 +131,7 @@ export class ReportBuilderControlsComponent {
     }
   }
 
-  changeChart(value: TxTabValue | undefined): void {
+  changeChart(value: unknown): void {
     const chart = Object.values(ReportChartType).find((item) => item === value);
     if (chart) {
       this.reportBuilderService.updateReport({ chart });

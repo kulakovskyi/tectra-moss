@@ -3,15 +3,13 @@ import {
   Component,
   booleanAttribute,
   computed,
-  inject,
   input,
 } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
+import { TxChartAnnotation, TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxRangeAreaChart, TxRangeSeries } from '@tectra-ng/charts/range-area';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { SalesForecastPoint } from '@moss-api/sales-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { SALES_CHART_HEIGHT } from '../../data/sales-report.data';
 import { SALES_REPORT_SCOPE } from '../../data/sales-report-scope.data';
 
@@ -23,11 +21,10 @@ import { SALES_REPORT_SCOPE } from '../../data/sales-report-scope.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SalesForecastComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   private texts = translateObjectSignal('forecast', {}, SALES_REPORT_SCOPE);
 
   readonly points = input.required<SalesForecastPoint[]>();
+  readonly today = input.required<string>();
   readonly currency = input.required<string>();
   readonly loading = input(false, { transform: booleanAttribute });
 
@@ -47,7 +44,16 @@ export class SalesForecastComponent {
       },
     ];
   });
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly annotations = computed<TxChartAnnotation[]>(() => [
+    {
+      type: 'x-line',
+      x: new Date(this.today()),
+      label: this.texts()?.['today'] ?? '',
+      tone: 'neutral',
+    },
+  ]);
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

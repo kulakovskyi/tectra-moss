@@ -3,11 +3,3 @@
 .pipeline-flows {
   @apply h-full;
 }
-
-.pipeline-flows__canvas {
-  @apply overflow-x-auto overflow-y-hidden;
-}
-
-.pipeline-flows__chart {
-  @apply block min-w-xl;
-}

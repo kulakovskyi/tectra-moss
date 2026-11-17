@@ -64,7 +64,7 @@
           [height]="boardHeight"
           (itemDropped)="moveDeal($event)"
         >
-          <ng-template txKanbanColumnHeader let-column>
+          <ng-template txKanbanColumnHeader [txKanbanColumnHeaderOf]="columns()" let-column>
             <div class="deals-board__column-head">
               <span class="deals-board__column-title">
                 {{ column.title }}
@@ -81,10 +81,10 @@
               />
             </div>
           </ng-template>
-          <ng-template txKanbanCard let-deal>
+          <ng-template txKanbanCard [txKanbanCardOf]="columns()" let-deal>
             <moss-deal-card [deal]="deal" [moving]="movingId() === deal.id" />
           </ng-template>
-          <ng-template txKanbanEmpty>
+          <ng-template txKanbanEmpty [txKanbanEmptyOf]="columns()">
             <span class="deals-board__column-empty">{{ t('board.emptyColumn') }}</span>
           </ng-template>
         </tx-kanban>

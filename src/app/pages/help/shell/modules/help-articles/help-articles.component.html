@@ -23,7 +23,7 @@
               <span class="help-articles__preview">
                 <tx-truncate-text
                   [text]="article.summary"
-                  [limit]="previewLimit()"
+                  [limit]="HELP_PREVIEW_LIMIT"
                   [highlight]="search()"
                 />
               </span>

@@ -1,5 +1,4 @@
 import { TxOrgChartMinimapTone } from '@tectra-ng/charts/org-chart';
-import { TectraChartTokens, TectraDeepPartial } from '@tectra-ng/themes';
 import { SalesRegion, SalesRole } from '@moss-api/org-chart';
 import { OrgChartFilters } from '../types/org-chart-filters.interface';
 
@@ -28,10 +27,6 @@ export const ORG_CHART_QUOTA_GOOD = 100;
 export const ORG_CHART_QUOTA_LOW = 90;
 
 export const ORG_CHART_HEIGHT = '36rem';
-
-export const ORG_CHART_TOKENS: TectraDeepPartial<TectraChartTokens> = {
-  orgChart: { cardWidth: '232px' },
-};
 
 export const ORG_CHART_QUOTA_FORMAT: Intl.NumberFormatOptions = {
   style: 'percent',

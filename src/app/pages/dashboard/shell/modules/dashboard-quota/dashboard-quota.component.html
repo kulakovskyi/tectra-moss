@@ -7,7 +7,6 @@
   <div class="dashboard-quota__body">
     <tx-gauge
       tone="success"
-      [showTicks]="false"
       [value]="quota().achieved"
       [max]="quota().target"
       [label]="t('label')"

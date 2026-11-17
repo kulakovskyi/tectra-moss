@@ -6,13 +6,13 @@
 >
   <tx-pie-chart
     legendPosition="bottom"
+    legendValues
     donutSize="68%"
     [showDataLabels]="false"
-    chartWidth="100%"
-    [chartHeight]="height"
+    [height]="height"
     [pieData]="pieData()"
     [totalLabel]="t('total')"
-    [totalFormatter]="moneyFormat()"
+    [totalFormatter]="totalFormat()"
     [valueFormat]="moneyFormat()"
     [loading]="loading()"
     [ariaLabel]="t('title')"

@@ -19,16 +19,15 @@
       @defer (on viewport) {
         <tx-pie-chart
           legendValues
-          [legendPosition]="legendPosition()"
-          chartWidth="100%"
-          [chartHeight]="height"
+          legendPosition="right"
+          [height]="height"
           [donutSize]="donutSize()"
           [startAngle]="startAngle()"
           [endAngle]="endAngle()"
           [showDataLabels]="pieMode() === 'pie'"
           [pieData]="sources()"
           [totalLabel]="t('shares.pie.total')"
-          [totalFormatter]="moneyFormat()"
+          [totalFormatter]="totalFormat()"
           [valueFormat]="moneyFormat()"
           [ariaLabel]="t('shares.pie.title')"
         />
@@ -46,7 +45,7 @@
       @defer (on viewport) {
         <tx-radial-bar
           legendValues
-          [legendPosition]="legendPosition()"
+          legendPosition="right"
           valueFormat="integer"
           [height]="height"
           [items]="winRates()"

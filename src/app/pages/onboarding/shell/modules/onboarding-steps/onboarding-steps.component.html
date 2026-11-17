@@ -1,64 +1,18 @@
 <tx-card *transloco="let t; prefix: 'mossOnboarding'" [title]="t('steps.label')">
   <tx-stepper [value]="active()" (valueChange)="activeChange.emit($event)">
-    <tx-step-item [value]="stepIds.ConnectEmail">
-      <tx-step><moss-onboarding-step-title [step]="stepById()[stepIds.ConnectEmail]" /></tx-step>
-      <tx-step-panel>
-        <ng-template txStepPanelContent>
-          <moss-onboarding-step-panel
-            [step]="stepById()[stepIds.ConnectEmail]"
-            [updatingId]="updatingId()"
-            (toggled)="toggled.emit($event)"
-          />
-        </ng-template>
-      </tx-step-panel>
-    </tx-step-item>
-    <tx-step-item [value]="stepIds.ImportContacts">
-      <tx-step><moss-onboarding-step-title [step]="stepById()[stepIds.ImportContacts]" /></tx-step>
-      <tx-step-panel>
-        <ng-template txStepPanelContent>
-          <moss-onboarding-step-panel
-            [step]="stepById()[stepIds.ImportContacts]"
-            [updatingId]="updatingId()"
-            (toggled)="toggled.emit($event)"
-          />
-        </ng-template>
-      </tx-step-panel>
-    </tx-step-item>
-    <tx-step-item [value]="stepIds.InviteTeam">
-      <tx-step><moss-onboarding-step-title [step]="stepById()[stepIds.InviteTeam]" /></tx-step>
-      <tx-step-panel>
-        <ng-template txStepPanelContent>
-          <moss-onboarding-step-panel
-            [step]="stepById()[stepIds.InviteTeam]"
-            [updatingId]="updatingId()"
-            (toggled)="toggled.emit($event)"
-          />
-        </ng-template>
-      </tx-step-panel>
-    </tx-step-item>
-    <tx-step-item [value]="stepIds.CreatePipeline">
-      <tx-step><moss-onboarding-step-title [step]="stepById()[stepIds.CreatePipeline]" /></tx-step>
-      <tx-step-panel>
-        <ng-template txStepPanelContent>
-          <moss-onboarding-step-panel
-            [step]="stepById()[stepIds.CreatePipeline]"
-            [updatingId]="updatingId()"
-            (toggled)="toggled.emit($event)"
-          />
-        </ng-template>
-      </tx-step-panel>
-    </tx-step-item>
-    <tx-step-item [value]="stepIds.SetUpInvoices">
-      <tx-step><moss-onboarding-step-title [step]="stepById()[stepIds.SetUpInvoices]" /></tx-step>
-      <tx-step-panel>
-        <ng-template txStepPanelContent>
-          <moss-onboarding-step-panel
-            [step]="stepById()[stepIds.SetUpInvoices]"
-            [updatingId]="updatingId()"
-            (toggled)="toggled.emit($event)"
-          />
-        </ng-template>
-      </tx-step-panel>
-    </tx-step-item>
+    @for (step of steps(); track step.id) {
+      <tx-step-item [value]="step.id" [completed]="step.done">
+        <tx-step>{{ t('steps.items.' + step.id + '.title') }}</tx-step>
+        <tx-step-panel>
+          <ng-template txStepPanelContent>
+            <moss-onboarding-step-panel
+              [step]="step"
+              [updatingId]="updatingId()"
+              (toggled)="toggled.emit($event)"
+            />
+          </ng-template>
+        </tx-step-panel>
+      </tx-step-item>
+    }
   </tx-stepper>
 </tx-card>

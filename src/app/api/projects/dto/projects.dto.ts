@@ -10,6 +10,7 @@ export interface ProjectTask {
   end: string | null;
   progress: number | null;
   milestone: boolean;
+  dependsOn?: string[];
 }
 
 export interface Project {

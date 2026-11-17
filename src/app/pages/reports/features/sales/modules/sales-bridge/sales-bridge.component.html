@@ -5,7 +5,7 @@
   [subtitle]="t('subtitle', { range: range() })"
 >
   <tx-waterfall-chart
-    [dataLabels]="!isMobile()"
+    dataLabels
     [height]="height"
     [items]="items()"
     [valueFormat]="valueFormat()"

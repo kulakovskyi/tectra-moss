@@ -49,7 +49,7 @@
     [expandedKeys]="initialExpanded"
     [loading]="loading()"
   >
-    <ng-template txTableCell="name" let-row>
+    <ng-template txTableCell="name" [txTableCellOf]="nodes()" let-row>
       <span
         class="finance-regions__name"
         [class.finance-regions__name--group]="row.level !== FinanceRowLevel.Seller"
@@ -57,7 +57,7 @@
         {{ row.name }}
       </span>
     </ng-template>
-    <ng-template txTableCell="revenue" let-row>
+    <ng-template txTableCell="revenue" [txTableCellOf]="nodes()" let-row>
       <tx-amount
         format="1.0-0"
         currencyDisplay="narrowSymbol"
@@ -66,7 +66,7 @@
         [strong]="row.level === FinanceRowLevel.Region"
       />
     </ng-template>
-    <ng-template txTableCell="target" let-row>
+    <ng-template txTableCell="target" [txTableCellOf]="nodes()" let-row>
       <tx-amount
         format="1.0-0"
         currencyDisplay="narrowSymbol"
@@ -74,14 +74,14 @@
         [currency]="currency()"
       />
     </ng-template>
-    <ng-template txTableCell="attainment" let-row>
+    <ng-template txTableCell="attainment" [txTableCellOf]="nodes()" let-row>
       <tx-pill
         size="small"
         [tone]="row.tone"
         [value]="row.attainment | txNumber: attainmentFormat"
       />
     </ng-template>
-    <ng-template txTableCell="deals" let-row>
+    <ng-template txTableCell="deals" [txTableCellOf]="nodes()" let-row>
       {{ row.deals | txNumber }}
     </ng-template>
   </tx-tree-table>

@@ -19,7 +19,6 @@ import { PRODUCTS_LIST_SCOPE } from '../../data/products-list-scope.data';
 import { branchKeys } from '../../functions/branch-keys';
 import { provideProductsListScope } from '../../providers/transloco.provider';
 import { ProductsListService } from '../../services/products-list.service';
-import { PriceListRow } from '../../types/price-list-row.interface';
 import { PriceListRowKind } from '../../types/price-list-row-kind.enum';
 import { PriceListNameComponent } from '../price-list-name/price-list-name.component';
 import { ProductsFiltersComponent } from '../products-filters/products-filters.component';
@@ -58,7 +57,6 @@ export class ProductsListComponent {
   private columnHeaders = translateObjectSignal('columns', {}, PRODUCTS_LIST_SCOPE);
 
   protected readonly kinds = PriceListRowKind;
-  protected readonly rowTypes: readonly PriceListRow[] = [];
   protected readonly statusTones = PRODUCT_STATUS_TONES;
   protected readonly filters = this.productsListService.filters;
   protected readonly groups = this.productsListService.groups;

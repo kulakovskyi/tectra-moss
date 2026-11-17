@@ -22,7 +22,6 @@
 
 .gallery-feedback-states__screen {
   @apply relative grid h-56 content-start gap-3 overflow-hidden rounded-lg border border-border bg-ground p-4;
-  contain: layout;
 }
 
 .gallery-feedback-states__row {

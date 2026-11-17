@@ -25,6 +25,7 @@
             formControlName="emails"
             inputId="users-invite-emails"
             showClear
+            [(text)]="typedEmail"
             [separator]="separator"
             [max]="inviteLimit"
             [placeholder]="t('placeholders.emails')"

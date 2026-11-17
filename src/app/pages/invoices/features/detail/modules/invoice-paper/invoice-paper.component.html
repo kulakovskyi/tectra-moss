@@ -45,12 +45,7 @@
       <div class="invoice-paper__date">
         <dt class="invoice-paper__label">{{ t('amountDue') }}</dt>
         <dd class="invoice-paper__value">
-          <tx-amount
-            format="1.2-2"
-            strong
-            [amount]="totals().total"
-            [currency]="invoice().currency"
-          />
+          <tx-amount strong [amount]="totals().total" [currency]="invoice().currency" />
         </dd>
       </div>
     </dl>
@@ -65,10 +60,10 @@
     [columns]="columns()"
   >
     <ng-template txTableCell="unitPrice" [txTableCellOf]="rowTypes" let-row>
-      <tx-amount format="1.2-2" [amount]="row.unitPrice" [currency]="invoice().currency" />
+      <tx-amount [amount]="row.unitPrice" [currency]="invoice().currency" />
     </ng-template>
     <ng-template txTableCell="amount" [txTableCellOf]="rowTypes" let-row>
-      <tx-amount format="1.2-2" [amount]="row.amount" [currency]="invoice().currency" />
+      <tx-amount [amount]="row.amount" [currency]="invoice().currency" />
     </ng-template>
   </tx-table>
 
@@ -76,24 +71,19 @@
     <div class="invoice-paper__total">
       <dt class="invoice-paper__label">{{ t('subtotal') }}</dt>
       <dd class="invoice-paper__value">
-        <tx-amount format="1.2-2" [amount]="totals().subtotal" [currency]="invoice().currency" />
+        <tx-amount [amount]="totals().subtotal" [currency]="invoice().currency" />
       </dd>
     </div>
     <div class="invoice-paper__total">
       <dt class="invoice-paper__label">{{ t('tax', { rate: taxLabel() }) }}</dt>
       <dd class="invoice-paper__value">
-        <tx-amount format="1.2-2" [amount]="totals().tax" [currency]="invoice().currency" />
+        <tx-amount [amount]="totals().tax" [currency]="invoice().currency" />
       </dd>
     </div>
     <div class="invoice-paper__total invoice-paper__total--grand">
       <dt class="invoice-paper__grand-label">{{ t('total') }}</dt>
       <dd class="invoice-paper__value">
-        <tx-amount
-          format="1.2-2"
-          strong
-          [amount]="totals().total"
-          [currency]="invoice().currency"
-        />
+        <tx-amount strong [amount]="totals().total" [currency]="invoice().currency" />
       </dd>
     </div>
   </dl>

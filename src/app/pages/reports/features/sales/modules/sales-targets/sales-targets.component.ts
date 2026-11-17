@@ -3,15 +3,13 @@ import {
   Component,
   booleanAttribute,
   computed,
-  inject,
   input,
 } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { TxChartValueFormat } from '@tectra-ng/charts/core';
 import { TxBulletChart, TxBulletItem } from '@tectra-ng/charts/bullet';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxCard } from '@tectra-ng/ui/card';
 import { SalesRepResult } from '@moss-api/sales-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { SALES_CHART_HEIGHT } from '../../data/sales-report.data';
 
 @Component({
@@ -22,8 +20,6 @@ import { SALES_CHART_HEIGHT } from '../../data/sales-report.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SalesTargetsComponent {
-  private txLocaleService = inject(TxLocaleService);
-
   readonly reps = input.required<SalesRepResult[]>();
   readonly currency = input.required<string>();
   readonly loading = input(false, { transform: booleanAttribute });
@@ -37,7 +33,8 @@ export class SalesTargetsComponent {
       ranges: rep.ranges,
     })),
   );
-  protected readonly valueFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
-  );
+  protected readonly valueFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
 }

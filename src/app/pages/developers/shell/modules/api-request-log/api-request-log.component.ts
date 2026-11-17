@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxCard } from '@tectra-ng/ui/card';
+import { TxPill } from '@tectra-ng/ui/pill';
 import { TxTag } from '@tectra-ng/ui/tag';
 import { TxVirtualScroller, TxVirtualScrollerItem } from '@tectra-ng/ui/virtual-scroller';
 import { TxBreakpoints } from '@tectra-ng/utils/breakpoint';
@@ -20,6 +21,7 @@ import {
   imports: [
     TranslocoDirective,
     TxCard,
+    TxPill,
     TxTag,
     TxVirtualScroller,
     TxVirtualScrollerItem,

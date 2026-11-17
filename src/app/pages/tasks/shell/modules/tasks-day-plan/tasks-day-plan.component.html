@@ -116,7 +116,7 @@
           <div class="tasks-day-plan__when">
             <tx-analog-clock
               class="tasks-day-plan__clock"
-              [time]="selectedDueAt()"
+              [time]="task.dueAt"
               [dt]="clockTokens"
               [ariaLabel]="t('day.clock')"
             />

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
+import { TxChartValueFormat, compactValueFormatter } from '@tectra-ng/charts/core';
+import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxBarList, TxBarListItem } from '@tectra-ng/charts/bar-list';
 import { TxFunnelChart, TxFunnelItem } from '@tectra-ng/charts/funnel';
 import { TxGauge, TxGaugeBand } from '@tectra-ng/charts/gauge';
@@ -11,11 +12,9 @@ import { TxRadialBar, TxRadialBarItem } from '@tectra-ng/charts/radial-bar';
 import { TxSegmentedBar, TxSegmentedBarItem } from '@tectra-ng/charts/segmented-bar';
 import { TxSunburstChart, TxSunburstItem } from '@tectra-ng/charts/sunburst';
 import { TxTreemap, TxTreemapItem } from '@tectra-ng/charts/treemap';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
-import { TxBreakpoints } from '@tectra-ng/utils/breakpoint';
 import {
   SHARES_BAR_LIST_ALL,
   SHARES_BAR_LIST_TOP,
@@ -68,7 +67,6 @@ import { GalleryPieMode } from '../../types/gallery-pie-mode.type';
 })
 export class ChartsSharesComponent {
   private txLocaleService = inject(TxLocaleService);
-  private txBreakpoints = inject(TxBreakpoints);
 
   private texts = translateObjectSignal('shares', {}, GALLERY_CHARTS_SCOPE);
   private options = translateObjectSignal('options', {}, GALLERY_CHARTS_SCOPE);
@@ -79,9 +77,6 @@ export class ChartsSharesComponent {
   protected readonly quotaTarget = SHARES_QUOTA_TARGET;
   protected readonly healthScore = SHARES_HEALTH_SCORE;
 
-  protected readonly legendPosition = computed(() =>
-    this.txBreakpoints.isMobile() ? 'bottom' : 'right',
-  );
   protected readonly pieMode = signal<GalleryPieMode>('donut');
   protected readonly gaugeMode = signal<GalleryGaugeMode>('arc');
   protected readonly conversion = signal(true);
@@ -89,15 +84,16 @@ export class ChartsSharesComponent {
   protected readonly topOnly = signal(true);
   protected readonly showPercent = signal(true);
   protected readonly treemapValues = signal(true);
-  protected readonly sunburstLabels = signal(false);
+  protected readonly sunburstLabels = signal(true);
 
   protected readonly pieTabs = computed(() => tabItems(SHARES_PIE_MODES, this.options()['pies']));
   protected readonly gaugeTabs = computed(() =>
     tabItems(SHARES_GAUGE_MODES, this.options()['gauges']),
   );
-  protected readonly moneyFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, GALLERY_CHART_CURRENCY),
-  );
+  protected readonly moneyFormat = computed<TxChartValueFormat>(() => ({
+    currency: GALLERY_CHART_CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+  }));
   protected readonly donutSize = computed(() => {
     const mode = this.pieMode();
     return mode === 'pie' ? 0 : mode === 'half' ? '58%' : '64%';
@@ -175,4 +171,7 @@ export class ChartsSharesComponent {
       this.gaugeMode.set(mode);
     }
   }
+  protected readonly totalFormat = computed(() =>
+    compactValueFormatter(this.txLocaleService.locale().intl, this.moneyFormat()),
+  );
 }

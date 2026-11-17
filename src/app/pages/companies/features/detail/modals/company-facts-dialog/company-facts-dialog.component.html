@@ -1,4 +1,9 @@
-<ng-container *transloco="let t; prefix: 'mossCompanyDetail'">
+<form
+  *transloco="let t; prefix: 'mossCompanyDetail'"
+  class="company-facts-dialog"
+  [formGroup]="form"
+  (ngSubmit)="saveFacts()"
+>
   <tx-dialog-header
     [title]="t('factsDialog.title')"
     [subtitle]="t('factsDialog.subtitle', { name: companyName })"
@@ -7,14 +12,14 @@
     <div class="company-facts-dialog__form">
       <tx-field [label]="t('facts.industry')">
         <tx-select
-          [formControl]="form.controls.industry"
+          formControlName="industry"
           [options]="industryOptions()"
           [placeholder]="t('placeholders.industry')"
         />
       </tx-field>
       <tx-field [label]="t('facts.size')">
         <tx-select
-          [formControl]="form.controls.size"
+          formControlName="size"
           [options]="sizeOptions()"
           [placeholder]="t('placeholders.size')"
         />
@@ -24,7 +29,7 @@
           txInput
           fluid
           type="url"
-          [formControl]="form.controls.website"
+          formControlName="website"
           autocomplete="url"
           [placeholder]="t('placeholders.website')"
         />
@@ -32,7 +37,7 @@
       <tx-field [label]="t('facts.country')" required>
         <tx-country-select
           filter
-          [formControl]="form.controls.country"
+          formControlName="country"
           [placeholder]="t('placeholders.country')"
         />
       </tx-field>
@@ -40,7 +45,7 @@
         <input
           txInput
           fluid
-          [formControl]="form.controls.city"
+          formControlName="city"
           autocomplete="address-level2"
           [placeholder]="t('placeholders.city')"
         />
@@ -49,7 +54,7 @@
         <input
           txInput
           fluid
-          [formControl]="form.controls.address"
+          formControlName="address"
           autocomplete="street-address"
           [placeholder]="t('placeholders.address')"
         />
@@ -68,24 +73,19 @@
           txInput
           fluid
           type="email"
-          [formControl]="form.controls.billingEmail"
+          formControlName="billingEmail"
           autocomplete="email"
           [placeholder]="t('placeholders.billingEmail')"
         />
       </tx-field>
       <tx-field [label]="t('facts.taxId')">
-        <input
-          txInput
-          fluid
-          [formControl]="form.controls.taxId"
-          [placeholder]="t('placeholders.taxId')"
-        />
+        <input txInput fluid formControlName="taxId" [placeholder]="t('placeholders.taxId')" />
       </tx-field>
       <tx-field [label]="t('facts.paymentTerms')" [hint]="t('factsDialog.paymentTermsHint')">
         <tx-input-number
           fluid
           showButtons
-          [formControl]="form.controls.paymentTermsDays"
+          formControlName="paymentTermsDays"
           [min]="0"
           [max]="paymentTermsMax"
           [suffix]="t('factsDialog.daysSuffix')"
@@ -98,15 +98,8 @@
     <button txButton type="button" severity="secondary" txDialogClose>
       {{ t('factsDialog.cancel') }}
     </button>
-    <button
-      txButton
-      type="button"
-      icon="check"
-      [loading]="isSaving()"
-      [disabled]="isSaving()"
-      (click)="saveFacts()"
-    >
+    <button txButton type="submit" icon="check" [loading]="isSaving()" [disabled]="isSaving()">
       {{ t('factsDialog.save') }}
     </button>
   </tx-dialog-footer>
-</ng-container>
+</form>

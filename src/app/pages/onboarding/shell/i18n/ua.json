@@ -17,7 +17,6 @@
   },
   "steps": {
     "label": "Кроки налаштування",
-    "done": "Готово",
     "minutes": "Близько {{ minutes }} хв",
     "completedAt": "Виконано {{ date }}",
     "markDone": "Позначити виконаним",

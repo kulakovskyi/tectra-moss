@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import { TxBoxplotChart, TxBoxplotSeries } from '@tectra-ng/charts/boxplot';
 import { TxCandle, TxCandlestickChart, TxCandlestickVariant } from '@tectra-ng/charts/candlestick';
-import { TxChartAnnotation, TxChartSeries } from '@tectra-ng/charts/core';
+import { TxChartAnnotation, TxChartSeries, TxChartValueFormat } from '@tectra-ng/charts/core';
+import { TxLocaleService } from '@tectra-ng/core/i18n';
 import {
   TxHeatmap,
   TxHeatmapColumnGroup,
@@ -16,7 +16,6 @@ import {
 } from '@tectra-ng/charts/heatmap';
 import { TxRadarChart, TxRadarChartShape } from '@tectra-ng/charts/radar';
 import { TxScatterChart, TxScatterSeries } from '@tectra-ng/charts/scatter';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
@@ -67,6 +66,7 @@ import { tabItems } from '../../functions/tab-items';
 })
 export class ChartsSpreadComponent {
   private txLocaleService = inject(TxLocaleService);
+
   private translocoService = inject(TranslocoService);
 
   private texts = translateObjectSignal('spread', {}, GALLERY_CHARTS_SCOPE);
@@ -92,9 +92,10 @@ export class ChartsSpreadComponent {
     tabItems(SPREAD_RADAR_SHAPES, this.options()['shapes']),
   );
   protected readonly intl = computed(() => this.txLocaleService.locale().intl);
-  protected readonly moneyFormat = computed(() =>
-    chartMoneyFormat(this.intl(), GALLERY_CHART_CURRENCY),
-  );
+  protected readonly moneyFormat = computed<TxChartValueFormat>(() => ({
+    currency: GALLERY_CHART_CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+  }));
   protected readonly deals = computed<TxScatterSeries[]>(() =>
     SPREAD_DEALS.map((rep) => ({
       name: rep.name,
@@ -111,21 +112,14 @@ export class ChartsSpreadComponent {
     const average = deals.reduce((sum, deal) => sum + deal.amount, 0) / deals.length;
     return [{ type: 'y-line', y: average, label: this.texts()['average'] ?? '', tone: 'info' }];
   });
-  protected readonly candles = computed<TxCandle[]>(() => {
-    const format = new Intl.DateTimeFormat(this.intl(), {
-      day: 'numeric',
-      month: 'short',
-      timeZone: 'UTC',
-    });
-    return SPREAD_CANDLES.map((candle) => ({
-      x: format.format(new Date(candle.week)),
-      open: candle.open,
-      high: candle.high,
-      low: candle.low,
-      close: candle.close,
-      volume: candle.deals,
-    }));
-  });
+  protected readonly candles: TxCandle[] = SPREAD_CANDLES.map((candle) => ({
+    x: new Date(candle.week),
+    open: candle.open,
+    high: candle.high,
+    low: candle.low,
+    close: candle.close,
+    volume: candle.deals,
+  }));
   protected readonly channels = computed(() =>
     SPREAD_RESPONSE_TIMES.map((channel) => this.texts()['channels']?.[channel.key] ?? ''),
   );

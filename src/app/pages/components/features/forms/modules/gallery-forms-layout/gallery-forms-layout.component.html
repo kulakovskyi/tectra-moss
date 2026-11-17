@@ -145,7 +145,11 @@
           [formControl]="emailControl"
         />
       </tx-field>
-      <tx-field [label]="t('layout.field.success')" [successText]="t('layout.field.successText')">
+      <tx-field
+        [label]="t('layout.field.success')"
+        showImmediately
+        [successText]="t('layout.field.successText')"
+      >
         <input
           txInput
           fluid

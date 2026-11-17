@@ -1,4 +1,3 @@
-import { TectraDeepPartial, TectraPaginatorTokens } from '@tectra-ng/themes';
 import { TxRowsPerPageOption } from '@tectra-ng/ui/paginator';
 import { GalleryActivityKind } from '../types/gallery-activity-kind.enum';
 import { GalleryActivity } from '../types/gallery-activity.interface';
@@ -80,10 +79,6 @@ export const GALLERY_PAGINATOR_TOTAL = 240;
 export const GALLERY_PAGINATOR_SIZES: TxRowsPerPageOption[] = [10, 20, 50];
 
 export const GALLERY_PAGINATOR_PAGE_SIZE = 10;
-
-export const GALLERY_JUMP_INPUT_TOKENS: TectraDeepPartial<TectraPaginatorTokens> = {
-  jumpToPageInput: { maxWidth: '4.5rem' },
-};
 
 export const GALLERY_TIMELINE_EVENTS: GalleryTimelineEvent[] = [
   { id: 'e-1', key: 'created', date: '2026-10-02', icon: 'plus' },

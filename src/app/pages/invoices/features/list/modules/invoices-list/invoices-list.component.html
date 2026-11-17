@@ -88,12 +88,7 @@
           {{ invoice.dueDate | txDate }}
         </ng-template>
         <ng-template txTableCell="amount" [txTableCellOf]="rowTypes" let-invoice>
-          <tx-amount
-            format="1.2-2"
-            strong
-            [amount]="invoice.amount"
-            [currency]="invoice.currency"
-          />
+          <tx-amount strong [amount]="invoice.amount" [currency]="invoice.currency" />
         </ng-template>
         <ng-template txTableActions let-invoice>
           <tx-table-actions>

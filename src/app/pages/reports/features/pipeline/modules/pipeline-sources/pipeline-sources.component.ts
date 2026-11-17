@@ -3,15 +3,15 @@ import {
   Component,
   booleanAttribute,
   computed,
-  inject,
   input,
+  inject,
 } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
-import { TxPieChart, TxPieData } from '@tectra-ng/charts/pie';
+import { TxChartValueFormat, compactValueFormatter } from '@tectra-ng/charts/core';
 import { TxLocaleService } from '@tectra-ng/core/i18n';
+import { TxPieChart, TxPieData } from '@tectra-ng/charts/pie';
 import { TxCard } from '@tectra-ng/ui/card';
 import { PipelineSourceRevenue } from '@moss-api/pipeline-report';
-import { chartMoneyFormat } from '@moss-pages/shared/charts';
 import { PIPELINE_CHART_HEIGHT } from '../../data/pipeline-report.data';
 import { PIPELINE_REPORT_SCOPE } from '../../data/pipeline-report-scope.data';
 
@@ -39,7 +39,11 @@ export class PipelineSourcesComponent {
       labels: this.sources().map((item) => texts?.[item.source] ?? ''),
     };
   });
-  protected readonly moneyFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, this.currency()),
+  protected readonly moneyFormat = computed<TxChartValueFormat>(() => ({
+    currency: this.currency(),
+    currencyDisplay: 'narrowSymbol',
+  }));
+  protected readonly totalFormat = computed(() =>
+    compactValueFormatter(this.txLocaleService.locale().intl, this.moneyFormat()),
   );
 }

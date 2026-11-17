@@ -29,10 +29,6 @@
 }
 
 @media print {
-  :host {
-    @apply fixed inset-0 z-50 block overflow-visible bg-surface-0 p-8;
-  }
-
   .invoice-detail__header,
   .invoice-detail__aside {
     @apply hidden;

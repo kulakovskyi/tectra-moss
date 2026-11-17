@@ -17,7 +17,7 @@ import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxDialogService } from '@tectra-ng/ui/dialog';
-import { TxMenuItem, TxMenuItemEvent } from '@tectra-ng/ui/menu';
+import { TxMenuItem } from '@tectra-ng/ui/menu';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxSpeedDial } from '@tectra-ng/ui/speed-dial';
@@ -32,7 +32,6 @@ import { InboxComposeDialogComponent } from '../../modals/inbox-compose-dialog/i
 import { provideInboxPageScope } from '../../providers/transloco.provider';
 import { InboxService } from '../../services/inbox.service';
 import { InboxComposeData } from '../../types/inbox-compose-data.interface';
-import { InboxQuickAction } from '../../types/inbox-quick-action.enum';
 import { InboxConversationsComponent } from '../inbox-conversations/inbox-conversations.component';
 import { InboxReplyComponent } from '../inbox-reply/inbox-reply.component';
 import { InboxSkeletonComponent } from '../inbox-skeleton/inbox-skeleton.component';
@@ -108,6 +107,7 @@ export class InboxPageComponent {
       id: item.action,
       label: texts?.[item.action] ?? '',
       icon: item.icon,
+      ...(item.route ? { routerLink: item.route } : { command: () => this.openCompose('') }),
     }));
   });
 
@@ -146,15 +146,6 @@ export class InboxPageComponent {
 
   reloadThread(): void {
     this.inboxService.reloadThread();
-  }
-
-  runQuickAction(event: TxMenuItemEvent): void {
-    const item = INBOX_QUICK_ACTIONS.find((action) => action.action === event.item.id);
-    if (item?.action === InboxQuickAction.Message) {
-      this.openCompose('');
-    } else if (item?.route) {
-      void this.router.navigateByUrl(item.route);
-    }
   }
 
   openCompose(to: string): void {

@@ -18,7 +18,6 @@ import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import {
   GALLERY_COMPANIES,
   GALLERY_COMPANY_PAGE_SIZE,
-  GALLERY_JUMP_INPUT_TOKENS,
   GALLERY_PAGINATOR_PAGE_SIZE,
   GALLERY_PAGINATOR_SIZES,
   GALLERY_PAGINATOR_TOTAL,
@@ -51,7 +50,6 @@ export class GalleryDataCollectionsComponent {
   protected readonly total = GALLERY_PAGINATOR_TOTAL;
   protected readonly pageSizes = GALLERY_PAGINATOR_SIZES;
   protected readonly pageSize = GALLERY_PAGINATOR_PAGE_SIZE;
-  protected readonly jumpInputTokens = GALLERY_JUMP_INPUT_TOKENS;
   protected readonly layout = signal<TxDataViewLayout>('grid');
   protected readonly first = signal(0);
   protected readonly rows = signal(GALLERY_PAGINATOR_PAGE_SIZE);

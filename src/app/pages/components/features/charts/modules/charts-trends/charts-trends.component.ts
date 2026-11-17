@@ -1,18 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
-import { chartMoneyFormat, chartMonthLabels } from '@moss-pages/shared/charts';
+import { chartMonthLabels } from '@moss-pages/shared/charts';
 import {
   TxChartAnnotation,
   TxChartCurve,
   TxChartLegendVariant,
   TxChartSeries,
+  TxChartValueFormat,
 } from '@tectra-ng/charts/core';
+import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxLineChart } from '@tectra-ng/charts/line';
 import { TxRangeAreaChart, TxRangeSeries } from '@tectra-ng/charts/range-area';
 import { TxRankChart, TxRankSeries } from '@tectra-ng/charts/rank-line';
-import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxSparkline } from '@tectra-ng/ui/sparkline';
 import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
@@ -128,9 +129,10 @@ export class ChartsTrendsComponent {
       },
     ];
   });
-  protected readonly moneyFormat = computed(() =>
-    chartMoneyFormat(this.txLocaleService.locale().intl, GALLERY_CHART_CURRENCY),
-  );
+  protected readonly moneyFormat = computed<TxChartValueFormat>(() => ({
+    currency: GALLERY_CHART_CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+  }));
   protected readonly rankSeries = computed<TxRankSeries[]>(() =>
     TRENDS_RANKING.map((person) => ({
       name: person.name,
