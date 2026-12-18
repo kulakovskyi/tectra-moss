@@ -219,7 +219,6 @@ function createBackupCodes(): string[] {
 }
 
 function randomText(alphabet: string, length: number): string {
-  return Array.from({ length }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join(
-    '',
-  );
+  const values = globalThis.crypto.getRandomValues(new Uint32Array(length));
+  return Array.from(values, (value) => alphabet[value % alphabet.length]).join('');
 }

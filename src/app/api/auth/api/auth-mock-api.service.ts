@@ -332,7 +332,6 @@ function toSessionUser(user: MockAuthUser, twoFactorCode: string | null): Sessio
 }
 
 function createCode(): string {
-  return Array.from({ length: MOCK_EMAIL_CODE_LENGTH }, () =>
-    Math.floor(Math.random() * 10).toString(),
-  ).join('');
+  const values = globalThis.crypto.getRandomValues(new Uint32Array(MOCK_EMAIL_CODE_LENGTH));
+  return Array.from(values, (value) => (value % 10).toString()).join('');
 }
