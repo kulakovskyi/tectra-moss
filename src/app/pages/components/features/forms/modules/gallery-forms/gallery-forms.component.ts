@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_FORMS_SCOPE } from '../../data/gallery-forms-scope.data';
 import { TxToastService } from '@tectra-ng/ui/toast';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import { GALLERY_FORMS_GROUPS } from '../../data/gallery-forms.data';
 import { provideGalleryFormsScope } from '../../providers/transloco.provider';
@@ -18,12 +17,8 @@ import { GalleryFormsSmartComponent } from '../gallery-forms-smart/gallery-forms
 @Component({
   selector: 'moss-gallery-forms',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     GalleryFormsInputsComponent,
     GalleryFormsSelectsComponent,
     GalleryFormsPickersComponent,
@@ -38,12 +33,19 @@ import { GalleryFormsSmartComponent } from '../gallery-forms-smart/gallery-forms
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryFormsComponent {
+  private tocTexts = translateObjectSignal('index', {}, GALLERY_FORMS_SCOPE);
   private txToastService = inject(TxToastService);
   private translocoService = inject(TranslocoService);
 
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
-
   protected readonly groups = GALLERY_FORMS_GROUPS;
+
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, string> | undefined;
+    return GALLERY_FORMS_GROUPS.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key] ?? '',
+    }));
+  });
 
   announceInvite(name: string): void {
     this.txToastService.success(

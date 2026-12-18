@@ -1,11 +1,12 @@
 <section *transloco="let t; prefix: 'mossOrgChart'" class="org-chart-page">
   <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
-    <tx-tabs
+    <tx-select-button
       size="small"
-      [tabs]="regionTabs()"
+      [allowEmpty]="false"
+      [options]="regionTabs()"
       [value]="regionTab()"
       [ariaLabel]="t('regionLabel')"
-      (valueChange)="changeRegion($event)"
+      (changed)="changeRegion($event.value)"
     />
   </tx-page-header>
 

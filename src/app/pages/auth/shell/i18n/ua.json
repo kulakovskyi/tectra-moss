@@ -3,12 +3,10 @@
     "label": "Головне меню",
     "sections": {
       "workspace": "Робоча область",
+      "sales": "Продажі",
       "insights": "Аналітика",
-      "team": "Команда",
-      "system": "Системні сторінки",
-      "billing": "Рахунки",
-      "support": "Підтримка",
-      "components": "Компоненти"
+      "admin": "Адміністрування",
+      "resources": "Ресурси"
     },
     "items": {
       "dashboard": "Огляд",
@@ -26,9 +24,6 @@
       "users": "Користувачі й ролі",
       "orgChart": "Оргструктура",
       "settings": "Налаштування",
-      "settingsWorkspace": "Робоча область",
-      "settingsNotifications": "Сповіщення",
-      "settingsIntegrations": "Інтеграції",
       "errorPage": "Сторінка помилки",
       "notFoundPage": "Сторінка 404",
       "forbiddenPage": "Сторінка 403",
@@ -40,8 +35,6 @@
       "invoices": "Пропозиції й рахунки",
       "help": "Довідка",
       "onboarding": "Перші кроки",
-      "settingsAppearance": "Вигляд",
-      "settingsBilling": "Оплата",
       "developers": "API-ключі",
       "auditLog": "Журнал змін",
       "componentsForms": "Форми",
@@ -50,7 +43,9 @@
       "componentsFeedback": "Зворотний зв’язок",
       "componentsMedia": "Медіа й інше",
       "componentsCharts": "Графіки",
-      "componentsUtilities": "Утиліти"
+      "componentsUtilities": "Утиліти",
+      "uiKit": "UI-кіт",
+      "systemPages": "Системні сторінки"
     }
   },
   "topBar": {

@@ -8,12 +8,13 @@
       [text]="t('columns.column.text')"
     >
       <div class="charts-columns__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="modeTabs()"
+          [allowEmpty]="false"
+          [options]="modeTabs()"
           [value]="mode()"
           [ariaLabel]="t('options.mode')"
-          (valueChange)="changeMode($event)"
+          (changed)="changeMode($event.value)"
         />
         <tx-toggle-switch
           size="small"

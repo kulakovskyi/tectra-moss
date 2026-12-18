@@ -26,6 +26,7 @@
 
     <moss-profile-section [heading]="t('list.title')" [description]="t('list.description')">
       <tx-table
+        [showGridlines]="false"
         dataKey="id"
         [ariaLabel]="t('list.title')"
         [value]="sessionsList()"
@@ -57,6 +58,7 @@
           <tx-table-actions>
             <button
               txButton
+              text
               severity="danger"
               size="small"
               icon="sign-out"

@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -6,7 +7,7 @@ import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { FINANCE_REPORT_PERIODS } from '../../data/finance-report.data';
 import { FINANCE_REPORT_SCOPE } from '../../data/finance-report-scope.data';
@@ -22,6 +23,7 @@ import { FinanceSpendComponent } from '../finance-spend/finance-spend.component'
 @Component({
   selector: 'moss-finance-report',
   imports: [
+    TxSelectButton,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -30,7 +32,6 @@ import { FinanceSpendComponent } from '../finance-spend/finance-spend.component'
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     ErrorMessagePipe,
     FinanceCashFlowComponent,
     FinanceDealFlowComponent,
@@ -59,7 +60,7 @@ export class FinanceReportComponent {
     })),
   );
 
-  changePeriod(value: TxTabValue | undefined): void {
+  changePeriod(value: unknown): void {
     if (isFinanceReportPeriod(value)) {
       this.financeReportService.changePeriod(value);
     }

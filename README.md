@@ -2,7 +2,9 @@
 
 **Admin and CRM template for Angular, built on the [tectra UI kit](https://tectra-ng.com).**
 
-Moss is a calm, soft-edged workspace for teams that manage clients, deals and tasks. Its mascot is a small pixel turtle: slow is smooth, smooth is fast. Moss is a real application skeleton, not a gallery of screens — clone it, point it at your API and write your business logic.
+<p align="center"><img src="docs/screens/landing.jpg" alt="The Moss landing page: the headline “The calm CRM for small teams” next to the pixel mascot built from 3D voxels, standing on a patch of moss" /></p>
+
+Moss is a calm, soft-edged workspace for teams that manage clients, deals and tasks. Its pixel mascot lives on a patch of moss: slow is smooth, smooth is fast. Moss is a real application skeleton, not a gallery of screens — clone it, point it at your API and write your business logic.
 
 > **Status:** work in progress. The plan is in [ROADMAP.md](ROADMAP.md). Live demo: [moss.tectra-ng.com](https://moss.tectra-ng.com) (opens with the first release).
 
@@ -10,6 +12,9 @@ Moss is a calm, soft-edged workspace for teams that manage clients, deals and ta
 
 - **Angular 22**: standalone components, signals, zoneless, `OnPush`, lazy routes.
 - **tectra components only** — every screen is built from `tx-*` components and blocks, themed by the Moss preset (classic style, cyan primary, ink surface) in light and dark.
+- **A calm layout** — large page titles, a sidebar grouped by job (workspace, sales, insights, administration, resources), detail pages as one scrollable column of sections instead of tabs, segmented controls for views and periods, tables with row dividers only and quiet row actions.
+- **A 3D hero** — the landing page shows the Moss mascot as voxels on a patch of moss, drawn with three.js from the same sprite as `tx-mascot`. It follows the cursor, blinks, waves and jumps when you click it, takes its colours from the theme, pauses off screen and holds still under `prefers-reduced-motion`. three.js loads as its own lazy chunk, only on the landing page.
+- **A UI kit gallery** — every tectra component live, on long pages with an "On this page" index that follows the scroll.
 - **Tailwind CSS 4 on the kit's tokens** — page layout and spacing with utility classes; colours, fonts, radii and shadows come from the tectra preset (`bg-card`, `text-muted`, `border-border`), so the theme, the style and dark mode switch them all at once.
 - **Works without a backend.** Every API resource has an HTTP implementation and an in-memory mock with fixtures; the demo runs on the mocks, and one config value switches to your API.
 - **Auth and access** — sign in, sign up, password reset, two-factor code, session with token refresh, roles and permissions for routes, menu items and buttons.
@@ -19,6 +24,28 @@ Moss is a calm, soft-edged workspace for teams that manage clients, deals and ta
 - **Ready to ship** — runtime config, lint, CI, a Docker image with nginx and a Cloudflare deploy.
 
 What is done and what is next: [ROADMAP.md](ROADMAP.md).
+
+## Screens
+
+<table>
+  <tr>
+    <td><img src="docs/screens/dashboard.jpg" alt="The overview: key numbers with sparklines, revenue against the plan and the team quota" /></td>
+    <td><img src="docs/screens/deals.jpg" alt="The deals board: open deals by stage with totals and owners" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/contact.jpg" alt="A contact page: summary, details, then activity, notes, deals and files as sections" /></td>
+    <td><img src="docs/screens/components.jpg" alt="The forms gallery with the On this page index on the right" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/landing-dark.jpg" alt="The landing page in the dark theme" /></td>
+    <td><img src="docs/screens/reports-dark.jpg" alt="The sales report in the dark theme" /></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screens/mobile-landing.jpg" width="260" alt="The 3D mascot on a phone" />
+  <img src="docs/screens/mobile-contacts.jpg" width="260" alt="Contacts as cards on a phone" />
+</p>
 
 ## Quick start
 
@@ -39,6 +66,7 @@ Open http://localhost:4400. Node 22.12 or newer (24 recommended, see [.nvmrc](.n
 | Production build into `dist/tectra-moss/browser` | `npm run build`                           |
 | Lint, no warnings allowed                        | `npm run lint`                            |
 | Format / check formatting                        | `npm run format` / `npm run format:check` |
+| Lint, formatting and production build in one go  | `npm run check`                           |
 
 ## Sign-in and the API
 
@@ -166,6 +194,12 @@ tectra templates are complete Angular applications built on the same kit. Each o
 | **Glim**  | firefly       | developer console             | neon on black, monospace              | planned     |
 
 Every template lives in its own repository (`kulakovskyi/tectra-<name>`) and its demo on `<name>.tectra-ng.com`.
+
+## Credits
+
+- [three.js](https://threejs.org) (MIT) draws the 3D mascot on the landing page; the voxels are built from the tectra mascot sprite, no model files.
+- Fonts: [Onest](https://github.com/googlefonts/onest) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (SIL Open Font License 1.1).
+- Everything else that ships with the app, with its license: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Contributing and support
 

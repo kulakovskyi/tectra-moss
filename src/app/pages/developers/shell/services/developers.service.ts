@@ -16,7 +16,6 @@ import { isApiError } from '@moss-api/shared/http';
 import { ApiErrorsService } from '@moss-pages/shared/errors';
 import { DEVELOPERS_INITIAL_FILTERS } from '../data/developers.data';
 import { DEVELOPERS_SCOPE } from '../data/developers-scope.data';
-import { DevelopersSection } from '../types/developers-section.enum';
 import { RequestStatusFilter } from '../types/request-status-filter.type';
 
 @Injectable()
@@ -35,7 +34,6 @@ export class DevelopersService {
     url: true,
   });
 
-  readonly section = computed(() => this.filters.value().section);
   readonly status = computed(() => this.filters.value().status);
 
   readonly apiKeys = rxResource({
@@ -45,9 +43,7 @@ export class DevelopersService {
   readonly requests = rxResource({
     params: (): ApiRequestsQuery | undefined => {
       const status = this.status();
-      return this.section() === DevelopersSection.Requests
-        ? { status: status === 'all' ? null : status }
-        : undefined;
+      return { status: status === 'all' ? null : status };
     },
     stream: ({ params }) => this.apiKeysApiService.listApiRequests(params),
   });
@@ -58,7 +54,6 @@ export class DevelopersService {
   });
 
   readonly webhookSigning = rxResource({
-    params: () => (this.section() === DevelopersSection.Webhooks ? this.section() : undefined),
     stream: () => this.apiKeysApiService.getWebhookSigning(),
   });
 
@@ -66,10 +61,6 @@ export class DevelopersService {
   readonly isRotating = signal(false);
   readonly revokingId = signal<string | null>(null);
   readonly fieldErrors = signal<Record<string, string>>({});
-
-  changeSection(section: DevelopersSection): void {
-    this.filters.patch({ section });
-  }
 
   changeStatus(status: RequestStatusFilter): void {
     this.filters.patch({ status });

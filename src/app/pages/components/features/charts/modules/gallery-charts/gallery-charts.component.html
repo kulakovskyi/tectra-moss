@@ -1,17 +1,13 @@
-<section *transloco="let t; prefix: 'mossGalleryCharts'" class="gallery-charts">
-  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
-  <tx-tabs class="gallery-charts__index" variant="pills" [(value)]="activeAnchor">
-    <tx-tab-list [ariaLabel]="t('index')">
-      @for (family of families; track family.key) {
-        <a txTab routerLink="." [value]="family.anchor" [fragment]="family.anchor">
-          {{ t('families.' + family.key) }}
-        </a>
-      }
-    </tx-tab-list>
-  </tx-tabs>
+<moss-gallery-page
+  *transloco="let t; prefix: 'mossGalleryCharts'"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+  [tocTitle]="t('toc')"
+  [links]="tocLinks()"
+>
   <moss-charts-trends />
   <moss-charts-columns />
   <moss-charts-shares />
   <moss-charts-spread />
   <moss-charts-flows />
-</section>
+</moss-gallery-page>

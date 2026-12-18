@@ -8,13 +8,13 @@
       [text]="t('layout.tabs.text')"
     >
       <div class="media-layout__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          variant="segmented"
-          [tabs]="variantTabs()"
+          [allowEmpty]="false"
+          [options]="variantTabs()"
           [value]="tabsVariant()"
           [ariaLabel]="t('options.variant')"
-          (valueChange)="changeVariant($event)"
+          (changed)="changeVariant($event.value)"
         />
         <tx-toggle-switch
           size="small"
@@ -91,12 +91,13 @@
       [text]="t('layout.panel.text')"
     >
       <div class="media-layout__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="panelTabs()"
+          [allowEmpty]="false"
+          [options]="panelTabs()"
           [value]="panelVariant()"
           [ariaLabel]="t('options.variant')"
-          (valueChange)="changePanelVariant($event)"
+          (changed)="changePanelVariant($event.value)"
         />
       </div>
       <tx-panel

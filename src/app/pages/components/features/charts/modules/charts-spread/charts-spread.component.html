@@ -43,12 +43,13 @@
       [text]="t('spread.candlestick.text')"
     >
       <div class="charts-spread__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="candleTabs()"
+          [allowEmpty]="false"
+          [options]="candleTabs()"
           [value]="candleVariant()"
           [ariaLabel]="t('options.variant')"
-          (valueChange)="changeCandleVariant($event)"
+          (changed)="changeCandleVariant($event.value)"
         />
         <tx-toggle-switch
           size="small"
@@ -111,12 +112,13 @@
       [text]="t('spread.radar.text')"
     >
       <div class="charts-spread__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="radarTabs()"
+          [allowEmpty]="false"
+          [options]="radarTabs()"
           [value]="radarShape()"
           [ariaLabel]="t('options.shape')"
-          (valueChange)="changeRadarShape($event)"
+          (changed)="changeRadarShape($event.value)"
         />
         <tx-toggle-switch
           size="small"

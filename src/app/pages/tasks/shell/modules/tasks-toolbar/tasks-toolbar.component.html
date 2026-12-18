@@ -12,14 +12,14 @@
       [selected]="selectedViews()"
       (selectedChange)="changeViews($event)"
     />
-    <tx-tabs
+    <tx-select-button
       class="tasks-toolbar__modes"
-      variant="segmented"
       size="small"
-      [tabs]="modeTabs()"
+      [allowEmpty]="false"
+      [options]="modeTabs()"
       [value]="mode()"
       [ariaLabel]="t('toolbar.mode')"
-      (valueChange)="changeMode($event)"
+      (changed)="changeMode($event.value)"
     />
   </div>
   <tx-filters-panel

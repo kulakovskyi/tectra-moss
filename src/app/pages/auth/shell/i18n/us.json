@@ -3,12 +3,10 @@
     "label": "Main menu",
     "sections": {
       "workspace": "Workspace",
+      "sales": "Sales",
       "insights": "Insights",
-      "team": "Team",
-      "system": "System pages",
-      "billing": "Billing",
-      "support": "Support",
-      "components": "Components"
+      "admin": "Administration",
+      "resources": "Resources"
     },
     "items": {
       "dashboard": "Overview",
@@ -26,9 +24,6 @@
       "users": "Users and roles",
       "orgChart": "Org chart",
       "settings": "Settings",
-      "settingsWorkspace": "Workspace",
-      "settingsNotifications": "Notifications",
-      "settingsIntegrations": "Integrations",
       "errorPage": "Error page",
       "notFoundPage": "Not found page",
       "forbiddenPage": "No access page",
@@ -40,8 +35,6 @@
       "invoices": "Quotes and invoices",
       "help": "Help center",
       "onboarding": "Getting started",
-      "settingsAppearance": "Appearance",
-      "settingsBilling": "Billing",
       "developers": "API keys",
       "auditLog": "Audit log",
       "componentsForms": "Forms",
@@ -50,7 +43,9 @@
       "componentsFeedback": "Feedback",
       "componentsMedia": "Media and more",
       "componentsCharts": "Charts",
-      "componentsUtilities": "Utilities"
+      "componentsUtilities": "Utilities",
+      "uiKit": "UI kit",
+      "systemPages": "System pages"
     }
   },
   "topBar": {

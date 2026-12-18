@@ -3,7 +3,6 @@
   "subtitle": "Every input, picker and toggle in tectra, live. Type, pick and submit to see how each one behaves.",
   "value": "Value: {{ value }}",
   "index": {
-    "label": "Jump to a group",
     "inputs": "Inputs",
     "selects": "Selects",
     "pickers": "Pickers",
@@ -482,5 +481,6 @@
     "account": "ACC-20418",
     "badPhone": "+1 555",
     "inviteLink": "https://moss.example.com/invite/7f3a"
-  }
+  },
+  "toc": "On this page"
 }

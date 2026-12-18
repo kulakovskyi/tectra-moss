@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_BUTTONS_SCOPE } from '../../data/gallery-buttons-scope.data';
 import { TxToastService } from '@tectra-ng/ui/toast';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
 import { GALLERY_BUTTONS_GROUPS } from '../../data/gallery-buttons.data';
 import { provideGalleryButtonsScope } from '../../providers/transloco.provider';
@@ -14,12 +13,8 @@ import { GalleryButtonsVariantsComponent } from '../gallery-buttons-variants/gal
 @Component({
   selector: 'moss-gallery-buttons',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     GalleryButtonsVariantsComponent,
     GalleryButtonsActionsComponent,
     GalleryButtonsMenusComponent,
@@ -30,12 +25,19 @@ import { GalleryButtonsVariantsComponent } from '../gallery-buttons-variants/gal
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryButtonsComponent {
+  private tocTexts = translateObjectSignal('index', {}, GALLERY_BUTTONS_SCOPE);
   private txToastService = inject(TxToastService);
   private translocoService = inject(TranslocoService);
 
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
-
   protected readonly groups = GALLERY_BUTTONS_GROUPS;
+
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, string> | undefined;
+    return GALLERY_BUTTONS_GROUPS.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key] ?? '',
+    }));
+  });
 
   announceAction(action: string): void {
     this.txToastService.info(

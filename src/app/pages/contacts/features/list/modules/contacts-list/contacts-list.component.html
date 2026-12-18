@@ -54,6 +54,7 @@
         />
       }
       <tx-table
+        [showGridlines]="false"
         lazy
         paginator
         showTotal
@@ -130,7 +131,8 @@
           <tx-table-actions>
             <a
               txButton
-              severity="info"
+              text
+              severity="secondary"
               size="small"
               icon="envelope"
               *txTableAction="{ id: 'email', label: t('actions.email') }"
@@ -140,6 +142,7 @@
             ></a>
             <a
               txButton
+              text
               severity="secondary"
               size="small"
               icon="phone"
@@ -150,7 +153,8 @@
             ></a>
             <a
               txButton
-              severity="warn"
+              text
+              severity="secondary"
               size="small"
               icon="pencil"
               *txTableAction="{ id: 'edit', label: t('actions.edit') }"
@@ -160,6 +164,7 @@
             ></a>
             <button
               txButton
+              text
               severity="secondary"
               size="small"
               icon="copy"
@@ -170,6 +175,7 @@
             ></button>
             <button
               txButton
+              text
               severity="secondary"
               size="small"
               icon="user-plus"
@@ -182,6 +188,7 @@
             ></button>
             <button
               txButton
+              text
               severity="danger"
               size="small"
               icon="trash"

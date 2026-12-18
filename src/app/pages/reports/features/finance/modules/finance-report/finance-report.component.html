@@ -1,11 +1,12 @@
 <section *transloco="let t; prefix: 'mossFinanceReport'" class="finance-report">
   <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
-    <tx-tabs
+    <tx-select-button
       size="small"
-      [tabs]="periodTabs()"
+      [allowEmpty]="false"
+      [options]="periodTabs()"
       [value]="period()"
       [ariaLabel]="t('periodLabel')"
-      (valueChange)="changePeriod($event)"
+      (changed)="changePeriod($event.value)"
     />
   </tx-page-header>
 

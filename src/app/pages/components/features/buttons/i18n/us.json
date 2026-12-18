@@ -3,7 +3,6 @@
   "subtitle": "Every button, button group and menu in tectra. Click anything: each action answers with a toast.",
   "toast": "You chose “{{ action }}”.",
   "index": {
-    "label": "Jump to a group",
     "buttons": "Buttons",
     "actions": "Split buttons and toolbars",
     "menus": "Menus"
@@ -190,5 +189,6 @@
     "reports": "Reports",
     "pipeline": "Pipeline",
     "revenue": "Revenue"
-  }
+  },
+  "toc": "On this page"
 }

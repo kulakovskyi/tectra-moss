@@ -8,20 +8,11 @@ import { TxTableColumn } from '@tectra-ng/ui/table';
 import { TxTagSeverity } from '@tectra-ng/ui/tag';
 import { ApiKeysColumn } from '../types/api-keys-column.enum';
 import { DevelopersFilters } from '../types/developers-filters.interface';
-import { DevelopersSection } from '../types/developers-section.enum';
-import { DevelopersSectionItem } from '../types/developers-section-item.interface';
 import { RequestStatusFilter } from '../types/request-status-filter.type';
 
 export const DEVELOPERS_INITIAL_FILTERS: DevelopersFilters = {
-  section: DevelopersSection.Keys,
   status: 'all',
 };
-
-export const DEVELOPERS_SECTIONS: readonly DevelopersSectionItem[] = [
-  { section: DevelopersSection.Keys, icon: 'key' },
-  { section: DevelopersSection.Requests, icon: 'server' },
-  { section: DevelopersSection.Webhooks, icon: 'send' },
-];
 
 export const DEVELOPERS_API_BASE_URL = 'https://api.moss.example.com/v1';
 

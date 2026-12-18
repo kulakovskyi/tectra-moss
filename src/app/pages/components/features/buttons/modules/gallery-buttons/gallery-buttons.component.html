@@ -1,17 +1,11 @@
-<section *transloco="let t; prefix: 'mossGalleryButtons'" class="gallery-buttons">
-  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
-
-  <tx-tabs class="gallery-buttons__index" variant="pills" [(value)]="activeAnchor">
-    <tx-tab-list [ariaLabel]="t('index.label')">
-      @for (group of groups; track group.key) {
-        <a txTab routerLink="." [value]="group.anchor" [fragment]="group.anchor">
-          {{ t('index.' + group.key) }}
-        </a>
-      }
-    </tx-tab-list>
-  </tx-tabs>
-
+<moss-gallery-page
+  *transloco="let t; prefix: 'mossGalleryButtons'"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+  [tocTitle]="t('toc')"
+  [links]="tocLinks()"
+>
   <moss-gallery-buttons-variants (action)="announceAction($event)" />
   <moss-gallery-buttons-actions (action)="announceAction($event)" />
   <moss-gallery-buttons-menus (action)="announceAction($event)" />
-</section>
+</moss-gallery-page>

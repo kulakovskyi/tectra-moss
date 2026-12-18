@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
@@ -17,7 +18,6 @@ import {
 import { TxRadarChart, TxRadarChartShape } from '@tectra-ng/charts/radar';
 import { TxScatterChart, TxScatterSeries } from '@tectra-ng/charts/scatter';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import { MS_IN_DAY, MS_IN_HOUR } from '@tectra-ng/utils/date';
 import {
@@ -48,6 +48,7 @@ import { tabItems } from '../../functions/tab-items';
 @Component({
   selector: 'moss-charts-spread',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -57,7 +58,6 @@ import { tabItems } from '../../functions/tab-items';
     TxRadarChart,
     TxScatterChart,
     TxSkeleton,
-    TxTabs,
     TxToggleSwitch,
   ],
   templateUrl: './charts-spread.component.html',
@@ -206,14 +206,14 @@ export class ChartsSpreadComponent {
     SPREAD_SKILL_SCORES.map((rep) => ({ name: rep.name, data: rep.values })),
   );
 
-  changeCandleVariant(value: TxTabValue | undefined): void {
+  changeCandleVariant(value: unknown): void {
     const variant = pickOption(SPREAD_CANDLE_VARIANTS, value);
     if (variant) {
       this.candleVariant.set(variant);
     }
   }
 
-  changeRadarShape(value: TxTabValue | undefined): void {
+  changeRadarShape(value: unknown): void {
     const shape = pickOption(SPREAD_RADAR_SHAPES, value);
     if (shape) {
       this.radarShape.set(shape);

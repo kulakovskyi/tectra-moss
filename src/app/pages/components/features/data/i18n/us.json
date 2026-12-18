@@ -1,7 +1,6 @@
 {
   "title": "Data",
   "subtitle": "Tables, trees, lists and timelines from tectra, filled with sample CRM records. Sort, select, edit and drag right here.",
-  "index": "Sections on this page",
   "sections": {
     "table": {
       "title": "Table",
@@ -183,5 +182,6 @@
       "meeting": "{{ person }} met with {{ company }}",
       "note": "{{ person }} added a note to {{ company }}"
     }
-  }
+  },
+  "toc": "On this page"
 }

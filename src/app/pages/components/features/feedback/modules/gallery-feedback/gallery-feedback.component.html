@@ -1,24 +1,12 @@
-<section *transloco="let t; prefix: 'mossGalleryFeedback'" class="gallery-feedback">
-  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
-
-  <tx-tabs class="gallery-feedback__index" variant="pills" [(value)]="activeAnchor">
-    <tx-tab-list [ariaLabel]="t('index')">
-      @for (section of sections; track section.anchor) {
-        <a
-          txTab
-          routerLink="."
-          [value]="section.anchor"
-          [fragment]="section.anchor"
-          (click)="scrollToSection(section.anchor)"
-        >
-          {{ t('sections.' + section.key + '.title') }}
-        </a>
-      }
-    </tx-tab-list>
-  </tx-tabs>
-
+<moss-gallery-page
+  *transloco="let t; prefix: 'mossGalleryFeedback'"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+  [tocTitle]="t('toc')"
+  [links]="tocLinks()"
+>
   <moss-gallery-feedback-messages />
   <moss-gallery-feedback-overlays />
   <moss-gallery-feedback-progress />
   <moss-gallery-feedback-states />
-</section>
+</moss-gallery-page>

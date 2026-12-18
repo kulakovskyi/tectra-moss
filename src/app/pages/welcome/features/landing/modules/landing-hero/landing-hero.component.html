@@ -14,27 +14,7 @@
     <p class="landing-hero__note">{{ t('hero.note') }}</p>
   </div>
 
-  <tx-card
-    class="landing-hero__preview"
-    [title]="t('preview.title')"
-    [subtitle]="t('preview.subtitle')"
-  >
-    <div class="landing-hero__preview-body">
-      <tx-stat-tiles [ariaLabel]="t('preview.label')">
-        @for (stat of stats(); track stat.key) {
-          <tx-stat-tile
-            [label]="t('preview.' + stat.key)"
-            [icon]="stat.icon"
-            [value]="stat.formatted"
-          />
-        }
-      </tx-stat-tiles>
-      <div class="landing-hero__preview-footer">
-        <tx-mascot size="56px" />
-        <a txButton text routerLink="/sign-in" icon="arrow-right" iconPos="right">{{
-          t('hero.demo')
-        }}</a>
-      </div>
-    </div>
-  </tx-card>
+  <div class="landing-hero__visual">
+    <moss-landing-hero-stage class="landing-hero__stage" />
+  </div>
 </section>

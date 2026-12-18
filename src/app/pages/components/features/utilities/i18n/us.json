@@ -1,7 +1,6 @@
 {
   "title": "Utilities",
   "subtitle": "Directives, pipes, services and helpers from tectra utils, each with a line on what it does and a demo you can try.",
-  "index": "Utility groups",
   "families": {
     "dom": "Behaviour on elements",
     "format": "Formatting and text",
@@ -21,8 +20,8 @@
     "invoice": "INV-0142",
     "name": "Olivia Hart",
     "email": "olivia@example.com",
-    "domain": "fernway.studio",
-    "website": "https://fernway.studio",
+    "domain": "fernway.example.com",
+    "website": "https://fernway.example.com",
     "password": "At least 8 characters",
     "price": "1 250.00"
   },
@@ -282,5 +281,6 @@
       "item": "{{ id }}, {{ company }}",
       "count": "Selected: {{ count }}"
     }
-  }
+  },
+  "toc": "On this page"
 }

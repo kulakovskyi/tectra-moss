@@ -13,7 +13,11 @@
 }
 
 .invoices-list__tabs {
-  @apply min-w-0;
+  @apply max-w-full justify-self-start overflow-x-auto;
+}
+
+.invoices-list__option {
+  @apply inline-flex items-center gap-1.5;
 }
 
 .invoices-list__number {

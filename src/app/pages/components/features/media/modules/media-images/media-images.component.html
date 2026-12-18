@@ -8,12 +8,13 @@
       [text]="t('images.galleria.text')"
     >
       <div class="media-images__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="positionTabs()"
+          [allowEmpty]="false"
+          [options]="positionTabs()"
           [value]="thumbnailsPosition()"
           [ariaLabel]="t('options.thumbnails')"
-          (valueChange)="changePosition($event)"
+          (changed)="changePosition($event.value)"
         />
         <button
           txButton
@@ -102,12 +103,13 @@
               (ngModelChange)="qrText.set($event)"
             />
           </tx-field>
-          <tx-tabs
+          <tx-select-button
             size="small"
-            [tabs]="qrTabs()"
+            [allowEmpty]="false"
+            [options]="qrTabs()"
             [value]="qrStyle()"
             [ariaLabel]="t('options.dots')"
-            (valueChange)="changeQrStyle($event)"
+            (changed)="changeQrStyle($event.value)"
           />
           <tx-toggle-switch
             size="small"

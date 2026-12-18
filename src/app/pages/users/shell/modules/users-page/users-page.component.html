@@ -29,6 +29,7 @@
   } @else {
     <div class="users-page__table">
       <tx-table
+        [showGridlines]="false"
         lazy
         paginator
         showTotal
@@ -84,6 +85,7 @@
           <tx-table-actions>
             <button
               txButton
+              text
               severity="secondary"
               size="small"
               icon="user-edit"
@@ -96,7 +98,8 @@
             @if (user.status === UserStatus.Invited) {
               <button
                 txButton
-                severity="info"
+                text
+                severity="secondary"
                 size="small"
                 icon="send"
                 *txTableAction="{ id: 'resend', label: t('actions.resendInvite') }"
@@ -107,6 +110,7 @@
               ></button>
               <button
                 txButton
+                text
                 severity="danger"
                 size="small"
                 icon="times"
@@ -120,6 +124,7 @@
             @if (user.status === UserStatus.Active) {
               <button
                 txButton
+                text
                 severity="danger"
                 size="small"
                 icon="ban"
@@ -135,7 +140,8 @@
             @if (user.status === UserStatus.Deactivated) {
               <button
                 txButton
-                severity="success"
+                text
+                severity="secondary"
                 size="small"
                 icon="refresh"
                 *txTableAction="{ id: 'reactivate', label: t('actions.reactivate') }"

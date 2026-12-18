@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
@@ -7,7 +8,7 @@ import { TxInput } from '@tectra-ng/ui/input';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxProgressBar } from '@tectra-ng/ui/progress-bar';
 import { TxProgressSpinner } from '@tectra-ng/ui/progress-spinner';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxDebounceInput } from '@tectra-ng/utils/debounce-input';
 import { TxPluralFormPipe } from '@tectra-ng/utils/plural';
 import { TxScrollEnd } from '@tectra-ng/utils/scroll-end';
@@ -17,6 +18,7 @@ import { InboxConversationItemComponent } from '../inbox-conversation-item/inbox
 @Component({
   selector: 'moss-inbox-conversations',
   imports: [
+    TxSelectButton,
     TranslocoDirective,
     TxEmptyState,
     TxButton,
@@ -27,7 +29,6 @@ import { InboxConversationItemComponent } from '../inbox-conversation-item/inbox
     TxMessageActions,
     TxProgressBar,
     TxProgressSpinner,
-    TxTabs,
     TxDebounceInput,
     TxPluralFormPipe,
     TxScrollEnd,
@@ -49,7 +50,7 @@ export class InboxConversationsComponent {
   readonly loadMoreError = input<unknown>();
 
   readonly searched = output<string>();
-  readonly folderChanged = output<TxTabValue | undefined>();
+  readonly folderChanged = output<unknown>();
   readonly moreRequested = output();
   readonly searchCleared = output();
 }

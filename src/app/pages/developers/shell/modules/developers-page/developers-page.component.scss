@@ -5,17 +5,29 @@
 }
 
 .developers-page {
-  @apply grid gap-6;
-}
-
-.developers-page__sections {
-  @apply justify-self-start;
+  @apply grid gap-10;
 }
 
 .developers-page__section {
-  @apply grid min-w-0 gap-6;
+  @apply grid min-w-0 gap-5;
 }
 
-.developers-page__status {
-  @apply justify-self-start;
+.developers-page__head {
+  @apply flex flex-wrap items-end justify-between gap-4;
+}
+
+.developers-page__heading {
+  @apply grid gap-1;
+}
+
+.developers-page__title {
+  @apply m-0 text-lg font-semibold tracking-tight text-text;
+}
+
+.developers-page__text {
+  @apply m-0 text-sm text-muted;
+}
+
+.developers-page__sr-title {
+  @apply sr-only;
 }

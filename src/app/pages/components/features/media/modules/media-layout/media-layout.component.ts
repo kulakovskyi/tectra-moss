@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
@@ -40,6 +41,7 @@ import { tabItems } from '../../functions/tab-items';
 @Component({
   selector: 'moss-media-layout',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -95,14 +97,14 @@ export class MediaLayoutComponent {
     })),
   );
 
-  changeVariant(value: TxTabValue | undefined): void {
+  changeVariant(value: unknown): void {
     const variant = pickOption(MEDIA_TABS_VARIANTS, value);
     if (variant) {
       this.tabsVariant.set(variant);
     }
   }
 
-  changePanelVariant(value: TxTabValue | undefined): void {
+  changePanelVariant(value: unknown): void {
     const variant = pickOption(MEDIA_PANEL_VARIANTS, value);
     if (variant) {
       this.panelVariant.set(variant);

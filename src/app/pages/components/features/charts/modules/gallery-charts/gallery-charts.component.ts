@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_CHARTS_SCOPE } from '../../data/gallery-charts-scope.data';
 import { GALLERY_CHARTS_FAMILIES } from '../../data/gallery-charts.data';
 import { scrollToFragmentOnLoad } from '../../functions/scroll-to-fragment';
 import { provideGalleryChartsScope } from '../../providers/transloco.provider';
@@ -15,12 +14,8 @@ import { ChartsTrendsComponent } from '../charts-trends/charts-trends.component'
 @Component({
   selector: 'moss-gallery-charts',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     ChartsColumnsComponent,
     ChartsFlowsComponent,
     ChartsSharesComponent,
@@ -33,8 +28,16 @@ import { ChartsTrendsComponent } from '../charts-trends/charts-trends.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryChartsComponent {
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
+  private tocTexts = translateObjectSignal('families', {}, GALLERY_CHARTS_SCOPE);
   private readonly fragmentScroll = scrollToFragmentOnLoad();
 
   protected readonly families = GALLERY_CHARTS_FAMILIES;
+
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, string> | undefined;
+    return GALLERY_CHARTS_FAMILIES.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key] ?? '',
+    }));
+  });
 }

@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
@@ -16,7 +17,6 @@ import { TxRangeAreaChart, TxRangeSeries } from '@tectra-ng/charts/range-area';
 import { TxRankChart, TxRankSeries } from '@tectra-ng/charts/rank-line';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxSparkline } from '@tectra-ng/ui/sparkline';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import { MS_IN_WEEK } from '@tectra-ng/utils/date';
 import {
@@ -51,6 +51,7 @@ import { weeklyValues } from '../../functions/weekly-values';
 @Component({
   selector: 'moss-charts-trends',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -59,7 +60,6 @@ import { weeklyValues } from '../../functions/weekly-values';
     TxRankChart,
     TxSkeleton,
     TxSparkline,
-    TxTabs,
     TxToggleSwitch,
   ],
   templateUrl: './charts-trends.component.html',
@@ -140,14 +140,14 @@ export class ChartsTrendsComponent {
     })),
   );
 
-  changeCurve(value: TxTabValue | undefined): void {
+  changeCurve(value: unknown): void {
     const curve = pickOption(TRENDS_CURVES, value);
     if (curve) {
       this.curve.set(curve);
     }
   }
 
-  changeLegend(value: TxTabValue | undefined): void {
+  changeLegend(value: unknown): void {
     const variant = pickOption(GALLERY_CHART_LEGEND_VARIANTS, value);
     if (variant) {
       this.legendVariant.set(variant);

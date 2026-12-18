@@ -35,3 +35,8 @@ body {
     animation: none;
   }
 }
+
+html body .tx-kanban--fixed .tx-kanban__list.tx-kanban__list.tx-kanban__list {
+  overscroll-behavior-x: auto;
+  overscroll-behavior-y: contain;
+}

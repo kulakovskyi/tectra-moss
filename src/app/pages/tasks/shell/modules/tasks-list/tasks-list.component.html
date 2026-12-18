@@ -1,5 +1,6 @@
 <ng-container *transloco="let t; prefix: 'mossTasks'">
   <tx-table
+    [showGridlines]="false"
     lazy
     paginator
     showTotal
@@ -75,6 +76,7 @@
       <tx-table-actions>
         <button
           txButton
+          text
           severity="secondary"
           size="small"
           icon="pencil"
@@ -85,6 +87,7 @@
         ></button>
         <button
           txButton
+          text
           severity="danger"
           size="small"
           icon="trash"

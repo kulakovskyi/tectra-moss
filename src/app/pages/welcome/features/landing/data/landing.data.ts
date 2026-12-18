@@ -4,7 +4,6 @@ import {
   LandingPlan,
   LandingRevenueMonth,
   LandingShowcaseRow,
-  LandingStat,
   LandingTask,
 } from '../types/landing.interface';
 
@@ -26,18 +25,6 @@ export const LANDING_PLANS: readonly LandingPlan[] = [
 ];
 
 export const LANDING_FAQ: readonly string[] = ['trial', 'import', 'languages', 'security'];
-
-export const LANDING_STATS: readonly LandingStat[] = [
-  { key: 'openDeals', icon: 'briefcase', value: 24 },
-  {
-    key: 'pipeline',
-    icon: 'wallet',
-    value: 182400,
-    format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 },
-  },
-  { key: 'won', icon: 'trophy', value: 9 },
-  { key: 'tasks', icon: 'list-check', value: 6 },
-];
 
 export const LANDING_SHOWCASE: readonly LandingShowcaseRow[] = [
   { kind: 'pipeline', points: ['stages', 'drag', 'forecast'] },

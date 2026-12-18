@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -12,7 +13,7 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxInput } from '@tectra-ng/ui/input';
 import { TxLabel } from '@tectra-ng/ui/label';
 import { TxSelect } from '@tectra-ng/ui/select';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxTooltip } from '@tectra-ng/ui/tooltip';
 import { TxDebounceInput } from '@tectra-ng/utils/debounce-input';
 import {
@@ -28,6 +29,7 @@ import { TasksService } from '../../services/tasks.service';
 @Component({
   selector: 'moss-tasks-toolbar',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     TxFilterField,
@@ -39,7 +41,6 @@ import { TasksService } from '../../services/tasks.service';
     TxInput,
     TxLabel,
     TxSelect,
-    TxTabs,
     TxTooltip,
     TxDebounceInput,
   ],
@@ -103,7 +104,7 @@ export class TasksToolbarComponent {
     this.tasksService.changeSearch(search);
   }
 
-  changeMode(value: TxTabValue | undefined): void {
+  changeMode(value: unknown): void {
     const mode = TASKS_MODES.find((item) => item === value);
     if (mode) {
       this.tasksService.changeMode(mode);

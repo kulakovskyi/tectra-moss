@@ -4,7 +4,7 @@
   [title]="t('table.title')"
   [subtitle]="t('table.subtitle')"
 >
-  <tx-table dataKey="id" [value]="projects()" [columns]="columns()">
+  <tx-table [showGridlines]="false" dataKey="id" [value]="projects()" [columns]="columns()">
     <ng-template txTableCell="customer" [txTableCellOf]="projects()" let-project>
       <span class="projects-table__customer">{{ project.customer }}</span>
     </ng-template>

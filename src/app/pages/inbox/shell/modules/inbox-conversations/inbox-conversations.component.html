@@ -13,13 +13,13 @@
         (debounceValue)="searched.emit($event)"
       />
     </tx-icon-field>
-    <tx-tabs
-      variant="segmented"
+    <tx-select-button
       size="small"
-      [tabs]="tabs()"
+      [allowEmpty]="false"
+      [options]="tabs()"
       [value]="folder()"
       [ariaLabel]="t('foldersLabel')"
-      (valueChange)="folderChanged.emit($event)"
+      (changed)="folderChanged.emit($event.value)"
     />
   </div>
   <div class="inbox-conversations__progress">

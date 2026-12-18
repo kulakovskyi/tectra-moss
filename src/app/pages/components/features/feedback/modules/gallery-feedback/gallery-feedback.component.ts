@@ -1,9 +1,7 @@
-import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_FEEDBACK_SCOPE } from '../../data/gallery-feedback-scope.data';
 import { GALLERY_FEEDBACK_SECTIONS } from '../../data/gallery-feedback.data';
 import { provideGalleryFeedbackScope } from '../../providers/transloco.provider';
 import { GalleryFeedbackMessagesComponent } from '../gallery-feedback-messages/gallery-feedback-messages.component';
@@ -14,12 +12,8 @@ import { GalleryFeedbackStatesComponent } from '../gallery-feedback-states/galle
 @Component({
   selector: 'moss-gallery-feedback',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     GalleryFeedbackMessagesComponent,
     GalleryFeedbackOverlaysComponent,
     GalleryFeedbackProgressComponent,
@@ -31,13 +25,15 @@ import { GalleryFeedbackStatesComponent } from '../gallery-feedback-states/galle
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryFeedbackComponent {
-  private viewportScroller = inject(ViewportScroller);
-
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
+  private tocTexts = translateObjectSignal('sections', {}, GALLERY_FEEDBACK_SCOPE);
 
   protected readonly sections = GALLERY_FEEDBACK_SECTIONS;
 
-  scrollToSection(anchor: string): void {
-    this.viewportScroller.scrollToAnchor(anchor);
-  }
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, Record<string, string>> | undefined;
+    return GALLERY_FEEDBACK_SECTIONS.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key]?.['title'] ?? '',
+    }));
+  });
 }

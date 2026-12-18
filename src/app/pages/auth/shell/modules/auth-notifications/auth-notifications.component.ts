@@ -1,3 +1,5 @@
+import { TxSelectButton, TxSelectButtonItemTemplate } from '@tectra-ng/ui/select-button';
+import { TxBadge } from '@tectra-ng/ui/badge';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -15,7 +17,7 @@ import {
   TxPopoverTrigger,
 } from '@tectra-ng/ui/popover';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxTimeline, TxTimelineContent, TxTimelineMarker } from '@tectra-ng/ui/timeline';
 import { NotificationsFilter, UserNotification } from '@moss-api/notifications';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
@@ -33,6 +35,9 @@ import { AuthNotificationItemComponent } from '../auth-notification-item/auth-no
 @Component({
   selector: 'moss-auth-notifications',
   imports: [
+    TxSelectButton,
+    TxSelectButtonItemTemplate,
+    TxBadge,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -47,7 +52,6 @@ import { AuthNotificationItemComponent } from '../auth-notification-item/auth-no
     TxPopoverHeader,
     TxPopoverTrigger,
     TxSkeleton,
-    TxTabs,
     TxTimeline,
     TxTimelineContent,
     TxTimelineMarker,
@@ -97,7 +101,7 @@ export class AuthNotificationsComponent {
     this.notificationsService.closeNotifications();
   }
 
-  changeFilter(value: TxTabValue | undefined): void {
+  changeFilter(value: unknown): void {
     this.notificationsService.changeFilter(toNotificationsFilter(value));
   }
 

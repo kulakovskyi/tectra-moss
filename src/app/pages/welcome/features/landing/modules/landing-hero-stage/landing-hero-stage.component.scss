@@ -1,0 +1,43 @@
+@reference "#moss-tailwind";
+
+:host {
+  @apply block;
+}
+
+.landing-hero-stage {
+  @apply relative grid aspect-square w-full place-items-center;
+}
+
+.landing-hero-stage__fallback {
+  @apply col-start-1 row-start-1;
+  transition: opacity 0.6s var(--tx-motion-easing);
+}
+
+.landing-hero-stage__canvas {
+  @apply col-start-1 row-start-1 size-full cursor-pointer rounded-xl opacity-0 outline-none focus-visible:outline-2 focus-visible:outline-focus;
+  transition: opacity 0.9s var(--tx-motion-easing);
+}
+
+.landing-hero-stage__hint {
+  @apply absolute bottom-4 left-1/2 -translate-x-1/2 opacity-0;
+  transition: opacity 0.6s 0.6s var(--tx-motion-easing);
+}
+
+:host(.is-ready) {
+  .landing-hero-stage__fallback {
+    @apply opacity-0;
+  }
+
+  .landing-hero-stage__canvas,
+  .landing-hero-stage__hint {
+    @apply opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-stage__fallback,
+  .landing-hero-stage__canvas,
+  .landing-hero-stage__hint {
+    transition: none;
+  }
+}

@@ -11,13 +11,6 @@ export interface LandingPlan {
   perks: readonly string[];
 }
 
-export interface LandingStat {
-  key: string;
-  icon: TxIconName;
-  value: number;
-  format?: Intl.NumberFormatOptions;
-}
-
 export interface LandingShowcaseRow {
   kind: 'pipeline' | 'revenue' | 'tasks';
   points: readonly string[];

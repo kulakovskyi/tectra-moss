@@ -1,9 +1,7 @@
-import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_DATA_SCOPE } from '../../data/gallery-data-scope.data';
 import { GALLERY_DATA_SECTIONS } from '../../data/gallery-data.data';
 import { provideGalleryDataScope } from '../../providers/transloco.provider';
 import { GalleryDataCollectionsComponent } from '../gallery-data-collections/gallery-data-collections.component';
@@ -15,12 +13,8 @@ import { GalleryDataTreesComponent } from '../gallery-data-trees/gallery-data-tr
 @Component({
   selector: 'moss-gallery-data',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     GalleryDataTableComponent,
     GalleryDataTableFeaturesComponent,
     GalleryDataTreesComponent,
@@ -33,13 +27,15 @@ import { GalleryDataTreesComponent } from '../gallery-data-trees/gallery-data-tr
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryDataComponent {
-  private viewportScroller = inject(ViewportScroller);
-
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
+  private tocTexts = translateObjectSignal('sections', {}, GALLERY_DATA_SCOPE);
 
   protected readonly sections = GALLERY_DATA_SECTIONS;
 
-  scrollToSection(anchor: string): void {
-    this.viewportScroller.scrollToAnchor(anchor);
-  }
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, Record<string, string>> | undefined;
+    return GALLERY_DATA_SECTIONS.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key]?.['title'] ?? '',
+    }));
+  });
 }

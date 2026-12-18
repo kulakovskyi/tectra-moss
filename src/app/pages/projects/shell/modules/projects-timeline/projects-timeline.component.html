@@ -1,11 +1,12 @@
 <section *transloco="let t; prefix: 'mossProjects'" class="projects-timeline">
   <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')">
-    <tx-tabs
+    <tx-select-button
       size="small"
-      [tabs]="healthTabs()"
+      [allowEmpty]="false"
+      [options]="healthTabs()"
       [value]="healthTab()"
       [ariaLabel]="t('health.label')"
-      (valueChange)="changeHealth($event)"
+      (changed)="changeHealth($event.value)"
     />
   </tx-page-header>
 

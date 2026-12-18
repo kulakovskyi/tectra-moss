@@ -1,5 +1,6 @@
 <div *transloco="let t; prefix: 'mossDevelopers'" class="api-keys-table">
   <tx-table
+    [showGridlines]="false"
     dataKey="id"
     [ariaLabel]="t('keys.label')"
     [value]="keys()"
@@ -41,6 +42,7 @@
       <tx-table-actions>
         <button
           txButton
+          text
           severity="danger"
           size="small"
           icon="trash"

@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -7,7 +8,7 @@ import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { ProjectHealth } from '@moss-api/projects';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { PROJECTS_ALL_HEALTH } from '../../data/projects.data';
@@ -23,6 +24,7 @@ import { ProjectsTaskComponent } from '../projects-task/projects-task.component'
 @Component({
   selector: 'moss-projects-timeline',
   imports: [
+    TxSelectButton,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -31,7 +33,6 @@ import { ProjectsTaskComponent } from '../projects-task/projects-task.component'
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     ErrorMessagePipe,
     ProjectsGanttComponent,
     ProjectsSkeletonComponent,
@@ -62,7 +63,7 @@ export class ProjectsTimelineComponent {
     })),
   );
 
-  changeHealth(value: TxTabValue | undefined): void {
+  changeHealth(value: unknown): void {
     this.projectsService.changeHealth(
       Object.values(ProjectHealth).find((health) => health === value) ?? null,
     );

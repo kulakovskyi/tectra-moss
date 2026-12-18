@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
@@ -5,7 +6,6 @@ import { TxGanttBarLabels, TxGanttChart, TxGanttTask, TxGanttZoom } from '@tectr
 import { TxOrgChart, TxOrgChartLabels } from '@tectra-ng/charts/org-chart';
 import { TxSankeyAlign, TxSankeyChart, TxSankeyLink, TxSankeyNode } from '@tectra-ng/charts/sankey';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { addDays, startOfDay } from '@tectra-ng/utils/date';
 import {
   FLOWS_GANTT_MAX_HEIGHT,
@@ -28,13 +28,13 @@ import { tabItems } from '../../functions/tab-items';
 @Component({
   selector: 'moss-charts-flows',
   imports: [
+    TxSelectButton,
     TranslocoDirective,
     GallerySectionComponent,
     TxGanttChart,
     TxOrgChart,
     TxSankeyChart,
     TxSkeleton,
-    TxTabs,
   ],
   templateUrl: './charts-flows.component.html',
   styleUrl: './charts-flows.component.scss',
@@ -95,14 +95,14 @@ export class ChartsFlowsComponent {
     search: this.texts()['org']?.['search'] ?? '',
   }));
 
-  changeBarLabels(value: TxTabValue | undefined): void {
+  changeBarLabels(value: unknown): void {
     const labels = pickOption(FLOWS_GANTT_LABELS, value);
     if (labels) {
       this.barLabels.set(labels);
     }
   }
 
-  changeAlign(value: TxTabValue | undefined): void {
+  changeAlign(value: unknown): void {
     const align = pickOption(FLOWS_SANKEY_ALIGNS, value);
     if (align) {
       this.align.set(align);

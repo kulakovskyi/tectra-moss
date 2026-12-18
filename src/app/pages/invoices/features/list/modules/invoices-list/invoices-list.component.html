@@ -22,16 +22,26 @@
     </tx-message>
   } @else {
     <div class="invoices-list__table">
-      <tx-tabs
+      <tx-select-button
         class="invoices-list__tabs"
-        variant="line"
+        [allowEmpty]="false"
         size="small"
-        [tabs]="tabs()"
+        [options]="tabs()"
         [value]="tab()"
         [ariaLabel]="t('tabs.label')"
-        (valueChange)="selectTab($event)"
-      />
+        (changed)="selectTab($event.value)"
+      >
+        <ng-template txSelectButtonItem [txSelectButtonItemOf]="tabs()" let-option>
+          <span class="invoices-list__option">
+            {{ option.label }}
+            @if (option.badge) {
+              <tx-badge severity="secondary" size="small" [value]="option.badge" />
+            }
+          </span>
+        </ng-template>
+      </tx-select-button>
       <tx-table
+        [showGridlines]="false"
         lazy
         paginator
         showTotal
@@ -94,6 +104,7 @@
           <tx-table-actions>
             <a
               txButton
+              text
               severity="secondary"
               size="small"
               icon="eye"
@@ -104,6 +115,7 @@
             ></a>
             <button
               txButton
+              text
               severity="secondary"
               size="small"
               icon="clone"

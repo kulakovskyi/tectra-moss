@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -6,7 +7,7 @@ import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { ORG_CHART_ALL_REGIONS, ORG_CHART_REGIONS } from '../../data/org-chart.data';
 import { ORG_CHART_SCOPE } from '../../data/org-chart-scope.data';
@@ -19,6 +20,7 @@ import { OrgChartTreeComponent } from '../org-chart-tree/org-chart-tree.componen
 @Component({
   selector: 'moss-org-chart-page',
   imports: [
+    TxSelectButton,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -27,7 +29,6 @@ import { OrgChartTreeComponent } from '../org-chart-tree/org-chart-tree.componen
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     ErrorMessagePipe,
     OrgChartSkeletonComponent,
     OrgChartSummaryComponent,
@@ -57,7 +58,7 @@ export class OrgChartPageComponent {
     })),
   );
 
-  changeRegion(value: TxTabValue | undefined): void {
+  changeRegion(value: unknown): void {
     this.orgChartService.changeRegion(ORG_CHART_REGIONS.find((region) => region === value) ?? null);
   }
 

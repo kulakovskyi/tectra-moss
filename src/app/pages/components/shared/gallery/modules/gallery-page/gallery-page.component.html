@@ -1,0 +1,23 @@
+<section class="gallery-page">
+  <tx-page-header [title]="title()" [subtitle]="subtitle()" />
+  <div class="gallery-page__layout">
+    <div class="gallery-page__content">
+      <ng-content />
+    </div>
+    <nav class="gallery-page__toc" [attr.aria-label]="tocTitle()">
+      <span class="gallery-page__toc-title">{{ tocTitle() }}</span>
+      @for (link of links(); track link.anchor) {
+        <a
+          class="gallery-page__toc-link"
+          routerLink="."
+          [fragment]="link.anchor"
+          [class.gallery-page__toc-link--active]="activeAnchor() === link.anchor"
+          [attr.aria-current]="activeAnchor() === link.anchor ? 'location' : null"
+          (click)="scrollToSection($event, link.anchor)"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</section>

@@ -2,16 +2,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  DOCUMENT,
   Injector,
   computed,
   effect,
   inject,
-  signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService, translateObjectSignal } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { TxEmptyState } from '@tectra-ng/blocks/empty-state';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
@@ -19,14 +19,6 @@ import { TxCard } from '@tectra-ng/ui/card';
 import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxDialogService } from '@tectra-ng/ui/dialog';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
-import {
-  TxTabItem,
-  TxTabPanel,
-  TxTabPanelContent,
-  TxTabPanels,
-  TxTabValue,
-  TxTabs,
-} from '@tectra-ng/ui/tabs';
 import { TxGoBack } from '@tectra-ng/utils/go-back';
 import { TxTitle } from '@tectra-ng/utils/title';
 import { firstValueFrom } from 'rxjs';
@@ -34,12 +26,9 @@ import { CompanyNote } from '@moss-api/companies';
 import { MossSessionService } from '@moss-pages/shared/auth';
 import { ErrorMessagePipe, asApiError } from '@moss-pages/shared/errors';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
-import { COMPANY_DETAIL_TABS } from '../../data/company-detail.data';
-import { COMPANY_DETAIL_SCOPE } from '../../data/company-detail-scope.data';
 import { CompanyFactsDialogComponent } from '../../modals/company-facts-dialog/company-facts-dialog.component';
 import { provideCompanyDetailScope } from '../../providers/transloco.provider';
 import { CompanyDetailService } from '../../services/company-detail.service';
-import { CompanyDetailTab } from '../../types/company-detail-tab.enum';
 import { CompanyFactsDialogData } from '../../types/company-facts-dialog-data.interface';
 import { CompanyContactsComponent } from '../company-contacts/company-contacts.component';
 import { CompanyDealsComponent } from '../company-deals/company-deals.component';
@@ -60,10 +49,6 @@ import { CompanyOverviewComponent } from '../company-overview/company-overview.c
     TxCard,
     TxMessage,
     TxMessageActions,
-    TxTabs,
-    TxTabPanels,
-    TxTabPanel,
-    TxTabPanelContent,
     TxGoBack,
     ErrorMessagePipe,
     CompanyContactsComponent,
@@ -88,10 +73,8 @@ export class CompanyDetailComponent {
   private txTitle = inject(TxTitle);
   private injector = inject(Injector);
   private destroyRef = inject(DestroyRef);
-  private tabTexts = translateObjectSignal('tabs', {}, COMPANY_DETAIL_SCOPE);
+  private document = inject(DOCUMENT);
 
-  protected readonly tabValue = CompanyDetailTab;
-  protected readonly tab = signal<TxTabValue>(CompanyDetailTab.Overview);
   protected readonly company = this.companyDetailService.company;
   protected readonly contacts = this.companyDetailService.contacts;
   protected readonly deals = this.companyDetailService.deals;
@@ -108,20 +91,6 @@ export class CompanyDetailComponent {
   protected readonly currentUserId = computed(() => this.mossSessionService.user()?.id ?? null);
   protected readonly noteControl = new FormControl('', { nonNullable: true });
   protected readonly isNotFound = computed(() => asApiError(this.company.error())?.status === 404);
-  protected readonly tabs = computed<TxTabItem[]>(() => {
-    const texts = this.tabTexts();
-    const counts: Record<CompanyDetailTab, number | undefined> = {
-      [CompanyDetailTab.Overview]: undefined,
-      [CompanyDetailTab.Contacts]: this.contactItems()?.length,
-      [CompanyDetailTab.Deals]: this.dealItems()?.length,
-      [CompanyDetailTab.Notes]: this.noteItems()?.length,
-    };
-    return COMPANY_DETAIL_TABS.map((tab) => ({
-      value: tab,
-      label: texts?.[tab] ?? '',
-      badge: counts[tab] || null,
-    }));
-  });
 
   constructor() {
     effect(() => {
@@ -129,14 +98,8 @@ export class CompanyDetailComponent {
     });
   }
 
-  selectTab(value: TxTabValue | undefined): void {
-    if (value !== undefined) {
-      this.tab.set(value);
-    }
-  }
-
   openContacts(): void {
-    this.tab.set(CompanyDetailTab.Contacts);
+    this.document.getElementById('company-contacts')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   editFacts(): void {

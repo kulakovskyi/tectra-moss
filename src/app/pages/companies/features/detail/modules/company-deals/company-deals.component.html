@@ -26,6 +26,7 @@
     </tx-empty-state>
   } @else {
     <tx-table
+      [showGridlines]="false"
       dataKey="id"
       [ariaLabel]="t('tabs.deals')"
       [value]="deals() ?? []"

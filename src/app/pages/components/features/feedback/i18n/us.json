@@ -1,7 +1,6 @@
 {
   "title": "Feedback",
   "subtitle": "Messages, toasts, confirmations, overlays and loading states from tectra. Every button here fires the real thing.",
-  "index": "Sections on this page",
   "sections": {
     "message": {
       "title": "Message",
@@ -199,9 +198,18 @@
     "notifications": "Notifications",
     "markRead": "Mark all as read",
     "notices": {
-      "report": { "text": "The weekly pipeline report is ready", "time": "5 minutes ago" },
-      "invoices": { "text": "Two invoices from Globex are due tomorrow", "time": "1 hour ago" },
-      "teammate": { "text": "Priya Nair joined the sales team", "time": "Yesterday" }
+      "report": {
+        "text": "The weekly pipeline report is ready",
+        "time": "5 minutes ago"
+      },
+      "invoices": {
+        "text": "Two invoices from Globex are due tomorrow",
+        "time": "1 hour ago"
+      },
+      "teammate": {
+        "text": "Priya Nair joined the sales team",
+        "time": "Yesterday"
+      }
     }
   },
   "tooltip": {
@@ -295,12 +303,30 @@
       "action": "Import contacts"
     },
     "toneSamples": {
-      "inbox": { "title": "Inbox is empty", "text": "New requests land here." },
-      "files": { "title": "No files", "text": "Upload a contract to share it." },
-      "done": { "title": "All done", "text": "Every task for today is closed." },
-      "review": { "title": "Nothing to review", "text": "Quotes waiting for you show here." },
-      "schedule": { "title": "No schedule", "text": "Pick the hours to send reports." },
-      "sync": { "title": "Sync failed", "text": "Check the connection and try again." }
+      "inbox": {
+        "title": "Inbox is empty",
+        "text": "New requests land here."
+      },
+      "files": {
+        "title": "No files",
+        "text": "Upload a contract to share it."
+      },
+      "done": {
+        "title": "All done",
+        "text": "Every task for today is closed."
+      },
+      "review": {
+        "title": "Nothing to review",
+        "text": "Quotes waiting for you show here."
+      },
+      "schedule": {
+        "title": "No schedule",
+        "text": "Pick the hours to send reports."
+      },
+      "sync": {
+        "title": "Sync failed",
+        "text": "Check the connection and try again."
+      }
     }
   },
   "network": {
@@ -334,5 +360,6 @@
       "pro": "Pro",
       "admin": "Admin"
     }
-  }
+  },
+  "toc": "On this page"
 }

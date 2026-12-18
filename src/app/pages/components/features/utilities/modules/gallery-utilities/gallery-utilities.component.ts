@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_UTILITIES_SCOPE } from '../../data/gallery-utilities-scope.data';
 import { UTILITIES_FAMILIES } from '../../data/gallery-utilities.data';
 import { scrollToFragmentOnLoad } from '../../functions/scroll-to-fragment';
 import { provideGalleryUtilitiesScope } from '../../providers/transloco.provider';
@@ -14,12 +13,8 @@ import { UtilitiesFormsComponent } from '../utilities-forms/utilities-forms.comp
 @Component({
   selector: 'moss-gallery-utilities',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     UtilitiesDomComponent,
     UtilitiesFormatComponent,
     UtilitiesTimeComponent,
@@ -31,8 +26,16 @@ import { UtilitiesFormsComponent } from '../utilities-forms/utilities-forms.comp
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryUtilitiesComponent {
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
+  private tocTexts = translateObjectSignal('families', {}, GALLERY_UTILITIES_SCOPE);
   private readonly fragmentScroll = scrollToFragmentOnLoad();
 
   protected readonly families = UTILITIES_FAMILIES;
+
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, string> | undefined;
+    return UTILITIES_FAMILIES.map((item) => ({
+      anchor: item.anchor,
+      label: texts?.[item.key] ?? '',
+    }));
+  });
 }
