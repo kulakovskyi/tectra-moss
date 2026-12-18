@@ -20,8 +20,8 @@
     "invoice": "INV-0142",
     "name": "Olivia Hart",
     "email": "olivia@example.com",
-    "domain": "fernway.studio",
-    "website": "https://fernway.studio",
+    "domain": "fernway.example.com",
+    "website": "https://fernway.example.com",
     "password": "Щонайменше 8 символів",
     "price": "1 250,00"
   },

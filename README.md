@@ -198,6 +198,8 @@ Every template lives in its own repository (`kulakovskyi/tectra-<name>`) and its
 ## Credits
 
 - [three.js](https://threejs.org) (MIT) draws the 3D mascot on the landing page; the voxels are built from the tectra mascot sprite, no model files.
+- Fonts: [Onest](https://github.com/googlefonts/onest) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (SIL Open Font License 1.1).
+- Everything else that ships with the app, with its license: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Contributing and support
 
