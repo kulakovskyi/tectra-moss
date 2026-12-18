@@ -33,69 +33,50 @@
     </tx-page-header>
 
     <div class="company-detail__grid">
-      <tx-card class="company-detail__main">
-        <div class="company-detail__body">
-          <moss-company-identity [company]="company" />
-          <tx-tabs
-            variant="line"
-            lazy
-            [tabs]="tabs()"
-            [value]="tab()"
-            [ariaLabel]="t('tabs.label')"
-            (valueChange)="selectTab($event)"
-          >
-            <tx-tab-panels>
-              <tx-tab-panel [value]="tabValue.Overview">
-                <ng-template txTabPanelContent>
-                  <moss-company-overview
-                    [company]="company"
-                    [contacts]="contactItems()"
-                    [openDealsCount]="openDeals().length"
-                    [openPipeline]="openPipeline()"
-                    [nextDeal]="nextDeal()"
-                    (contactsOpened)="openContacts()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel [value]="tabValue.Contacts">
-                <ng-template txTabPanelContent>
-                  <moss-company-contacts
-                    [contacts]="contactItems()"
-                    [error]="contacts.error()"
-                    [loading]="contacts.isLoading()"
-                    (retried)="reloadContacts()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel [value]="tabValue.Deals">
-                <ng-template txTabPanelContent>
-                  <moss-company-deals
-                    [deals]="dealItems()"
-                    [error]="deals.error()"
-                    [loading]="deals.isLoading()"
-                    (retried)="reloadDeals()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel [value]="tabValue.Notes">
-                <ng-template txTabPanelContent>
-                  <moss-company-notes
-                    [notes]="noteItems()"
-                    [error]="notes.error()"
-                    [control]="noteControl"
-                    [isSaving]="isSavingNote()"
-                    [deletingId]="deletingNoteId()"
-                    [currentUserId]="currentUserId()"
-                    (submitted)="addNote()"
-                    (deleted)="confirmDeleteNote($event)"
-                    (retried)="reloadNotes()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-            </tx-tab-panels>
-          </tx-tabs>
-        </div>
-      </tx-card>
+      <div class="company-detail__main">
+        <tx-card>
+          <div class="company-detail__body">
+            <moss-company-identity [company]="company" />
+            <moss-company-overview
+              [company]="company"
+              [contacts]="contactItems()"
+              [openDealsCount]="openDeals().length"
+              [openPipeline]="openPipeline()"
+              [nextDeal]="nextDeal()"
+              (contactsOpened)="openContacts()"
+            />
+          </div>
+        </tx-card>
+        <tx-card id="company-contacts" class="company-detail__section" [title]="t('tabs.contacts')">
+          <moss-company-contacts
+            [contacts]="contactItems()"
+            [error]="contacts.error()"
+            [loading]="contacts.isLoading()"
+            (retried)="reloadContacts()"
+          />
+        </tx-card>
+        <tx-card class="company-detail__section" [title]="t('tabs.deals')">
+          <moss-company-deals
+            [deals]="dealItems()"
+            [error]="deals.error()"
+            [loading]="deals.isLoading()"
+            (retried)="reloadDeals()"
+          />
+        </tx-card>
+        <tx-card class="company-detail__section" [title]="t('tabs.notes')">
+          <moss-company-notes
+            [notes]="noteItems()"
+            [error]="notes.error()"
+            [control]="noteControl"
+            [isSaving]="isSavingNote()"
+            [deletingId]="deletingNoteId()"
+            [currentUserId]="currentUserId()"
+            (submitted)="addNote()"
+            (deleted)="confirmDeleteNote($event)"
+            (retried)="reloadNotes()"
+          />
+        </tx-card>
+      </div>
       <moss-company-facts
         class="company-detail__facts"
         [company]="company"

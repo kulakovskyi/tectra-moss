@@ -5,13 +5,14 @@
   [subtitle]="t('subtitle')"
 >
   <div class="projects-gantt__body">
-    <tx-tabs
+    <tx-select-button
       class="projects-gantt__layout"
       size="small"
-      [tabs]="layoutTabs()"
+      [allowEmpty]="false"
+      [options]="layoutTabs()"
       [value]="layout()"
       [ariaLabel]="t('layout')"
-      (valueChange)="changeLayout($event)"
+      (changed)="changeLayout($event.value)"
     />
     <tx-gantt-chart
       class="projects-gantt__chart"

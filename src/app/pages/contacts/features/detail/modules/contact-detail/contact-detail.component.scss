@@ -21,7 +21,7 @@
 }
 
 .contact-detail__main {
-  @apply grid gap-6 lg:col-span-2;
+  @apply grid min-w-0 gap-6 lg:col-span-2;
 }
 
 .contact-detail__missing {

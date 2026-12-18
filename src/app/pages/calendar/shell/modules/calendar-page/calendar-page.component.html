@@ -13,14 +13,14 @@
     <button txButton icon="calendar-plus" (click)="openBooking()">{{ t('actions.book') }}</button>
   </tx-page-header>
 
-  <tx-tabs
+  <tx-select-button
     class="calendar-page__types"
-    variant="pills"
     size="small"
-    [tabs]="typeTabs()"
+    [allowEmpty]="false"
+    [options]="typeTabs()"
     [value]="type()"
     [ariaLabel]="t('filters.type')"
-    (valueChange)="changeType($event)"
+    (changed)="changeType($event.value)"
   />
 
   @if (meetings.error(); as error) {

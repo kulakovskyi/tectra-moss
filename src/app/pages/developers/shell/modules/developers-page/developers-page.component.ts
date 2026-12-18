@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,23 +16,18 @@ import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxDialogService } from '@tectra-ng/ui/dialog';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxNumberPipe } from '@tectra-ng/utils/number';
 import { TxPluralFormPipe } from '@tectra-ng/utils/plural';
 import { firstValueFrom } from 'rxjs';
 import { ApiKey } from '@moss-api/api-keys';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { MossTranslationScope } from '@moss-pages/shared/i18n';
-import {
-  DEVELOPERS_API_BASE_URL,
-  DEVELOPERS_SECTIONS,
-  REQUEST_STATUS_FILTERS,
-} from '../../data/developers.data';
+import { DEVELOPERS_API_BASE_URL, REQUEST_STATUS_FILTERS } from '../../data/developers.data';
 import { DEVELOPERS_SCOPE } from '../../data/developers-scope.data';
 import { ApiKeyDialogComponent } from '../../modals/api-key-dialog/api-key-dialog.component';
 import { provideDevelopersPageScope } from '../../providers/transloco.provider';
 import { DevelopersService } from '../../services/developers.service';
-import { DevelopersSection } from '../../types/developers-section.enum';
 import { ApiKeysTableComponent } from '../api-keys-table/api-keys-table.component';
 import { ApiQuickstartComponent } from '../api-quickstart/api-quickstart.component';
 import { ApiRequestLogSkeletonComponent } from '../api-request-log-skeleton/api-request-log-skeleton.component';
@@ -42,6 +38,7 @@ import { SigningSecretComponent } from '../signing-secret/signing-secret.compone
 @Component({
   selector: 'moss-developers-page',
   imports: [
+    TxSelectButton,
     TranslocoDirective,
     TxEmptyState,
     TxPageHeader,
@@ -49,7 +46,6 @@ import { SigningSecretComponent } from '../signing-secret/signing-secret.compone
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     TxNumberPipe,
     TxPluralFormPipe,
     ErrorMessagePipe,
@@ -72,12 +68,9 @@ export class DevelopersPageComponent {
   private translocoService = inject(TranslocoService);
   private injector = inject(Injector);
   private destroyRef = inject(DestroyRef);
-  private sectionLabels = translateObjectSignal('sections', {}, DEVELOPERS_SCOPE);
   private statusLabels = translateObjectSignal('requests.status', {}, DEVELOPERS_SCOPE);
 
-  protected readonly DevelopersSection = DevelopersSection;
   protected readonly baseUrl = DEVELOPERS_API_BASE_URL;
-  protected readonly section = this.developersService.section;
   protected readonly status = this.developersService.status;
   protected readonly apiKeys = this.developersService.apiKeys;
   protected readonly requests = this.developersService.requests;
@@ -87,14 +80,6 @@ export class DevelopersPageComponent {
   protected readonly isRotating = this.developersService.isRotating;
   protected readonly fieldErrors = this.developersService.fieldErrors;
 
-  protected readonly sectionTabs = computed<TxTabItem[]>(() => {
-    const labels = this.sectionLabels();
-    return DEVELOPERS_SECTIONS.map((item) => ({
-      value: item.section,
-      label: labels?.[item.section] ?? '',
-      icon: item.icon,
-    }));
-  });
   protected readonly statusTabs = computed<TxTabItem[]>(() => {
     const labels = this.statusLabels();
     return REQUEST_STATUS_FILTERS.map((status) => ({
@@ -127,14 +112,7 @@ export class DevelopersPageComponent {
     });
   }
 
-  changeSection(value: TxTabValue | undefined): void {
-    const section = DEVELOPERS_SECTIONS.find((item) => item.section === value)?.section;
-    if (section) {
-      this.developersService.changeSection(section);
-    }
-  }
-
-  changeStatus(value: TxTabValue | undefined): void {
+  changeStatus(value: unknown): void {
     const status = REQUEST_STATUS_FILTERS.find((item) => item === value);
     if (status) {
       this.developersService.changeStatus(status);

@@ -8,12 +8,13 @@
       [text]="t('shares.pie.text')"
     >
       <div class="charts-shares__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="pieTabs()"
+          [allowEmpty]="false"
+          [options]="pieTabs()"
           [value]="pieMode()"
           [ariaLabel]="t('options.shape')"
-          (valueChange)="changePieMode($event)"
+          (changed)="changePieMode($event.value)"
         />
       </div>
       @defer (on viewport) {
@@ -64,12 +65,13 @@
       [text]="t('shares.gauge.text')"
     >
       <div class="charts-shares__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="gaugeTabs()"
+          [allowEmpty]="false"
+          [options]="gaugeTabs()"
           [value]="gaugeMode()"
           [ariaLabel]="t('options.gauge')"
-          (valueChange)="changeGaugeMode($event)"
+          (changed)="changeGaugeMode($event.value)"
         />
       </div>
       @defer (on viewport) {

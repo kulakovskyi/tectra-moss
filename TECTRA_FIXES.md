@@ -15,3 +15,10 @@ Nothing is open. Everything reported up to 0.4.3 shipped in 0.4.4 or was closed 
 ## Add new items below
 
 <!-- new item: where, cause, fix, what Moss drops after the release -->
+
+### Kanban columns block horizontal scrolling of the board
+
+- **Where:** Deals board (`/deals`), any `tx-kanban` with a fixed `height`.
+- **Cause:** `.tx-kanban__list` in fixed-height mode sets `overscroll-behavior: contain` on both axes, so a horizontal wheel or trackpad swipe over a column stops there instead of scrolling the board.
+- **Fix:** `overscroll-behavior-y: contain` only (`packages/blocks/kanban/src/kanban.component.scss`).
+- **Moss drops:** the `.tx-kanban__list` rule at the end of `src/styles.scss`.

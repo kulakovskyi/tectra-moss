@@ -1,0 +1,16 @@
+<div *transloco="let t; prefix: 'mossLanding'" class="landing-hero-stage">
+  <tx-mascot class="landing-hero-stage__fallback" size="120px" />
+  <canvas
+    #canvas
+    class="landing-hero-stage__canvas"
+    role="img"
+    tabindex="0"
+    [attr.aria-label]="t('hero.stage')"
+    (click)="celebrate()"
+    (keydown.enter)="celebrate()"
+    (keydown.space)="celebrate()"
+  ></canvas>
+  <span class="landing-hero-stage__hint">
+    <tx-tag severity="secondary" [value]="t('hero.stageHint')" />
+  </span>
+</div>

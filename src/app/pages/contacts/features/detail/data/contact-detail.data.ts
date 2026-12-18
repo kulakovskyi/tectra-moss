@@ -4,18 +4,10 @@ import { TxImagePart } from '@tectra-ng/ui/image';
 import { TxPillTone } from '@tectra-ng/ui/pill';
 import { TxTableColumn } from '@tectra-ng/ui/table';
 import { ContactActivityKind, ContactDealStage } from '@moss-api/contacts';
-import { ContactDetailTab } from '../types/contact-detail-tab.enum';
 
 export const CONTACT_DETAIL_SKELETON_FACTS = [1, 2, 3, 4, 5, 6];
 
 export const CONTACT_DETAIL_SKELETON_ROWS = [1, 2, 3];
-
-export const CONTACT_DETAIL_TABS: readonly ContactDetailTab[] = [
-  ContactDetailTab.Activity,
-  ContactDetailTab.Notes,
-  ContactDetailTab.Deals,
-  ContactDetailTab.Files,
-];
 
 export const CONTACT_ACTIVITY_ICONS: Record<ContactActivityKind, TxIconName> = {
   [ContactActivityKind.Created]: 'user-plus',

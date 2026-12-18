@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
@@ -13,7 +14,6 @@ import { TxSegmentedBar, TxSegmentedBarItem } from '@tectra-ng/charts/segmented-
 import { TxSunburstChart, TxSunburstItem } from '@tectra-ng/charts/sunburst';
 import { TxTreemap, TxTreemapItem } from '@tectra-ng/charts/treemap';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import {
   SHARES_BAR_LIST_ALL,
@@ -46,6 +46,7 @@ import { GalleryPieMode } from '../../types/gallery-pie-mode.type';
 @Component({
   selector: 'moss-charts-shares',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -57,7 +58,6 @@ import { GalleryPieMode } from '../../types/gallery-pie-mode.type';
     TxSegmentedBar,
     TxSkeleton,
     TxSunburstChart,
-    TxTabs,
     TxToggleSwitch,
     TxTreemap,
   ],
@@ -158,14 +158,14 @@ export class ChartsSharesComponent {
     })),
   );
 
-  changePieMode(value: TxTabValue | undefined): void {
+  changePieMode(value: unknown): void {
     const mode = pickOption(SHARES_PIE_MODES, value);
     if (mode) {
       this.pieMode.set(mode);
     }
   }
 
-  changeGaugeMode(value: TxTabValue | undefined): void {
+  changeGaugeMode(value: unknown): void {
     const mode = pickOption(SHARES_GAUGE_MODES, value);
     if (mode) {
       this.gaugeMode.set(mode);

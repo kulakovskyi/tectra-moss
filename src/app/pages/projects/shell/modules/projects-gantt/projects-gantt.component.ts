@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
 import {
@@ -8,7 +9,7 @@ import {
   TxGanttZoom,
 } from '@tectra-ng/charts/gantt';
 import { TxCard } from '@tectra-ng/ui/card';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { Project } from '@moss-api/projects';
 import {
   PROJECTS_GANTT_MAX_HEIGHT,
@@ -19,7 +20,7 @@ import { PROJECTS_SCOPE } from '../../data/projects-scope.data';
 
 @Component({
   selector: 'moss-projects-gantt',
-  imports: [TranslocoDirective, TxCard, TxGanttChart, TxTabs],
+  imports: [TxSelectButton, TranslocoDirective, TxCard, TxGanttChart],
   templateUrl: './projects-gantt.component.html',
   styleUrl: './projects-gantt.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,7 +61,7 @@ export class ProjectsGanttComponent {
     })),
   );
 
-  changeLayout(value: TxTabValue | undefined): void {
+  changeLayout(value: unknown): void {
     const layout = PROJECTS_LAYOUTS.find((item) => item === value);
     if (layout) {
       this.layoutChange.emit(layout);

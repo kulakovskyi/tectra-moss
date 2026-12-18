@@ -107,4 +107,5 @@ Moss speaks English (`us`) and Ukrainian (`ua`) through Transloco; the codes mat
 - Tailwind places kit components, it does not restyle them: the kit's own styles win over utilities on purpose. Give a kit component a BEM class when it needs placement or motion; change how it looks only with its `dt` / `pt` inputs or the Moss preset, never with `!` utilities.
 - Signal APIs only: `input()`, `output()`, `model()`, `computed()`, `signal()`, `inject()`; `OnPush` everywhere; no `any`.
 - Code must render on the server as in the browser: no bare `window` or `document`, browser-only work in `afterNextRender`.
+- The landing hero's 3D scene (`welcome/features/landing`: `functions/create-mascot-scene.ts`) is the only place that uses three.js. The component imports it with a dynamic `import()` inside `afterNextRender`, so three.js stays a lazy chunk and never runs on the server; colours come from the theme tokens and update with the theme.
 - Anything every template would need (auth forms, the CRUD resource helper, the menu from config) is built in the tectra kit and used from npm, never copied between templates.

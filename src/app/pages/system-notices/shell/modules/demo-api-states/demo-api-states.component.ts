@@ -1,10 +1,11 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxCard } from '@tectra-ng/ui/card';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import { MockBehaviour, MockFailures, MockSpeed } from '@moss-api/shared/http';
 import {
@@ -16,7 +17,15 @@ import { SYSTEM_NOTICES_SCOPE } from '../../data/system-notices-scope.data';
 
 @Component({
   selector: 'moss-demo-api-states',
-  imports: [FormsModule, RouterLink, TranslocoDirective, TxButton, TxCard, TxTabs, TxToggleSwitch],
+  imports: [
+    TxSelectButton,
+    FormsModule,
+    RouterLink,
+    TranslocoDirective,
+    TxButton,
+    TxCard,
+    TxToggleSwitch,
+  ],
   templateUrl: './demo-api-states.component.html',
   styleUrl: './demo-api-states.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,14 +53,14 @@ export class DemoApiStatesComponent {
     return DEMO_FAILURES.map((failures) => ({ value: failures, label: texts?.[failures] ?? '' }));
   });
 
-  changeSpeed(value: TxTabValue | undefined): void {
+  changeSpeed(value: unknown): void {
     const speed = DEMO_SPEEDS.find((item) => item === value);
     if (speed) {
       this.speedChanged.emit(speed);
     }
   }
 
-  changeFailures(value: TxTabValue | undefined): void {
+  changeFailures(value: unknown): void {
     const failures = DEMO_FAILURES.find((item) => item === value);
     if (failures) {
       this.failuresChanged.emit(failures);

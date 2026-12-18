@@ -8,6 +8,7 @@
       <div class="gallery-data-table-features__example">
         <h3 class="gallery-data-table-features__label">{{ t('grouping.subheader') }}</h3>
         <tx-table
+          [showGridlines]="false"
           dataKey="id"
           groupRowsBy="owner"
           expandableRowGroups
@@ -40,6 +41,7 @@
       <div class="gallery-data-table-features__example">
         <h3 class="gallery-data-table-features__label">{{ t('grouping.rowspan') }}</h3>
         <tx-table
+          [showGridlines]="false"
           dataKey="id"
           groupRowsBy="owner"
           rowGroupMode="rowspan"
@@ -61,6 +63,7 @@
     [text]="t('sections.expansion.text')"
   >
     <tx-table
+      [showGridlines]="false"
       dataKey="id"
       [ariaLabel]="t('sections.expansion.title')"
       [value]="expansionDeals"
@@ -110,6 +113,7 @@
     [text]="t('sections.editing.text')"
   >
     <tx-table
+      [showGridlines]="false"
       dataKey="id"
       editMode="cell"
       [ariaLabel]="t('sections.editing.title')"

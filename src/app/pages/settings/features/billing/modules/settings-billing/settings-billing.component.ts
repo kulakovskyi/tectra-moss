@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoDirective, TranslocoService, translateObjectSignal } from '@jsverse/transloco';
 import { TxPageHeader } from '@tectra-ng/blocks/page-header';
@@ -6,7 +7,7 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxConfirmService } from '@tectra-ng/ui/confirm';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxTableLazyLoadEvent } from '@tectra-ng/ui/table';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxDatePipe } from '@tectra-ng/utils/date';
 import { firstValueFrom } from 'rxjs';
 import { BillingCycle } from '@moss-api/settings';
@@ -33,12 +34,12 @@ import { BillingUsageComponent } from '../billing-usage/billing-usage.component'
 @Component({
   selector: 'moss-settings-billing',
   imports: [
+    TxSelectButton,
     TranslocoDirective,
     TxPageHeader,
     TxButton,
     TxMessage,
     TxMessageActions,
-    TxTabs,
     TxDatePipe,
     ErrorMessagePipe,
     BillingInvoicesComponent,
@@ -128,7 +129,7 @@ export class SettingsBillingComponent {
     return apiCalls?.limit ? Math.round((apiCalls.used / apiCalls.limit) * BILLING_PERCENT) : 0;
   });
 
-  changeCycle(value: TxTabValue | undefined): void {
+  changeCycle(value: unknown): void {
     const cycle = Object.values(BillingCycle).find((item) => item === value);
     if (cycle) {
       this.settingsBillingService.changeCycle(cycle);

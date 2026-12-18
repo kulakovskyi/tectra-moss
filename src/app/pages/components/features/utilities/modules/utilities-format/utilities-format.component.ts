@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,7 +14,6 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxField } from '@tectra-ng/ui/field';
 import { TxInput } from '@tectra-ng/ui/input';
 import { TxInputNumber } from '@tectra-ng/ui/input-number';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxTag } from '@tectra-ng/ui/tag';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import { TxClock } from '@tectra-ng/utils/clock';
@@ -61,6 +61,7 @@ import { tabItems } from '../../functions/tab-items';
 @Component({
   selector: 'moss-utilities-format',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -81,7 +82,6 @@ import { tabItems } from '../../functions/tab-items';
     TxPluralPipe,
     TxRelativeTimePipe,
     TxSearchPipe,
-    TxTabs,
     TxTag,
     TxToggleSwitch,
     TxTruncatePipe,
@@ -151,7 +151,7 @@ export class UtilitiesFormatComponent {
     this.order.update((people) => shuffle(people));
   }
 
-  changeRegion(value: TxTabValue | undefined): void {
+  changeRegion(value: unknown): void {
     const region = pickOption(UTILITIES_REGIONS, value);
     if (region) {
       this.region.set(region);

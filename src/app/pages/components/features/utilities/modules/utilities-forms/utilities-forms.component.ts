@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   FormControl,
@@ -15,7 +16,6 @@ import { TxField } from '@tectra-ng/ui/field';
 import { TxInput } from '@tectra-ng/ui/input';
 import { TxMessage } from '@tectra-ng/ui/message';
 import { TxPill } from '@tectra-ng/ui/pill';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxTag } from '@tectra-ng/ui/tag';
 import { txFilterState } from '@tectra-ng/utils/filter-state';
 import { trackFormChanges } from '@tectra-ng/utils/form-changes';
@@ -41,6 +41,7 @@ import { GallerySubmitResult } from '../../types/gallery-submit-result.type';
 @Component({
   selector: 'moss-utilities-forms',
   imports: [
+    TxSelectButton,
     FormsModule,
     ReactiveFormsModule,
     TranslocoDirective,
@@ -53,7 +54,6 @@ import { GallerySubmitResult } from '../../types/gallery-submit-result.type';
     TxMessage,
     TxPill,
     TxScrollToInvalid,
-    TxTabs,
     TxTag,
   ],
   templateUrl: './utilities-forms.component.html',
@@ -124,7 +124,7 @@ export class UtilitiesFormsComponent {
       .reduce((sum, invoice) => sum + invoice.amount, 0),
   );
 
-  changeStatus(value: TxTabValue | undefined): void {
+  changeStatus(value: unknown): void {
     const status = pickOption(UTILITIES_STATUSES, value);
     if (status) {
       this.filters.patch({ status });

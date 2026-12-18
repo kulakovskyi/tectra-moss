@@ -2,12 +2,13 @@
   <tx-card [title]="t('speed.title')">
     <div class="demo-api-states__body">
       <p class="demo-api-states__text">{{ t('speed.text') }}</p>
-      <tx-tabs
+      <tx-select-button
         size="small"
-        [tabs]="speedTabs()"
+        [allowEmpty]="false"
+        [options]="speedTabs()"
         [value]="behaviour().speed"
         [ariaLabel]="t('speed.title')"
-        (valueChange)="changeSpeed($event)"
+        (changed)="changeSpeed($event.value)"
       />
       <div class="demo-api-states__actions">
         <a
@@ -30,12 +31,13 @@
   <tx-card [title]="t('errors.title')">
     <div class="demo-api-states__body">
       <p class="demo-api-states__text">{{ t('errors.text') }}</p>
-      <tx-tabs
+      <tx-select-button
         size="small"
-        [tabs]="failureTabs()"
+        [allowEmpty]="false"
+        [options]="failureTabs()"
         [value]="behaviour().failures"
         [ariaLabel]="t('errors.title')"
-        (valueChange)="changeFailures($event)"
+        (changed)="changeFailures($event.value)"
       />
       <div class="demo-api-states__actions">
         <a

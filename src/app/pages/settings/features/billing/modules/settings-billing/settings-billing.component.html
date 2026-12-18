@@ -10,13 +10,13 @@
         : t('subtitle')
     "
   >
-    <tx-tabs
-      variant="segmented"
+    <tx-select-button
       size="small"
-      [tabs]="cycleTabs()"
+      [allowEmpty]="false"
+      [options]="cycleTabs()"
       [value]="filters.value().cycle"
       [ariaLabel]="t('cycleLabel')"
-      (valueChange)="changeCycle($event)"
+      (changed)="changeCycle($event.value)"
     />
   </tx-page-header>
 

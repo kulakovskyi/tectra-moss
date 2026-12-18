@@ -3,15 +3,7 @@ import { TxTableColumn } from '@tectra-ng/ui/table';
 import { CompanySize } from '@moss-api/companies';
 import { ContactsQuery } from '@moss-api/contacts';
 import { DealStage } from '@moss-api/deals';
-import { CompanyDetailTab } from '../types/company-detail-tab.enum';
 import { CompanyFactSection } from '../types/company-fact-section.enum';
-
-export const COMPANY_DETAIL_TABS: readonly CompanyDetailTab[] = [
-  CompanyDetailTab.Overview,
-  CompanyDetailTab.Contacts,
-  CompanyDetailTab.Deals,
-  CompanyDetailTab.Notes,
-];
 
 export const COMPANY_FACT_SECTIONS: readonly CompanyFactSection[] = [
   CompanyFactSection.Address,

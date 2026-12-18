@@ -1,7 +1,6 @@
 {
   "title": "Charts",
   "subtitle": "Every chart type in tectra, drawn from sample CRM numbers. Flip the switches above a chart to change it live.",
-  "index": "Chart families",
   "families": {
     "trends": "Lines and trends",
     "columns": "Columns and bars",
@@ -351,5 +350,6 @@
     },
     "openRole": "Open role",
     "hiring": "Hiring"
-  }
+  },
+  "toc": "On this page"
 }

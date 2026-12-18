@@ -1,11 +1,11 @@
 import { Translation } from '@jsverse/transloco';
-import { TxPanelMenuItem } from '@tectra-ng/ui/panel-menu';
+import { TxMenuItem } from '@tectra-ng/ui/menu';
 import { GalleryButtonsMenuItem } from '../types/gallery-buttons.interface';
 
 export function toGalleryMenuItems(
   items: readonly GalleryButtonsMenuItem[],
   labels: Translation | undefined,
-): TxPanelMenuItem[] {
+): TxMenuItem[] {
   return items.map((item) =>
     item.separator
       ? { id: item.id, separator: true }

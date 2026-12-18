@@ -40,14 +40,24 @@
     </button>
     <ng-template txPopoverContent>
       <div class="auth-notifications">
-        <tx-tabs
-          variant="line"
+        <tx-select-button
+          fluid
+          [allowEmpty]="false"
           size="small"
-          [tabs]="tabs()"
+          [options]="tabs()"
           [value]="filter()"
           [ariaLabel]="t('tabsLabel')"
-          (valueChange)="changeFilter($event)"
-        />
+          (changed)="changeFilter($event.value)"
+        >
+          <ng-template txSelectButtonItem [txSelectButtonItemOf]="tabs()" let-option>
+            <span class="auth-notifications__option">
+              {{ option.label }}
+              @if (option.badge) {
+                <tx-badge severity="secondary" size="small" [value]="option.badge" />
+              }
+            </span>
+          </ng-template>
+        </tx-select-button>
         <div
           class="auth-notifications__body"
           [class.auth-notifications__body--busy]="notifications.isLoading()"

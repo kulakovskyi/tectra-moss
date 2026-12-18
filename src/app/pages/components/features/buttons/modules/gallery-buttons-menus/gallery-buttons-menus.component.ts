@@ -4,7 +4,7 @@ import { TxAvatar } from '@tectra-ng/ui/avatar';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxContextMenu, TxMenu, TxMenuItemEvent, TxMenuTrigger } from '@tectra-ng/ui/menu';
 import { TxMenubar } from '@tectra-ng/ui/menubar';
-import { TxPanelMenu } from '@tectra-ng/ui/panel-menu';
+import { TxPanelMenu, TxPanelMenuItemEvent } from '@tectra-ng/ui/panel-menu';
 import { TxPill } from '@tectra-ng/ui/pill';
 import { GallerySectionComponent } from '@moss-pages/components/shared/gallery';
 import {
@@ -56,7 +56,7 @@ export class GalleryButtonsMenusComponent {
     toGalleryMenuItems(GALLERY_BUTTONS_PANEL_ITEMS, this.itemTexts()),
   );
 
-  pickItem(event: TxMenuItemEvent): void {
+  pickItem(event: TxMenuItemEvent | TxPanelMenuItemEvent): void {
     this.action.emit(event.item.label ?? '');
   }
 }

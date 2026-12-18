@@ -226,12 +226,13 @@
           <span class="utilities-format__hint">{{ t('format.filter.none') }}</span>
         }
       </div>
-      <tx-tabs
+      <tx-select-button
         size="small"
-        [tabs]="regionTabs()"
+        [allowEmpty]="false"
+        [options]="regionTabs()"
         [value]="region()"
         [ariaLabel]="t('format.filter.region')"
-        (valueChange)="changeRegion($event)"
+        (changed)="changeRegion($event.value)"
       />
       <div class="utilities-format__tags">
         @for (

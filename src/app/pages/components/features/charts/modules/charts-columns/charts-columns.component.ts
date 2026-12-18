@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
@@ -10,7 +11,6 @@ import { TxChartAnnotation, TxChartSeries, TxChartValueFormat } from '@tectra-ng
 import { TxLocaleService } from '@tectra-ng/core/i18n';
 import { TxWaterfallChart, TxWaterfallItem } from '@tectra-ng/charts/waterfall';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import {
   COLUMNS_ARR_OPENING,
@@ -41,6 +41,7 @@ import { GalleryColumnMode } from '../../types/gallery-column-mode.type';
 @Component({
   selector: 'moss-charts-columns',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -48,7 +49,6 @@ import { GalleryColumnMode } from '../../types/gallery-column-mode.type';
     TxColumnChart,
     TxComboChart,
     TxSkeleton,
-    TxTabs,
     TxToggleSwitch,
     TxWaterfallChart,
   ],
@@ -134,7 +134,7 @@ export class ChartsColumnsComponent {
     })),
   );
 
-  changeMode(value: TxTabValue | undefined): void {
+  changeMode(value: unknown): void {
     const mode = pickOption(COLUMNS_MODES, value);
     if (mode) {
       this.mode.set(mode);

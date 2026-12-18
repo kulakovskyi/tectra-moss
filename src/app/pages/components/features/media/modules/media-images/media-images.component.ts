@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
@@ -11,7 +12,6 @@ import { TxField } from '@tectra-ng/ui/field';
 import { TxGalleria, TxGalleriaImage, TxGalleriaPosition } from '@tectra-ng/ui/galleria';
 import { TxImage } from '@tectra-ng/ui/image';
 import { TxInput } from '@tectra-ng/ui/input';
-import { TxTabs, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxToggleSwitch } from '@tectra-ng/ui/toggle-switch';
 import {
   MEDIA_CAROUSEL_AUTOPLAY_MS,
@@ -37,6 +37,7 @@ import { tabItems } from '../../functions/tab-items';
 @Component({
   selector: 'moss-media-images',
   imports: [
+    TxSelectButton,
     FormsModule,
     TranslocoDirective,
     GallerySectionComponent,
@@ -50,7 +51,6 @@ import { tabItems } from '../../functions/tab-items';
     TxImage,
     TxInput,
     TxQrCode,
-    TxTabs,
     TxToggleSwitch,
   ],
   templateUrl: './media-images.component.html',
@@ -102,14 +102,14 @@ export class MediaImagesComponent {
     this.autoplay() ? MEDIA_CAROUSEL_AUTOPLAY_MS : 0,
   );
 
-  changePosition(value: TxTabValue | undefined): void {
+  changePosition(value: unknown): void {
     const position = pickOption(MEDIA_THUMBNAIL_POSITIONS, value);
     if (position) {
       this.thumbnailsPosition.set(position);
     }
   }
 
-  changeQrStyle(value: TxTabValue | undefined): void {
+  changeQrStyle(value: unknown): void {
     const style = pickOption(MEDIA_QR_STYLES, value);
     if (style) {
       this.qrStyle.set(style);

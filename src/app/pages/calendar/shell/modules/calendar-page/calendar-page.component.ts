@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +15,7 @@ import { TxButton } from '@tectra-ng/ui/button';
 import { TxDialogService } from '@tectra-ng/ui/dialog';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { TxDatePipe } from '@tectra-ng/utils/date';
 import { TxPluralFormPipe } from '@tectra-ng/utils/plural';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
@@ -38,6 +39,7 @@ import { CalendarSkeletonComponent } from '../calendar-skeleton/calendar-skeleto
 @Component({
   selector: 'moss-calendar-page',
   imports: [
+    TxSelectButton,
     TranslocoDirective,
     TxEmptyState,
     TxPageHeader,
@@ -45,7 +47,6 @@ import { CalendarSkeletonComponent } from '../calendar-skeleton/calendar-skeleto
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     TxDatePipe,
     TxPluralFormPipe,
     ErrorMessagePipe,
@@ -93,7 +94,7 @@ export class CalendarPageComponent {
     ];
   });
 
-  changeType(value: TxTabValue | undefined): void {
+  changeType(value: unknown): void {
     this.calendarService.changeType(MEETING_TYPES.find((type) => type === value) ?? null);
   }
 

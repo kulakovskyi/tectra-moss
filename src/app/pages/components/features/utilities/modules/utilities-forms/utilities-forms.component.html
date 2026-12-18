@@ -7,12 +7,13 @@
       [title]="t('forms.filterState.title')"
       [text]="t('forms.filterState.text')"
     >
-      <tx-tabs
+      <tx-select-button
         size="small"
-        [tabs]="statusTabs()"
+        [allowEmpty]="false"
+        [options]="statusTabs()"
         [value]="filters.value().status"
         [ariaLabel]="t('forms.filterState.status')"
-        (valueChange)="changeStatus($event)"
+        (changed)="changeStatus($event.value)"
       />
       <tx-field [label]="t('forms.filterState.search')">
         <input

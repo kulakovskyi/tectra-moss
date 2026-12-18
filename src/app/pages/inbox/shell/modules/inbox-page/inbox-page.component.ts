@@ -21,7 +21,7 @@ import { TxMenuItem } from '@tectra-ng/ui/menu';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
 import { TxSpeedDial } from '@tectra-ng/ui/speed-dial';
-import { TxTabItem, TxTabValue } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { filter } from 'rxjs';
 import { InboxConversation, InboxFolder } from '@moss-api/inbox';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
@@ -128,7 +128,7 @@ export class InboxPageComponent {
     this.inboxService.updateFilters({ search });
   }
 
-  changeFolder(value: TxTabValue | undefined): void {
+  changeFolder(value: unknown): void {
     this.inboxService.updateFilters({ folder: toInboxFolder(value) });
   }
 

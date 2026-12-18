@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { TxPageHeader } from '@tectra-ng/blocks/page-header';
-import { TxTab, TxTabList, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { translateObjectSignal, TranslocoDirective } from '@jsverse/transloco';
+import { GalleryPageComponent, GalleryTocLink } from '@moss-pages/components/shared/gallery';
+import { GALLERY_MEDIA_SCOPE } from '../../data/gallery-media-scope.data';
 import { MEDIA_FAMILIES } from '../../data/gallery-media.data';
 import { scrollToFragmentOnLoad } from '../../functions/scroll-to-fragment';
 import { provideGalleryMediaScope } from '../../providers/transloco.provider';
@@ -14,12 +13,8 @@ import { MediaMotionComponent } from '../media-motion/media-motion.component';
 @Component({
   selector: 'moss-gallery-media',
   imports: [
-    TxTabs,
-    TxTabList,
-    TxTab,
-    RouterLink,
+    GalleryPageComponent,
     TranslocoDirective,
-    TxPageHeader,
     MediaIdentityComponent,
     MediaImagesComponent,
     MediaLayoutComponent,
@@ -31,8 +26,13 @@ import { MediaMotionComponent } from '../media-motion/media-motion.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryMediaComponent {
-  protected readonly activeAnchor = signal<TxTabValue | undefined>(undefined);
+  private tocTexts = translateObjectSignal('families', {}, GALLERY_MEDIA_SCOPE);
   private readonly fragmentScroll = scrollToFragmentOnLoad();
 
   protected readonly families = MEDIA_FAMILIES;
+
+  protected readonly tocLinks = computed<GalleryTocLink[]>(() => {
+    const texts = this.tocTexts() as Record<string, string> | undefined;
+    return MEDIA_FAMILIES.map((item) => ({ anchor: item.anchor, label: texts?.[item.key] ?? '' }));
+  });
 }

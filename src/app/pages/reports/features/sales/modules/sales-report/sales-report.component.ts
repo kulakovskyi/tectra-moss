@@ -1,3 +1,4 @@
+import { TxSelectButton } from '@tectra-ng/ui/select-button';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, translateObjectSignal } from '@jsverse/transloco';
@@ -6,7 +7,7 @@ import { TxPageHeader } from '@tectra-ng/blocks/page-header';
 import { TxButton } from '@tectra-ng/ui/button';
 import { TxMessage, TxMessageActions } from '@tectra-ng/ui/message';
 import { TxSkeleton } from '@tectra-ng/ui/skeleton';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem } from '@tectra-ng/ui/tabs';
 import { ErrorMessagePipe } from '@moss-pages/shared/errors';
 import { SALES_REPORT_PERIODS } from '../../data/sales-report.data';
 import { SALES_REPORT_SCOPE } from '../../data/sales-report-scope.data';
@@ -22,6 +23,7 @@ import { SalesWinRateComponent } from '../sales-win-rate/sales-win-rate.componen
 @Component({
   selector: 'moss-sales-report',
   imports: [
+    TxSelectButton,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -30,7 +32,6 @@ import { SalesWinRateComponent } from '../sales-win-rate/sales-win-rate.componen
     TxMessage,
     TxMessageActions,
     TxSkeleton,
-    TxTabs,
     ErrorMessagePipe,
     SalesBridgeComponent,
     SalesForecastComponent,
@@ -58,7 +59,7 @@ export class SalesReportComponent {
     return SALES_REPORT_PERIODS.map((period) => ({ value: period, label: texts?.[period] ?? '' }));
   });
 
-  changePeriod(value: TxTabValue | undefined): void {
+  changePeriod(value: unknown): void {
     const period = SALES_REPORT_PERIODS.find((item) => item === value);
     if (period) {
       this.salesReportService.changePeriod(period);

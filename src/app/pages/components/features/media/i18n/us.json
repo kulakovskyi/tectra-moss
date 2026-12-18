@@ -1,7 +1,6 @@
 {
   "title": "Media and more",
   "subtitle": "The mascot, avatars, badges, images, layout blocks and small moving parts, each with its variants side by side.",
-  "index": "Sections on this page",
   "families": {
     "motion": "Mascot and motion",
     "identity": "People and labels",
@@ -353,5 +352,6 @@
       "trial": "Trial ends in",
       "days": "days"
     }
-  }
+  },
+  "toc": "On this page"
 }

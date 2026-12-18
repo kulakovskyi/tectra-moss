@@ -1,3 +1,5 @@
+import { TxSelectButton, TxSelectButtonItemTemplate } from '@tectra-ng/ui/select-button';
+import { TxBadge } from '@tectra-ng/ui/badge';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -19,7 +21,7 @@ import {
   TxTableEmpty,
   TxTableLazyLoadEvent,
 } from '@tectra-ng/ui/table';
-import { TxTabItem, TxTabValue, TxTabs } from '@tectra-ng/ui/tabs';
+import { TxTabItem, TxTabValue } from '@tectra-ng/ui/tabs';
 import { TxTag } from '@tectra-ng/ui/tag';
 import { TxTooltip } from '@tectra-ng/ui/tooltip';
 import { TxDatePipe } from '@tectra-ng/utils/date';
@@ -43,6 +45,9 @@ import { InvoicesSummaryComponent } from '../invoices-summary/invoices-summary.c
 @Component({
   selector: 'moss-invoices-list',
   imports: [
+    TxSelectButton,
+    TxSelectButtonItemTemplate,
+    TxBadge,
     RouterLink,
     TranslocoDirective,
     TxEmptyState,
@@ -59,7 +64,6 @@ import { InvoicesSummaryComponent } from '../invoices-summary/invoices-summary.c
     TxTableActionsTemplate,
     TxTableCell,
     TxTableEmpty,
-    TxTabs,
     TxTag,
     TxTooltip,
     TxDatePipe,
@@ -116,7 +120,7 @@ export class InvoicesListComponent {
     return INVOICES_COLUMNS.map((column) => ({ ...column, header: headers?.[column.field] ?? '' }));
   });
 
-  selectTab(value: TxTabValue | undefined): void {
+  selectTab(value: unknown): void {
     const status = INVOICE_STATUSES.find((item) => item === value) ?? null;
     this.invoicesListService.updateFilters({ status });
   }

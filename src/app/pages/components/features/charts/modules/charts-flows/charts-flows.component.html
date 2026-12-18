@@ -8,12 +8,13 @@
       [text]="t('flows.gantt.text')"
     >
       <div class="charts-flows__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="labelTabs()"
+          [allowEmpty]="false"
+          [options]="labelTabs()"
           [value]="barLabels()"
           [ariaLabel]="t('options.barLabels')"
-          (valueChange)="changeBarLabels($event)"
+          (changed)="changeBarLabels($event.value)"
         />
       </div>
       @defer (on viewport) {
@@ -41,12 +42,13 @@
       [text]="t('flows.sankey.text')"
     >
       <div class="charts-flows__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="alignTabs()"
+          [allowEmpty]="false"
+          [options]="alignTabs()"
           [value]="align()"
           [ariaLabel]="t('options.align')"
-          (valueChange)="changeAlign($event)"
+          (changed)="changeAlign($event.value)"
         />
       </div>
       @defer (on viewport) {

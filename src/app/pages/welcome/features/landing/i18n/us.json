@@ -5,16 +5,9 @@
     "text": "Keep clients, deals and tasks in one quiet place. Moss shows what needs you today and stays out of the way the rest of the time.",
     "start": "Start free",
     "demo": "Try the demo",
-    "note": "No card needed. Free for up to 3 people."
-  },
-  "preview": {
-    "title": "Fernway Studio",
-    "subtitle": "This week",
-    "label": "Sales this week",
-    "openDeals": "Open deals",
-    "pipeline": "Pipeline",
-    "won": "Won this month",
-    "tasks": "Tasks for today"
+    "note": "No card needed. Free for up to 3 people.",
+    "stage": "Moss, the pixel mascot, standing on a patch of moss. Press to make it jump.",
+    "stageHint": "Click or tap Moss to say hi"
   },
   "features": {
     "title": "Everything a small sales team needs",

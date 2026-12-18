@@ -21,11 +21,18 @@
         <button txButton outlined severity="secondary" icon="arrow-left" txGoBack="/contacts">
           {{ t('actions.back') }}
         </button>
-        <a txButton severity="warn" icon="pencil" [routerLink]="['/contacts', contact.id, 'edit']">
+        <a
+          txButton
+          outlined
+          severity="secondary"
+          icon="pencil"
+          [routerLink]="['/contacts', contact.id, 'edit']"
+        >
           {{ t('actions.edit') }}
         </a>
         <button
           txButton
+          outlined
           severity="danger"
           icon="trash"
           [loading]="deletingId() === contact.id"
@@ -40,66 +47,45 @@
       <moss-contact-summary class="contact-detail__summary" [contact]="contact" />
       <div class="contact-detail__main">
         <moss-contact-facts [contact]="contact" />
-        <tx-card class="contact-detail__workspace">
-          <tx-tabs
-            variant="line"
-            lazy
-            [tabs]="tabs()"
-            [value]="tab()"
-            [ariaLabel]="t('tabs.label')"
-            (valueChange)="selectTab($event)"
-          >
-            <tx-tab-panels>
-              <tx-tab-panel value="activity">
-                <ng-template txTabPanelContent>
-                  <moss-contact-activity
-                    [activity]="activityItems()"
-                    [error]="activity.error()"
-                    (retried)="reloadActivity()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel value="notes">
-                <ng-template txTabPanelContent>
-                  <moss-contact-notes
-                    [notes]="noteItems()"
-                    [error]="notes.error()"
-                    [people]="people()"
-                    [control]="noteControl"
-                    [isSaving]="isSavingNote()"
-                    [deletingId]="deletingNoteId()"
-                    [currentUserId]="currentUserId()"
-                    (submitted)="addNote()"
-                    (deleted)="confirmDeleteNote($event)"
-                    (retried)="reloadNotes()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel value="deals">
-                <ng-template txTabPanelContent>
-                  <moss-contact-deals
-                    [deals]="dealItems()"
-                    [error]="deals.error()"
-                    [loading]="deals.isLoading()"
-                    (retried)="reloadDeals()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-              <tx-tab-panel value="files">
-                <ng-template txTabPanelContent>
-                  <moss-contact-files
-                    [files]="fileItems()"
-                    [images]="images()"
-                    [error]="files.error()"
-                    [deletingId]="deletingFileId()"
-                    (uploadRequested)="uploadFiles($event)"
-                    (deleted)="confirmDeleteFile($event)"
-                    (retried)="reloadFiles()"
-                  />
-                </ng-template>
-              </tx-tab-panel>
-            </tx-tab-panels>
-          </tx-tabs>
+        <tx-card class="contact-detail__section" [title]="t('tabs.activity')">
+          <moss-contact-activity
+            [activity]="activityItems()"
+            [error]="activity.error()"
+            (retried)="reloadActivity()"
+          />
+        </tx-card>
+        <tx-card class="contact-detail__section" [title]="t('tabs.notes')">
+          <moss-contact-notes
+            [notes]="noteItems()"
+            [error]="notes.error()"
+            [people]="people()"
+            [control]="noteControl"
+            [isSaving]="isSavingNote()"
+            [deletingId]="deletingNoteId()"
+            [currentUserId]="currentUserId()"
+            (submitted)="addNote()"
+            (deleted)="confirmDeleteNote($event)"
+            (retried)="reloadNotes()"
+          />
+        </tx-card>
+        <tx-card class="contact-detail__section" [title]="t('tabs.deals')">
+          <moss-contact-deals
+            [deals]="dealItems()"
+            [error]="deals.error()"
+            [loading]="deals.isLoading()"
+            (retried)="reloadDeals()"
+          />
+        </tx-card>
+        <tx-card class="contact-detail__section" [title]="t('tabs.files')">
+          <moss-contact-files
+            [files]="fileItems()"
+            [images]="images()"
+            [error]="files.error()"
+            [deletingId]="deletingFileId()"
+            (uploadRequested)="uploadFiles($event)"
+            (deleted)="confirmDeleteFile($event)"
+            (retried)="reloadFiles()"
+          />
         </tx-card>
       </div>
     </div>

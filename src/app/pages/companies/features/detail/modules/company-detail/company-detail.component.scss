@@ -17,7 +17,11 @@
 }
 
 .company-detail__main {
-  @apply min-w-0 lg:col-span-2;
+  @apply grid min-w-0 gap-6 lg:col-span-2;
+}
+
+.company-detail__section {
+  @apply scroll-mt-24;
 }
 
 .company-detail__body {

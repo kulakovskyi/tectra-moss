@@ -1,16 +1,10 @@
-<section *transloco="let t; prefix: 'mossGalleryForms'" class="gallery-forms">
-  <tx-page-header [title]="t('title')" [subtitle]="t('subtitle')" />
-
-  <tx-tabs class="gallery-forms__index" variant="pills" [(value)]="activeAnchor">
-    <tx-tab-list [ariaLabel]="t('index.label')">
-      @for (group of groups; track group.key) {
-        <a txTab routerLink="." [value]="group.anchor" [fragment]="group.anchor">
-          {{ t('index.' + group.key) }}
-        </a>
-      }
-    </tx-tab-list>
-  </tx-tabs>
-
+<moss-gallery-page
+  *transloco="let t; prefix: 'mossGalleryForms'"
+  [title]="t('title')"
+  [subtitle]="t('subtitle')"
+  [tocTitle]="t('toc')"
+  [links]="tocLinks()"
+>
   <moss-gallery-forms-inputs />
   <moss-gallery-forms-selects />
   <moss-gallery-forms-pickers />
@@ -18,4 +12,4 @@
   <moss-gallery-forms-smart />
   <moss-gallery-forms-layout />
   <moss-gallery-forms-live (invited)="announceInvite($event)" />
-</section>
+</moss-gallery-page>

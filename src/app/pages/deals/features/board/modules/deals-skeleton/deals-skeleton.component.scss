@@ -1,11 +1,16 @@
 @reference "#moss-tailwind";
 
+:host {
+  @apply block min-w-0;
+}
+
 .deals-skeleton {
-  @apply flex gap-4 overflow-hidden;
+  @apply flex w-full gap-4 overflow-hidden;
+  mask-image: linear-gradient(to right, var(--tx-surface-card) 85%, transparent);
 }
 
 .deals-skeleton__column {
-  @apply grid w-64 shrink-0 content-start gap-3 rounded-lg bg-ground p-3;
+  @apply grid w-64 shrink-0 content-start gap-3 rounded-xl border border-border bg-card p-3;
 }
 
 .deals-skeleton__head {

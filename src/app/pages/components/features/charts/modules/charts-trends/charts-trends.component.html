@@ -8,12 +8,13 @@
       [text]="t('trends.line.text')"
     >
       <div class="charts-trends__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="curveTabs()"
+          [allowEmpty]="false"
+          [options]="curveTabs()"
           [value]="curve()"
           [ariaLabel]="t('options.curve')"
-          (valueChange)="changeCurve($event)"
+          (changed)="changeCurve($event.value)"
         />
         <tx-toggle-switch
           size="small"
@@ -97,12 +98,13 @@
       [text]="t('trends.rank.text')"
     >
       <div class="charts-trends__options">
-        <tx-tabs
+        <tx-select-button
           size="small"
-          [tabs]="legendTabs()"
+          [allowEmpty]="false"
+          [options]="legendTabs()"
           [value]="legendVariant()"
           [ariaLabel]="t('options.legend')"
-          (valueChange)="changeLegend($event)"
+          (changed)="changeLegend($event.value)"
         />
       </div>
       @defer (on viewport) {
